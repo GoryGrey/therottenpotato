@@ -1,0 +1,25 @@
+{
+  "name": "the-rotten-potato",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "The Rotten Potato - independent technology intelligence platform",
+  "scripts": {
+    "dev": "bun run scripts/dev.ts",
+    "build": "bun run scripts/build.ts",
+    "test": "bun test",
+    "typecheck": "tsc --noEmit",
+    "verify": "bun run typecheck && bun test",
+    "schema:export": "bun run scripts/export-schema.ts",
+    "db:seed": "bun run scripts/seed.ts",
+    "db:seed:demo": "bun run scripts/seed.ts --demo"
+  },
+  "dependencies": {
+    "hono": "^4.6.14"
+  },
+  "devDependencies": {
+    "@types/bun": "^1.1.14",
+    "esbuild": "^0.24.0",
+    "typescript": "^5.7.2"
+  }
+}

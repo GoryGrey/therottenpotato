@@ -1,0 +1,70 @@
+/* ==========================================================================
+   The Rotten Potato — design tokens
+   Brand palette is fixed by the brand kit. Semantic score colours are
+   deliberately separate from the brand palette so a rating colour can never
+   be read as a brand endorsement.
+   ========================================================================== */
+
+:root {
+  /* Brand */
+  --ink: #111214;
+  --ink-raised: #17191c;
+  --panel: #1c2024;
+  --panel-2: #21262b;
+  --line: #2b3137;
+  --line-strong: #3a424a;
+  --paper: #f2f2ef;
+  --paper-dim: #d7d9d6;
+  --muted: #9aa5ad;
+  --muted-2: #7b8790;
+  --accent: #91c9e8;
+  --accent-bright: #b5dcf1;
+  --accent-deep: #4d7f9c;
+  --spud: #b99a66;
+  --spud-dark: #6f5a35;
+
+  /* Semantic ratings — independent of the brand palette */
+  --score-strong: #7cc39a;
+  --score-good: #a9c46c;
+  --score-mixed: #cbb268;
+  --score-weak: #c9796a;
+  --score-unrated: #8794a0;
+  --claim-supported: #7cc39a;
+  --claim-partial: #cbb268;
+  --claim-unsupported: #c9796a;
+  --claim-contradicted: #d1655c;
+  --claim-none: #8794a0;
+
+  /* Type */
+  --font-display: 'Bebas Neue', 'Oswald', 'Haettenschweiler', 'Arial Narrow', sans-serif;
+  --font-body: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, 'SFMono-Regular', Consolas, monospace;
+
+  --step--1: 0.8125rem;
+  --step-0: 0.9375rem;
+  --step-1: 1.0625rem;
+  --step-2: 1.375rem;
+  --step-3: clamp(1.6rem, 1.2rem + 1.6vw, 2.15rem);
+  --step-4: clamp(2rem, 1.3rem + 2.8vw, 3.1rem);
+  --step-5: clamp(2.5rem, 1.4rem + 4.6vw, 4.4rem);
+
+  /* Space */
+  --sp-1: 0.25rem;
+  --sp-2: 0.5rem;
+  --sp-3: 0.75rem;
+  --sp-4: 1rem;
+  --sp-5: 1.5rem;
+  --sp-6: 2rem;
+  --sp-7: 3rem;
+  --sp-8: 4.5rem;
+  --sp-9: 6rem;
+
+  /* Structure */
+  --max: 1240px;
+  --radius: 2px;
+  --radius-lg: 3px;
+  --border: 1px solid var(--line);
+  --border-strong: 1px solid var(--line-strong);
+  --shadow: 0 18px 40px -24px rgba(0, 0, 0, 0.9);
+  --focus: 2px solid var(--accent);
+}

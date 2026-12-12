@@ -1,0 +1,17 @@
+{
+  "name": "The Rotten Potato",
+  "short_name": "Rotten Potato",
+  "description": "Independent technology intelligence: evidence-backed ratings, reproducible testing and investigations.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#111214",
+  "theme_color": "#111214",
+  "icons": [
+    {
+      "src": "/img/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

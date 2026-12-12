@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Investigation icon">
+  <title>Investigation icon</title>
+  <circle cx="10.5" cy="10.5" r="6.5"/>
+  <path d="M15.5 15.5 21 21"/>
+  <path d="M10.5 7.2v4.4"/>
+  <circle cx="10.5" cy="14.2" r="0.7" fill="currentColor" stroke="none"/>
+</svg>

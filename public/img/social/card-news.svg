@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630" role="img" aria-label="Social card template: news headline">
+  <title>Social card template: news headline</title>
+  <rect width="1200" height="630" fill="#111214"/>
+  <rect x="0" y="0" width="12" height="630" fill="#91C9E8"/>
+  <g stroke="#24282D" stroke-width="1">
+    <path d="M120 120h1080M120 210h1080M120 490h1080"/>
+  </g>
+  <text x="80" y="96" font-family="JetBrains Mono, monospace" font-size="22" letter-spacing="6" fill="#91C9E8">THE DAILY ROT</text>
+  <text x="76" y="192" font-family="Bebas Neue, Impact, sans-serif" font-size="104" letter-spacing="1" fill="#F2F2EF">[HEADLINE GOES</text>
+  <text x="76" y="290" font-family="Bebas Neue, Impact, sans-serif" font-size="104" letter-spacing="1" fill="#F2F2EF">HERE IN TWO LINES]</text>
+  <text x="80" y="352" font-family="Inter, system-ui, sans-serif" font-size="26" fill="#D7D9D6">[Standfirst: what happened, in one sentence, without the press release.]</text>
+  <text x="80" y="440" font-family="JetBrains Mono, monospace" font-size="16" letter-spacing="1.5" fill="#7B8790">[DATE] · [BYLINE] · [READING TIME]</text>
+  <g fill="none" stroke="#3A424A" stroke-width="1.5">
+    <rect x="80" y="500" width="220" height="10"/>
+    <rect x="80" y="522" width="160" height="10"/>
+    <rect x="80" y="544" width="190" height="10"/>
+  </g>
+  <text x="1120" y="560" text-anchor="end" font-family="Bebas Neue, Impact, sans-serif" font-size="34" letter-spacing="3" fill="#F2F2EF">THE ROTTEN POTATO</text>
+  <text x="1120" y="590" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="15" fill="#91C9E8">Digging beneath the hype.</text>
+</svg>

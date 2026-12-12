@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630" role="img" aria-label="Social card template: product SpudScore">
+  <title>Social card template: product SpudScore</title>
+  <rect width="1200" height="630" fill="#111214"/>
+  <g stroke="#24282D" stroke-width="1">
+    <path d="M0 90h1200M0 180h1200M0 270h1200M0 360h1200M0 450h1200M0 540h1200"/>
+    <path d="M100 0v630M300 0v630M500 0v630M700 0v630M900 0v630M1100 0v630"/>
+  </g>
+  <rect width="1200" height="8" fill="#91C9E8"/>
+  <text x="64" y="80" font-family="JetBrains Mono, monospace" font-size="20" letter-spacing="5" fill="#91C9E8">SPUDSCORE · PRODUCT RECORD</text>
+  <text x="60" y="196" font-family="Bebas Neue, Impact, sans-serif" font-size="92" letter-spacing="1.5" fill="#F2F2EF">[PRODUCT NAME]</text>
+  <text x="64" y="240" font-family="Inter, system-ui, sans-serif" font-size="26" fill="#9AA5AD">[Maker] · [Category] · [Version]</text>
+  <rect x="860" y="110" width="290" height="150" fill="none" stroke="#7CC39A" stroke-width="2"/>
+  <text x="890" y="212" font-family="JetBrains Mono, monospace" font-size="76" font-weight="700" fill="#7CC39A">00</text>
+  <text x="1000" y="160" font-family="JetBrains Mono, monospace" font-size="15" letter-spacing="2.5" fill="#7CC39A">SPUDSCORE</text>
+  <text x="1000" y="186" font-family="JetBrains Mono, monospace" font-size="13" letter-spacing="1.6" fill="#7CC39A" opacity="0.85">[STATUS]</text>
+  <text x="64" y="330" font-family="JetBrains Mono, monospace" font-size="18" letter-spacing="2" fill="#9AA5AD">EVIDENCE ON RECORD</text>
+  <g font-family="JetBrains Mono, monospace" fill="#F2F2EF">
+    <text x="64" y="378" font-size="40">[00]</text>
+    <text x="64" y="404" font-size="15" fill="#7B8790" letter-spacing="1.5">INDEPENDENT REVIEWS</text>
+    <text x="304" y="378" font-size="40">[00]</text>
+    <text x="304" y="404" font-size="15" fill="#7B8790" letter-spacing="1.5">CONFIDENCE</text>
+    <text x="544" y="378" font-size="40">[00]</text>
+    <text x="544" y="404" font-size="15" fill="#7B8790" letter-spacing="1.5">LAB DIMENSIONS</text>
+  </g>
+  <line x1="64" y1="450" x2="1136" y2="450" stroke="#2B3137" stroke-width="1"/>
+  <text x="64" y="492" font-family="Inter, system-ui, sans-serif" font-size="22" fill="#D7D9D6">Provisional scores are labelled. Unrated products show no number.</text>
+  <g transform="translate(1030 470) scale(0.75)" aria-hidden="true">
+    <path d="M80 32C105 29 126 47 128 73C130 100 110 123 82 126C55 129 32 108 30 82C28 55 55 35 80 32Z" fill="#B99A66" stroke="#111214" stroke-width="4"/>
+    <ellipse cx="62" cy="76" rx="11.5" ry="12.5" fill="#F2F2EF"/>
+    <ellipse cx="98" cy="76" rx="11.5" ry="12.5" fill="#F2F2EF"/>
+    <circle cx="65" cy="78.5" r="5.2" fill="#111214"/>
+    <circle cx="95" cy="78.5" r="5.2" fill="#111214"/>
+    <path d="M46 60L70 68" stroke="#111214" stroke-width="6.5" stroke-linecap="round"/>
+    <path d="M114 60L90 68" stroke="#111214" stroke-width="6.5" stroke-linecap="round"/>
+    <path d="M67 103c7.5-8.5 17.5-8.5 25 0" stroke="#111214" stroke-width="5.5" fill="none" stroke-linecap="round"/>
+    <path d="M25 80C25 41 48 20 80 20C112 20 135 41 135 80" stroke="#91C9E8" stroke-width="10" fill="none" stroke-linecap="round"/>
+    <rect x="9" y="62" width="25" height="40" rx="12.5" fill="#91C9E8" stroke="#111214" stroke-width="4"/>
+    <rect x="126" y="62" width="25" height="40" rx="12.5" fill="#91C9E8" stroke="#111214" stroke-width="4"/>
+  </g>
+  <text x="64" y="580" font-family="Bebas Neue, Impact, sans-serif" font-size="30" letter-spacing="3" fill="#F2F2EF">THE ROTTEN POTATO</text>
+  <text x="1136" y="580" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="16" fill="#7B8790">therottenpotato.com</text>
+</svg>

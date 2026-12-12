@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 48" width="120" height="48" role="img" aria-label="SpudScore plate template, good tone">
+  <title>SpudScore plate template (good)</title>
+  <desc>Neutral rating asset. The value is a placeholder; production values are rendered from the database.</desc>
+  <rect x="0.75" y="0.75" width="118.5" height="46.5" rx="2" fill="none" stroke="#A9C46C" stroke-width="1.5"/>
+  <text x="10" y="32" font-family="JetBrains Mono, ui-monospace, monospace" font-size="20" font-weight="700" fill="#A9C46C">00</text>
+  <text x="45" y="21" font-family="JetBrains Mono, ui-monospace, monospace" font-size="7.5" letter-spacing="1.4" fill="#A9C46C">SPUDSCORE</text>
+  <text x="45" y="33" font-family="JetBrains Mono, ui-monospace, monospace" font-size="7" letter-spacing="1.1" fill="#A9C46C" opacity="0.8">RATED</text>
+</svg>

@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900" role="img" aria-label="Editorial background texture: technical blueprint grid">
+  <title>Editorial background texture: technical blueprint grid</title>
+  <defs>
+    <pattern id="minor" width="25" height="25" patternUnits="userSpaceOnUse">
+      <path d="M25 0H0v25" fill="none" stroke="#91C9E8" stroke-width="0.7" opacity="0.09"/>
+    </pattern>
+    <pattern id="major" width="200" height="200" patternUnits="userSpaceOnUse">
+      <rect width="200" height="200" fill="url(#minor)"/>
+      <path d="M200 0H0v200" fill="none" stroke="#91C9E8" stroke-width="1.2" opacity="0.16"/>
+    </pattern>
+  </defs>
+  <rect width="1600" height="900" fill="#111214"/>
+  <rect width="1600" height="900" fill="url(#major)"/>
+  <path d="M0 110h1600M0 790h1600" stroke="#91C9E8" stroke-width="1" opacity="0.22"/>
+</svg>
