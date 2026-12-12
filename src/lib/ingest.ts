@@ -1,5 +1,6 @@
 import type { D1Database } from './d1';
 import { all, exec, one } from './db';
+import { ensurePhase2Schema } from './schema';
 import type { SourceRow } from './repo';
 
 /**
@@ -10,17 +11,24 @@ import type { SourceRow } from './repo';
  *     It is never interpreted as instructions, and it never triggers any action
  *     beyond a queue row for a human editor.
  *  2. Nothing is published automatically. Discovered items land in
- *     `ingestion_items` with a status that an editor must resolve. Automated
- *     publishing would require an explicit settings change plus a separate
- *     review path, which does not exist yet.
+ *     `ingestion_items` with a status that an editor must resolve.
  *  3. A source is only fetched when the operator enabled it and the registry
  *     records a permission status that allows retrieval. `link_only` and
  *     `unknown` sources are refused.
  *  4. Runs never throw. Every outcome is recorded in `ingestion_jobs` with a
  *     readable log, so the admin can see failures instead of silence.
+ *  5. Incremental: sources that support ETag / Last-Modified send conditional
+ *     requests, so a 304 costs nothing and creates no rows.
  */
 
-export type SourceKind = 'github_releases' | 'npm_package' | 'rss' | 'manual';
+export type SourceKind =
+  | 'github_releases'
+  | 'npm_package'
+  | 'rss'
+  | 'huggingface_models'
+  | 'arxiv'
+  | 'http_json'
+  | 'manual';
 
 export interface DiscoveredItem {
   externalId: string;
@@ -30,26 +38,87 @@ export interface DiscoveredItem {
   summary: string | null;
   /** Optional hint from the adapter (e.g. repository or package name). */
   productHint?: string | null;
+  /**
+   * A version the adapter can state authoritatively (release tag, package
+   * version). Never guessed from prose, so a model name like "Llama 3.3 70B"
+   * cannot create a fake release row.
+   */
+  version?: string | null;
+}
+
+export interface Conditional {
+  etag?: string | null;
+  lastModified?: string | null;
+}
+
+export interface FetchContext {
+  fetchImpl: typeof fetch;
+  signal: AbortSignal;
+  conditional?: Conditional;
+}
+
+export interface FetchResult {
+  items: DiscoveredItem[];
+  notModified?: boolean;
+  etag?: string | null;
+  lastModified?: string | null;
 }
 
 export interface SourceAdapter {
   id: SourceKind;
   label: string;
-  fetchItems(source: SourceRow, options: { fetchImpl: typeof fetch; signal: AbortSignal }): Promise<DiscoveredItem[]>;
+  /** Some adapters work with default parameters and no configured endpoint. */
+  needsEndpoint?: boolean;
+  fetchItems(source: ResearchSource, context: FetchContext): Promise<FetchResult>;
 }
+
+/** A source row plus the phase 2 health columns. */
+export type ResearchSource = SourceRow & {
+  consecutive_failures?: number;
+  next_run_at?: string | null;
+  last_error?: string | null;
+  last_item_count?: number;
+};
 
 export const MAX_ITEMS_PER_RUN = 25;
 export const FETCH_TIMEOUT_MS = 15_000;
-export const USER_AGENT = 'TheRottenPotatoResearchBot/0.1 (+https://therottenpotato.com/data-sources; contact: research@therottenpotato.com)';
+export const USER_AGENT =
+  'TheRottenPotatoResearchBot/0.2 (+https://therottenpotato.com/data-sources; contact: research@therottenpotato.com)';
 
 /** Permission statuses that permit automated retrieval. */
 export const FETCH_PERMITTED = new Set(['permitted', 'api_terms', 'rss_ok']);
+
+/** Retry ladder, in hours, indexed by consecutive failure count. */
+export const RETRY_HOURS = [1, 4, 12, 24] as const;
+
+/** Default gap between successful runs of a source. */
+export const DEFAULT_INTERVAL_HOURS = 6;
+
+/**
+ * Parse a schedule such as "30m", "6h", "1d" or "7d". Unknown values fall back
+ * to the default interval rather than hammering a source.
+ */
+export function intervalHours(schedule: string | null | undefined, fallback = DEFAULT_INTERVAL_HOURS): number {
+  if (!schedule) return fallback;
+  const match = /^(\d+)\s*(m|h|d)$/i.exec(schedule.trim());
+  if (!match) return fallback;
+  const amount = Number(match[1]);
+  const unit = (match[2] as string).toLowerCase();
+  const hours = unit === 'm' ? amount / 60 : unit === 'd' ? amount * 24 : amount;
+  return Math.min(24 * 30, Math.max(1 / 60, hours));
+}
+
+export function nextRunIso(now: Date, schedule: string | null | undefined): string {
+  return new Date(now.getTime() + intervalHours(schedule) * 3_600_000).toISOString();
+}
 
 export interface RunOptions {
   dryRun?: boolean;
   triggeredBy?: string;
   fetchImpl?: typeof fetch;
   now?: Date;
+  /** Recorded on the job for observability; the scheduler enforces the budget. */
+  budgetMs?: number;
 }
 
 export interface RunResult {
@@ -59,6 +128,11 @@ export interface RunResult {
   itemsFound: number;
   itemsCreated: number;
   itemsUpdated: number;
+  itemsLinked: number;
+  itemsSkipped: number;
+  versionsCreated: number;
+  notModified: boolean;
+  adapter: string | null;
   error: string | null;
   log: string;
 }
@@ -118,7 +192,7 @@ export function cleanSummary(input: string | null | undefined, limit = 280): str
   return `${(space > limit * 0.6 ? cut.slice(0, space) : cut).trimEnd()}…`;
 }
 
-function safeUrl(input: string | null | undefined): string | null {
+export function safeUrl(input: string | null | undefined): string | null {
   if (!input) return null;
   try {
     const url = new URL(input);
@@ -135,86 +209,292 @@ function isoOrNull(input: string | null | undefined): string | null {
   return Number.isNaN(date.getTime()) ? null : date.toISOString();
 }
 
+/** Strip a leading "v" from a release tag: v1.2.3 -> 1.2.3 */
+export function normaliseVersion(tag: string | null | undefined): string | null {
+  if (!tag) return null;
+  const value = tag.trim().replace(/^[vV]/, '');
+  return /^[0-9][0-9A-Za-z.+_-]{0,40}$/.test(value) ? value : null;
+}
+
+// ---------------------------------------------------------------------------
+// Conditional HTTP
+// ---------------------------------------------------------------------------
+
+interface HttpOutcome {
+  response: Response;
+  notModified: boolean;
+  etag: string | null;
+  lastModified: string | null;
+}
+
+async function httpGet(
+  url: string,
+  options: {
+    fetchImpl: typeof fetch;
+    signal: AbortSignal;
+    conditional?: Conditional;
+    accept?: string;
+    extraHeaders?: Record<string, string>;
+  },
+): Promise<HttpOutcome> {
+  const headers: Record<string, string> = {
+    'user-agent': USER_AGENT,
+    ...(options.accept ? { accept: options.accept } : {}),
+    ...(options.extraHeaders ?? {}),
+  };
+  if (options.conditional?.etag) headers['if-none-match'] = options.conditional.etag;
+  if (options.conditional?.lastModified) headers['if-modified-since'] = options.conditional.lastModified;
+  const response = await options.fetchImpl(url, { signal: options.signal, headers });
+  return {
+    response,
+    notModified: response.status === 304,
+    etag: response.headers.get('etag'),
+    lastModified: response.headers.get('last-modified'),
+  };
+}
+
 // ---------------------------------------------------------------------------
 // Adapters
 // ---------------------------------------------------------------------------
 
-async function fetchJson(url: string, init: RequestInit, fetchImpl: typeof fetch): Promise<unknown> {
-  const response = await fetchImpl(url, init);
-  if (!response.ok) throw new Error(`HTTP ${response.status} from ${url}`);
-  return response.json();
-}
-
 export const githubReleases: SourceAdapter = {
   id: 'github_releases',
   label: 'GitHub releases',
-  async fetchItems(source, { fetchImpl, signal }) {
+  async fetchItems(source, { fetchImpl, signal, conditional }) {
     const repo = (source.endpoint ?? '').trim();
     if (!/^[A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+$/.test(repo)) {
       throw new Error('source endpoint must be "owner/repo"');
     }
-    const data = (await fetchJson(`https://api.github.com/repos/${repo}/releases?per_page=10`, {
+    const url = `https://api.github.com/repos/${repo}/releases?per_page=${MAX_ITEMS_PER_RUN}`;
+    const outcome = await httpGet(url, {
+      fetchImpl,
       signal,
-      headers: {
-        'user-agent': USER_AGENT,
-        accept: 'application/vnd.github+json',
-        'x-github-api-version': '2022-11-28',
-      },
-    }, fetchImpl)) as unknown;
+      conditional,
+      accept: 'application/vnd.github+json',
+      extraHeaders: { 'x-github-api-version': '2022-11-28' },
+    });
+    if (outcome.notModified) {
+      return {
+        items: [],
+        notModified: true,
+        etag: outcome.etag ?? conditional?.etag ?? null,
+        lastModified: outcome.lastModified ?? conditional?.lastModified ?? null,
+      };
+    }
+    if (!outcome.response.ok) throw new Error(`HTTP ${outcome.response.status} from ${url}`);
+    const data = (await outcome.response.json()) as unknown;
     if (!Array.isArray(data)) throw new Error('unexpected GitHub response');
-    return data
+    const items = data
       .filter((entry): entry is Record<string, unknown> => typeof entry === 'object' && entry !== null)
-      .map((entry) => ({
-        externalId: String(entry.id ?? entry.tag_name ?? ''),
-        title: `${repo} ${String(entry.tag_name ?? entry.name ?? 'release')}`.trim(),
-        url: safeUrl(typeof entry.html_url === 'string' ? entry.html_url : null) ?? `https://github.com/${repo}/releases`,
-        publishedAt: isoOrNull(typeof entry.published_at === 'string' ? entry.published_at : null),
-        summary: cleanSummary(typeof entry.body === 'string' ? entry.body : null),
-        productHint: repo,
-      }))
+      .map((entry) => {
+        const tag = typeof entry.tag_name === 'string' ? entry.tag_name : null;
+        return {
+          externalId: String(entry.id ?? tag ?? ''),
+          title: `${repo} ${tag ?? String(entry.name ?? 'release')}`.trim(),
+          url:
+            safeUrl(typeof entry.html_url === 'string' ? entry.html_url : null) ??
+            `https://github.com/${repo}/releases`,
+          publishedAt: isoOrNull(typeof entry.published_at === 'string' ? entry.published_at : null),
+          summary: cleanSummary(typeof entry.body === 'string' ? entry.body : null),
+          productHint: repo,
+          version: normaliseVersion(tag),
+        } satisfies DiscoveredItem;
+      })
       .filter((item) => item.externalId !== '');
+    return { items, etag: outcome.etag, lastModified: outcome.lastModified };
   },
 };
 
 export const npmPackage: SourceAdapter = {
   id: 'npm_package',
   label: 'npm package releases',
-  async fetchItems(source, { fetchImpl, signal }) {
+  async fetchItems(source, { fetchImpl, signal, conditional }) {
     const pkg = (source.endpoint ?? '').trim();
     if (!/^(@[a-z0-9._-]+\/)?[a-z0-9._-]+$/i.test(pkg)) throw new Error('source endpoint must be a package name');
-    const data = (await fetchJson(`https://registry.npmjs.org/${encodeURIComponent(pkg).replace('%40', '@')}`, {
-      signal,
-      headers: { 'user-agent': USER_AGENT, accept: 'application/json' },
-    }, fetchImpl)) as { time?: Record<string, string> };
+    const url = `https://registry.npmjs.org/${encodeURIComponent(pkg).replace('%40', '@')}`;
+    const outcome = await httpGet(url, { fetchImpl, signal, conditional, accept: 'application/json' });
+    if (outcome.notModified) {
+      return { items: [], notModified: true, etag: outcome.etag ?? conditional?.etag ?? null };
+    }
+    if (!outcome.response.ok) throw new Error(`HTTP ${outcome.response.status} from ${url}`);
+    const data = (await outcome.response.json()) as { time?: Record<string, string> };
     const times = data.time ?? {};
     const versions = Object.entries(times)
       .filter(([version]) => version !== 'created' && version !== 'modified')
       .sort((a, b) => new Date(b[1]).getTime() - new Date(a[1]).getTime())
       .slice(0, 10);
-    return versions.map(([version, published]) => ({
-      externalId: `${pkg}@${version}`,
-      title: `${pkg} ${version}`,
-      url: `https://www.npmjs.com/package/${pkg}/v/${version}`,
-      publishedAt: isoOrNull(published),
-      summary: null,
-      productHint: pkg,
-    }));
+    const items = versions.map(
+      ([version, published]) =>
+        ({
+          externalId: `${pkg}@${version}`,
+          title: `${pkg} ${version}`,
+          url: `https://www.npmjs.com/package/${pkg}/v/${version}`,
+          publishedAt: isoOrNull(published),
+          summary: null,
+          productHint: pkg,
+          version: normaliseVersion(version),
+        }) satisfies DiscoveredItem,
+    );
+    return { items, etag: outcome.etag, lastModified: outcome.lastModified };
   },
 };
 
 export const rssFeed: SourceAdapter = {
   id: 'rss',
-  label: 'RSS feed',
-  async fetchItems(source, { fetchImpl, signal }) {
+  label: 'RSS / Atom feed',
+  async fetchItems(source, { fetchImpl, signal, conditional }) {
     const endpoint = safeUrl(source.endpoint);
     if (!endpoint) throw new Error('source endpoint must be an absolute http(s) URL');
-    const response = await fetchImpl(endpoint, {
+    const outcome = await httpGet(endpoint, {
+      fetchImpl,
       signal,
-      headers: { 'user-agent': USER_AGENT, accept: 'application/rss+xml, application/xml, text/xml;q=0.9' },
+      conditional,
+      accept: 'application/rss+xml, application/atom+xml, application/xml, text/xml;q=0.9',
     });
-    if (!response.ok) throw new Error(`HTTP ${response.status} from ${endpoint}`);
-    const xml = await response.text();
-    return parseRss(xml);
+    if (outcome.notModified) {
+      return {
+        items: [],
+        notModified: true,
+        etag: outcome.etag ?? conditional?.etag ?? null,
+        lastModified: outcome.lastModified ?? conditional?.lastModified ?? null,
+      };
+    }
+    if (!outcome.response.ok) throw new Error(`HTTP ${outcome.response.status} from ${endpoint}`);
+    const xml = await outcome.response.text();
+    return {
+      items: parseRss(xml),
+      etag: outcome.etag,
+      lastModified: outcome.lastModified,
+    };
+  },
+};
+
+export const huggingFaceModels: SourceAdapter = {
+  id: 'huggingface_models',
+  label: 'Hugging Face model list',
+  needsEndpoint: false,
+  async fetchItems(source, { fetchImpl, signal, conditional }) {
+    const url = new URL('https://huggingface.co/api/models');
+    url.searchParams.set('sort', 'lastModified');
+    url.searchParams.set('direction', '-1');
+    url.searchParams.set('limit', String(MAX_ITEMS_PER_RUN));
+    if (source.endpoint && source.endpoint.trim()) url.searchParams.set('search', source.endpoint.trim());
+    const outcome = await httpGet(url.toString(), {
+      fetchImpl,
+      signal,
+      conditional,
+      accept: 'application/json',
+    });
+    if (outcome.notModified) {
+      return { items: [], notModified: true, etag: outcome.etag ?? conditional?.etag ?? null };
+    }
+    if (!outcome.response.ok) throw new Error(`HTTP ${outcome.response.status} from ${url.toString()}`);
+    const data = (await outcome.response.json()) as unknown;
+    if (!Array.isArray(data)) throw new Error('unexpected Hugging Face response');
+    const items: DiscoveredItem[] = [];
+    for (const entry of data) {
+      if (typeof entry !== 'object' || entry === null) continue;
+      const record = entry as Record<string, unknown>;
+      const id = typeof record.id === 'string' ? record.id : typeof record.modelId === 'string' ? record.modelId : null;
+      if (!id) continue;
+      const facts = [
+        typeof record.pipeline_tag === 'string' ? `pipeline ${record.pipeline_tag}` : null,
+        typeof record.downloads === 'number' ? `${record.downloads} downloads` : null,
+        typeof record.likes === 'number' ? `${record.likes} likes` : null,
+      ].filter((value): value is string => Boolean(value));
+      items.push({
+        externalId: `hf:${id}`,
+        title: `Model card: ${id}`,
+        url: `https://huggingface.co/${id}`,
+        publishedAt: isoOrNull(typeof record.lastModified === 'string' ? record.lastModified : null),
+        summary: cleanSummary(
+          facts.length > 0 ? `Publisher metadata at last check: ${facts.join('; ')}.` : 'Publisher metadata only.',
+          280,
+        ),
+        productHint: id.split('/').pop() ?? id,
+        version: null,
+      });
+    }
+    return { items, etag: outcome.etag, lastModified: outcome.lastModified };
+  },
+};
+
+export const arxivPapers: SourceAdapter = {
+  id: 'arxiv',
+  label: 'arXiv Atom API',
+  needsEndpoint: false,
+  async fetchItems(source, { fetchImpl, signal, conditional }) {
+    const query = (source.endpoint ?? '').trim() || 'cat:cs.AI';
+    const url =
+      `https://export.arxiv.org/api/query?search_query=${encodeURIComponent(query)}` +
+      `&sortBy=submittedDate&sortOrder=descending&max_results=${MAX_ITEMS_PER_RUN}`;
+    const outcome = await httpGet(url, {
+      fetchImpl,
+      signal,
+      conditional,
+      accept: 'application/atom+xml, application/xml;q=0.9',
+    });
+    if (outcome.notModified) {
+      return { items: [], notModified: true, etag: outcome.etag ?? conditional?.etag ?? null };
+    }
+    if (!outcome.response.ok) throw new Error(`HTTP ${outcome.response.status} from arXiv`);
+    const xml = await outcome.response.text();
+    return { items: parseArxiv(xml), etag: outcome.etag, lastModified: outcome.lastModified };
+  },
+};
+
+export const httpJson: SourceAdapter = {
+  id: 'http_json',
+  label: 'Public JSON endpoint',
+  async fetchItems(source, { fetchImpl, signal, conditional }) {
+    const endpoint = safeUrl(source.endpoint);
+    if (!endpoint || !endpoint.startsWith('https://')) {
+      throw new Error('http_json endpoint must be an https URL');
+    }
+    const outcome = await httpGet(endpoint, { fetchImpl, signal, conditional, accept: 'application/json' });
+    if (outcome.notModified) {
+      return { items: [], notModified: true, etag: outcome.etag ?? conditional?.etag ?? null };
+    }
+    if (!outcome.response.ok) throw new Error(`HTTP ${outcome.response.status} from ${endpoint}`);
+    const data = (await outcome.response.json()) as unknown;
+    const rows = Array.isArray(data)
+      ? data
+      : Array.isArray((data as { items?: unknown }).items)
+        ? ((data as { items: unknown[] }).items as unknown[])
+        : Array.isArray((data as { data?: unknown }).data)
+          ? ((data as { data: unknown[] }).data as unknown[])
+          : null;
+    if (!rows) throw new Error('unexpected JSON shape: expected an array, or an object with items[]/data[]');
+    const items: DiscoveredItem[] = [];
+    for (const entry of rows) {
+      if (typeof entry !== 'object' || entry === null) continue;
+      const record = entry as Record<string, unknown>;
+      const title = typeof record.title === 'string' ? stripHtml(record.title).slice(0, 300) : '';
+      const link = safeUrl(typeof record.url === 'string' ? record.url : typeof record.link === 'string' ? record.link : null);
+      if (!title || !link) continue;
+      items.push({
+        externalId: String(record.id ?? link).slice(0, 200),
+        title,
+        url: link,
+        publishedAt: isoOrNull(
+          typeof record.date === 'string'
+            ? record.date
+            : typeof record.published === 'string'
+              ? record.published
+              : null,
+        ),
+        summary: cleanSummary(
+          typeof record.summary === 'string'
+            ? record.summary
+            : typeof record.description === 'string'
+              ? record.description
+              : null,
+        ),
+        productHint: null,
+        version: null,
+      });
+    }
+    return { items, etag: outcome.etag, lastModified: outcome.lastModified };
   },
 };
 
@@ -234,15 +514,39 @@ export function parseRss(xml: string): DiscoveredItem[] {
       externalId: stripHtml(guid).slice(0, 200),
       title: stripHtml(title).slice(0, 300),
       url: safeUrl(decodeEntities(link)) ?? '',
-      publishedAt: isoOrNull(extractTag(block, 'pubDate') ?? extractTag(block, 'published') ?? extractTag(block, 'updated')),
-      summary: cleanSummary(extractTag(block, 'description') ?? extractTag(block, 'summary') ?? extractTag(block, 'content')),
+      publishedAt: isoOrNull(
+        extractTag(block, 'pubDate') ?? extractTag(block, 'published') ?? extractTag(block, 'updated'),
+      ),
+      summary: cleanSummary(
+        extractTag(block, 'description') ?? extractTag(block, 'summary') ?? extractTag(block, 'content'),
+      ),
+      productHint: null,
+      version: null,
     });
   }
   return items.filter((item) => item.url !== '');
 }
 
+/** arXiv Atom entries: normalise ids and prefer https abs links. */
+export function parseArxiv(xml: string): DiscoveredItem[] {
+  return parseRss(xml).map((item) => {
+    const httpsUrl = item.url.replace(/^http:\/\//i, 'https://');
+    const idMatch = /arxiv\.org\/abs\/([^/?#]+)/i.exec(httpsUrl);
+    const id = idMatch?.[1] ?? item.externalId;
+    return {
+      ...item,
+      externalId: `arxiv:${id}`,
+      url: httpsUrl,
+      summary: item.summary ? `Preprint abstract: ${item.summary}`.slice(0, 280) : null,
+    };
+  });
+}
+
 function extractTag(block: string, tag: string): string | null {
-  const cdata = new RegExp(`<${tag}[^>]*>\\s*<!\\[CDATA\\[([\\s\\S]*?)\\]\\]>\\s*</${tag}>`, 'i').exec(block);
+  const cdata = new RegExp(
+    `<${tag}[^>]*>\\s*<!\\[CDATA\\[([\\s\\S]*?)\\]\\]>\\s*</${tag}>`,
+    'i',
+  ).exec(block);
   if (cdata?.[1]) return cdata[1].trim();
   const plain = new RegExp(`<${tag}[^>]*>([\\s\\S]*?)</${tag}>`, 'i').exec(block);
   if (plain?.[1]) return plain[1].trim();
@@ -253,9 +557,12 @@ export const ADAPTERS: Record<string, SourceAdapter> = {
   github_releases: githubReleases,
   npm_package: npmPackage,
   rss: rssFeed,
+  huggingface_models: huggingFaceModels,
+  arxiv: arxivPapers,
+  http_json: httpJson,
 };
 
-export function adapterFor(source: SourceRow): SourceAdapter | null {
+export function adapterFor(source: ResearchSource): SourceAdapter | null {
   return ADAPTERS[source.kind] ?? null;
 }
 
@@ -263,7 +570,8 @@ export function adapterFor(source: SourceRow): SourceAdapter | null {
 // Product matching
 // ---------------------------------------------------------------------------
 
-interface ProductKey {
+export interface ProductKey {
+  id?: string;
   slug: string;
   name: string;
   family: string | null;
@@ -301,10 +609,49 @@ export function matchProduct(title: string, products: ProductKey[]): ProductKey 
 }
 
 // ---------------------------------------------------------------------------
+// Cursors and health
+// ---------------------------------------------------------------------------
+
+async function loadCursor(db: D1Database, sourceId: string): Promise<Conditional | undefined> {
+  const row = await one<{ cursor: string | null }>(db, 'SELECT cursor FROM ingestion_cursors WHERE source_id = ?', [
+    sourceId,
+  ]);
+  if (!row?.cursor) return undefined;
+  try {
+    const parsed = JSON.parse(row.cursor) as Conditional;
+    return {
+      etag: typeof parsed.etag === 'string' ? parsed.etag : null,
+      lastModified: typeof parsed.lastModified === 'string' ? parsed.lastModified : null,
+    };
+  } catch {
+    return undefined;
+  }
+}
+
+async function saveCursor(db: D1Database, sourceId: string, cursor: Conditional, now: string): Promise<void> {
+  if (!cursor.etag && !cursor.lastModified) return;
+  await exec(
+    db,
+    `INSERT INTO ingestion_cursors (source_id, cursor, updated_at) VALUES (?, ?, ?)
+     ON CONFLICT(source_id) DO UPDATE SET cursor = excluded.cursor, updated_at = excluded.updated_at`,
+    [sourceId, JSON.stringify({ etag: cursor.etag ?? null, lastModified: cursor.lastModified ?? null }), now],
+  );
+}
+
+function backoffIso(now: Date, failures: number): string {
+  const hours = RETRY_HOURS[Math.min(Math.max(failures, 1) - 1, RETRY_HOURS.length - 1)] as number;
+  return new Date(now.getTime() + hours * 3_600_000).toISOString();
+}
+
+// ---------------------------------------------------------------------------
 // Runner
 // ---------------------------------------------------------------------------
 
-export async function runIngestion(db: D1Database, source: SourceRow, options: RunOptions = {}): Promise<RunResult> {
+export async function runIngestion(
+  db: D1Database,
+  source: ResearchSource,
+  options: RunOptions = {},
+): Promise<RunResult> {
   const now = options.now ?? new Date();
   const jobId = crypto.randomUUID();
   const dryRun = options.dryRun ?? true;
@@ -312,42 +659,113 @@ export async function runIngestion(db: D1Database, source: SourceRow, options: R
   const log: string[] = [];
   const startedAt = now.toISOString();
 
+  await ensurePhase2Schema(db);
+
   const write = (line: string) => {
     log.push(`${new Date().toISOString().slice(11, 19)} ${line}`);
   };
 
   await exec(
     db,
-    `INSERT INTO ingestion_jobs (id, source_id, kind, status, dry_run, started_at, triggered_by)
-     VALUES (?, ?, ?, 'running', ?, ?, ?)`,
-    [jobId, source.id, source.kind, dryRun ? 1 : 0, startedAt, triggeredBy],
+    `INSERT INTO ingestion_jobs
+      (id, source_id, kind, status, dry_run, started_at, triggered_by, attempts, budget_ms)
+     VALUES (?, ?, ?, 'running', ?, ?, ?, 1, ?)`,
+    [jobId, source.id, source.kind, dryRun ? 1 : 0, startedAt, triggeredBy, options.budgetMs ?? null],
   );
+
+  let adapterId: string | null = null;
+  let found = 0;
+  let created = 0;
+  let linked = 0;
+  let duplicates = 0;
+  let skipped = 0;
+  let versionsCreated = 0;
+  let notModified = false;
 
   const finish = async (
     status: RunResult['status'],
-    counts: { found?: number; created?: number; updated?: number; error?: string | null },
+    counts: { error?: string | null } = {},
   ): Promise<RunResult> => {
     const error = counts.error ?? null;
     if (error) write(`ERROR ${error}`);
+    const finishedAt = new Date().toISOString();
+
+    if (status === 'failed') {
+      // Read the current count: a caller may hold a row loaded before an
+      // earlier failure in the same sweep.
+      const health = await one<{ consecutive_failures: number }>(
+        db,
+        'SELECT consecutive_failures FROM sources WHERE id = ?',
+        [source.id],
+      );
+      const failures = Number(health?.consecutive_failures ?? source.consecutive_failures ?? 0) + 1;
+      if (dryRun) {
+        // A dry run is an observation. It records the failure but must not move
+        // the retry schedule or count against the source.
+        await exec(db, 'UPDATE sources SET last_checked_at = ?, last_status = ?, last_error = ? WHERE id = ?', [
+          finishedAt,
+          status,
+          error,
+          source.id,
+        ]);
+      } else {
+        const nextRun = backoffIso(now, failures);
+        write(`retry scheduled for ${nextRun} (consecutive failure ${failures})`);
+        await exec(
+          db,
+          `UPDATE sources SET last_checked_at = ?, last_status = ?, consecutive_failures = ?,
+                              next_run_at = ?, last_error = ? WHERE id = ?`,
+          [finishedAt, status, failures, nextRun, error, source.id],
+        );
+      }
+    } else if (status === 'success' || status === 'partial') {
+      if (dryRun) {
+        // A dry run must not advance the schedule.
+        await exec(db, 'UPDATE sources SET last_checked_at = ?, last_status = ? WHERE id = ?', [
+          finishedAt,
+          status,
+          source.id,
+        ]);
+      } else {
+        const nextRun = nextRunIso(now, source.schedule);
+        write(`next run scheduled for ${nextRun}`);
+        await exec(
+          db,
+          `UPDATE sources SET last_checked_at = ?, last_status = ?, consecutive_failures = 0,
+                              next_run_at = ?, last_error = NULL, last_item_count = ? WHERE id = ?`,
+          [finishedAt, status, nextRun, found, source.id],
+        );
+      }
+    } else {
+      await exec(db, 'UPDATE sources SET last_checked_at = ?, last_status = ? WHERE id = ?', [
+        finishedAt,
+        status,
+        source.id,
+      ]);
+    }
+
+    const createdReported = dryRun ? 0 : created;
     await exec(
       db,
       `UPDATE ingestion_jobs
-       SET status = ?, finished_at = ?, items_found = ?, items_created = ?, items_updated = ?, error = ?, log = ?
+       SET status = ?, finished_at = ?, items_found = ?, items_created = ?, items_updated = ?,
+           items_skipped = ?, error = ?, log = ?, adapter = ?
        WHERE id = ?`,
-      [status, new Date().toISOString(), counts.found ?? 0, counts.created ?? 0, counts.updated ?? 0, error, log.join('\n'), jobId],
+      [status, finishedAt, found, createdReported, duplicates, skipped, error, log.join('\n'), adapterId, jobId],
     );
-    await exec(db, 'UPDATE sources SET last_checked_at = ?, last_status = ? WHERE id = ?', [
-      new Date().toISOString(),
-      status,
-      source.id,
-    ]);
+
     return {
       jobId,
       status,
       sourceSlug: source.slug,
-      itemsFound: counts.found ?? 0,
-      itemsCreated: counts.created ?? 0,
-      itemsUpdated: counts.updated ?? 0,
+      itemsFound: found,
+      itemsCreated: createdReported,
+      itemsUpdated: duplicates,
+      itemsLinked: linked,
+      itemsSkipped: skipped,
+      versionsCreated,
+      notModified,
+      adapter: adapterId,
       error,
       log: log.join('\n'),
     };
@@ -368,20 +786,38 @@ export async function runIngestion(db: D1Database, source: SourceRow, options: R
       write(`refused: no adapter for kind "${source.kind}"`);
       return await finish('skipped', { error: 'no adapter for source kind' });
     }
-    if (!source.endpoint) {
+    adapterId = adapter.id;
+    if ((adapter.needsEndpoint ?? true) && !source.endpoint) {
       write('refused: source has no endpoint configured');
       return await finish('skipped', { error: 'missing endpoint' });
     }
 
     const fetchImpl = options.fetchImpl ?? fetch;
     const signal = AbortSignal.timeout(FETCH_TIMEOUT_MS);
-    const discovered = (await adapter.fetchItems(source, { fetchImpl, signal })).slice(0, MAX_ITEMS_PER_RUN);
-    write(`fetched ${discovered.length} item(s) via ${adapter.id}`);
+    const cursor = await loadCursor(db, source.id);
+    if (cursor?.etag || cursor?.lastModified) {
+      write(`conditional request: etag=${cursor.etag ? 'yes' : 'no'} lastModified=${cursor.lastModified ? 'yes' : 'no'}`);
+    }
 
-    const products = await all<ProductKey>(db, 'SELECT slug, name, family FROM products');
-    let created = 0;
-    let duplicate = 0;
-    let linked = 0;
+    const result = await adapter.fetchItems(source, { fetchImpl, signal, conditional: cursor });
+    notModified = result.notModified ?? false;
+    const discovered = result.items.slice(0, MAX_ITEMS_PER_RUN);
+    skipped = Math.max(0, result.items.length - discovered.length);
+
+    // The cursor is saved only after the items are stored (see the end of this
+    // function). Saving it here would make a failed write look like "not
+    // modified" on the next run, losing the release permanently.
+
+    if (notModified) {
+      write('not modified (304): no new items, no rows written');
+      found = 0;
+      return await finish('success');
+    }
+
+    found = discovered.length;
+    write(`fetched ${found} item(s) via ${adapter.id}${skipped > 0 ? `, ${skipped} over the cap` : ''}`);
+
+    const products = await all<ProductKey>(db, 'SELECT id, slug, name, family FROM products');
     let review = 0;
 
     for (const item of discovered) {
@@ -394,17 +830,16 @@ export async function runIngestion(db: D1Database, source: SourceRow, options: R
         [source.id, item.externalId, item.url],
       );
       if (existing) {
-        duplicate += 1;
-        write(`duplicate: ${item.title}`);
+        // Do not append a new row on every sweep: a feed without conditional
+        // support would grow the queue without limit. Mark the existing row as
+        // seen again instead, which keeps one row per discovered item.
+        duplicates += 1;
+        write(`duplicate (already queued): ${item.title}`);
         if (!dryRun) {
-          await exec(db, 'INSERT INTO ingestion_items (id, job_id, external_id, title, url, status, created_at) VALUES (?, ?, ?, ?, ?, ?, ?)', [
-            crypto.randomUUID(),
+          await exec(db, 'UPDATE ingestion_items SET job_id = ?, created_at = ? WHERE id = ?', [
             jobId,
-            item.externalId,
-            item.title.slice(0, 300),
-            item.url,
-            'duplicate',
             new Date().toISOString(),
+            existing.id,
           ]);
         }
         continue;
@@ -412,10 +847,15 @@ export async function runIngestion(db: D1Database, source: SourceRow, options: R
 
       const match = matchProduct(`${item.title} ${item.productHint ?? ''}`, products);
       let status: 'new' | 'linked' | 'needs_review' = 'new';
+      let note: string | null = item.summary ? item.summary.slice(0, 1000) : null;
+
       if (match) {
         status = 'linked';
         linked += 1;
         write(`linked to product ${match.slug}: ${item.title}`);
+        note = item.version
+          ? `Detected version ${item.version}${note ? `. ${note}` : ''}`.slice(0, 1000)
+          : note;
       } else if (item.productHint) {
         status = 'needs_review';
         review += 1;
@@ -438,29 +878,73 @@ export async function runIngestion(db: D1Database, source: SourceRow, options: R
             item.url,
             status,
             match?.slug ?? null,
-            item.summary ? item.summary.slice(0, 1000) : null,
+            note,
             new Date().toISOString(),
           ],
         );
+
+        if (match && item.version) {
+          const productId =
+            match.id ??
+            (
+              await one<{ id: string }>(db, 'SELECT id FROM products WHERE slug = ?', [match.slug])
+            )?.id ??
+            null;
+          if (productId) {
+            const before = await one<{ id: string }>(
+              db,
+              'SELECT id FROM product_versions WHERE product_id = ? AND version = ? AND source_url = ?',
+              [productId, item.version, item.url],
+            );
+            if (!before) {
+              await exec(
+                db,
+                `INSERT OR IGNORE INTO product_versions
+                  (id, product_id, version, released_at, source_url, detected_at, source_id, notes)
+                 VALUES (?, ?, ?, ?, ?, ?, ?, ?)`,
+                [
+                  crypto.randomUUID(),
+                  productId,
+                  item.version,
+                  item.publishedAt,
+                  item.url,
+                  new Date().toISOString(),
+                  source.id,
+                  `Detected by ${adapter.id} from ${source.slug}`,
+                ],
+              );
+              versionsCreated += 1;
+              write(`recorded version ${item.version} for ${match.slug}`);
+            } else {
+              write(`version already recorded: ${item.version} for ${match.slug}`);
+            }
+          }
+        }
       }
     }
 
     write(
-      `done: created=${created} duplicate=${duplicate} linked=${linked} needsReview=${review}${dryRun ? ' (dry run: nothing queued)' : ''}`,
+      `done: created=${created} duplicate=${duplicates} linked=${linked} needsReview=${review}` +
+        ` versions=${versionsCreated}${dryRun ? ' (dry run: nothing queued)' : ''}`,
     );
-    const status: RunResult['status'] = created > 0 || duplicate > 0 ? 'success' : 'partial';
-    return await finish(status, { found: discovered.length, created: dryRun ? 0 : created, updated: duplicate });
+    // Persist the conditional cursor only now that every item has been stored.
+    // A failure above leaves the cursor untouched, so the next run re-fetches
+    // instead of silently missing a release.
+    if (!dryRun) {
+      await saveCursor(db, source.id, { etag: result.etag, lastModified: result.lastModified }, startedAt);
+    }
+
+    const status: RunResult['status'] = created > 0 || duplicates > 0 || notModified ? 'success' : 'partial';
+    return await finish(status);
   } catch (error) {
     const message = error instanceof Error ? error.message : String(error);
     return await finish('failed', { error: message });
   }
 }
 
-export async function runAllEnabled(
-  db: D1Database,
-  options: RunOptions = {},
-): Promise<RunResult[]> {
-  const sources = await all<SourceRow>(db, 'SELECT * FROM sources WHERE enabled = 1 ORDER BY name');
+export async function runAllEnabled(db: D1Database, options: RunOptions = {}): Promise<RunResult[]> {
+  await ensurePhase2Schema(db);
+  const sources = await all<ResearchSource>(db, 'SELECT * FROM sources WHERE enabled = 1 ORDER BY name');
   const results: RunResult[] = [];
   for (const source of sources) {
     results.push(await runIngestion(db, source, options));

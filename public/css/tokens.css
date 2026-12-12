@@ -48,6 +48,18 @@
   --step-4: clamp(2rem, 1.3rem + 2.8vw, 3.1rem);
   --step-5: clamp(2.5rem, 1.4rem + 4.6vw, 4.4rem);
 
+  /* Editorial scale added for the homepage and section leads */
+  --step-display: clamp(2.3rem, 1.6rem + 2.6vw, 3.5rem);
+  --step-display-lg: clamp(2.55rem, 1.7rem + 3.4vw, 4.1rem);
+  --step-standfirst: clamp(1.0625rem, 1rem + 0.28vw, 1.1875rem);
+  --step-label: 0.6875rem;
+  --measure: 66ch;
+  --measure-tight: 58ch;
+  --rule: 1px solid var(--line);
+  --rule-strong: 2px solid var(--line-strong);
+  --rule-accent: 3px solid var(--accent);
+  --media-bg: var(--panel-2);
+
   /* Space */
   --sp-1: 0.25rem;
   --sp-2: 0.5rem;

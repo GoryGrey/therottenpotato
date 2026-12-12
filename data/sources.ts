@@ -30,11 +30,14 @@ export interface SourceSeed {
     | 'api'
     | 'rss'
     | 'github_releases'
-    | 'npm_package';
+    | 'npm_package'
+    | 'huggingface_models'
+    | 'arxiv'
+    | 'http_json';
   /** Automation stays off until an administrator enables the source. */
   enabled?: boolean;
   reliability: number;
-  permission_status: 'link_only' | 'api_terms' | 'permitted' | 'unknown' | 'blocked';
+  permission_status: 'link_only' | 'api_terms' | 'permitted' | 'rss_ok' | 'unknown' | 'blocked';
   notes: string;
   endpoint?: string;
 }
@@ -275,6 +278,165 @@ export const SOURCES: SourceSeed[] = [
     permission_status: 'api_terms',
     notes: 'Public RSS feed used only to discover links and discussion. Never cited as a review, never scored. Disabled by default.',
     endpoint: 'https://news.ycombinator.com/rss',
+    enabled: false,
+  },
+
+  // -------------------------------------------------------------------------
+  // Phase 2: automated discovery sources.
+  // Every endpoint below was probed on 2026-12-12. Sources stay disabled until
+  // an editor enables them, apart from the metadata APIs marked enabled.
+  // -------------------------------------------------------------------------
+  {
+    slug: 'github-llama-cpp-releases',
+    name: 'GitHub Releases — llama.cpp',
+    url: 'https://github.com/ggml-org/llama.cpp/releases',
+    kind: 'github_releases',
+    reliability: 78,
+    permission_status: 'api_terms',
+    notes: 'Public GitHub Releases API. Authoritative for release tags and changelog text, not for quality. Local AI inference engine.',
+    endpoint: 'ggml-org/llama.cpp',
+    enabled: true,
+  },
+  {
+    slug: 'github-vllm-releases',
+    name: 'GitHub Releases — vLLM',
+    url: 'https://github.com/vllm-project/vllm/releases',
+    kind: 'github_releases',
+    reliability: 78,
+    permission_status: 'api_terms',
+    notes: 'Public GitHub Releases API for an inference server used widely in AI infrastructure. Metadata only.',
+    endpoint: 'vllm-project/vllm',
+    enabled: true,
+  },
+  {
+    slug: 'github-comfyui-releases',
+    name: 'GitHub Releases — ComfyUI',
+    url: 'https://github.com/comfyanonymous/ComfyUI/releases',
+    kind: 'github_releases',
+    reliability: 74,
+    permission_status: 'api_terms',
+    notes: 'Public GitHub Releases API for a widely used image-generation front end. Metadata only. Disabled until an editor adds the product record.',
+    endpoint: 'comfyanonymous/ComfyUI',
+    enabled: false,
+  },
+  {
+    slug: 'github-home-assistant-releases',
+    name: 'GitHub Releases — Home Assistant Core',
+    url: 'https://github.com/home-assistant/core/releases',
+    kind: 'github_releases',
+    reliability: 78,
+    permission_status: 'api_terms',
+    notes: 'Public GitHub Releases API. Very high release cadence, so it is enabled only when someone is triaging the queue.',
+    endpoint: 'home-assistant/core',
+    enabled: false,
+  },
+  {
+    slug: 'npm-continue',
+    name: 'npm registry — Continue CLI',
+    url: 'https://www.npmjs.com/package/@continuedev/cli',
+    kind: 'npm_package',
+    reliability: 68,
+    permission_status: 'api_terms',
+    notes: 'Public npm registry metadata for the Continue coding assistant CLI. Versions only; not evidence of quality.',
+    endpoint: '@continuedev/cli',
+    enabled: true,
+  },
+  {
+    slug: 'npm-cline',
+    name: 'npm registry — Cline',
+    url: 'https://www.npmjs.com/package/cline',
+    kind: 'npm_package',
+    reliability: 68,
+    permission_status: 'api_terms',
+    notes: 'Public npm registry metadata for the Cline coding agent. Versions only.',
+    endpoint: 'cline',
+    enabled: true,
+  },
+  {
+    slug: 'huggingface-models-api',
+    name: 'Hugging Face models API (latest)',
+    url: 'https://huggingface.co/models',
+    kind: 'huggingface_models',
+    reliability: 66,
+    permission_status: 'api_terms',
+    notes: 'Public model-list API, newest first. Publisher metadata only (pipeline tag, downloads, likes, last modified). Treat every claim on a model card as manufacturer information.',
+    enabled: true,
+  },
+  {
+    slug: 'arxiv-api',
+    name: 'arXiv API (cs.AI, cs.LG)',
+    url: 'https://arxiv.org',
+    kind: 'arxiv',
+    reliability: 74,
+    permission_status: 'api_terms',
+    notes: 'Public Atom API. Preprints are treated as preliminary evidence: peer-review status is unknown until stated. One request per sweep at most.',
+    endpoint: 'cat:cs.AI OR cat:cs.LG',
+    enabled: true,
+  },
+  {
+    slug: 'arstechnica-rss',
+    name: 'Ars Technica (RSS)',
+    url: 'https://arstechnica.com',
+    kind: 'rss',
+    reliability: 80,
+    permission_status: 'rss_ok',
+    notes: 'Public RSS feed used to discover published stories. We store the headline, link, date and our own short note. We never republish the article body.',
+    endpoint: 'https://feeds.arstechnica.com/arstechnica/index',
+    enabled: true,
+  },
+  {
+    slug: 'phoronix-rss',
+    name: 'Phoronix (RSS)',
+    url: 'https://www.phoronix.com',
+    kind: 'rss',
+    reliability: 72,
+    permission_status: 'rss_ok',
+    notes: 'Public RSS feed, strong on Linux and hardware performance coverage. Discovery only; review evidence is recorded separately after reading.',
+    endpoint: 'https://www.phoronix.com/rss.php',
+    enabled: true,
+  },
+  {
+    slug: 'servethehome-rss',
+    name: 'ServeTheHome (RSS)',
+    url: 'https://www.servethehome.com',
+    kind: 'rss',
+    reliability: 84,
+    permission_status: 'rss_ok',
+    notes: 'Public RSS feed for server, mini PC and homelab coverage. We use it to discover reviews and then record the score and a short note ourselves.',
+    endpoint: 'https://www.servethehome.com/feed/',
+    enabled: true,
+  },
+  {
+    slug: 'github-blog-rss',
+    name: 'GitHub Blog (RSS)',
+    url: 'https://github.blog',
+    kind: 'rss',
+    reliability: 66,
+    permission_status: 'rss_ok',
+    notes: 'Public RSS feed for release and platform announcements. Corporate source, so treated as manufacturer information. Disabled until an editor wants it.',
+    endpoint: 'https://blog.github.com/feed/',
+    enabled: false,
+  },
+  {
+    slug: 'cloudflare-blog-rss',
+    name: 'Cloudflare Blog (RSS)',
+    url: 'https://blog.cloudflare.com',
+    kind: 'rss',
+    reliability: 68,
+    permission_status: 'rss_ok',
+    notes: 'Public RSS feed. Corporate engineering blog, useful for infrastructure news but not independent evidence. Disabled by default.',
+    endpoint: 'https://blog.cloudflare.com/rss/',
+    enabled: false,
+  },
+  {
+    slug: 'the-verge-rss',
+    name: 'The Verge (RSS)',
+    url: 'https://www.theverge.com',
+    kind: 'rss',
+    reliability: 70,
+    permission_status: 'rss_ok',
+    notes: 'Public Atom feed. Consumer technology news discovery only. Review scores are recorded by an editor who has read the review. Disabled by default.',
+    endpoint: 'https://www.theverge.com/rss/index.xml',
     enabled: false,
   },
 ];

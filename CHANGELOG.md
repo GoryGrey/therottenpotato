@@ -2,6 +2,72 @@
 
 All notable changes to this project are documented here. The format follows Keep a Changelog. This project uses semantic versioning once it has a public release; until then, minor versions mark milestones.
 
+## [0.2.0] — 2026-12-12
+
+Phase II: real review evidence, a scheduled research engine, editorial automation, a stronger visual identity, and verification on the actual Workers runtime. Still not deployed. No domain. No legal sign-off.
+
+### Added
+
+**Research engine (schema v2)**
+- Three new tables: `product_versions` (detected releases per product), `ingestion_cursors` (ETag / Last-Modified for incremental fetches) and `ingestion_sweeps` (sweep summaries).
+- Source health and retry columns (`consecutive_failures`, `next_run_at`, `last_error`, `last_item_count`) and job columns (`attempts`, `budget_ms`, `adapter`, `items_skipped`).
+- Adapters for Hugging Face models, arXiv Atom and a generic HTTPS JSON feed, alongside GitHub releases, npm packages and RSS.
+- Conditional requests: ETag/Last-Modified stored per source, `304 Not Modified` recorded as a success with zero rows written.
+- Per-source exponential backoff (1h, 4h, 12h, 24h cap), `next_run_at` scheduling, and sweeps that run due sources sequentially inside a time budget.
+- Dedupe on external id or canonical URL per source, plus a unique `(product_id, version, source_url)` constraint on detected versions.
+- `GET /api/ingest/status`, `POST /api/ingest/sweep` (bearer `INGEST_TOKEN`, dry run by default) and `GET /api/releases`.
+- Worker CLI modes `--due`, `--sweep`, `--health`, `--max`, `--budget`, and `scripts/phase2-cycle.ts` for a repeatable two-cycle demonstration.
+- `docs/INGESTION.md`.
+
+**Real review evidence and first ratings**
+- `data/evidence/reviews.ts`: 34 real published reviews across 14 products, with publisher, author, date, exact score, scale, short quote, reviewed variant and disclosed conflicts of interest. 19 publishers were added to the source registry for this pass.
+- `scripts/import-evidence.ts`: idempotent import that upserts publishers, inserts or updates reviews, and recalculates the affected products.
+- First genuinely evidence-backed scores: Raspberry Pi 5 94.2, RTX 4070 Super 84.2, Mac mini M4 83.7, Arc B580 81.3 and RTX 4060 67.3 are **rated**; ChatGPT Plus 90.0, Beelink SER8 82.4 and Claude Pro 70.0 are **provisional** (single scored review). 35 products stay unrated.
+
+**Editorial automation**
+- `src/lib/editorial.ts`: deterministic, source-grounded generators for release drafts, the daily brief and a category comparison update. No LLM call, no API key, no cost.
+- Every paragraph carries a citation marker and every draft ends with a numbered Sources list containing real URLs and retrieval dates. Drafts are created `in_review`, `ai_assisted = 1`, with a visible machine-prepared banner.
+- Idempotent via dedupe keys; release drafts are capped at the two newest per product per run.
+- Editorial queue at `/admin/queue` with generation, ingestion-item resolution and links into the existing article editor; every action is audited.
+- `scripts/generate-drafts.ts` and `docs/EDITORIAL_AUTOMATION.md`.
+
+**Visual identity**
+- Homepage hierarchy rewritten: compact front plate, recently rated rail, most watched, popular comparisons, editorial lead and story list, category tiles with illustration slots, real counts.
+- More recognisable score plates (tone block, tone edge, provisional marker) with an unchanged `scoreBadge` API.
+- Six generated editorial illustrations in `public/img/editorial/`: lab bench lead, mascot illustration, and four category images. Illustrations, not photography.
+
+**Runtime, backup and operations**
+- `wrangler.jsonc` and a workerd + local D1 test path.
+- `scripts/backup.ts` (VACUUM INTO plus a JSON manifest with per-table counts and SHA-256) and `scripts/restore-check.ts` (restore into a scratch database and verify every table).
+- `docs/RUNTIME_VERIFICATION.md` with the route matrix, timings, quota facts and the backup/restore drill.
+
+### Changed
+- **Methodology v1.1.0.** The review recency window moved from 36 to 48 months, so unrevised hardware keeps its evidence; recency weighting still halves an old review's weight every 24 months. A strong reviewer channel (3+ distinct sources, mean reliability ≥65) can now carry a `rated` overall on its own and is labelled **reviewer-led**. Full change log in `SCORING_METHODOLOGY.md` and on `/methodology`.
+- Source registry grew to 44 real sources; 4 metadata sources are enabled (three GitHub release repositories and one npm package). All editorial and RSS sources remain disabled until their terms are checked.
+- Homepage query set expanded (recently rated, trending by review count, category counts) and all of it is demo-filtered.
+
+### Fixed
+- **Production-blocking:** D1 rejected `PRAGMA foreign_keys = ON;` inside `exec()` and failed the multi-statement schema. Under workerd every route returned 500 until both were fixed (`src/lib/schema.ts`, `src/lib/db.ts`). The Bun dev server hid the defect.
+- Release draft generator no longer creates a draft for every historical version it backfills.
+- **Ingestion cursor ordering.** The ETag/Last-Modified cursor was saved immediately after the fetch and before the items were stored. A write failure would have made the next run answer `304 Not Modified` and lose that release for good. The cursor now advances only after all items and versions are committed (`src/lib/ingest.ts`).
+- **Duplicate queue growth.** Every re-sweep inserted a fresh `'duplicate'` row per item, so a feed without conditional support grew the queue without limit. Duplicates now update the existing row instead of appending (`src/lib/ingest.ts`).
+- **Garbled draft text.** Release notes kept markdown link syntax and URL fragments, which produced unreadable sentences. Links become their labels, bare URLs are removed, and excerpts now end at a sentence boundary (`src/lib/editorial.ts`).
+- **Draft selection order.** A backfill inserts many rows in one second, so drafts were generated for the oldest releases in the batch. Candidates are now ordered by the recorded release date, newest first, giving Ollama 0.40.22 before 0.35.0.
+
+### Security
+- Authentication, RBAC, CSRF, same-origin checks and demonstration-data isolation re-verified under workerd with a temporary owner account (removed afterwards).
+- Ingested content remains data only: cleaned, truncated and queued for a human. Nothing auto-publishes.
+
+### Docs
+- New: `docs/INGESTION.md`, `docs/EDITORIAL_AUTOMATION.md`, `docs/RUNTIME_VERIFICATION.md`.
+- Updated: README, project state, roadmap, data sources, scoring methodology, asset manifest, operations.
+
+### Known limitations
+- No licensed product photography; all imagery is original illustration.
+- No cron on Workers or Freebuff Sites; sweeps need the local worker or an external trigger.
+- Template drafts, not model-written prose; sources are cited but the copy is formulaic.
+- Most products remain unrated because two or more independent scored reviews do not exist.
+
 ## [0.1.0] — 2026-12-12
 
 First working platform: schema, scoring engine, public catalogue, comparison, editorial CMS, divisions, research pipeline, accounts, community and administration. Not deployed; no real evidence collected yet.

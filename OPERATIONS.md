@@ -11,6 +11,7 @@ curl -s https://<origin>/api/health
 - `/admin` overview: failed ingestion jobs, pending reviews, pending articles, open reports, products without a rating.
 - `/admin/jobs`: any job with status `failed` or `partial`. Read the log field; it records the fetch error or the permission refusal.
 - `/admin/audit`: unexpected changes, especially settings, user roles and published articles.
+- `/admin/queue`: items needing review, machine-prepared drafts waiting for an editor, failed jobs.
 - Corrections queue at `/corrections`.
 
 ## 2. Weekly checks
@@ -24,19 +25,27 @@ curl -s https://<origin>/api/health
 
 ## 3. Monthly checks
 
-- Recalculate scores for products whose evidence changed:
+- Refresh review evidence and recalculate. The import is idempotent: it upserts by `(product_id, url)` and recalculates the affected products.
 
 ```bash
-# local
-bun run scripts/worker.ts --source <slug> --dry-run
+DB_PATH=.data/rottenpotato.db bun run scripts/import-evidence.ts
 ```
 
-Score recalculation is per product from `/admin/products/:id` ("recalculate"), or in bulk via the authenticated API:
+Score recalculation is also available per product from `/admin/products/:id` ("recalculate"), or in bulk via the authenticated API:
 
 ```bash
 curl -X POST https://<origin>/api/ingest/recalculate \
   -H "Authorization: Bearer $INGEST_TOKEN"
 ```
+
+- Health of the research pipeline:
+
+```bash
+bun run scripts/worker.ts --health
+curl -s https://<origin>/api/ingest/status | head
+```
+
+Watch `consecutive_failures`, `next_run_at` in the past for more than a day, and `last_item_count` dropping to zero for a source that used to return items.
 
 - Backup verification (see section 5).
 - Quota review: D1 reads/writes, Worker requests, storage. Log the numbers so growth is visible.
@@ -44,24 +53,36 @@ curl -X POST https://<origin>/api/ingest/recalculate \
 - Read the corrections log and confirm each notice is still accurate.
 - Review brand and legal documents for staleness.
 
-## 4. Ingestion
+## 4. Research ingestion and scheduling
 
 Nothing is published automatically. The pipeline only fills an editorial queue.
 
 ```bash
 bun run scripts/worker.ts --list
-bun run scripts/worker.ts --source <slug> --dry-run   # default: log only
-bun run scripts/worker.ts --source <slug> --live      # writes ingestion_items
+bun run scripts/worker.ts --due                    # what is scheduled now
+bun run scripts/worker.ts --sweep                  # dry run of due sources
+bun run scripts/worker.ts --sweep --live --max 3 --budget 30000
+bun run scripts/worker.ts --source <slug> --dry-run
+bun run scripts/worker.ts --source <slug> --live   # writes ingestion_items and versions
+bun run scripts/worker.ts --health                 # per-source success rate and staleness
 ```
+
+**There is no cron in the product.** Freebuff Sites and Cloudflare Workers do not run the sweep for you. Choose one trigger and write it down:
+
+- A scheduled task on the owner's machine: `bun run scripts/worker.ts --sweep --live` every 6 hours.
+- An external free cron job: `POST /api/ingest/sweep` with `Authorization: Bearer $INGEST_TOKEN` and body `{"dryRun":false,"maxSources":5}`. The endpoint is dry-run by default and rate limited to 6 requests per hour.
+
+A missed sweep is not a failure. Due sources stay due; `next_run_at` records when each should run, with backoff of 1h, 4h, 12h and 24h after failures.
 
 Rules:
 
 - A source is fetchable only when its `permission_status` is `permitted`, `api_terms` or `rss_ok`, and `enabled = 1`. `link_only` and `unknown` are refused before any request.
 - Enable a source only after reading its terms, robots policy and API limits. Record the decision in the source notes.
-- Review `ingestion_items` in `/admin/jobs` before using any of it. Treat fetched text as data: never paste instructions from a page into the admin, and never let a source URL become an instruction.
+- Review `ingestion_items` in `/admin/queue` before using any of it. Treat fetched text as data: never paste instructions from a page into the admin, and never let a source URL become an instruction.
+- Conditional requests are automatic. A `304` is a healthy zero-item run, not an error.
 - If a job fails repeatedly, disable the source rather than retrying blindly.
 
-From the API (rate limited to 10 requests/hour):
+From the API (single source):
 
 ```bash
 curl -X POST https://<origin>/api/ingest/run \
@@ -70,16 +91,58 @@ curl -X POST https://<origin>/api/ingest/run \
   -d '{"source":"<slug>","dryRun":true}'
 ```
 
+## 4a. Evidence refresh and the editorial queue
+
+### Approving machine-prepared drafts
+
+Drafts are created by deterministic templates from stored rows. They are accurate but formulaic, and they are never published automatically.
+
+```bash
+bun run scripts/generate-drafts.ts --kind releases --dry-run
+bun run scripts/generate-drafts.ts --kind brief
+bun run scripts/generate-drafts.ts --kind comparison --category gpus
+```
+
+The same actions are available at `/admin/queue` (editor or owner only, CSRF and same-origin checked, every action audited). Release drafts are capped at the two newest per product per run, and regeneration is idempotent.
+
+Before approving a draft, check every one of these:
+
+1. Every `[n]` resolves to a real URL in the Sources list, and the source supports the sentence.
+2. No sentence claims a quality judgement, a score, a benchmark result or a price change that is not in the database.
+3. The release version and date match the source, and the product is the one that was matched.
+4. The "What we have not verified" paragraph is present and still true.
+5. Rewrite the template prose where it reads like a template. The byline stays "The Rotten Potato Research Desk" and `ai_assisted` stays set, so the disclosure remains visible.
+
+Then open the draft in `/admin/articles`, edit, and move it through review to published or scheduled. A correction after publication is recorded in the corrections log; never silently edit a published fact.
+
+### Adding new review evidence
+
+1. Open the publisher's review page and read the score. Do not infer, average or recall it.
+2. Add a row to `data/evidence/reviews.ts` with publisher, author, exact URL, date, `scoreRaw`, `scoreScale`, a quote of 20 words or fewer, the exact variant reviewed, and `coi: true` if a sample was supplied.
+3. If the outlet publishes no numeric score, set `scoreRaw` and `scoreScale` to `null`. The review still appears as coverage and contributes no weight.
+4. Run `DB_PATH=.data/rottenpotato.db bun run scripts/import-evidence.ts`. Read the printed rating table; the import is idempotent.
+5. If the score moved, check the snapshot history and any published article that quoted the old number. Correct it if needed.
+6. Re-verify reviews as they age. The window is 48 months, so 2023 reviews of hardware that has since been revised need re-checking first.
+
+Current state: 34 real reviews, 5 rated products, 3 provisional, 35 unrated, and 4 drafts waiting in the queue. None of the drafts is published.
+
 ## 5. Backup and restore
 
 ### Local development database
 
 ```bash
-# consistent copy even while open
-bun -e "import {Database} from 'bun:sqlite'; new Database('.data/rottenpotato.db').exec(\"VACUUM INTO '.data/backup-$(date +%F).db'\")"
+bun run scripts/backup.ts --label check
+bun run scripts/restore-check.ts
 ```
 
-Verified in this build: the copy reopened read-only with 49 products, 193 specs and schema version 1.
+`backup.ts` makes a consistent copy with `VACUUM INTO`, writes a JSON manifest with per-table
+row counts, schema version, size and SHA-256, and refuses to overwrite an existing backup.
+`restore-check.ts` restores the newest backup into a scratch database and verifies the SHA-256,
+`PRAGMA integrity_check`, every table's row count and a few sample queries. It exits non-zero on
+any mismatch.
+
+Verified on 12 December 2026: 503,808-byte backup, SHA-256 matched, integrity `ok` on both
+source and backup, all 30 tables matched. The source database was not modified.
 
 Restore locally by stopping the dev server, moving the current file aside and copying the backup to `.data/rottenpotato.db`. Keep the `.db-wal` and `.db-shm` files with it or remove them together.
 
@@ -92,7 +155,10 @@ wrangler d1 export <database-name> --remote --output backup-$(date +%F).sql
 
 Restore drill (do this before trusting any backup): create a scratch database, apply the export, run `SELECT COUNT(*)` on `products`, `reviews` and `articles`, and compare with the live counts. Never test a restore by overwriting production.
 
-Wrangler is not installed in this workspace and the production export has not been executed. Treat the production backup path as unverified until the first drill passes.
+Wrangler 4.173.1 is installed as a devDependency and was used for the local workerd run. The
+production D1 export has **not** been executed, because nothing is deployed. Treat the remote
+path as unverified until the first drill passes. Workerd must be run with Node, not Bun
+(`node node_modules/wrangler/bin/wrangler.js dev`).
 
 ## 6. Corrections
 
@@ -132,7 +198,10 @@ Never put a secret in a source file, a commit, a log line or a screenshot. Rotat
 - `audit_log` — every administrative mutation with actor, entity and time (`/admin/audit`).
 - `ingestion_jobs` and `ingestion_items` — every run, its counts, status, error and log (`/admin/jobs`).
 - `/admin` counts — pending work and failed jobs.
+- `/admin/queue` — ingestion items awaiting review and machine-prepared drafts.
 - `/api/health` — liveness plus schema version.
+- `/api/ingest/status` — due count, per-source health, last error and recent sweeps (public, no secrets).
+- `ingestion_sweeps` — why a sweep stopped, and what it skipped.
 - Application error logging — `console.error` from the Worker; available in the host's log view only.
 
 Missing: uptime monitoring, error tracking, real-user performance metrics, alerting, log retention policy, traffic analytics and per-query timing. Adding uptime checks and error tracking is the highest-value operational gap.
@@ -147,14 +216,16 @@ Missing: uptime monitoring, error tracking, real-user performance metrics, alert
 | D1 storage | Reviews, articles, job logs grow forever | Prune `ingestion_items` older than 90 days; archive `audit_log` |
 | R2 storage (if enabled) | Media assets | Compress before upload; set a retention rule |
 
-The home page performs roughly a dozen queries; a product record performs about ten. That is acceptable at free-tier volumes and should be profiled before any traffic push.
+The home page performs roughly a dozen queries; a product record performs about ten. That is acceptable at free-tier volumes and should be profiled before any traffic push. Verified free-tier figures (Workers 100k requests/day and 10 ms CPU, D1 5M rows read/day, 100k rows written/day, 5 GB; R2 10 GB) are recorded with documentation links in `docs/RUNTIME_VERIFICATION.md`. The schema bootstrap now runs statements one at a time and is cached per isolate, but 10 ms CPU has not been measured on Cloudflare.
 
 ## 11. Release routine
 
 ```bash
 bun run verify
 bun run build
-# deploy to preview, then the checks in DEPLOYMENT.md section 6
+# optional: verify on the real runtime first (Node, not Bun)
+node node_modules/wrangler/bin/wrangler.js dev --port 8792 --local
+# then the checks in DEPLOYMENT.md section 6
 ```
 
 Then update `CHANGELOG.md` and `PROJECT_STATE.md`. Do not mark a feature operational because a page renders; record what was actually exercised.

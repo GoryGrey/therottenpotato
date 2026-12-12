@@ -7,6 +7,8 @@ import { SCHEMA_VERSION } from '../lib/schema';
 import { formatPrice } from '../lib/format';
 import { getProductBySlug, listProducts, getSource } from '../lib/repo';
 import { runIngestion } from '../lib/ingest';
+import { dueSources, recentSweeps, runDue, sourceHealth } from '../lib/scheduler';
+import { ensurePhase2Schema } from '../lib/schema';
 import { recalculateAll } from '../lib/score-runner';
 
 /**
@@ -219,6 +221,145 @@ routes.post('/api/ingest/recalculate', async (c) => {
   const result = await recalculateAll(c.env.DB, 500);
   c.header('Cache-Control', 'no-store');
   return c.json({ data: result });
+});
+
+routes.get('/api/ingest/status', async (c) => {
+  const [health, due, sweeps] = await Promise.all([
+    sourceHealth(c.env.DB),
+    dueSources(c.env.DB),
+    recentSweeps(c.env.DB, 5),
+  ]);
+  c.header('Cache-Control', 'no-store');
+  return c.json({
+    data: {
+      dueCount: due.length,
+      dueSlugs: due.map((source) => source.slug),
+      sources: health.map((source) => ({
+        slug: source.slug,
+        name: source.name,
+        kind: source.kind,
+        adapter: source.adapter,
+        enabled: source.enabled,
+        permission: source.permission,
+        reliability: source.reliability,
+        lastCheckedAt: source.lastCheckedAt,
+        lastStatus: source.lastStatus,
+        lastItemCount: source.lastItemCount,
+        lastError: source.lastError,
+        consecutiveFailures: source.consecutiveFailures,
+        nextRunAt: source.nextRunAt,
+        successCount: source.successCount,
+        failureCount: source.failureCount,
+        successRate: source.successRate,
+        staleHours: source.staleHours,
+        due: source.due,
+      })),
+      recentSweeps: sweeps.map((sweep) => ({
+        id: sweep.id,
+        startedAt: sweep.started_at,
+        finishedAt: sweep.finished_at,
+        status: sweep.status,
+        dryRun: sweep.dry_run === 1,
+        sourcesDue: sweep.sources_due,
+        sourcesRun: sweep.sources_run,
+      })),
+    },
+    note: 'Health is operational metadata. It says nothing about editorial reliability. See /data-sources.',
+  });
+});
+
+routes.post('/api/ingest/sweep', async (c) => {
+  if (!(await requireWorker(c))) {
+    return jsonError(c, 401, 'unauthorized', 'A valid worker bearer token is required.');
+  }
+  const ip = c.req.header('cf-connecting-ip') ?? c.req.header('x-forwarded-for') ?? 'unknown';
+  if (!rateLimit(`sweep:${ip}`, 6, 3_600_000)) {
+    return jsonError(c, 429, 'rate_limited', 'Too many sweeps. Limit is 6 per hour.');
+  }
+  let body: { dryRun?: boolean; maxSources?: number } = {};
+  const text = await c.req.text().catch(() => '');
+  if (text.trim()) {
+    try {
+      body = JSON.parse(text) as { dryRun?: boolean; maxSources?: number };
+    } catch {
+      return jsonError(c, 400, 'bad_request', 'Expected a JSON body: {"dryRun":true,"maxSources":3}');
+    }
+  }
+  const maxSources =
+    typeof body.maxSources === 'number' && Number.isFinite(body.maxSources)
+      ? Math.min(20, Math.max(1, Math.floor(body.maxSources)))
+      : undefined;
+  const result = await runDue(c.env.DB, {
+    dryRun: body.dryRun !== false,
+    maxSources,
+    triggeredBy: 'api-sweep',
+  });
+  c.header('Cache-Control', 'no-store');
+  return c.json({
+    data: {
+      sweepId: result.sweepId,
+      startedAt: result.startedAt,
+      finishedAt: result.finishedAt,
+      dryRun: result.dryRun,
+      status: result.status,
+      sourcesDue: result.sourcesDue,
+      sourcesRun: result.sourcesRun,
+      deferred: result.deferred,
+      results: result.results.map((run) => ({
+        source: run.sourceSlug,
+        status: run.status,
+        found: run.itemsFound,
+        created: run.itemsCreated,
+        duplicate: run.itemsUpdated,
+        linked: run.itemsLinked,
+        versions: run.versionsCreated,
+        notModified: run.notModified,
+        error: run.error,
+      })),
+    },
+  });
+});
+
+routes.get('/api/releases', async (c) => {
+  await ensurePhase2Schema(c.env.DB);
+  const rawLimit = Number(c.req.query('limit') ?? 20);
+  const limit = Number.isFinite(rawLimit) ? Math.min(100, Math.max(1, Math.floor(rawLimit))) : 20;
+  const rows = await all<{
+    version: string;
+    released_at: string | null;
+    detected_at: string;
+    source_url: string | null;
+    notes: string | null;
+    product_slug: string;
+    product_name: string;
+    company: string | null;
+    category: string | null;
+  }>(
+    c.env.DB,
+    `SELECT v.version, v.released_at, v.detected_at, v.source_url, v.notes,
+            p.slug AS product_slug, p.name AS product_name,
+            co.name AS company, p.category_slug AS category
+     FROM product_versions v
+     JOIN products p ON p.id = v.product_id
+     LEFT JOIN companies co ON co.id = p.company_id
+     WHERE p.is_demo = 0
+     ORDER BY COALESCE(v.released_at, v.detected_at) DESC
+     LIMIT ?`,
+    [limit],
+  );
+  c.header('Cache-Control', 'public, max-age=300, s-maxage=300');
+  return c.json({
+    data: rows.map((row) => ({
+      product: { slug: row.product_slug, name: row.product_name, company: row.company, category: row.category },
+      version: row.version,
+      releasedAt: row.released_at,
+      detectedAt: row.detected_at,
+      sourceUrl: row.source_url,
+      note: row.notes,
+      url: `/product/${row.product_slug}`,
+    })),
+    note: 'Versions are detected from release metadata (GitHub tags, npm versions). Detection is not a review or an endorsement.',
+  });
 });
 
 routes.all('/api/*', (c) => jsonError(c, 404, 'not_found', 'Unknown API endpoint.'));

@@ -82,18 +82,31 @@ describe('reviewer channel', () => {
     expect(a?.scorePct).toBe(90);
   });
 
-  test('stale reviews are dropped from the window', () => {
+  test('reviews older than the 48 month window are dropped', () => {
     const result = scoreReviewerChannel(
       [
         review({ sourceId: 'a' }),
         review({ sourceId: 'b' }),
         review({ sourceId: 'c' }),
-        review({ sourceId: 'd', publishedAt: '2021-01-01T00:00:00Z' }),
+        review({ sourceId: 'd', publishedAt: '2020-01-01T00:00:00Z' }),
       ],
       NOW,
     );
     expect(result.included).toHaveLength(3);
-    expect(result.excluded.some((e) => e.reason.includes('36 month'))).toBe(true);
+    expect(result.excluded.some((e) => e.reason.includes('48 month'))).toBe(true);
+  });
+
+  test('a 2023 review still counts in December 2026', () => {
+    const result = scoreReviewerChannel(
+      [
+        review({ sourceId: 'a', publishedAt: '2023-06-28T00:00:00Z' }),
+        review({ sourceId: 'b', publishedAt: '2023-06-28T00:00:00Z' }),
+        review({ sourceId: 'c', publishedAt: '2023-07-03T00:00:00Z' }),
+      ],
+      NOW,
+    );
+    expect(result.status).toBe('rated');
+    expect(result.sampleSize).toBe(3);
   });
 
   test('low reliability prevents a rated status', () => {
@@ -177,7 +190,7 @@ describe('overall SpudScore', () => {
     expect(result.confidence.tier).toBe('low');
   });
 
-  test('one channel alone never produces a rated overall', () => {
+  test('one weak reviewer channel never produces a rated overall', () => {
     const result = calculateSpudScore({
       categoryProfile: 'gpus',
       reviews: [review({ sourceId: 'a' })],
@@ -187,6 +200,37 @@ describe('overall SpudScore', () => {
     });
     expect(result.overallStatus).toBe('provisional');
     expect(result.methodologyVersion).toBe(METHODOLOGY_VERSION);
+  });
+
+  test('a strong reviewer channel can carry a rated overall on its own', () => {
+    const result = calculateSpudScore({
+      categoryProfile: 'gpus',
+      reviews: [
+        review({ sourceId: 'a', reliability: 80 }),
+        review({ sourceId: 'b', reliability: 74 }),
+        review({ sourceId: 'c', reliability: 70 }),
+      ],
+      community: [],
+      labs: [],
+      now: NOW,
+    });
+    expect(result.overallStatus).toBe('rated');
+    expect(result.notes.join(' ')).toContain('reviewer-led');
+  });
+
+  test('three low-reliability sources cannot carry the overall', () => {
+    const result = calculateSpudScore({
+      categoryProfile: 'gpus',
+      reviews: [
+        review({ sourceId: 'a', reliability: 60 }),
+        review({ sourceId: 'b', reliability: 60 }),
+        review({ sourceId: 'c', reliability: 60 }),
+      ],
+      community: [],
+      labs: [],
+      now: NOW,
+    });
+    expect(result.overallStatus).toBe('provisional');
   });
 
   test('rated reviewers plus labs produce a rated overall', () => {

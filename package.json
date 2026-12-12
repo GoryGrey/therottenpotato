@@ -12,7 +12,13 @@
     "verify": "bun run typecheck && bun test",
     "schema:export": "bun run scripts/export-schema.ts",
     "db:seed": "bun run scripts/seed.ts",
-    "db:seed:demo": "bun run scripts/seed.ts --demo"
+    "db:seed:demo": "bun run scripts/seed.ts --demo",
+    "evidence:import": "bun run scripts/import-evidence.ts",
+    "research:due": "bun run scripts/worker.ts --due --live",
+    "research:dry": "bun run scripts/worker.ts --due --dry-run",
+    "drafts:generate": "bun run scripts/generate-drafts.ts",
+    "backup": "bun run scripts/backup.ts",
+    "restore:check": "bun run scripts/restore-check.ts"
   },
   "dependencies": {
     "hono": "^4.6.14"
@@ -20,6 +26,7 @@
   "devDependencies": {
     "@types/bun": "^1.1.14",
     "esbuild": "^0.24.0",
-    "typescript": "^5.7.2"
+    "typescript": "^5.7.2",
+    "wrangler": "^4.173.1"
   }
 }

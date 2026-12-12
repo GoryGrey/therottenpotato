@@ -36,7 +36,16 @@ export function ensureSchema(db: D1Database): Promise<void> {
   const existing = ready.get(key);
   if (existing) return existing;
   const promise = (async () => {
-    await db.exec(SCHEMA_SQL);
+    // D1's exec() is not reliable for this multi-statement script (it rejects
+    // PRAGMA and reports "incomplete input" on a leading comment), so each
+    // statement is prepared and run separately. The schema has no semicolons
+    // inside string literals.
+    const statements = SCHEMA_SQL.split(/;\s*(?:\r?\n|$)/)
+      .map((statement) => statement.trim())
+      .filter((statement) => statement.length > 0);
+    for (const statement of statements) {
+      await db.prepare(statement).run();
+    }
     await db
       .prepare('INSERT OR REPLACE INTO schema_meta (key, value) VALUES (?, ?)')
       .bind('version', String(SCHEMA_VERSION))

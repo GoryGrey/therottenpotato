@@ -16,6 +16,7 @@ const ADMIN_NAV: { section: string; href: string; label: string; role: SessionUs
   { section: 'community', href: '/admin/community', label: 'Community', role: 'moderator' },
   { section: 'reports', href: '/admin/reports', label: 'Reports', role: 'moderator' },
   { section: 'articles', href: '/admin/articles', label: 'Editorial', role: 'editor' },
+  { section: 'queue', href: '/admin/queue', label: 'Editorial queue', role: 'editor' },
   { section: 'sources', href: '/admin/sources', label: 'Sources', role: 'editor' },
   { section: 'claims', href: '/admin/claims', label: 'Claim checks', role: 'editor' },
   { section: 'jobs', href: '/admin/jobs', label: 'Ingestion', role: 'editor' },

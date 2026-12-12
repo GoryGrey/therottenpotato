@@ -15,7 +15,7 @@ export function scoreBadge(
   const title = unrated
     ? 'Not enough evidence for a SpudScore'
     : `${scoreLabel(score)} — SpudScore ${score.toFixed(1)} (${status}${options.confidence ? `, ${options.confidence} confidence` : ''})`;
-  return html`<span class="score score--${size} score--${tone}" title="${title}">
+  return html`<span class="score score--${size} score--${tone} score--state-${status}" data-status="${status}" title="${title}">
     <span class="score__value">${unrated ? '—' : (score as number).toFixed(1)}</span>
     <span class="score__meta">
       <span class="score__label">${unrated ? 'Unrated' : 'SpudScore'}</span>
@@ -138,6 +138,105 @@ export function statBlock(label: string, value: string | number, note?: string):
 
 export function evidenceNote(children: unknown): RawHtml {
   return html`<p class="evidence-note">${children}</p>`;
+}
+
+/**
+ * Editorial image slot. The artwork itself is a CSS background on a pseudo
+ * element, so a missing file degrades to a coloured block with an initial
+ * instead of a broken image icon or a layout shift.
+ */
+export function mediaBlock(opts: {
+  slot: string;
+  alt: string;
+  initial: string;
+  ratio?: 'wide' | 'square' | 'portrait';
+  className?: string;
+  caption?: string;
+}): RawHtml {
+  const ratio = opts.ratio ?? 'wide';
+  return html`<figure class="media media--${ratio} ${opts.className ?? ''}">
+    <div class="media__frame" data-slot="${opts.slot}" data-initial="${opts.initial}" role="img" aria-label="${opts.alt}"></div>
+    ${opts.caption ? html`<figcaption class="media__caption">${opts.caption}</figcaption>` : null}
+  </figure>`;
+}
+
+/** Compact product unit for horizontal rails. */
+export function productRailItem(
+  p: ProductRow,
+  opts: { evidence?: number; category?: string; demo?: boolean } = {},
+): RawHtml {
+  const evidence = opts.evidence ?? 0;
+  const state =
+    p.score_status === 'unrated'
+      ? 'Unrated'
+      : p.score_status === 'provisional'
+        ? 'Provisional score'
+        : 'Rated';
+  return html`<article class="rail-card">
+    <p class="rail-card__kicker">
+      <span>${opts.category ?? p.category_name ?? p.category_slug}</span>
+      ${opts.demo ? html`<span class="tag tag--demo">Demo</span>` : null}
+    </p>
+    <div class="rail-card__head">
+      ${scoreBadge(p.spudscore, p.score_status, { size: 'md', confidence: p.score_confidence })}
+    </div>
+    <h3 class="rail-card__title"><a href="/product/${p.slug}">${p.name}</a></h3>
+    <p class="rail-card__maker">${p.company_name ?? 'Unknown maker'}${p.version ? ` · ${p.version}` : ''}</p>
+    <p class="rail-card__evidence">
+      <span class="rail-card__count">${evidence}</span>
+      ${evidence === 1 ? 'independent review' : 'independent reviews'} · ${state}
+    </p>
+    <p class="rail-card__foot">
+      ${priceLine(p)}
+      <a class="rail-card__link" href="/product/${p.slug}" aria-label="Open the ${p.name} record">Record →</a>
+    </p>
+  </article>`;
+}
+
+/** Promoted story: the strongest editorial unit on the homepage. */
+const DIVISION_INITIALS: Record<string, string> = {
+  daily_rot: 'DR',
+  deep_fried: 'DF',
+  fresh_spuds: 'FS',
+  labs: 'PL',
+};
+
+export function articleLead(a: ArticleRow): RawHtml {
+  const division = DIVISIONS[a.division as DivisionKey];
+  return html`<article class="lead-story">
+    ${mediaBlock({
+      slot: 'lead',
+      alt: `${division?.name ?? a.division} lead story illustration`,
+      initial: DIVISION_INITIALS[a.division] ?? 'RP',
+      ratio: 'wide',
+      className: 'media--lead',
+    })}
+    <div class="lead-story__body">
+      <p class="lead-story__kicker">
+        <span class="kicker kicker--${a.division}">${division?.name ?? a.division}</span>
+        <span>${formatDate(a.published_at)}</span>
+        ${a.sponsored ? html`<span class="tag tag--paid">Sponsored</span>` : null}
+      </p>
+      <h3 class="lead-story__title"><a href="/article/${a.slug}">${a.title}</a></h3>
+      ${a.dek ? html`<p class="lead-story__dek">${a.dek}</p>` : null}
+      <p class="lead-story__byline">
+        ${a.author_name}${a.ai_assisted ? html` · <span class="byline-ai">AI-assisted, editor-reviewed</span>` : null}
+      </p>
+    </div>
+  </article>`;
+}
+
+/** Secondary story row: headline, kicker, date, no image. */
+export function articleMini(a: ArticleRow): RawHtml {
+  const division = DIVISIONS[a.division as DivisionKey];
+  return html`<article class="story-row">
+    <p class="story-row__kicker">
+      <span class="kicker kicker--${a.division}">${division?.name ?? a.division}</span>
+      <span>${formatDate(a.published_at)}</span>
+    </p>
+    <h4 class="story-row__title"><a href="/article/${a.slug}">${a.title}</a></h4>
+    ${a.dek ? html`<p class="story-row__dek">${a.dek}</p>` : null}
+  </article>`;
 }
 
 export function meter(value: number, max = 100): RawHtml {

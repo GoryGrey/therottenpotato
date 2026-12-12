@@ -1,10 +1,8 @@
--- The Rotten Potato schema v1
+-- The Rotten Potato schema v2
 -- Generated from src/lib/schema.ts by `bun run schema:export`.
 -- The application also applies this idempotently at runtime, because D1 has no
 -- migration daemon. Keep the two in sync by editing schema.ts and re-running.
 
-
-PRAGMA foreign_keys = ON;
 
 CREATE TABLE IF NOT EXISTS settings (
   key TEXT PRIMARY KEY,
@@ -148,6 +146,10 @@ CREATE TABLE IF NOT EXISTS sources (
   enabled INTEGER NOT NULL DEFAULT 0,
   last_checked_at TEXT,
   last_status TEXT,
+  consecutive_failures INTEGER NOT NULL DEFAULT 0,
+  next_run_at TEXT,
+  last_error TEXT,
+  last_item_count INTEGER NOT NULL DEFAULT 0,
   created_at TEXT NOT NULL
 );
 
@@ -356,7 +358,11 @@ CREATE TABLE IF NOT EXISTS ingestion_jobs (
   items_updated INTEGER NOT NULL DEFAULT 0,
   error TEXT,
   log TEXT,
-  triggered_by TEXT
+  triggered_by TEXT,
+  attempts INTEGER NOT NULL DEFAULT 0,
+  budget_ms INTEGER,
+  adapter TEXT,
+  items_skipped INTEGER NOT NULL DEFAULT 0
 );
 CREATE INDEX IF NOT EXISTS idx_jobs_started ON ingestion_jobs(started_at);
 
@@ -420,6 +426,39 @@ CREATE TABLE IF NOT EXISTS company_evidence (
   created_at TEXT NOT NULL
 );
 CREATE INDEX IF NOT EXISTS idx_evidence_company ON company_evidence(company_id);
+
+CREATE TABLE IF NOT EXISTS product_versions (
+  id TEXT PRIMARY KEY,
+  product_id TEXT NOT NULL REFERENCES products(id) ON DELETE CASCADE,
+  version TEXT NOT NULL,
+  released_at TEXT,
+  source_url TEXT,
+  detected_at TEXT NOT NULL,
+  source_id TEXT,
+  notes TEXT,
+  UNIQUE(product_id, version, source_url)
+);
+CREATE INDEX IF NOT EXISTS idx_versions_product ON product_versions(product_id, released_at);
+
+CREATE TABLE IF NOT EXISTS ingestion_cursors (
+  source_id TEXT PRIMARY KEY,
+  cursor TEXT,
+  updated_at TEXT NOT NULL
+);
+
+CREATE TABLE IF NOT EXISTS ingestion_sweeps (
+  id TEXT PRIMARY KEY,
+  started_at TEXT NOT NULL,
+  finished_at TEXT,
+  dry_run INTEGER NOT NULL DEFAULT 0,
+  sources_due INTEGER NOT NULL DEFAULT 0,
+  sources_run INTEGER NOT NULL DEFAULT 0,
+  status TEXT NOT NULL DEFAULT 'running',
+  budget_ms INTEGER,
+  results TEXT,
+  error TEXT
+);
+CREATE INDEX IF NOT EXISTS idx_sweeps_started ON ingestion_sweeps(started_at);
 
 CREATE TABLE IF NOT EXISTS hype_audits (
   id TEXT PRIMARY KEY,

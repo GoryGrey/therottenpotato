@@ -6,8 +6,11 @@ Brand identity: a skeptical, grumpy potato mascot wearing baby-blue (#91C9E8) an
 (#111214) over-ear headphones. The mascot never wears a crown. The wordmark is
 "The Rotten Potato" (the word "The" is part of the name). Tagline: "Digging beneath the hype."
 
-All files here are original, hand-authored SVG or derivations of the supplied brand kit.
-No third-party artwork, no stock imagery, no generated raster mascots.
+Most files here are original, hand-authored SVG or derivations of the supplied brand kit.
+There is no third-party artwork and no stock photography. Six raster editorial illustrations
+were generated from the brand description in Phase II (section "Generated editorial
+illustrations"). One of them is a mascot illustration and is explicitly awaiting owner approval;
+the functional mascot in the interface remains the hand-authored SVG.
 
 ## Validation
 
@@ -122,6 +125,36 @@ the semantic colour for the actual score. Never publish a card with placeholder 
 
 All three are decorative, text-free and low-contrast. They must not carry meaning alone.
 
+## Generated editorial illustrations — `public/img/editorial/`
+
+Six WebP illustrations produced in Phase II. They were generated from the written brand
+description (charcoal ground, baby-blue rim light, potato brown, grumpy potato with headphones,
+no crown), then converted to WebP with ffmpeg. They are **illustrations, not photography**: no
+real product, lab or review unit appears in any of them, and none may be presented as evidence
+of testing.
+
+| Path | Size | Purpose | Source | Status |
+| --- | --- | --- | --- | --- |
+| `lead-desk.webp` | 1600x864, 56 KB | Homepage lead story image: homelab bench, rack, monitor, graphics card | Generated, converted | Ready for editorial use |
+| `mascot-editorial.webp` | 1200x892, 72 KB | Expressive mascot at a desk, arms crossed, unimpressed | Generated, converted | **Awaiting owner approval.** It is an interpretation of the supplied kit, not the kit itself |
+| `cat-ai.webp` | 1200x648, 40 KB | Category tile: artificial intelligence | Generated, converted | Ready for editorial use |
+| `cat-hardware.webp` | 1200x648, 36 KB | Category tile: computer hardware | Generated, converted | Ready for editorial use |
+| `cat-software.webp` | 1200x648, 24 KB | Category tile: software | Generated, converted | Ready for editorial use |
+| `cat-emerging.webp` | 1200x648, 40 KB | Category tile: emerging technology | Generated, converted | Ready for editorial use |
+
+Usage rules:
+
+1. Alt text must say it is an illustration, for example "illustration of a hardware test bench".
+2. Never place one beside a product specification table in a way that suggests it is the product.
+3. The mascot illustration must not replace `logo-mark.svg` or `mascot-mark.svg` in navigation,
+favicons, rating plates or the wordmark. Those stay hand-authored vector.
+4. If the owner rejects the mascot illustration, remove the file and let the homepage slot fall
+back to `mascot-mark.svg`; the CSS already handles a missing image without layout shift.
+5. No generated image may carry a score plate, a ranking or a claim.
+
+The site references these files through the illustration slots in `public/css/components.css`.
+A missing file degrades to a coloured block with the category initial, so the layout does not break.
+
 ## Design tokens
 
 The canonical palette, spacing, type and semantic rating colours live in
@@ -140,8 +173,12 @@ Typography in the SVG files names `Bebas Neue` (display), `Inter` (text) and
 
 These do **not** exist and must not be described as available:
 
-- Expressive illustrated mascot poses beyond the supplied sheet (reading, testing hardware,
-  holding a clipboard, reacting to a bad benchmark), as vector or layered source.
+- Expressive illustrated mascot poses beyond the supplied sheet and the single generated
+  Phase II illustration (reading, testing hardware, holding a clipboard, reacting to a bad
+  benchmark), as vector or layered source. The generated illustration is raster only and needs
+  approval before it is treated as canon.
+- **Licensed product photography.** None exists. Product records have no photograph of the
+  product, and no generated image is used as a substitute. This is the largest visual gap.
 - 3D / toon renders of the mascot for video, merchandise and campaign work.
 - Pixel-art and sticker variants as clean vector or transparent PNG.
 - Favicons in PNG and ICO at 16, 32, 48, 180, 192 and 512 px (only SVG exists today, plus

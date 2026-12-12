@@ -5,11 +5,24 @@
   display: inline-flex;
   align-items: center;
   gap: var(--sp-3);
-  border: 1px solid currentColor;
-  padding: 4px 8px 4px 6px;
+  border: 1px solid color-mix(in srgb, currentColor 55%, transparent);
+  border-left: 3px solid currentColor;
+  padding: 5px 8px 5px 7px;
   border-radius: var(--radius);
   line-height: 1;
-  background: color-mix(in srgb, currentColor 8%, transparent);
+  background: color-mix(in srgb, currentColor 11%, var(--ink-raised));
+}
+
+/* A provisional plate is visibly provisional: dashed edge plus a status word. */
+.score--state-provisional {
+  border-style: dashed;
+  border-left-style: solid;
+  background: color-mix(in srgb, currentColor 7%, var(--ink-raised));
+}
+
+.score--state-provisional .score__status {
+  letter-spacing: 0.1em;
+  font-weight: 700;
 }
 
 .score__value {
@@ -187,6 +200,11 @@
   background: var(--accent-bright);
   border-color: var(--accent-bright);
   color: var(--ink);
+}
+
+/* Primary actions stay comfortably tappable; small buttons are opt-in. */
+.btn:not(.btn--sm) {
+  min-height: 44px;
 }
 
 .btn--ghost {
@@ -725,6 +743,104 @@
   font-size: 0.75rem;
   max-height: 320px;
   overflow: auto;
+}
+
+/* ------------------------------------------------------------- editorial media */
+.media {
+  margin: 0;
+  min-width: 0;
+}
+
+.media__frame {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  background: var(--media-bg);
+  border: var(--rule);
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.media__frame::before {
+  content: attr(data-initial);
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font-family: var(--font-mono);
+  font-size: clamp(0.8125rem, 1.4vw, 1.0625rem);
+  font-weight: 700;
+  letter-spacing: 0.24em;
+  color: color-mix(in srgb, var(--spud) 55%, var(--media-bg));
+  background-color: var(--media-bg);
+  background-image: repeating-linear-gradient(
+    90deg,
+    transparent 0 39px,
+    rgba(242, 242, 239, 0.035) 39px 40px
+  );
+}
+
+/* The artwork loads over the placeholder; a missing file simply shows the block. */
+.media__frame::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: var(--art);
+  background-size: cover;
+  background-position: center;
+}
+
+.media__frame[data-slot='ai'] { --art: url('/img/editorial/cat-ai.webp'); }
+.media__frame[data-slot='hardware'] { --art: url('/img/editorial/cat-hardware.webp'); }
+.media__frame[data-slot='software'] { --art: url('/img/editorial/cat-software.webp'); }
+.media__frame[data-slot='emerging'] { --art: url('/img/editorial/cat-emerging.webp'); }
+.media__frame[data-slot='lead'] { --art: url('/img/editorial/lead-desk.webp'); }
+/* Falls back to the existing vector mascot until the editorial illustration arrives. */
+.media__frame[data-slot='mascot'] {
+  --art: url('/img/editorial/mascot-editorial.webp'), url('/img/mascot-mark.svg');
+}
+
+.media--square .media__frame { aspect-ratio: 1 / 1; }
+.media--portrait .media__frame { aspect-ratio: 3 / 4; }
+.media--avatar { width: 84px; flex: none; }
+.media--avatar .media__frame {
+  flex: none;
+  background-color: var(--ink);
+}
+.media__frame[data-slot='mascot']::after {
+  background-size: cover, contain;
+  background-repeat: no-repeat;
+  background-position: center;
+}
+
+.media__caption {
+  font-family: var(--font-mono);
+  font-size: 0.625rem;
+  letter-spacing: 0.04em;
+  color: var(--muted-2);
+  margin-top: 6px;
+}
+
+/* Section labels: a recurring editorial device. */
+.section-head__title {
+  letter-spacing: 0.02em;
+  flex: 0 0 auto;
+}
+
+.section-head__note {
+  max-width: 62ch;
+}
+
+.section--two--top {
+  align-items: start;
+}
+
+.story-list {
+  border-top: var(--rule);
+  margin-top: var(--sp-4);
+}
+
+@media (max-width: 620px) {
+  .media--avatar { width: 64px; }
 }
 
 /* ------------------------------------------------------------------ mobile */

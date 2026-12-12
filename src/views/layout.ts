@@ -79,6 +79,7 @@ ${meta.noindex ? html`<meta name="robots" content="noindex, nofollow" />` : html
 <link rel="stylesheet" href="/css/product.css" />
 <link rel="stylesheet" href="/css/editorial.css" />
 <link rel="stylesheet" href="/css/admin.css" />
+<link rel="stylesheet" href="/css/queue.css" />
 <script type="application/ld+json">${jsonLd(searchAction)}</script>
 ${(meta.jsonLd ?? []).map((block) => html`<script type="application/ld+json">${jsonLd(block)}</script>`)}
 </head>

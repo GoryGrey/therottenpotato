@@ -11,11 +11,11 @@
  *    them unless DEMO_MODE=1. See docs in ARCHITECTURE.md.
  */
 
-export const SCHEMA_VERSION = 1;
+import type { D1Database } from './d1';
+
+export const SCHEMA_VERSION = 2;
 
 export const SCHEMA_SQL = `
-PRAGMA foreign_keys = ON;
-
 CREATE TABLE IF NOT EXISTS settings (
   key TEXT PRIMARY KEY,
   value TEXT NOT NULL,
@@ -158,6 +158,10 @@ CREATE TABLE IF NOT EXISTS sources (
   enabled INTEGER NOT NULL DEFAULT 0,
   last_checked_at TEXT,
   last_status TEXT,
+  consecutive_failures INTEGER NOT NULL DEFAULT 0,
+  next_run_at TEXT,
+  last_error TEXT,
+  last_item_count INTEGER NOT NULL DEFAULT 0,
   created_at TEXT NOT NULL
 );
 
@@ -366,7 +370,11 @@ CREATE TABLE IF NOT EXISTS ingestion_jobs (
   items_updated INTEGER NOT NULL DEFAULT 0,
   error TEXT,
   log TEXT,
-  triggered_by TEXT
+  triggered_by TEXT,
+  attempts INTEGER NOT NULL DEFAULT 0,
+  budget_ms INTEGER,
+  adapter TEXT,
+  items_skipped INTEGER NOT NULL DEFAULT 0
 );
 CREATE INDEX IF NOT EXISTS idx_jobs_started ON ingestion_jobs(started_at);
 
@@ -431,6 +439,39 @@ CREATE TABLE IF NOT EXISTS company_evidence (
 );
 CREATE INDEX IF NOT EXISTS idx_evidence_company ON company_evidence(company_id);
 
+CREATE TABLE IF NOT EXISTS product_versions (
+  id TEXT PRIMARY KEY,
+  product_id TEXT NOT NULL REFERENCES products(id) ON DELETE CASCADE,
+  version TEXT NOT NULL,
+  released_at TEXT,
+  source_url TEXT,
+  detected_at TEXT NOT NULL,
+  source_id TEXT,
+  notes TEXT,
+  UNIQUE(product_id, version, source_url)
+);
+CREATE INDEX IF NOT EXISTS idx_versions_product ON product_versions(product_id, released_at);
+
+CREATE TABLE IF NOT EXISTS ingestion_cursors (
+  source_id TEXT PRIMARY KEY,
+  cursor TEXT,
+  updated_at TEXT NOT NULL
+);
+
+CREATE TABLE IF NOT EXISTS ingestion_sweeps (
+  id TEXT PRIMARY KEY,
+  started_at TEXT NOT NULL,
+  finished_at TEXT,
+  dry_run INTEGER NOT NULL DEFAULT 0,
+  sources_due INTEGER NOT NULL DEFAULT 0,
+  sources_run INTEGER NOT NULL DEFAULT 0,
+  status TEXT NOT NULL DEFAULT 'running',
+  budget_ms INTEGER,
+  results TEXT,
+  error TEXT
+);
+CREATE INDEX IF NOT EXISTS idx_sweeps_started ON ingestion_sweeps(started_at);
+
 CREATE TABLE IF NOT EXISTS hype_audits (
   id TEXT PRIMARY KEY,
   product_id TEXT NOT NULL REFERENCES products(id) ON DELETE CASCADE,
@@ -445,3 +486,87 @@ CREATE TABLE IF NOT EXISTS hype_audits (
   is_demo INTEGER NOT NULL DEFAULT 0
 );
 `;
+
+/**
+ * Phase 2 additions.
+ *
+ * SQLite has no `ADD COLUMN IF NOT EXISTS` and D1 has no migration daemon, so
+ * the runtime creates the new tables and then applies each ALTER, ignoring the
+ * "duplicate column name" error that a fresh database (or a second boot, or a
+ * test run) raises. migrations/0002_phase2.sql is the reviewed mirror.
+ */
+export const PHASE2_SQL = `
+CREATE TABLE IF NOT EXISTS product_versions (
+  id TEXT PRIMARY KEY,
+  product_id TEXT NOT NULL REFERENCES products(id) ON DELETE CASCADE,
+  version TEXT NOT NULL,
+  released_at TEXT,
+  source_url TEXT,
+  detected_at TEXT NOT NULL,
+  source_id TEXT,
+  notes TEXT,
+  UNIQUE(product_id, version, source_url)
+);
+CREATE INDEX IF NOT EXISTS idx_versions_product ON product_versions(product_id, released_at);
+
+CREATE TABLE IF NOT EXISTS ingestion_cursors (
+  source_id TEXT PRIMARY KEY,
+  cursor TEXT,
+  updated_at TEXT NOT NULL
+);
+
+CREATE TABLE IF NOT EXISTS ingestion_sweeps (
+  id TEXT PRIMARY KEY,
+  started_at TEXT NOT NULL,
+  finished_at TEXT,
+  dry_run INTEGER NOT NULL DEFAULT 0,
+  sources_due INTEGER NOT NULL DEFAULT 0,
+  sources_run INTEGER NOT NULL DEFAULT 0,
+  status TEXT NOT NULL DEFAULT 'running',
+  budget_ms INTEGER,
+  results TEXT,
+  error TEXT
+);
+CREATE INDEX IF NOT EXISTS idx_sweeps_started ON ingestion_sweeps(started_at);
+`;
+
+export const PHASE2_ALTERS: string[] = [
+  "ALTER TABLE sources ADD COLUMN consecutive_failures INTEGER NOT NULL DEFAULT 0",
+  'ALTER TABLE sources ADD COLUMN next_run_at TEXT',
+  'ALTER TABLE sources ADD COLUMN last_error TEXT',
+  'ALTER TABLE sources ADD COLUMN last_item_count INTEGER NOT NULL DEFAULT 0',
+  'ALTER TABLE ingestion_jobs ADD COLUMN attempts INTEGER NOT NULL DEFAULT 0',
+  'ALTER TABLE ingestion_jobs ADD COLUMN budget_ms INTEGER',
+  'ALTER TABLE ingestion_jobs ADD COLUMN adapter TEXT',
+  'ALTER TABLE ingestion_jobs ADD COLUMN items_skipped INTEGER NOT NULL DEFAULT 0',
+];
+
+const phase2Ready = new WeakMap<object, Promise<void>>();
+
+/**
+ * Idempotent phase 2 schema bootstrap. Safe to call on every request; the work
+ * happens once per database handle per isolate.
+ */
+export function ensurePhase2Schema(db: D1Database): Promise<void> {
+  const key = db as unknown as object;
+  const existing = phase2Ready.get(key);
+  if (existing) return existing;
+  const promise = (async () => {
+    await db.exec(PHASE2_SQL);
+    for (const statement of PHASE2_ALTERS) {
+      try {
+        await db.exec(statement);
+      } catch (error) {
+        const message = String((error as Error)?.message ?? error).toLowerCase();
+        if (message.includes('duplicate column')) continue;
+        throw error;
+      }
+    }
+  })().catch((error) => {
+    phase2Ready.delete(key);
+    throw error;
+  });
+  phase2Ready.set(key, promise);
+  return promise;
+}
+

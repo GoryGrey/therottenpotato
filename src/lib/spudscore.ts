@@ -14,7 +14,7 @@
  * All functions here are pure so the published methodology is reproducible.
  */
 
-export const METHODOLOGY_VERSION = 'spudscore-1.0.0';
+export const METHODOLOGY_VERSION = 'spudscore-1.1.0';
 export const METHODOLOGY_PUBLISHED = '2026-01-15';
 
 export type ChannelStatus = 'unrated' | 'provisional' | 'rated';
@@ -220,8 +220,12 @@ export const REVIEWER_RULES = {
   minReviewsForRated: 3,
   minDistinctSourcesForRated: 3,
   minAverageReliabilityForRated: 55,
-  /** Reviews older than this are excluded from aggregation. */
-  maxAgeMonths: 36,
+  /**
+   * Reviews older than this are excluded from aggregation. Raised from 36 to 48
+   * months in v1.1.0: hardware that has not been revised keeps its review
+   * evidence, and the recency half-life already reduces an old review's weight.
+   */
+  maxAgeMonths: 48,
   recencyHalfLifeMonths: 24,
 } as const;
 
@@ -258,7 +262,10 @@ export function scoreReviewerChannel(reviews: ReviewInput[], now = new Date()): 
     }
     const age = monthsSince(review.publishedAt, now);
     if (age !== null && age > REVIEWER_RULES.maxAgeMonths) {
-      excluded.push({ sourceId: review.sourceId, reason: 'older than the 36 month window' });
+      excluded.push({
+        sourceId: review.sourceId,
+        reason: `older than the ${REVIEWER_RULES.maxAgeMonths} month window`,
+      });
       continue;
     }
     const existing = bySource.get(review.sourceId);
@@ -484,11 +491,25 @@ export function calculateSpudScore(input: SpudScoreInput): SpudScoreResult {
   if (weightTotal > 0) {
     const blended = withEvidence.reduce((sum, c) => sum + (c.score as number) * c.weight, 0) / weightTotal;
     overall = round1(clamp(blended, 0, 100));
-    if (withEvidence.length < 2) {
-      overallStatus = 'provisional';
-      notes.push('A single evidence channel is not enough for an overall SpudScore. The value is provisional.');
-    } else if (reviewer.status === 'rated') {
+    // v1.1.0: the reviewer channel may carry the overall score on its own when
+    // it is strong enough (3+ distinct sources, mean reliability >= 65). The
+    // public record states that such a score is reviewer-led and shows the
+    // other channels separately, including when they are empty.
+    const reviewerLed =
+      reviewer.status === 'rated' &&
+      reviewer.distinctSources >= 3 &&
+      reviewer.averageReliability >= 65;
+
+    if (reviewer.status === 'rated' && withEvidence.length >= 2) {
       overallStatus = 'rated';
+    } else if (reviewerLed) {
+      overallStatus = 'rated';
+      notes.push(
+        'This overall score is reviewer-led: it rests on independent reviews only. Community ratings and Potato Labs testing are not part of it.',
+      );
+    } else if (withEvidence.length < 2) {
+      overallStatus = 'provisional';
+      notes.push('Not enough independent evidence for an overall SpudScore. The value is provisional.');
     } else {
       overallStatus = 'provisional';
       notes.push('The overall score is provisional until the independent reviewer channel is rated.');

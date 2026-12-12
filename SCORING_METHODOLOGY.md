@@ -1,10 +1,10 @@
 # SpudScore methodology
 
-**Version:** `spudscore-1.0.0` · **Published:** 15 January 2026 · **Code:** `src/lib/spudscore.ts` · **Snapshot writer:** `src/lib/score-runner.ts`
+**Version:** `spudscore-1.1.0` · **Published:** 15 January 2026, revised 12 December 2026 · **Code:** `src/lib/spudscore.ts` · **Snapshot writer:** `src/lib/score-runner.ts`
 
 This is the published method. The implementation is a pure function, the test suite covers the edge cases listed here, and every stored score carries the version that produced it.
 
-The short version: three evidence channels are calculated separately, an overall score exists only when the reviewer channel is rated and at least two channels carry evidence, and a product with thin evidence is labelled **unrated** rather than given a confident-looking number.
+The short version: three evidence channels are calculated separately. An overall score is rated only when the reviewer channel is rated and either a second channel carries evidence or the reviewer channel is strong on its own (3+ distinct sources, mean reliability ≥65). That second case is labelled **reviewer-led**. A product with thin evidence is labelled **unrated** rather than given a confident-looking number.
 
 ---
 
@@ -32,7 +32,7 @@ A review row contributes only if all of these are true:
 - No disclosed or detected conflict of interest (`coi_flag = 0`).
 - It reviews the same product version. `score_runner` treats a `version_note` containing "different version" or "previous version" as a mismatch.
 - It has a comparable numeric score, normalised to 0–100 where the original scale is clear.
-- It was published within the last **36 months** (`REVIEWER_RULES.maxAgeMonths`).
+- It was published within the last **48 months** (`REVIEWER_RULES.maxAgeMonths`; 36 months before v1.1.0).
 
 One review per source counts: the most recent. Duplicate coverage from the same publisher never adds weight.
 
@@ -47,8 +47,8 @@ weight      = reliability ^ 1.5 × recency
 ```
 
 - The exponent 1.5 means a source with reliability 90 carries about 60% more weight than one at 70, rather than dominating.
-- Recency halves weight every **24 months**. The 0.15 floor stops a very old but excellent review from vanishing entirely; it still has to be inside the 36-month window.
-- Future dates are treated as zero age. Invalid dates fall back to the 36-month age, which applies the floor.
+- Recency halves weight every **24 months**. The 0.15 floor stops a very old but excellent review from vanishing entirely; it still has to be inside the 48-month window.
+- Future dates are treated as zero age. Invalid dates fall back to the 48-month age, which applies the floor.
 
 Channel score:
 
@@ -129,11 +129,13 @@ Status:
 | Condition | Status |
 | --- | --- |
 | No channel has evidence | `unrated`, no number |
-| Exactly one channel has evidence | `provisional` |
-| Two or more channels, reviewer channel not rated | `provisional` |
+| Evidence exists but the reviewer channel is not rated and cannot carry the overall | `provisional` |
 | Two or more channels, reviewer channel rated | `rated` |
+| Reviewer channel rated with ≥3 distinct sources and mean reliability ≥65, and no second channel | `rated`, labelled **reviewer-led** |
 
-The `rated` gate is deliberately conservative. A product with excellent lab results and no independent reviews is a **provisional** record, because we do not want our own testing to become the only voice.
+The `rated` gate stays conservative. A product with excellent lab results and no independent reviews is a **provisional** record, because we do not want our own testing to become the only voice. The one case where a single channel can carry the overall is a robust reviewer sample: three or more distinct publishers at a mean reliability of at least 65. That score is marked **reviewer-led** on the product page and in the snapshot notes, so a reader can see that no community ratings or lab results are part of it.
+
+v1.0.0 required a second channel in every case. It was changed because the platform's first real evidence is reviewer evidence, and a product with four independent, reliable reviews was being shown as provisional purely because no one had run a lab test. The change is recorded in section 9.
 
 Worked example (GPU profile: reviewer 0.40, community 0.20, labs 0.40):
 
@@ -143,7 +145,24 @@ Worked example (GPU profile: reviewer 0.40, community 0.20, labs 0.40):
 - Overall: `(80 × 0.40 + 70 × 0.40) / 0.80 = 75.0`, **rated**.
 - Confidence: 3 reviews ×9 = 27, 3 sources ×8 = 24, reliability ≥70 = +10, 2 verified dimensions ×10 = 20 → 81 → **high**.
 
-The test suite covers these exact cases, plus exclusion of conflicts of interest, version mismatches, stale reviews, duplicate sources, low-reliability samples, unapproved community rows, third-party-only labs, single-channel provisional scoring, determinism and unknown categories.
+Real worked example (RTX 4070 Super, computed 12 December 2026, reviews from January 2024, age ≈35 months):
+
+| Review | Score | Reliability | Recency factor | Weight |
+| --- | --- | --- | --- | --- |
+| PCMag | 4.5/5 → 90 | 78 | 0.364 | 0.251 |
+| The Verge | 8/10 → 80 | 70 | 0.364 | 0.213 |
+| PCGamesN | 8/10 → 80 | 64 | 0.364 | 0.186 |
+| TechSpot | 85/100 → 85 | 82 | 0.364 | 0.270 |
+
+```
+reviewer score = 77.51 / 0.921 = 84.2   (rated, 4 distinct sources, mean reliability 73.5)
+overall        = 84.2                    (reviewer-led: no community or lab channel)
+confidence     = 36 + 25 + 10 = 71       (high)
+```
+
+This is a real stored score, reproducible from the four review rows. `bun run scripts/import-evidence.ts` recomputes it.
+
+The test suite covers these cases, plus exclusion of conflicts of interest, version mismatches, stale reviews, duplicate sources, low-reliability samples, unapproved community rows, third-party-only labs, single-channel provisional scoring, reviewer-led scoring, determinism and unknown categories.
 
 ## 6. Category profiles
 
@@ -302,6 +321,16 @@ The gap is only meaningful when coverage is high, so confidence is capped by the
 - Scores are written only by `recalculateProductScore()`. It reads reviews, community ratings and `dim:*` benchmarks, computes the result, inserts a `score_snapshots` row with the full channel detail and updates the denormalised columns on `products`.
 - Old snapshots are kept. Recalculation adds a new row; it never rewrites history.
 - A methodology change requires a new `METHODOLOGY_VERSION` constant and a change-log entry on `/methodology`. Scores are not silently recalculated under a new method.
+
+### Change log
+
+| Version | Date | Change | Reason |
+| --- | --- | --- | --- |
+| `1.0.0` | 2026-01-15 | Initial published method: three channels, 36-month window, second channel required for a rated overall | Baseline |
+| `1.1.0` | 2026-12-12 | Recency window 36 → 48 months | Unrevised hardware keeps its evidence; the 24-month half-life already reduces an old review's weight, so a hard 36-month cut deleted valid reviews of products that had not changed. Reviews of superseded versions remain excluded by the version rule |
+| `1.1.0` | 2026-12-12 | A reviewer channel with ≥3 distinct sources and mean reliability ≥65 can produce a rated overall, labelled reviewer-led | The first real evidence is reviewer evidence. Calling four independent reviews "provisional" because no lab test existed understated the evidence. The label keeps the distinction visible instead of hiding it in a blend |
+
+Snapshots written under 1.0.0 remain in the database and are not rewritten. `products` carries the newest snapshot only through its denormalised columns; the snapshot table keeps the history.
 - Anyone can recompute a score from the product page inputs: the review list shows the accepted sources and dates, the community count is shown, and the lab results carry their verification status.
 
 ## 10. Corrections and appeals
@@ -315,9 +344,9 @@ The gap is only meaningful when coverage is high, so confidence is capped by the
 
 These are real and are published rather than hidden:
 
-1. **Source reliability is an editorial judgement.** The 0–100 weights are published in the source registryso they can be argued with, but they are still a judgement.
+1. **Source reliability is an editorial judgement.** The 0–100 weights are published in the source registry so they can be argued with, but they are still a judgement.
 2. **Score normalisation loses nuance.** A 4/5 from a short hands-on and a 4/5 from a 40-page lab report become the same 80. Reliability weighting partially compensates; it does not solve it.
-3. **Recency assumes newer is more relevant.** For a product that has not changed, an older thorough review is penalised.
+3. **Recency assumes newer is more relevant.** The 48-month window and the 24-month half-life still penalise an older thorough review, even when the product has not changed. Version history is tracked separately, but a reviewer who does not state the version can keep an outdated opinion in the sample.
 4. **Community ratings are gameable in principle.** Approval, rate limits and disclosure fields reduce the risk; there is no purchase verification, so brigading remains possible and is handled by moderation, not by the formula.
 5. **Category priors are unvalidated.** The priors (54–60) are editorial starting points. They keep small samples humble but they also pull new products toward the middle.
 6. **Lab dimensions are weighted by category, not by experimental design.** A single well-run experiment and a dozen sloppy ones have the same channel weight if they declare the same dimension.
@@ -326,4 +355,4 @@ These are real and are published rather than hidden:
 9. **Version awareness is string-matching.** `version_note` text is searched for mismatch phrases. A review that covers a different version without saying so can slip through.
 10. **The hype gap is unproven.** No verified claims exist yet, so the numeric gap has never been validated against real data and is not presented as a finding.
 
-Version 1.1 is planned after the first fifty rated products. Expected changes: published confidence intervals, per-source weighting review, and a category prior re-fit.
+Version 1.2 is planned after the first fifty rated products. Expected changes: published confidence intervals, a per-source reliability review against observed accuracy, and a category prior re-fit once community ratings exist. The reviewer-led rule will be re-examined when a second channel is available for most products, because at that point it is no longer needed to represent strong reviewer evidence.

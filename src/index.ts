@@ -19,6 +19,7 @@ import { routes as adminRoutes } from './routes/admin';
 import { routes as apiRoutes } from './routes/api';
 import { routes as feedsRoutes } from './routes/feeds';
 import { routes as pagesRoutes } from './routes/pages';
+import { routes as queueRoutes } from './routes/queue';
 
 const app = new Hono<AppEnv>();
 
@@ -71,6 +72,7 @@ app.route('/', editorialRoutes);
 app.route('/', authRoutes);
 app.route('/', communityRoutes);
 app.route('/', adminRoutes);
+app.route('/', queueRoutes);
 app.route('/', apiRoutes);
 app.route('/', feedsRoutes);
 

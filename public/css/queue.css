@@ -1,0 +1,222 @@
+/* Editorial automation desk: dense, technical, same control-room language as admin */
+
+.queue-lede {
+  max-width: 78ch;
+  color: var(--paper-dim);
+  font-size: var(--step--1);
+  border-left: 3px solid var(--accent);
+  padding-left: var(--sp-4);
+  margin-bottom: var(--sp-5);
+}
+
+.queue-counts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: var(--sp-2);
+  margin-bottom: var(--sp-5);
+}
+
+.queue-count {
+  border: var(--border);
+  border-top: 2px solid var(--line-strong);
+  background: var(--ink-raised);
+  padding: var(--sp-3);
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.queue-count__value {
+  font-family: var(--font-mono);
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--paper);
+}
+
+.queue-count__label {
+  font-family: var(--font-mono);
+  font-size: 0.625rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.queue-panel {
+  border-top: 2px solid var(--line-strong);
+  padding-top: var(--sp-3);
+  margin-bottom: var(--sp-6);
+}
+
+.queue-panel__title {
+  font-family: var(--font-display);
+  font-size: var(--step-2);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  margin-bottom: var(--sp-2);
+}
+
+.queue-panel__note {
+  font-size: var(--step--1);
+  color: var(--muted);
+  max-width: 80ch;
+}
+
+.queue-panel--result {
+  border: 1px solid var(--accent-deep);
+  border-left: 3px solid var(--accent);
+  padding: var(--sp-4);
+  background: var(--ink-raised);
+}
+
+.queue-generate-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: var(--sp-3);
+  margin-top: var(--sp-3);
+}
+
+.queue-generate {
+  border: var(--border);
+  padding: var(--sp-3);
+  background: var(--ink-raised);
+}
+
+.queue-generate__note {
+  margin: var(--sp-2) 0 0;
+  font-size: 0.75rem;
+  color: var(--muted);
+}
+
+.queue-result {
+  list-style: none;
+  padding: 0;
+  margin: var(--sp-2) 0 var(--sp-3);
+}
+
+.queue-result li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--sp-2);
+  padding: var(--sp-2) 0;
+  border-bottom: var(--border);
+  font-size: var(--step--1);
+}
+
+.queue-notes {
+  color: var(--muted);
+  font-size: var(--step--1);
+  margin: 0;
+}
+
+.tabs--queue {
+  margin-bottom: var(--sp-3);
+}
+
+.queue-table td {
+  vertical-align: middle;
+}
+
+.queue-table__actions {
+  display: flex;
+  gap: var(--sp-3);
+  white-space: nowrap;
+}
+
+.queue-item-note {
+  margin: 4px 0 0;
+  font-size: 0.75rem;
+  color: var(--muted);
+  max-width: 60ch;
+}
+
+.queue-resolve {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-2);
+  align-items: center;
+  min-width: 260px;
+}
+
+.queue-resolve .select,
+.queue-resolve .input {
+  padding: 4px 6px;
+  font-size: 0.75rem;
+  width: auto;
+  min-width: 110px;
+}
+
+.machine-banner {
+  border: 1px solid var(--spud-dark);
+  border-left: 3px solid var(--spud);
+  background: color-mix(in srgb, var(--spud) 8%, transparent);
+  padding: var(--sp-3) var(--sp-4);
+  margin: var(--sp-3) 0;
+}
+
+.machine-banner__title {
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--spud);
+  margin-bottom: var(--sp-1);
+}
+
+.machine-banner__body {
+  margin: 0;
+  font-size: var(--step--1);
+  color: var(--paper-dim);
+  max-width: 80ch;
+}
+
+.queue-preview-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--sp-3);
+}
+
+.queue-preview-actions {
+  display: flex;
+  gap: var(--sp-2);
+  margin: 0;
+}
+
+.queue-preview-meta {
+  color: var(--muted);
+  font-size: 0.6875rem;
+}
+
+.queue-preview-body {
+  border: var(--border);
+  background: var(--paper);
+  color: #17191c;
+  padding: var(--sp-5);
+  max-width: 76ch;
+  font-size: var(--step-0);
+}
+
+.queue-preview-body h3,
+.queue-preview-body h4 {
+  color: #111214;
+}
+
+.queue-preview-body a {
+  color: #1f5673;
+}
+
+.queue-preview-body code {
+  background: #e3e3dd;
+  color: #111214;
+}
+
+@media (max-width: 700px) {
+  .queue-resolve {
+    min-width: 0;
+  }
+  .queue-preview-body {
+    padding: var(--sp-3);
+  }
+}
