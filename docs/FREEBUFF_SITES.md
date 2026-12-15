@@ -99,6 +99,22 @@ Production is **not deployed or published**. Before any production deploy the ow
 
 Do not copy preview secrets to production. Do not publish production to test it.
 
-## 7. Local verification limitation
+## 7. Connectivity failure: root cause and remedy
 
-The local ISP block is real and reproducible: HTTP redirects to `block.charter-prod.hosted.cujo.io`; HTTPS fails with `SEC_E_INVALID_TOKEN` / `wrong version number` in curl, Node, Bun and Chrome. External `read_url` is the only verified route to the preview from this machine. The local workerd server (`bun x wrangler dev` under Node, `127.0.0.1:8789`) uses the same Worker, D1 schema, assets and seed for sync, rollback, browser smoke and screenshots. Report this limitation honestly; do not claim a local CLI login or sync against the preview succeeded.
+Checked 2026-12-15 at 13:54–13:57 UTC.
+
+**The hosted preview is up.** The platform reports preview `published: true` and deploy `preview-deploy-v080-05` succeeded. Quota is healthy. External fetches return `/api/health` 200 (`{"ok":true,...}`), `/` 200, `/reviews` 200, `/labs` 200 and `/newsletter` 200. DNS resolves to Cloudflare and TLS is correct.
+
+**The owner's ISP blocks both Freebuff hosting domains.** From this network, TCP port 443 to `*.freebuff.site` and `*.freebuff.page` is intercepted. The peer returns a plain HTTP `302` to `https://block.charter-prod.hosted.cujo.io/warn.html` with the text "Suspicious Site Blocked" (Spectrum Security Shield). The block is:
+
+- domain-wide: random subdomains of both domains are blocked as well;
+- SNI-based, not DNS-based: DNS returns the correct Cloudflare addresses, so a DNS change or DNS-over-HTTPS will not help;
+- upstream of the router: it is enforced by the Spectrum account setting.
+
+`freebuff.com` and `freebuff.dev` are not blocked, but neither serves Sites. `freebuff.app` is a Vercel catch-all that returns `DEPLOYMENT_NOT_FOUND`. `freebuff.dev` returns 404. A custom subdomain needs the owner's own domain, so it cannot fix this without a purchase.
+
+**Remedy (owner action).** Allow `freebuff.site` and `freebuff.page` in Spectrum Security Shield, using the My Spectrum app (Residential) or `spectrumbusiness.net` (Business). Until then, open the site on mobile data or a phone hotspot, or through a VPN.
+
+**Platform action.** Report the false positive to Freebuff support (`support@freebuff.com` or the Discord help forum) and ask for recategorisation with Spectrum/CUJO. The block affects every Freebuff Sites user on Spectrum.
+
+**Local verification limitation.** Local `curl`, Node, Bun and Chrome still cannot reach the preview: HTTP redirects to the block page and HTTPS fails with `SEC_E_INVALID_TOKEN` / `wrong version number`. External `read_url` is the only verified route to the preview from this machine. The local workerd server (`bun x wrangler dev` under Node, `127.0.0.1:8789`) uses the same Worker, D1 schema, assets and seed for sync, rollback, browser smoke and screenshots. Report this limitation honestly; do not claim a local CLI login or sync against the preview succeeded.
