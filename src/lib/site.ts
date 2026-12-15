@@ -4,15 +4,24 @@
  * than being scattered across templates.
  */
 
+import { BRAND_IDENTITY } from './brand';
+
+/**
+ * Brand settings shown in templates. The identity itself lives in brand.ts so
+ * the slogan and metadata have exactly one definition.
+ */
 export const BRAND = {
-  name: 'The Rotten Potato',
-  shortName: 'Rotten Potato',
-  tagline: 'Digging beneath the hype.',
-  domain: 'therottenpotato.com',
-  description:
-    'Independent technology intelligence: evidence-backed ratings, reproducible testing and investigations into what products actually deliver.',
-  founded: '2026',
-  mascotAlt: 'The Rotten Potato mascot: a grumpy potato wearing baby-blue headphones',
+  name: BRAND_IDENTITY.name,
+  shortName: BRAND_IDENTITY.shortName,
+  tagline: BRAND_IDENTITY.slogan,
+  slogan: BRAND_IDENTITY.slogan,
+  shortSlogan: BRAND_IDENTITY.shortSlogan,
+  statement: BRAND_IDENTITY.statement,
+  mascotName: BRAND_IDENTITY.mascotName,
+  domain: BRAND_IDENTITY.domain,
+  description: BRAND_IDENTITY.description,
+  founded: BRAND_IDENTITY.founded,
+  mascotAlt: BRAND_IDENTITY.mascotAlt,
 } as const;
 
 export const NAV = [
@@ -42,7 +51,7 @@ export const FOOTER_LINKS = {
   ],
   'How we work': [
     { href: '/methodology', label: 'SpudScore methodology' },
-    { href: '/hype', label: 'Hype analysis' },
+    { href: '/hype', label: 'Claim checks' },
     { href: '/editorial-policy', label: 'Editorial policy' },
     { href: '/corrections', label: 'Corrections' },
     { href: '/data-sources', label: 'Data sources' },

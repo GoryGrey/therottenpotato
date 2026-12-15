@@ -43,7 +43,7 @@ app.use('*', async (c, next) => {
   c.set('demoMode', false);
   c.set('csrf', 'x');
   c.set('siteName', 'The Rotten Potato');
-  c.set('tagline', 'Digging beneath the hype.');
+  c.set('tagline', "Your favorite tech company's least favorite website.");
   c.set('user', null as SessionUser | null);
   await next();
 });

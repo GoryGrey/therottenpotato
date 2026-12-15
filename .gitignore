@@ -1,12 +1,31 @@
+# dependencies and build output
 node_modules/
 dist/
+coverage/
+
+# local databases, backups, logs and scratch QA files
 .data/
 .wrangler/
 *.db
 *.db-shm
 *.db-wal
+*.sqlite
+*.sqlite3
+*.log
+
+# secrets and local environment
 .env
 .env.*
 !.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+
+# workspace tooling
+.freebuff/
+.cloud-attachments/
+
+# OS cruft
 .DS_Store
 Thumbs.db

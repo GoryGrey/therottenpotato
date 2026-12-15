@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" width="1200" height="675" role="img" aria-label="Diagram: Open-IOV-RS gives four virtual machines a 4GB slice each of one RTX 3090 by emulating the GPU System Processor, without an Nvidia vGPU licence.">
+  <rect width="1200" height="675" fill="#111214"/>
+  <rect x="0" y="0" width="1200" height="8" fill="#91C9E8"/>
+  <g stroke="#24282D" stroke-width="1">
+    <path d="M0 120h1200M0 240h1200M0 360h1200M0 480h1200M0 600h1200"/>
+    <path d="M120 0v675M360 0v675M600 0v675M840 0v675M1080 0v675"/>
+  </g>
+  <text x="64" y="72" font-family="'JetBrains Mono', Consolas, monospace" font-size="18" letter-spacing="4" fill="#91C9E8">ORIGINAL DIAGRAM · THE ROTTEN POTATO</text>
+  <text x="64" y="130" font-family="'Archivo', Arial, Helvetica, sans-serif" font-style="italic" font-weight="900" font-size="52" letter-spacing="-1" fill="#F2F2EF">FOUR VMS, ONE RTX 3090</text>
+  <text x="64" y="168" font-family="'Inter', Arial, Helvetica, sans-serif" font-size="22" fill="#A7ADB5">No vGPU licence, no modified guest driver. Each guest sends normal driver messages to an emulated GSP.</text>
+
+  <g font-family="'Inter', Arial, Helvetica, sans-serif" fill="#F2F2EF">
+    <rect x="64" y="220" width="150" height="120" rx="12" fill="#1A1D21" stroke="#2C3137" stroke-width="2"/>
+    <text x="82" y="252" font-family="'JetBrains Mono', Consolas, monospace" font-size="13" letter-spacing="1" fill="#91C9E8">GUEST VM 1</text>
+    <text x="82" y="284" font-size="19" font-weight="700">CUDA ray tracing</text>
+    <text x="82" y="312" font-size="15" fill="#A7ADB5">ordinary Nvidia driver</text>
+
+    <rect x="64" y="356" width="150" height="120" rx="12" fill="#1A1D21" stroke="#2C3137" stroke-width="2"/>
+    <text x="82" y="388" font-family="'JetBrains Mono', Consolas, monospace" font-size="13" letter-spacing="1" fill="#91C9E8">GUEST VM 2</text>
+    <text x="82" y="420" font-size="19" font-weight="700">Chrome</text>
+    <text x="82" y="448" font-size="15" fill="#A7ADB5">ordinary Nvidia driver</text>
+
+    <rect x="64" y="492" width="150" height="88" rx="12" fill="#1A1D21" stroke="#2C3137" stroke-width="2"/>
+    <text x="82" y="524" font-family="'JetBrains Mono', Consolas, monospace" font-size="13" letter-spacing="1" fill="#91C9E8">GUESTS 3 + 4</text>
+    <text x="82" y="554" font-size="17" fill="#D7D9D6">Vulkan, OpenGL, NVENC</text>
+
+    <rect x="290" y="300" width="220" height="220" rx="14" fill="#171A1E" stroke="#91C9E8" stroke-width="2"/>
+    <text x="312" y="340" font-family="'JetBrains Mono', Consolas, monospace" font-size="14" letter-spacing="2" fill="#91C9E8">LINUX HOST</text>
+    <text x="312" y="378" font-size="24" font-weight="700">Open-IOV-RS</text>
+    <text x="312" y="408" font-size="17" fill="#A7ADB5">Rust kernel module</text>
+    <text x="312" y="440" font-size="17" fill="#D7D9D6">Emulates a GSP for each VM</text>
+    <text x="312" y="470" font-size="17" fill="#D7D9D6">Maps each slice of VRAM</text>
+    <text x="312" y="500" font-size="15" fill="#A7ADB5">Built on Arthur Rasmusson's Open-IOV</text>
+
+    <rect x="580" y="300" width="560" height="220" rx="14" fill="#1A1D21" stroke="#2C3137" stroke-width="2"/>
+    <text x="604" y="340" font-family="'JetBrains Mono', Consolas, monospace" font-size="14" letter-spacing="2" fill="#B99A66">GEFORCE RTX 3090 · 24GB VRAM</text>
+    <rect x="604" y="366" width="118" height="70" rx="8" fill="#24282D" stroke="#91C9E8"/><text x="624" y="408" font-size="20">4GB slice</text>
+    <rect x="734" y="366" width="118" height="70" rx="8" fill="#24282D" stroke="#91C9E8"/><text x="754" y="408" font-size="20">4GB slice</text>
+    <rect x="864" y="366" width="118" height="70" rx="8" fill="#24282D" stroke="#91C9E8"/><text x="884" y="408" font-size="20">4GB slice</text>
+    <rect x="994" y="366" width="118" height="70" rx="8" fill="#24282D" stroke="#91C9E8"/><text x="1014" y="408" font-size="20">4GB slice</text>
+    <text x="604" y="474" font-size="17" fill="#D7D9D6">Fixed split: 1, 2, 4 or 8GB per VM. No dynamic allocation.</text>
+    <text x="604" y="500" font-size="15" fill="#A7ADB5">Shared Hardware path for NVENC encoding</text>
+  </g>
+
+  <g stroke="#91C9E8" stroke-width="3" fill="none">
+    <path d="M214 280C260 280 250 360 290 378"/>
+    <path d="M214 416H290"/>
+    <path d="M214 530C260 530 250 440 290 430"/>
+    <path d="M510 410H580"/>
+  </g>
+
+  <text x="64" y="626" font-family="'JetBrains Mono', Consolas, monospace" font-size="15" fill="#7F8791">Source: Open-IOV-RS article and project notes (read 15 Dec 2026) · CUDA FP32 25.98 vs 26.12 TFLOPS passthrough · Original diagram, The Rotten Potato</text>
+</svg>

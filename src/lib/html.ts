@@ -84,6 +84,13 @@ export function markdown(src: string): RawHtml {
       /\[([^\]]+)\]\((https?:[^)\s]+)\)/g,
       '<a href="$2" rel="noopener noreferrer nofollow">$1</a>',
     );
+    // Autolink bare URLs. Sources are often pasted as plain links, and an
+    // unciteable citation is not a citation. Trailing punctuation stays outside.
+    s = s.replace(/(^|[\s(])(https?:\/\/[^\s<"]+)/g, (_all, lead: string, url: string) => {
+      const trimmed = url.replace(/[.,;:]+$/, '');
+      const tail = url.slice(trimmed.length);
+      return `${lead}<a href="${trimmed}" rel="noopener noreferrer nofollow">${trimmed}</a>${tail}`;
+    });
     return s;
   };
 

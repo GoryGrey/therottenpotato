@@ -1,0 +1,99 @@
+<#
+.SYNOPSIS
+  Register (or remove) a Windows Task Scheduler job that runs the research
+  daemon for The Rotten Potato every 30 minutes.
+
+.DESCRIPTION
+  The hosting plan has no cron, so scheduling lives on the owner's machine.
+  This script creates one user-level task. It does not need administrator
+  rights and it does not start the task by itself.
+
+  The task runs:
+    bun run scripts/research-daemon.ts --live --cycles 1 --steps newsroom,discovery,drafts,reviews,scores,catalog,health,summary
+
+  That is one bounded cycle: fetch a few feeds, check source health, write a
+  summary, exit. The daemon never publishes an article and never sends mail.
+
+  Registering a task changes a system setting. Run this yourself, and read
+  docs/AUTOMATION_SCHEDULING.md first. Use -Unregister to remove it.
+
+.PARAMETER TaskName
+  Task name. Default: RottenPotatoResearch.
+
+.PARAMETER Minutes
+  Interval in minutes. Default: 30.
+
+.PARAMETER BunPath
+  Full path to bun.exe. Default: whatever `Get-Command bun` finds.
+
+.PARAMETER Unregister
+  Remove the task instead of creating it.
+
+.EXAMPLE
+  powershell -NoProfile -ExecutionPolicy Bypass -File scripts/install-task.ps1
+
+.EXAMPLE
+  powershell -NoProfile -ExecutionPolicy Bypass -File scripts/install-task.ps1 -Unregister
+#>
+
+param(
+  [string]$TaskName = 'RottenPotatoResearch',
+  [int]$Minutes = 30,
+  [string]$BunPath = '',
+  [switch]$Unregister
+)
+
+$ErrorActionPreference = 'Stop'
+$repo = Split-Path -Parent $PSScriptRoot
+Set-Location $repo
+
+if ($Unregister) {
+  if (Get-ScheduledTask -TaskName $TaskName -ErrorAction SilentlyContinue) {
+    Unregister-ScheduledTask -TaskName $TaskName -Confirm:$false
+    Write-Host "Removed scheduled task '$TaskName'."
+  } else {
+    Write-Host "No scheduled task named '$TaskName'."
+  }
+  exit 0
+}
+
+if (-not $BunPath) {
+  $bun = Get-Command bun -ErrorAction SilentlyContinue
+  if ($bun) {
+    $BunPath = $bun.Source
+  } elseif ($env:FREEBUFF_BUN -and (Test-Path $env:FREEBUFF_BUN)) {
+    $BunPath = $env:FREEBUFF_BUN
+  } else {
+    throw 'bun.exe was not found. Pass -BunPath "C:\path\to\bun.exe".'
+  }
+}
+
+if (-not (Test-Path (Join-Path $repo 'scripts/research-daemon.ts'))) {
+  throw "Run this from the project checkout: $repo does not look like The Rotten Potato."
+}
+
+# cmd.exe keeps the working directory and lets bun's own argument parsing work.
+$arguments = '/c ""{0}" run scripts/research-daemon.ts --live --cycles 1 --steps newsroom,discovery,drafts,reviews,scores,catalog,health,summary --log ".data\logs" >> ".data\logs\task.log" 2>&1"' -f $BunPath
+$action = New-ScheduledTaskAction -Execute 'cmd.exe' -Argument $arguments -WorkingDirectory $repo
+$trigger = New-ScheduledTaskTrigger -Once -At ((Get-Date).AddMinutes(2)) -RepetitionInterval (New-TimeSpan -Minutes $Minutes) -RepetitionDuration ([TimeSpan]::MaxValue)
+$settings = New-ScheduledTaskSettingsSet `
+  -AllowStartIfOnBatteries `
+  -DontStopIfGoingOnBatteries `
+  -StartWhenAvailable `
+  -MultipleInstances IgnoreNew `
+  -ExecutionTimeLimit (New-TimeSpan -Minutes 20)
+
+$principal = New-ScheduledTaskPrincipal -UserId "$env:USERDOMAIN\$env:USERNAME" -LogonType Interactive -RunLevel Limited
+
+if (Get-ScheduledTask -TaskName $TaskName -ErrorAction SilentlyContinue) {
+  Unregister-ScheduledTask -TaskName $TaskName -Confirm:$false
+}
+
+Register-ScheduledTask -TaskName $TaskName -Action $action -Trigger $trigger -Settings $settings -Principal $principal `
+  -Description 'The Rotten Potato: one bounded research cycle every N minutes. Never publishes.' | Out-Null
+
+Write-Host "Registered '$TaskName': every $Minutes minutes, as $env:USERNAME, no admin rights."
+Write-Host "First run: $((Get-Date).AddMinutes(2).ToString('HH:mm')) (about two minutes from now)."
+Write-Host "Check it with:  Get-ScheduledTaskInfo -TaskName $TaskName"
+Write-Host "Run it now:     Start-ScheduledTask -TaskName $TaskName"
+Write-Host "Remove it with: powershell -NoProfile -ExecutionPolicy Bypass -File scripts/install-task.ps1 -Unregister"

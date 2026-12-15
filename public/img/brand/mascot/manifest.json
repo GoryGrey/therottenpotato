@@ -1,0 +1,232 @@
+{
+  "brand": "The Rotten Potato",
+  "character": "Grumpy comic potato. Baby-blue (#91C9E8) and black (#111214) headphones, dark hoodie. No crown.",
+  "status": "approved by the owner; supersedes all earlier mascot artwork",
+  "library_version": 1,
+  "poses": [
+    {
+      "slug": "thumbs-down",
+      "alt": "The Rotten Potato mascot, a grumpy potato in baby-blue headphones and a dark hoodie, giving a thumbs down.",
+      "use": "Verdicts for products that tested badly, error states, 'no' editorial illustrations.",
+      "source": {
+        "path": "public/img/brand/mascot/source/mascot-thumbs-down-1312x1199.webp",
+        "original_name": "787e46764170df8368ace657693dfadbfc5ff511a7a34c1bdb20cec8de6a3f0a.webp",
+        "width": 1312,
+        "height": 1199,
+        "bytes": 126032,
+        "sha256": "787e46764170df8368ace657693dfadbfc5ff511a7a34c1bdb20cec8de6a3f0a",
+        "format": "webp",
+        "alpha": "genuine",
+        "transparent_share": 0.432
+      },
+      "trimmed": {
+        "width": 1057,
+        "height": 1176
+      },
+      "webp": [
+        {
+          "path": "public/img/brand/mascot/mascot-thumbs-down-1000.webp",
+          "width": 1000,
+          "height": 1113,
+          "bytes": 124344
+        },
+        {
+          "path": "public/img/brand/mascot/mascot-thumbs-down-640.webp",
+          "width": 640,
+          "height": 712,
+          "bytes": 73608
+        },
+        {
+          "path": "public/img/brand/mascot/mascot-thumbs-down-480.webp",
+          "width": 480,
+          "height": 534,
+          "bytes": 51240
+        }
+      ],
+      "png": {
+        "path": "public/img/brand/mascot/mascot-thumbs-down.png",
+        "width": 900,
+        "height": 1001,
+        "bytes": 694407
+      }
+    },
+    {
+      "slug": "close-up",
+      "alt": "Close-up of the Rotten Potato mascot, unimpressed, in baby-blue headphones and a dark hoodie.",
+      "use": "Unrated and insufficient-evidence states, small editorial accents, newsletter headers.",
+      "source": {
+        "path": "public/img/brand/mascot/source/mascot-close-up-1312x1199.webp",
+        "original_name": "e117e2f6de0dc06400a62d35a60c57491f1b975d4cb1dd57b5be53c452491241.webp",
+        "width": 1312,
+        "height": 1199,
+        "bytes": 148908,
+        "sha256": "e117e2f6de0dc06400a62d35a60c57491f1b975d4cb1dd57b5be53c452491241",
+        "format": "webp",
+        "alpha": "genuine",
+        "transparent_share": 0.271
+      },
+      "trimmed": {
+        "width": 1304,
+        "height": 1205
+      },
+      "webp": [
+        {
+          "path": "public/img/brand/mascot/mascot-close-up-1000.webp",
+          "width": 1000,
+          "height": 924,
+          "bytes": 110152
+        },
+        {
+          "path": "public/img/brand/mascot/mascot-close-up-640.webp",
+          "width": 640,
+          "height": 591,
+          "bytes": 63140
+        },
+        {
+          "path": "public/img/brand/mascot/mascot-close-up-480.webp",
+          "width": 480,
+          "height": 444,
+          "bytes": 44532
+        }
+      ],
+      "png": {
+        "path": "public/img/brand/mascot/mascot-close-up.png",
+        "width": 900,
+        "height": 832,
+        "bytes": 591712
+      }
+    },
+    {
+      "slug": "arms-crossed",
+      "alt": "The Rotten Potato mascot standing with arms crossed, wearing baby-blue headphones and a dark hoodie.",
+      "use": "Default editorial pose, community band, empty states, price-watch promotions.",
+      "source": {
+        "path": "public/img/brand/mascot/source/mascot-arms-crossed-1312x1199.webp",
+        "original_name": "82e2072472751a437c707512f3cec79d53d49b15c247a0371a1a3840a5d9c59d.webp",
+        "width": 1312,
+        "height": 1199,
+        "bytes": 129908,
+        "sha256": "82e2072472751a437c707512f3cec79d53d49b15c247a0371a1a3840a5d9c59d",
+        "format": "webp",
+        "alpha": "genuine",
+        "transparent_share": 0.442
+      },
+      "trimmed": {
+        "width": 968,
+        "height": 1188
+      },
+      "webp": [
+        {
+          "path": "public/img/brand/mascot/mascot-arms-crossed-640.webp",
+          "width": 640,
+          "height": 785,
+          "bytes": 82752
+        },
+        {
+          "path": "public/img/brand/mascot/mascot-arms-crossed-480.webp",
+          "width": 480,
+          "height": 589,
+          "bytes": 57484
+        }
+      ],
+      "png": {
+        "path": "public/img/brand/mascot/mascot-arms-crossed.png",
+        "width": 900,
+        "height": 1105,
+        "bytes": 777036
+      }
+    },
+    {
+      "slug": "hood-up",
+      "alt": "The Rotten Potato mascot with the hood up and arms crossed, wearing baby-blue headphones.",
+      "use": "Homepage hero, investigations, Deep Fried, campaign artwork.",
+      "source": {
+        "path": "public/img/brand/mascot/source/mascot-hood-up-1312x1199.webp",
+        "original_name": "5656c281ffb2aa19e0b6bc5b05969f1488b1a77fbf97b585cdca598385d30545.webp",
+        "width": 1312,
+        "height": 1199,
+        "bytes": 123634,
+        "sha256": "5656c281ffb2aa19e0b6bc5b05969f1488b1a77fbf97b585cdca598385d30545",
+        "format": "webp",
+        "alpha": "genuine",
+        "transparent_share": 0.429
+      },
+      "trimmed": {
+        "width": 1024,
+        "height": 1189
+      },
+      "webp": [
+        {
+          "path": "public/img/brand/mascot/mascot-hood-up-1000.webp",
+          "width": 1000,
+          "height": 1161,
+          "bytes": 128220
+        },
+        {
+          "path": "public/img/brand/mascot/mascot-hood-up-640.webp",
+          "width": 640,
+          "height": 743,
+          "bytes": 75682
+        },
+        {
+          "path": "public/img/brand/mascot/mascot-hood-up-480.webp",
+          "width": 480,
+          "height": 557,
+          "bytes": 53248
+        }
+      ],
+      "png": {
+        "path": "public/img/brand/mascot/mascot-hood-up.png",
+        "width": 900,
+        "height": 1045,
+        "bytes": 803164
+      }
+    },
+    {
+      "slug": "standing",
+      "alt": "The Rotten Potato mascot standing at three-quarter angle with arms crossed.",
+      "use": "Product page side art, about page, press and social crops.",
+      "source": {
+        "path": "public/img/brand/mascot/source/mascot-standing-1301x1209.webp",
+        "original_name": "751c28077ada3019c7d01b9f63dae40534e853f01b13566e55e037ffea7bb087.webp",
+        "width": 1301,
+        "height": 1209,
+        "bytes": 133548,
+        "sha256": "751c28077ada3019c7d01b9f63dae40534e853f01b13566e55e037ffea7bb087",
+        "format": "webp",
+        "alpha": "genuine",
+        "transparent_share": 0.399
+      },
+      "trimmed": {
+        "width": 1021,
+        "height": 1209
+      },
+      "webp": [
+        {
+          "path": "public/img/brand/mascot/mascot-standing-1000.webp",
+          "width": 1000,
+          "height": 1184,
+          "bytes": 126510
+        },
+        {
+          "path": "public/img/brand/mascot/mascot-standing-640.webp",
+          "width": 640,
+          "height": 758,
+          "bytes": 74764
+        },
+        {
+          "path": "public/img/brand/mascot/mascot-standing-480.webp",
+          "width": 480,
+          "height": 568,
+          "bytes": 52114
+        }
+      ],
+      "png": {
+        "path": "public/img/brand/mascot/mascot-standing.png",
+        "width": 900,
+        "height": 1066,
+        "bytes": 710569
+      }
+    }
+  ]
+}

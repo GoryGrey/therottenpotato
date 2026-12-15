@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" width="1200" height="675" role="img" aria-label="Diagram: Crab uses a Git filter driver to replace large files with pointer blobs and holds the content as deduplicated chunks in a bucket the user controls.">
+  <rect width="1200" height="675" fill="#111214"/>
+  <rect x="0" y="0" width="1200" height="8" fill="#91C9E8"/>
+  <g stroke="#24282D" stroke-width="1">
+    <path d="M0 120h1200M0 240h1200M0 360h1200M0 480h1200M0 600h1200"/>
+    <path d="M120 0v675M360 0v675M600 0v675M840 0v675M1080 0v675"/>
+  </g>
+  <text x="64" y="72" font-family="'JetBrains Mono', Consolas, monospace" font-size="18" letter-spacing="4" fill="#91C9E8">ORIGINAL DIAGRAM · THE ROTTEN POTATO</text>
+  <text x="64" y="130" font-family="'Archivo', Arial, Helvetica, sans-serif" font-style="italic" font-weight="900" font-size="52" letter-spacing="-1" fill="#F2F2EF">CRAB: LARGE FILES WITHOUT A CONTENT SERVER</text>
+  <text x="64" y="168" font-family="'Inter', Arial, Helvetica, sans-serif" font-size="22" fill="#A7ADB5">Rust, Apache-2.0. The regular Git workflow stays in place; the content lives in a bucket you control.</text>
+
+  <g font-family="'Inter', Arial, Helvetica, sans-serif" fill="#F2F2EF">
+    <rect x="64" y="252" width="210" height="126" rx="12" fill="#1A1D21" stroke="#2C3137" stroke-width="2"/>
+    <text x="84" y="288" font-family="'JetBrains Mono', Consolas, monospace" font-size="13" letter-spacing="2" fill="#91C9E8">WORKING TREE</text>
+    <text x="84" y="324" font-size="21" font-weight="700">Large files</text>
+    <text x="84" y="352" font-size="16" fill="#A7ADB5">selected by .gitattributes</text>
+
+    <rect x="330" y="252" width="250" height="126" rx="12" fill="#171A1E" stroke="#91C9E8" stroke-width="2"/>
+    <text x="350" y="288" font-family="'JetBrains Mono', Consolas, monospace" font-size="13" letter-spacing="2" fill="#91C9E8">GIT FILTER DRIVER</text>
+    <text x="350" y="324" font-size="21" font-weight="700">Pointer blobs in Git</text>
+    <text x="350" y="352" font-size="16" fill="#A7ADB5">content held as deduplicated chunks</text>
+
+    <rect x="636" y="252" width="250" height="126" rx="12" fill="#1A1D21" stroke="#2C3137" stroke-width="2"/>
+    <text x="656" y="288" font-family="'JetBrains Mono', Consolas, monospace" font-size="13" letter-spacing="2" fill="#91C9E8">STORAGE</text>
+    <text x="656" y="324" font-size="21" font-weight="700">A bucket you control</text>
+    <text x="656" y="352" font-size="16" fill="#A7ADB5">S3, GCS, Azure Blob or S3-compatible</text>
+
+    <rect x="942" y="252" width="194" height="126" rx="12" fill="#171A1E" stroke="#B99A66" stroke-width="2"/>
+    <text x="962" y="288" font-family="'JetBrains Mono', Consolas, monospace" font-size="13" letter-spacing="2" fill="#B99A66">REMOTE HELPER</text>
+    <text x="962" y="324" font-size="20" font-weight="700">crab:// remote</text>
+    <text x="962" y="352" font-size="15" fill="#A7ADB5">git-remote-crab: objects, refs, content</text>
+  </g>
+  <g stroke="#91C9E8" stroke-width="4" fill="none" marker-end="url(#a4)">
+    <path d="M274 315h50"/>
+    <path d="M580 315h50"/>
+    <path d="M886 315h50"/>
+  </g>
+  <defs>
+    <marker id="a4" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0L10 5L0 10z" fill="#91C9E8"/>
+    </marker>
+  </defs>
+
+  <g font-family="'Inter', Arial, Helvetica, sans-serif" fill="#F2F2EF">
+    <rect x="64" y="436" width="1072" height="128" rx="12" fill="#1A1D21" stroke="#2C3137" stroke-width="2"/>
+    <text x="88" y="472" font-family="'JetBrains Mono', Consolas, monospace" font-size="14" letter-spacing="2" fill="#B99A66">WHAT THE PROJECT SAYS ABOUT LIMITS</text>
+    <text x="88" y="504" font-size="18">Two boundaries: the filter driver for working-tree files, the remote helper for a crab:// remote.</text>
+    <text x="88" y="532" font-size="18">Direct-storage mode removes the content server, not Git. The bucket, its credentials and its bill stay yours.</text>
+    <text x="88" y="556" font-size="15" fill="#A7ADB5">This diagram describes the setup in the README; it is not an independent benchmark or security review.</text>
+  </g>
+
+  <text x="64" y="624" font-family="'JetBrains Mono', Consolas, monospace" font-size="15" fill="#7F8791">Source: crabbuild/crab README, v1.2.4 (14 Sep 2026) and v2.0.0-alpha.1 (5 Nov 2026), read 15 Dec 2026 · Original diagram, The Rotten Potato</text>
+</svg>

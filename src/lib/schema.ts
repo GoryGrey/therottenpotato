@@ -541,6 +541,68 @@ export const PHASE2_ALTERS: string[] = [
   'ALTER TABLE ingestion_jobs ADD COLUMN items_skipped INTEGER NOT NULL DEFAULT 0',
 ];
 
+/**
+ * Product media provenance.
+ *
+ * One row per image or asset that could be shown against a product. Nothing is
+ * published until an editor approves the row, and approval is blocked while the
+ * provenance record is incomplete (no source, no licence, no file). The table is
+ * additive and is created by ensureMediaSchema() on first use.
+ */
+export const MEDIA_SQL = `
+CREATE TABLE IF NOT EXISTS product_media (
+  id TEXT PRIMARY KEY,
+  product_id TEXT NOT NULL REFERENCES products(id) ON DELETE CASCADE,
+  kind TEXT NOT NULL DEFAULT 'product_photo',
+  source_url TEXT,
+  source_org TEXT,
+  source_title TEXT,
+  license_name TEXT,
+  license_url TEXT,
+  attribution TEXT,
+  acquired_at TEXT,
+  verified_at TEXT,
+  verified_by TEXT,
+  verification_status TEXT NOT NULL DEFAULT 'candidate',
+  verification_note TEXT,
+  storage_key TEXT,
+  external_url TEXT,
+  width INTEGER,
+  height INTEGER,
+  format TEXT,
+  bytes INTEGER,
+  content_hash TEXT,
+  is_primary INTEGER NOT NULL DEFAULT 0,
+  created_at TEXT NOT NULL,
+  updated_at TEXT NOT NULL
+);
+CREATE INDEX IF NOT EXISTS idx_media_product ON product_media(product_id, is_primary);
+CREATE INDEX IF NOT EXISTS idx_media_status ON product_media(verification_status, created_at);
+CREATE INDEX IF NOT EXISTS idx_media_hash ON product_media(content_hash);
+`;
+
+const mediaReady = new WeakMap<object, Promise<void>>();
+
+/** Idempotent creation of the product_media table. Safe on every request. */
+export function ensureMediaSchema(db: D1Database): Promise<void> {
+  const key = db as unknown as object;
+  const existing = mediaReady.get(key);
+  if (existing) return existing;
+  const promise = (async () => {
+    const statements = MEDIA_SQL.split(/;\s*(?:\r?\n|$)/)
+      .map((statement) => statement.trim())
+      .filter((statement) => statement.length > 0);
+    for (const statement of statements) {
+      await db.prepare(statement).run();
+    }
+  })().catch((error) => {
+    mediaReady.delete(key);
+    throw error;
+  });
+  mediaReady.set(key, promise);
+  return promise;
+}
+
 const phase2Ready = new WeakMap<object, Promise<void>>();
 
 /**

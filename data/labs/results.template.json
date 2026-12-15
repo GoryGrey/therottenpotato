@@ -1,0 +1,6 @@
+{
+  "_readme": "Potato Labs results template. This file has NO measurements. Copy it, fill every field for your own machine, and validate it with: bun run scripts/import-lab-results.ts --file <this file>. Dry run is the default; add --live to import. Get a per-test template with: bun run scripts/import-lab-results.ts --template <test_key>. Run --list-tests for the catalogue.",
+  "schema": "potato-labs-results-1",
+  "submitted_by": "",
+  "runs": []
+}

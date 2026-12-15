@@ -21,5 +21,5 @@
   <text x="210" y="290" text-anchor="middle" font-family="Bebas Neue, Impact, Haettenschweiler, sans-serif" font-size="78" letter-spacing="2.5" fill="#F2F2EF">ROTTEN</text>
   <text x="210" y="362" text-anchor="middle" font-family="Bebas Neue, Impact, Haettenschweiler, sans-serif" font-size="78" letter-spacing="2.5" fill="#F2F2EF">POTATO</text>
   <rect x="150" y="382" width="120" height="3" fill="#91C9E8"/>
-  <text x="210" y="414" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="17" fill="#D7D9D6">Digging beneath the hype.</text>
+  <text x="210" y="414" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="11" fill="#D7D9D6">Your favorite tech company's least favorite website.</text>
 </svg>

@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630" role="img" aria-label="The Rotten Potato — Digging beneath the hype.">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630" role="img" aria-label="The Rotten Potato — Your favorite tech company's least favorite website.">
   <rect width="1200" height="630" fill="#111214"/>
   <g stroke="#24282D" stroke-width="1">
     <path d="M0 90h1200M0 180h1200M0 270h1200M0 360h1200M0 450h1200M0 540h1200"/>
@@ -8,7 +8,7 @@
   <text x="80" y="150" font-family="JetBrains Mono, monospace" font-size="22" letter-spacing="7" fill="#91C9E8">INDEPENDENT TECHNOLOGY INTELLIGENCE</text>
   <text x="76" y="300" font-family="Bebas Neue, Impact, Haettenschweiler, sans-serif" font-size="132" letter-spacing="4" fill="#F2F2EF">THE ROTTEN POTATO</text>
   <rect x="80" y="330" width="360" height="6" fill="#91C9E8"/>
-  <text x="80" y="410" font-family="Inter, system-ui, sans-serif" font-size="38" fill="#D7D9D6">Digging beneath the hype.</text>
+  <text x="80" y="404" font-family="Inter, system-ui, sans-serif" font-size="31" fill="#D7D9D6">Your favorite tech company's least favorite website.</text>
   <text x="80" y="486" font-family="JetBrains Mono, monospace" font-size="22" fill="#9AA5AD">Evidence-backed ratings · reproducible testing</text>
   <text x="80" y="524" font-family="JetBrains Mono, monospace" font-size="22" fill="#9AA5AD">marketing claims checked against the record</text>
   <g transform="translate(880 150) scale(2.6)" aria-hidden="true">

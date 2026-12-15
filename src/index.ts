@@ -16,10 +16,15 @@ import { routes as editorialRoutes } from './routes/editorial';
 import { routes as authRoutes } from './routes/auth';
 import { routes as communityRoutes } from './routes/community';
 import { routes as adminRoutes } from './routes/admin';
+import { routes as studioRoutes } from './routes/admin-newsroom';
+import { routes as adminNewsletterRoutes } from './routes/admin-newsletter';
 import { routes as apiRoutes } from './routes/api';
 import { routes as feedsRoutes } from './routes/feeds';
 import { routes as pagesRoutes } from './routes/pages';
 import { routes as queueRoutes } from './routes/queue';
+import { routes as mediaRoutes } from './routes/admin-media';
+import { routes as publicRoutes } from './preview/ref';
+import { notFoundBody, refShell } from './preview/ref/layout';
 
 const app = new Hono<AppEnv>();
 
@@ -63,6 +68,11 @@ app.use('*', async (c, next) => {
   );
 });
 
+// The approved public design serves the canonical routes. It is mounted first so
+// its page set (home, reviews, product, article, comparison, category, search,
+// division indexes, community) wins over the earlier research-design handlers.
+app.route('/', publicRoutes);
+
 app.route('/', pagesRoutes);
 app.route('/', homeRoutes);
 app.route('/', catalogRoutes);
@@ -71,30 +81,19 @@ app.route('/', compareRoutes);
 app.route('/', editorialRoutes);
 app.route('/', authRoutes);
 app.route('/', communityRoutes);
+// The studio's research, aggregation and health pages are mounted before the
+// main admin router so their /admin/newsroom, /admin/health and /admin/reviews
+// pages win. The existing review moderation POSTs still reach the admin router.
+app.route('/', adminNewsletterRoutes);
+app.route('/', studioRoutes);
 app.route('/', adminRoutes);
+app.route('/', mediaRoutes);
 app.route('/', queueRoutes);
 app.route('/', apiRoutes);
 app.route('/', feedsRoutes);
 
 app.notFound((c) =>
-  c.html(
-    layout(
-      c,
-      { title: 'Page not found', path: '/404', noindex: true },
-      html`<div class="container page">
-        <p class="eyebrow">404</p>
-        <h1 class="page__title">This one rotted away.</h1>
-        <p class="page__lede">The page you asked for does not exist. Try the search, or start from the product index.</p>
-        <form class="search-form" action="/search" method="get" role="search">
-          <label class="visually-hidden" for="notfound-search">Search</label>
-          <input class="search-form__input" id="notfound-search" type="search" name="q" placeholder="Search products and articles…" />
-          <button class="search-form__button" type="submit">Search</button>
-        </form>
-        <p class="page__actions"><a class="btn" href="/products">Browse all products</a> <a class="btn btn--ghost" href="/">Home</a></p>
-      </div>`,
-    ).toString(),
-    404,
-  ),
+  c.html(refShell(c, { title: 'Page not found', noindex: true, bodyClass: 'rp-page' }, notFoundBody()).toString(), 404),
 );
 
 app.onError((err, c) => {

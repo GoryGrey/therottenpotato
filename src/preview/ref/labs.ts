@@ -1,0 +1,439 @@
+import { Hono } from 'hono';
+import type { AppEnv } from '../../lib/env';
+import { all, one } from '../../lib/db';
+import { html, truncate } from '../../lib/html';
+import { refShell, readMinutes } from './layout';
+import { icon, sectionHead } from './parts';
+import { formatDate } from '../../lib/format';
+import type { ArticleRow, ExperimentRow } from '../../lib/repo';
+import { LABS_SCHEMA, PROCEDURE_VERSION, VERIFICATION_LABELS, ensureLabsSchema, testsByCategory } from '../../lib/labs';
+
+/**
+ * Potato Labs, canonical pages.
+ *
+ * /labs and /labs/:slug show what the bench is for, what it would take to
+ * publish a number and what has actually been run. Today that is nothing: no
+ * original benchmark row exists. The pages say so before they say anything
+ * else, and they keep aggregated publisher evidence separate from our own.
+ *
+ * Mounted before the division pages so /labs is the lab desk, not an empty
+ * article listing.
+ */
+
+export const labs = new Hono<AppEnv>();
+
+interface LabBenchRow {
+  id: string;
+  product_id: string;
+  experiment_id: string | null;
+  test_key: string;
+  test_label: string;
+  metric: string | null;
+  value: number;
+  unit: string | null;
+  verification: string;
+  recorded_at: string;
+  run_count: number | null;
+  notes: string | null;
+  attachment_path: string | null;
+  environment_json: string | null;
+  product_name: string | null;
+  product_slug: string | null;
+}
+
+async function loadExperiments(db: AppEnv['Bindings']['DB'], demo: boolean): Promise<ExperimentRow[]> {
+  return all<ExperimentRow>(
+    db,
+    `SELECT * FROM experiments ${demo ? '' : 'WHERE is_demo = 0'} ORDER BY COALESCE(experiment_date, created_at) DESC LIMIT 30`,
+  );
+}
+
+async function loadBenchmarks(db: AppEnv['Bindings']['DB'], demo: boolean, experimentId?: string): Promise<LabBenchRow[]> {
+  await ensureLabsSchema(db);
+  const filters = [`${demo ? '1 = 1' : 'b.is_demo = 0'}`];
+  const params: unknown[] = [];
+  if (experimentId) {
+    filters.push('b.experiment_id = ?');
+    params.push(experimentId);
+  }
+  return all<LabBenchRow>(
+    db,
+    `SELECT b.id, b.product_id, b.experiment_id, b.test_key, b.test_label, b.metric, b.value, b.unit,
+            b.verification, b.recorded_at, b.run_count, b.notes, b.attachment_path, b.environment_json,
+            p.name AS product_name, p.slug AS product_slug
+       FROM benchmarks b
+       LEFT JOIN products p ON p.id = b.product_id
+      WHERE ${filters.join(' AND ')}
+      ORDER BY b.recorded_at DESC
+      LIMIT 200`,
+    params,
+  );
+}
+
+function verificationTag(verification: string): ReturnType<typeof html> {
+  const variant = verification === 'reproduced' || verification === 'internal_verified' ? 'green' : verification === 'failed' ? 'muted' : 'amber';
+  const label = VERIFICATION_LABELS[verification] ?? verification;
+  return html`<span class="rp-tag rp-tag--${variant}">${label}</span>`;
+}
+
+function formatValue(row: LabBenchRow): string {
+  const value = Number(row.value);
+  const display = Number.isInteger(value) ? String(value) : value.toFixed(value < 10 ? 2 : 1);
+  return `${display}${row.unit ? ` ${row.unit}` : ''}`;
+}
+
+labs.get('/labs', async (c) => {
+  const demo = c.get('demoMode');
+  const [experiments, benchmarks, articleRows] = await Promise.all([
+    loadExperiments(c.env.DB, demo),
+    loadBenchmarks(c.env.DB, demo),
+    all<ArticleRow>(
+      c.env.DB,
+      `SELECT * FROM articles WHERE status = 'published' AND division = 'labs' AND (? = 1 OR is_demo = 0)
+        ORDER BY COALESCE(published_at, created_at) DESC LIMIT 6`,
+      [demo ? 1 : 0],
+    ),
+  ]);
+
+  const groups = testsByCategory();
+  const body = html`
+  <section class="rp-masthead">
+    <div class="rp-wrap">
+      <p class="rp-kicker">Potato Labs</p>
+      <h1 class="rp-masthead__title">Method first. Numbers second.</h1>
+      <p class="rp-masthead__lede">
+        This is our own bench: tests we define, run and publish with the environment, the procedure and the raw logs
+        attached. It is not a summary of somebody else's review. Review scores elsewhere on the site are aggregated
+        from other publishers and stay separate from anything here.
+      </p>
+      <p class="rp-chiprow">
+        <span class="rp-tag rp-tag--${benchmarks.length > 0 ? 'green' : 'amber'}">${benchmarks.length} original benchmark${benchmarks.length === 1 ? '' : 's'} on file</span>
+        <span class="rp-tag rp-tag--muted">${groups.reduce((sum, group) => sum + group.tests.length, 0)} tests defined · procedure ${PROCEDURE_VERSION}</span>
+      </p>
+    </div>
+  </section>
+
+  ${benchmarks.length === 0
+    ? html`<section class="rp-wrap rp-section">
+        <div class="rp-emptyband">
+          <p class="rp-kicker">The honest status</p>
+          <h3>No original benchmarks yet.</h3>
+          <p>
+            We have not tested any hardware or software on our own bench. There are zero Potato Labs result rows in the
+            database. Every score on this site today comes from independent publisher reviews, and the pages say so.
+            A testing framework is not a test result, so we are not pretending otherwise.
+          </p>
+          <p>
+            When the first run is imported from an owner-controlled machine it will appear here marked
+            <b>Preliminary</b>. It becomes <b>Reproduced</b> only when a second independent machine submits the same
+            test and configuration.
+          </p>
+          <p class="rp-chiprow">
+            <a class="rp-tag rp-tag--blue" href="/methodology">How the SpudScore uses lab work</a>
+            <a class="rp-tag rp-tag--blue" href="/reviews">What is scored today</a>
+          </p>
+        </div>
+      </section>`
+    : html`<section class="rp-wrap rp-section">
+        ${sectionHead('Results on file', { note: 'Filtered to original Potato Labs rows. Demo fixtures are hidden unless demo mode is on.' })}
+        <div class="rp-table-wrap">
+          <table class="rp-table">
+            <thead><tr><th scope="col">Test</th><th scope="col">Product</th><th scope="col">Result</th><th scope="col">Verification</th><th scope="col">Recorded</th></tr></thead>
+            <tbody>
+              ${benchmarks.map(
+                (row) => html`<tr>
+                  <td><b>${row.test_label}</b><br /><span class="rp-fineprint">${row.test_key}</span></td>
+                  <td>${row.product_slug ? html`<a href="/product/${row.product_slug}">${row.product_name ?? row.product_slug}</a>` : '—'}</td>
+                  <td>${formatValue(row)}</td>
+                  <td>${verificationTag(row.verification)}</td>
+                  <td>${formatDate(row.recorded_at)}</td>
+                </tr>`,
+              )}
+            </tbody>
+          </table>
+        </div>
+        <p class="rp-fineprint">Only results marked <b>Potato Labs verified</b> or <b>Reproduced</b> count toward the Labs channel of a SpudScore. Preliminary results are shown for transparency and excluded from scoring.</p>
+      </section>`}
+
+  <section class="rp-wrap rp-section">
+    ${sectionHead('Planned experiments', { note: 'Questions we intend to answer. Planned is not the same as done.' })}
+    ${experiments.length === 0
+      ? html`<p class="rp-empty">No experiment record exists yet.</p>`
+      : html`<ul class="rp-list rp-list--two">
+          ${experiments.map(
+            (experiment) => html`<li>
+              <a href="/labs/${experiment.slug}">
+                <span class="rp-list__main">
+                  <b>${experiment.title}</b>
+                  <em>${experiment.status === 'planned' ? 'Planned · no results' : experiment.status}${experiment.question ? ` · ${truncate(experiment.question, 90)}` : ''}</em>
+                </span>
+                <span class="rp-tag rp-tag--${experiment.status === 'planned' ? 'muted' : 'green'}">${experiment.status}</span>
+              </a>
+            </li>`,
+          )}
+        </ul>`}
+  </section>
+
+  <section class="rp-wrap rp-section">
+    ${sectionHead('The testing framework', { note: `labs-1.0.0 · results file schema ${LABS_SCHEMA}` })}
+    <p class="rp-lede">
+      Every test below has a fixed unit, a required environment, the configuration keys that must be recorded and a
+      written procedure. A run that is missing any of them is rejected on import. The framework defines what a valid
+      result looks like; it does not contain any results.
+    </p>
+    <div class="rp-labs-framework">
+      ${groups.map(
+        (group) => html`<section class="rp-labs-group">
+          <h3 class="rp-h2">${group.label}</h3>
+          ${group.tests.map(
+            (test) => html`<details class="rp-labs-test">
+              <summary>
+                <b>${test.label}</b>
+                <span class="rp-tag rp-tag--muted">${test.unit}</span>
+                <span class="rp-fineprint">${test.key}</span>
+              </summary>
+              <div class="rp-prose">
+                <p><b>Measures:</b> ${test.metric}. ${test.direction === 'higher' ? 'Higher is better.' : test.direction === 'lower' ? 'Lower is better.' : 'Neutral measurement.'}</p>
+                <p><b>Procedure</b></p>
+                <ol>${test.procedure.map((step) => html`<li>${step}</li>`)}</ol>
+                <p><b>A valid run:</b> ${test.validRun}</p>
+                <p><b>Required configuration:</b> ${[ 'tool', 'tool_version', ...test.config.map((entry) => entry.key) ].join(', ')}</p>
+                ${test.extraEnv.length > 0 ? html`<p><b>Extra environment:</b> ${test.extraEnv.join(', ')}</p>` : null}
+                <p><b>Caveats:</b> ${test.caveats.join(' ')}</p>
+              </div>
+            </details>`,
+          )}
+        </section>`,
+      )}
+    </div>
+    <p class="rp-fineprint">
+      Collecting results requires hardware, a quiet machine and time. The procedure and the JSON format are documented;
+      no measurement is generated by code. See the <a href="/labs/how-it-works">lab method</a> for how a run is checked and what we will not claim.
+    </p>
+  </section>
+
+  ${articleRows.length > 0
+    ? html`<section class="rp-wrap rp-section">
+        ${sectionHead('Lab writing', { href: '/labs/how-it-works', link: 'How results are published' })}
+        <div class="rp-divlist">
+          ${articleRows.map(
+            (row) => html`<article class="rp-strow">
+              <p class="rp-kicker">Potato Labs</p>
+              <h3><a href="/article/${row.slug}">${row.title}</a></h3>
+              <p class="rp-strow__dek">${truncate(row.dek ?? '', 110)}</p>
+              <p class="rp-strow__meta">${readMinutes(row.body_md)} min read · ${formatDate(row.published_at)}</p>
+            </article>`,
+          )}
+        </div>
+      </section>`
+    : null}
+
+  <section class="rp-wrap rp-section rp-prose">
+    <h2>What counts, and what does not</h2>
+    <ul>
+      <li><b>Original result.</b> Our own run on our own machine, with the environment, procedure, run count and raw log on file. Imported results start as <b>Preliminary</b>.</li>
+      <li><b>Reproduced.</b> The same test and configuration submitted from a second independent machine. Only then are both rows upgraded.</li>
+      <li><b>Third-party reported.</b> A number from a review or a manufacturer. It is not our test and it does not enter the Labs channel.</li>
+      <li><b>Aggregated reviews.</b> Publisher scores used by the SpudScore reviewer channel. They are labelled as aggregated and live on the product pages, not here.</li>
+    </ul>
+    <p class="rp-fineprint">${icon('flask')} Zero products have been tested by Potato Labs at the time of writing.</p>
+  </section>`;
+
+  return c.html(
+    refShell(
+      c,
+      {
+        title: 'Potato Labs',
+        description: 'The Potato Labs testing framework: tests, required environment, procedure and honest status. No original benchmark results exist yet.',
+        active: 'labs',
+        bodyClass: 'rp-page',
+      },
+      body,
+    ).toString(),
+  );
+});
+
+labs.get('/labs/how-it-works', (c) => {
+  const body = html`
+  <section class="rp-masthead">
+    <div class="rp-wrap">
+      <p class="rp-kicker">Potato Labs · Method</p>
+      <h1 class="rp-masthead__title">How a lab result gets published.</h1>
+      <p class="rp-masthead__lede">
+        A number on this site is only ours when we can show the machine, the procedure and the raw output. Until then,
+        every score is aggregated publisher evidence with its sources on the page.
+      </p>
+    </div>
+  </section>
+  <section class="rp-wrap rp-section rp-prose">
+    <h2>Today</h2>
+    <p>No hardware or software has been tested by Potato Labs. The <code>benchmarks</code> table holds zero original rows. The <a href="/labs">lab desk</a> says the same thing at the top of the page. The framework below exists so the first real run has a place to go, not to imply that it already happened.</p>
+
+    <h2>What a run records</h2>
+    <ol>
+      <li><b>Test and unit.</b> One of the defined tests in procedure ${PROCEDURE_VERSION}. The unit is fixed by the test; a different unit is a different test.</li>
+      <li><b>Environment.</b> Machine label, CPU model, cores and threads, RAM type/size/speed, GPU and driver, OS and kernel, BIOS/firmware, storage device, software versions and a thermal note. Power tests also require a meter model.</li>
+      <li><b>Configuration.</b> The tool and exact version plus the settings that change the result: model and quantisation for AI, block size and queue depth for storage, resolution and API for rendering, and so on.</li>
+      <li><b>Value and run count.</b> A finite positive number and how many runs it summarises. The procedure defines what to report (usually the median of three or five).</li>
+      <li><b>Raw attachment.</b> Optional but expected: the tool log or result file, copied into <code>.data/labs/raw/&lt;run-id&gt;/</code> with its SHA-256 recorded.</li>
+    </ol>
+
+    <h2>Verification levels</h2>
+    <ul>
+      <li><b>Preliminary.</b> One machine, imported by the owner. Shown, excluded from the SpudScore Labs channel.</li>
+      <li><b>Reproduced.</b> A second independent machine submitted the same test, configuration and hardware identity. The matching rows are marked reproduced.</li>
+      <li><b>Potato Labs verified.</b> Reserved for work an editor has walked through against the raw log and a repeated run. No import command sets this automatically, and no row has it today.</li>
+      <li><b>Failed run.</b> The run did not complete. It is recorded as a failure, never as a low number.</li>
+    </ul>
+
+    <h2>How results get in</h2>
+    <p>
+      Results come from an owner-controlled machine. The owner fills a JSON file following schema <code>${LABS_SCHEMA}</code>,
+      attaches the raw logs, and runs the import on their own computer. The importer validates the whole file first:
+      a missing environment field, an unknown product, the wrong unit, a placeholder value or a missing attachment rejects
+      the file as a whole. There is a dry run. There is no path that invents a value.
+    </p>
+    <p>
+      The commands, the JSON format and the per-test templates are in the project documentation
+      (<code>docs/POTATO_LABS.md</code> and <code>data/labs/</code>). The public page does not accept uploads: there is no
+      job that can submit a result without the owner at the keyboard.
+    </p>
+
+    <h2>What we will not do</h2>
+    <ul>
+      <li>Publish a number without the method and the run conditions next to it.</li>
+      <li>Describe a manufacturer figure or a reviewer's benchmark as our test.</li>
+      <li>Let a preliminary result into the SpudScore Labs channel.</li>
+      <li>Turn a missing result into a blank-looking positive. A blank is a blank.</li>
+    </ul>
+
+    <h2>Separating the channels</h2>
+    <p>Aggregated publisher reviews feed the reviewer channel and are shown on product pages with links to the original outlets. Potato Labs is a separate channel, weighted in the published <a href="/methodology">methodology</a>. A lab result never hides where a review score came from, and a review never appears here as a lab measurement.</p>
+    <p class="rp-fineprint">Questions or a correction to the method: see <a href="/corrections">corrections</a>.</p>
+  </section>`;
+  return c.html(
+    refShell(
+      c,
+      { title: 'Potato Labs method', description: 'How Potato Labs validates, labels and publishes original results. No original results exist yet.', active: 'labs', bodyClass: 'rp-page' },
+      body,
+    ).toString(),
+  );
+});
+
+labs.get('/labs/:slug', async (c) => {
+  const slug = c.req.param('slug');
+  const demo = c.get('demoMode');
+  const experiment = await one<ExperimentRow>(
+    c.env.DB,
+    `SELECT * FROM experiments WHERE slug = ? AND (? = 1 OR is_demo = 0)`,
+    [slug, demo ? 1 : 0],
+  );
+  if (!experiment) {
+    return c.html(
+      refShell(
+        c,
+        { title: 'Experiment not found', noindex: true, bodyClass: 'rp-page' },
+        html`<section class="rp-masthead"><div class="rp-wrap">
+          <p class="rp-kicker">Potato Labs</p>
+          <h1 class="rp-masthead__title">No such experiment.</h1>
+          <p class="rp-masthead__lede">That record does not exist, or it is not public.</p>
+          <p class="rp-chiprow"><a class="rp-tag rp-tag--blue" href="/labs">Back to Potato Labs</a></p>
+        </div></section>`,
+      ).toString(),
+      404,
+    );
+  }
+
+  const benchmarks = await loadBenchmarks(c.env.DB, demo, experiment.id);
+  const isPlanned = experiment.status === 'planned';
+  const parseBlock = (value: string | null): Record<string, unknown> | null => {
+    if (!value) return null;
+    try {
+      const parsed: unknown = JSON.parse(value);
+      return parsed && typeof parsed === 'object' && !Array.isArray(parsed) ? (parsed as Record<string, unknown>) : null;
+    } catch {
+      return null;
+    }
+  };
+  const hardware = parseBlock(experiment.hardware);
+  const software = parseBlock(experiment.software);
+
+  const body = html`
+  <section class="rp-masthead">
+    <div class="rp-wrap">
+      <p class="rp-kicker"><a href="/labs">Potato Labs</a>${isPlanned ? ' · Planned' : ` · ${experiment.status}`}</p>
+      <h1 class="rp-masthead__title">${experiment.title}</h1>
+      ${experiment.question ? html`<p class="rp-masthead__lede">${experiment.question}</p>` : null}
+      <p class="rp-chiprow">
+        <span class="rp-tag rp-tag--${isPlanned ? 'muted' : benchmarks.length > 0 ? 'green' : 'amber'}">${isPlanned ? 'Planned · not run' : experiment.status}</span>
+        <span class="rp-tag rp-tag--muted">${benchmarks.length} original result${benchmarks.length === 1 ? '' : 's'}</span>
+        ${experiment.experiment_date ? html`<span class="rp-tag rp-tag--muted">${formatDate(experiment.experiment_date)}</span>` : null}
+      </p>
+    </div>
+  </section>
+
+  <section class="rp-wrap rp-section">
+    ${isPlanned || benchmarks.length === 0
+      ? html`<div class="rp-emptyband">
+          <p class="rp-kicker">Honest status</p>
+          <h3>${isPlanned ? 'This experiment is planned. No measurements exist.' : 'No original result is on file for this experiment.'}</h3>
+          <p>
+            ${isPlanned
+              ? 'The method below says what we would do. Nobody has run it, so there is no result to show and no conclusion to draw.'
+              : 'The record exists, but Potato Labs holds no benchmark rows for it. A missing result is left missing.'}
+          </p>
+        </div>`
+      : html`<div class="rp-table-wrap"><table class="rp-table">
+          <thead><tr><th scope="col">Test</th><th scope="col">Product</th><th scope="col">Result</th><th scope="col">Verification</th><th scope="col">Runs</th><th scope="col">Recorded</th><th scope="col">Raw</th></tr></thead>
+          <tbody>
+            ${benchmarks.map(
+              (row) => html`<tr>
+                <td><b>${row.test_label}</b><br /><span class="rp-fineprint">${row.test_key}</span>${row.metric ? html`<br /><span class="rp-fineprint">${row.metric}</span>` : null}</td>
+                <td>${row.product_slug ? html`<a href="/product/${row.product_slug}">${row.product_name ?? row.product_slug}</a>` : '—'}</td>
+                <td>${formatValue(row)}</td>
+                <td>${verificationTag(row.verification)}</td>
+                <td>${row.run_count ?? '—'}</td>
+                <td>${formatDate(row.recorded_at)}</td>
+                <td>${row.attachment_path ? html`<span class="rp-fineprint">${row.attachment_path}</span>` : '—'}</td>
+              </tr>`,
+            )}
+          </tbody>
+        </table></div>`}
+  </section>
+
+  <section class="rp-wrap rp-section">
+    <div class="rp-twocol">
+      <div class="rp-prose">
+        <h2 class="rp-h2">Method</h2>
+        ${experiment.methodology ? html`<p>${experiment.methodology}</p>` : html`<p>No method recorded yet.</p>`}
+        ${experiment.limitations ? html`<h2>Limitations</h2><p>${experiment.limitations}</p>` : null}
+        ${experiment.repro ? html`<h2>Reproduction</h2><p>${experiment.repro}</p>` : null}
+        ${experiment.dataset ? html`<h2>Dataset</h2><p>${experiment.dataset}</p>` : null}
+        ${experiment.results ? html`<h2>Recorded result notes</h2><p>${experiment.results}</p>` : null}
+      </div>
+      <div>
+        <h2 class="rp-h2">Conditions</h2>
+        <div class="rp-table-wrap"><table class="rp-table">
+          <tbody>
+            <tr><th scope="row">Hardware</th><td>${hardware ? Object.entries(hardware).map(([key, value]) => html`<div><b>${key}:</b> ${typeof value === 'string' ? value : JSON.stringify(value)}</div>`) : experiment.hardware ?? 'Not recorded'}</td></tr>
+            <tr><th scope="row">Software</th><td>${software ? Object.entries(software).map(([key, value]) => html`<div><b>${key}:</b> ${typeof value === 'string' ? value : JSON.stringify(value)}</div>`) : experiment.software ?? 'Not recorded'}</td></tr>
+            <tr><th scope="row">Verification</th><td>${experiment.verification === 'preliminary' ? 'Preliminary. Not counted in a SpudScore.' : (VERIFICATION_LABELS[experiment.verification] ?? experiment.verification)}</td></tr>
+          </tbody>
+        </table></div>
+        <p class="rp-fineprint">A planned experiment is not evidence. <a href="/labs/how-it-works">How results are published</a>.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="rp-wrap rp-section">
+    <p class="rp-chiprow"><a class="rp-tag rp-tag--blue" href="/labs">All of Potato Labs</a><a class="rp-tag rp-tag--blue" href="/methodology">SpudScore methodology</a></p>
+  </section>`;
+
+  return c.html(
+    refShell(
+      c,
+      { title: experiment.title, description: experiment.question ?? 'A Potato Labs experiment record.', active: 'labs', bodyClass: 'rp-page' },
+      body,
+    ).toString(),
+  );
+});

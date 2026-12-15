@@ -2,6 +2,177 @@
 
 All notable changes to this project are documented here. The format follows Keep a Changelog. This project uses semantic versioning once it has a public release; until then, minor versions mark milestones.
 
+## [0.6.0] — 2026-12-15
+
+**Build a Publication Worth Visiting.** The seven legacy pages move into the public design, seven series and 41 published stories go live locally, the homepage gains provenanced imagery and a rotating series feature, and the catalogue, discovery, automation, newsletter and lab framework expand. Not deployed; newsletter delivery is blocked; zero lab benchmarks.
+
+### Added
+
+- `src/lib/series.ts` and `src/preview/ref/series.ts`: registry of seven editorial series (`what-the-spud`, `straight-outta-github`, `cheap-shit-that-works`, `corporate-compost`, `the-potato-patch`, `worth-a-damn`, `the-weekend-fry-up`), `/series`, `/series/:slug` and the `/what-the-spud` alias. Every listed series has published stories.
+- 36 new sourced, voice-passed articles (41 published in total): Daily Rot 19, Fresh Spuds 15, Deep Fried 7; series counts 5/3/3/3/3/2/1 for the seven series plus 21 untagged. Source drafts in `.data/articles/`.
+- `src/preview/ref/legal.ts`: `/privacy`, `/terms`, `/accessibility`, `/data-sources`, `/contact`, `/media-kit` and `/manufacturers` in the public design; independent manufacturer and media-kit copy that promises no coverage or endorsement.
+- `src/lib/newsletter.ts`, `src/preview/ref/newsletter.ts`, `src/routes/admin-newsletter.ts`, `src/views/admin-newsletter.ts`, `scripts/newsletter.ts`, `docs/NEWSLETTER.md`: "Get the Dirt." subscriber list with explicit consent record, unsubscribe tokens, weekly issue composer, studio list/issues/edit/preview and public archive (published issues only). 18 tests.
+- `src/lib/labs.ts`, `src/lib/labs-import.ts`, `scripts/import-lab-results.ts`, `scripts/labs-export-env.ts`, `src/preview/ref/labs.ts`, `data/labs/`, `docs/POTATO_LABS.md`: 7 categories, 25 defined tests, procedure `labs-1.0.0`, import validation, blank environment sheet and blank templates. Zero measurements. 18 tests.
+- `src/lib/discovery.ts`, `scripts/discover.ts`, `scripts/seed-discovery-sources.ts`, `docs/DISCOVERY.md`: 14 specialized beats and 49 discovery sources (39 feeds + 10 GitHub search queries), stored as `news_items.beat`/`relevance`. 18 tests.
+- `scripts/add-products.ts`, `docs/CATALOG_EXPANSION.md`: catalogue grows to 62 products, 45 companies, 22 categories, 54 accepted reviews (47 scored), 10 approved product media.
+- Article heroes: `public/img/editorial/diagrams/*.svg` (6 original diagrams) and `public/img/editorial/charts/kernel-fixes-2026.svg` (1 original chart), plus two provenanced product photos; 9 published articles now have heroes.
+- Homepage (`src/preview/ref/home.ts`): lead and three image cards from published article heroes, customer-facing "Fresh out of the fryer", rotating daily series feature, "Recently published", "What moved on the scoreboard" from stored `score_updated_at`, WebSite JSON-LD.
+- Article pages (`src/preview/ref/pages.ts`): canonical, Open Graph/Twitter, NewsArticle JSON-LD, series kicker, newsletter CTA, "More in <series>", related reading, share links.
+- Footer newsletter signup band (`src/preview/ref/layout.ts`), Newsletter item in the admin navigation, `/newsletter` and `/series` in the sitemap, RSS alternate link and canonical/OG/JSON-LD support in the ref layout.
+- Daemon steps `discovery`, `drafts`, `catalog`; `scores` runs `verify-scores --fix` in live mode; daily summary report at `.data/logs/reports/daily-YYYY-MM-DD.md`; `research:report`, `research:daemon:live`, `discover*`, `newsletter*`, `labs*` and `catalog:add` scripts.
+
+### Changed
+
+- Content audit extended to series, article hero provenance and file existence, approved-media provenance, newsletter consent, discovery registry/relevance/duplicates, daemon heartbeat and lab verification; placeholder-host check now parses the hostname instead of matching `localhost` in a path.
+- `scripts/publish-article.ts` gained `--series` and `--series-order`; `scripts/install-task.ps1` lists the full daemon steps (still not registered).
+- `src/lib/article-media.ts` accepts original `diagram`, `chart` and `illustration` heroes without a source URL.
+- `.rp-section` sets only vertical padding so `.rp-wrap rp-section` keeps its horizontal padding; long article and prose URLs wrap at 390 px; base `.rp-ico` size restored.
+- Product and review positions: 5 rated (Pi 5 90.2, RTX 4070 Super 85.3, Mac mini M4 84.6, Arc B580 80.9, RTX 4060 69.7), 10 provisional (RX 9070 XT, Ryzen 7 9800X3D and ChatGPT Plus at 90.0; Beelink SER8 82.4; RTX 5090 and Hetzner Cloud 80.0; RX 7600 79.4; Arc B570 and Claude Pro 70.0; RTX 5070 65.6), 47 unrated. All 15 scored products verified `ok`.
+- 180 tests pass (was 126); typecheck clean; `dist/worker.js` builds; audit 0 failures, 4 warnings.
+
+### Fixed
+
+- Daemon daily summary now counts products, scores, reviews, articles, news items, benchmarks and subscribers correctly (the `COUNT(*)` alias bug returned dashes).
+- Audit false positive on GitHub paths containing `localhost`.
+- Mobile article width (432 px → 390 px) from long source URLs.
+- Icon sizing in series chips and fine print, and horizontal padding on inner pages at mobile widths.
+
+### Known gaps
+
+- 52 of 62 products have no approved image and use the honest placeholder.
+- No email provider: newsletter signup, consent, unsubscribe and draft composition work; delivery does not.
+- No Windows scheduled task registered; no deployment or domain.
+- Zero Potato Labs benchmarks; two planned experiments only.
+- No new review candidates in the live cycle; no new benchmark evidence.
+
+## [0.5.0] — 2026-12-14
+
+The publication gets a voice of its own, and the editorial pipeline learns to apply it. Not deployed.
+
+### Added
+
+- `docs/BRAND_VOICE.md`, `docs/EDITORIAL_STYLE_GUIDE.md`, `docs/MASCOT_PERSONALITY.md`: the authoritative voice, craft and character specifications.
+- `src/lib/brand.ts`: official identity, tone levels, ~40-slot language library with variants, SpudScore verdict bands, and the voice linter used by tests and the newsroom.
+- `src/lib/brand.test.ts`: 14 checks, including one verdict band for each of 1,001 one-decimal scores and a scan that fails if a banned phrase or the retired slogan returns.
+- `src/lib/editorial-voice.ts` (`voice-1.0.0`): the 12-stage workflow, division guidance, angle selection, style-only refinement and validators for invented quotes, unsupported figures, hands-on claims and dropped sources. 20 new tests.
+- `/what-the-spud`: the What the Spud?! series page, backed by `articles.series` (`src/lib/series.ts`), with an honest empty state.
+- `/about`, `/advertise`, `/editorial-policy`, `/corrections` in the public design, with the independence policy written down.
+- `scripts/research-daemon.ts`: owner-machine worker with lock file, retry with backoff, JSONL logs, heartbeat and bounded cycles.
+- `scripts/install-task.ps1` (not run) and `docs/AUTOMATION_SCHEDULING.md`.
+- `scripts/acquire-commons.ts`: Wikimedia Commons acquisition with licence, creator and page recorded.
+
+### Changed
+
+- Official slogan is now "Your favorite tech company's least favorite website." The previous slogan is retired from the site, OG image, brand SVGs, seed defaults and the settings row.
+- Homepage hero, section headings, empty states, buttons, footer, 404 and search copy rewritten in the brand voice. Verdict labels appear next to every score.
+- Product pages show the verdict, its line and its status; unrated products show "Still in the Dirt" and no number.
+- Reviews: sitemap discovery added; 39 → 48 accepted reviews, 32 → 41 scored, rated/provisional/unrated 5/3/35 → 5/6/32.
+- Media: 5 → 6 approved photographs; 38 → 37 placeholders.
+- Editorial: the two original articles rewritten; three new sourced articles published; 12 weak drafts archived with reasons.
+- Studio shows angle, voice status, fact-check status, scheduling health and publication history.
+- Typecheck clean; 126 tests pass (was 93).
+
+### Fixed
+
+- Article bodies no longer repeat their own title as a heading or restate the standfirst in the first paragraph.
+- A lead story with no provenanced image no longer renders an empty picture frame.
+- Removed every claim that the site runs its own benchmarks; the bench is empty and the copy says so.
+- Two headlines claimed more than their articles supported; both were rewritten.
+- Bare URLs in article bodies are autolinked, so citations are clickable.
+- Publishing no longer erases `angle_note`; the write uses `COALESCE`.
+- Verdict ranges print 80–89.9 / 90–100 instead of overlapping at the boundary.
+- Score colours and the legacy score labels derive from the one verdict table.
+- The media row that named the owner as the visual reviewer now names the assistant who checked it.
+- `pick()` rotates variants by day, so the approved lines actually appear.
+- Byline no longer repeats the role when it is part of the author name.
+
+## [0.4.0] — 2026-12-14
+
+The approved design becomes the canonical local site, and the platform starts operating on real data: authentic photography, a live newsroom, a review harvest and an editorial studio. Not deployed.
+
+### Added
+
+**Authentic product media**
+- `scripts/acquire-media.ts`: Openverse (Creative Commons) acquisition with machine-read licence, creator, landing page and dimensions. Rejects NC/ND licences, wrong variants (Ti, laptop, Pro), group photographs, packaging and video frames.
+- `scripts/approve-media.ts`: records the reviewer and the visual check, refuses approval when provenance checks fail, writes an audit row.
+- Five approved photographs: Raspberry Pi 5 (CC BY 4.0), Pi Zero 2 W (CC BY-SA 4.0), Mac mini M4 (CC BY-SA 4.0), Arc B580 (CC0), RTX 4090 (CC BY-SA 4.0).
+
+**Newsroom**
+- `src/lib/newsroom.ts`, `scripts/newsroom.ts`, `migrations/0004_newsroom.sql`: 19 real sources (RSS, Atom, arXiv), dependency-free parser, URL and title deduplication, product matching, division choice, cross-referencing and cited draft creation.
+- `docs/NEWSROOM.md`.
+
+**Review aggregation**
+- `src/lib/review-harvest.ts`, `scripts/harvest-reviews.ts`, `scripts/verify-scores.ts`, `migrations/0005_review_harvest.sql`: robots-aware page fetch, JSON-LD rating extraction, score normalisation, candidate queue, acceptance gate, and evidence verification for every stored score.
+- `docs/REVIEW_AGGREGATION.md`.
+
+**Editorial studio**
+- `/admin/newsroom`, `/admin/reviews`, `/admin/health` with source health, research runs, editorial queue, score verification verdicts, storage use, broken media and audit history.
+- `docs/STUDIO.md`.
+- `scripts/publish-article.ts`: publishing gate (https sources cited in the body, minimum length, revision and audit rows) and `scripts/purge-demo.ts`.
+
+**Editorial imagery**
+- Article hero fields with kind, credit, source and licence (`src/lib/article-media.ts`). A factual article with no provenanced image gets a typographic cover, not a mascot.
+
+**Content**
+- Two sourced articles published locally: VRAMShare cross-vendor memory sharing and Solidigm's 2.5 Tb PLC NAND.
+
+### Changed
+
+- The approved design serves the canonical routes. `/products`, `/categories`, `/couch-potatoes` and `/rot-index` redirect; `/companies` and `/company/:slug` are rebuilt in the public design.
+- Demo fixtures seed into `.data/demo.db` by default and are purged from the working database.
+- Demonstration articles are drafts and demonstration products are unrated, in every database.
+
+### Fixed
+
+- Product page horizontal overflow at 390 px: single-column grids now cap their track at `minmax(0, 1fr)`.
+- Product hero photographs no longer letterbox inside a fixed aspect box.
+- Article pages without an image show a typographic division cover.
+
+## [0.3.0] — 2026-12-14
+
+Brand and media pass on the reference-led public design. Still preview only: the live public routes are unchanged and nothing is deployed.
+
+### Added
+
+**Approved mascot artwork**
+- Five owner-supplied mascot poses (`thumbs-down`, `close-up`, `arms-crossed`, `hood-up`, `standing`) preserved byte-for-byte under `public/img/brand/mascot/source/`, with trimmed WebP derivatives at 1000/640/480 px and 900 px press PNGs.
+- `scripts/build-mascot-assets.py`: validates genuine alpha, trims, resizes without stretching and writes `public/img/brand/mascot/manifest.json` (sources, SHA-256, dimensions, alt text, intended use).
+- Mascot in the homepage hero, editorial lead, community band, unrated/poor SpudScore states and the "no verified image" product placeholder.
+
+**Product media provenance**
+- `product_media` table (schema v3) with source, organisation, licence, attribution, verification status, storage key, dimensions, hash and primary flag. Applied idempotently; mirrored in `migrations/0003_product_media.sql`.
+- `src/lib/media.ts`: candidate creation, approval that fails closed without source/licence/attribution/file, rejection, primary selection, duplicate-hash detection and broken-file detection.
+- `/admin/media`: filterable library, pending queue, full provenance detail, approve/reject/primary/delete, products with no approved media, duplicates and broken files. Every mutation is audited; deletion is owner-only.
+- `scripts/discover-media.ts`: robots-respecting discovery that records `og:image` **candidates** only. It never downloads, publishes or bypasses access controls.
+- `docs/MEDIA_PROVENANCE.md`.
+
+**Content integrity**
+- `scripts/audit-content.ts` and `docs/CONTENT_AUDIT.md`: read-only audit of products, reviews, scores, demo isolation, editorial, images and links.
+
+### Changed
+
+- Typography: Archivo 600–900 italic replaces Barlow Condensed for the wordmark, hero and headlines; Inter stays for body. New wordmark lockup with a blue full stop.
+- Homepage hierarchy: one image-led lead story, two typographic story rows, new hero composition built as live HTML with the mascot cutout, live product/score counts.
+- SpudScore bars now read the stored reviewer, community and Labs channels instead of reusing the overall score.
+- Mobile navigation is a native `<details>` menu instead of a jump link.
+- Product pages add community reviews and Potato Labs results when the database has them.
+
+### Removed
+
+- The slug-to-image map (`productImage()`) and every generated product render. `public/img/preview/` leaves the served tree; nine files move to `docs/quarantine/ai-product-renders/` with a README.
+- The superseded `mascot-editorial.webp` from the live stylesheet.
+
+### Fixed
+
+- The legacy `/admin/media` route that queried the unused `media` table no longer shadows the provenance library.
+- Missing mascot asset references that returned 404s.
+
+### Verified
+
+- `bun run typecheck` clean, `bun test` 93 pass / 0 fail, production build writes `dist/worker.js`.
+- Desktop and 390 px screenshots of the homepage, product, article and comparison pages; admin media library returned HTTP 200 with honest empty states.
+- Content audit: generated product imagery in use fell from 7 files to 0; two demo-isolation failures remain and are recorded.
+
 ## [0.2.0] — 2026-12-12
 
 Phase II: real review evidence, a scheduled research engine, editorial automation, a stronger visual identity, and verification on the actual Workers runtime. Still not deployed. No domain. No legal sign-off.
@@ -31,112 +202,7 @@ Phase II: real review evidence, a scheduled research engine, editorial automatio
 - Editorial queue at `/admin/queue` with generation, ingestion-item resolution and links into the existing article editor; every action is audited.
 - `scripts/generate-drafts.ts` and `docs/EDITORIAL_AUTOMATION.md`.
 
-**Visual identity**
-- Homepage hierarchy rewritten: compact front plate, recently rated rail, most watched, popular comparisons, editorial lead and story list, category tiles with illustration slots, real counts.
-- More recognisable score plates (tone block, tone edge, provisional marker) with an unchanged `scoreBadge` API.
-- Six generated editorial illustrations in `public/img/editorial/`: lab bench lead, mascot illustration, and four category images. Illustrations, not photography.
-
-**Runtime, backup and operations**
-- `wrangler.jsonc` and a workerd + local D1 test path.
-- `scripts/backup.ts` (VACUUM INTO plus a JSON manifest with per-table counts and SHA-256) and `scripts/restore-check.ts` (restore into a scratch database and verify every table).
-- `docs/RUNTIME_VERIFICATION.md` with the route matrix, timings, quota facts and the backup/restore drill.
-
-### Changed
-- **Methodology v1.1.0.** The review recency window moved from 36 to 48 months, so unrevised hardware keeps its evidence; recency weighting still halves an old review's weight every 24 months. A strong reviewer channel (3+ distinct sources, mean reliability ≥65) can now carry a `rated` overall on its own and is labelled **reviewer-led**. Full change log in `SCORING_METHODOLOGY.md` and on `/methodology`.
-- Source registry grew to 44 real sources; 4 metadata sources are enabled (three GitHub release repositories and one npm package). All editorial and RSS sources remain disabled until their terms are checked.
-- Homepage query set expanded (recently rated, trending by review count, category counts) and all of it is demo-filtered.
-
-### Fixed
-- **Production-blocking:** D1 rejected `PRAGMA foreign_keys = ON;` inside `exec()` and failed the multi-statement schema. Under workerd every route returned 500 until both were fixed (`src/lib/schema.ts`, `src/lib/db.ts`). The Bun dev server hid the defect.
-- Release draft generator no longer creates a draft for every historical version it backfills.
-- **Ingestion cursor ordering.** The ETag/Last-Modified cursor was saved immediately after the fetch and before the items were stored. A write failure would have made the next run answer `304 Not Modified` and lose that release for good. The cursor now advances only after all items and versions are committed (`src/lib/ingest.ts`).
-- **Duplicate queue growth.** Every re-sweep inserted a fresh `'duplicate'` row per item, so a feed without conditional support grew the queue without limit. Duplicates now update the existing row instead of appending (`src/lib/ingest.ts`).
-- **Garbled draft text.** Release notes kept markdown link syntax and URL fragments, which produced unreadable sentences. Links become their labels, bare URLs are removed, and excerpts now end at a sentence boundary (`src/lib/editorial.ts`).
-- **Draft selection order.** A backfill inserts many rows in one second, so drafts were generated for the oldest releases in the batch. Candidates are now ordered by the recorded release date, newest first, giving Ollama 0.40.22 before 0.35.0.
-
-### Security
-- Authentication, RBAC, CSRF, same-origin checks and demonstration-data isolation re-verified under workerd with a temporary owner account (removed afterwards).
-- Ingested content remains data only: cleaned, truncated and queued for a human. Nothing auto-publishes.
-
-### Docs
-- New: `docs/INGESTION.md`, `docs/EDITORIAL_AUTOMATION.md`, `docs/RUNTIME_VERIFICATION.md`.
-- Updated: README, project state, roadmap, data sources, scoring methodology, asset manifest, operations.
-
-### Known limitations
-- No licensed product photography; all imagery is original illustration.
-- No cron on Workers or Freebuff Sites; sweeps need the local worker or an external trigger.
-- Template drafts, not model-written prose; sources are cited but the copy is formulaic.
-- Most products remain unrated because two or more independent scored reviews do not exist.
-
-## [0.1.0] — 2026-12-12
-
-First working platform: schema, scoring engine, public catalogue, comparison, editorial CMS, divisions, research pipeline, accounts, community and administration. Not deployed; no real evidence collected yet.
-
-### Added
-
-**Platform and data**
-- Hono application for Cloudflare Workers with a local Bun runtime, server-rendered HTML, one small client script and a hand-written CSS design system.
-- SQLite/D1 schema v1 with 30 tables: products, specs, pricing history, companies, company evidence, categories, sources, reviews, benchmarks, claim checks, score snapshots, articles, article revisions, article tags and relations, experiments, community reviews and votes, saved products, moderation reports, ingestion jobs and items, corrections, media, settings, sessions, users, audit log.
-- Idempotent runtime schema creation plus a generated `migrations/0001_init.sql` mirror.
-- Query layer with bound parameters throughout, and demonstration-row filtering on every public query.
-
-**Scoring**
-- SpudScore methodology v1.0.0: three separate channels (independent reviewers, community, Potato Labs), recency and reliability weighted reviewer aggregation, Bayesian shrinkage for community ratings, verified-only lab results, per-category dimension weights and channel weights, confidence tiers, and explicit provisional/unrated states.
-- Score runner writing versioned snapshots and denormalised product columns.
-- Published methodology page generated from the same constants the engine uses, and a hype-analysis page describing claim statuses and their limits.
-- 24 scoring tests covering thresholds, conflict-of-interest exclusion, version mismatch, duplicate sources, staleness, small samples and determinism.
-
-**Public surface**
-- Homepage built around search, a rating ledger, latest ratings, divisions, labs records, comparisons and an evidence statement.
-- Product index with search, category, maker, pricing, evidence and platform filters, seven sorts, pagination and filter chips; category pages with their scoring dimensions; company index and profiles; global search across products, articles and companies.
-- Product records with separated score channels, provenance legend, specifications, pricing basis and history, marketing claims against evidence, benchmarks with verification level, independent review list, community reviews, alternatives, corrections and last-verified data. No product is described as tested unless it was.
-- Comparison engine for two to four products with compatibility checks, grouped matrices, explicit "No data" states and shareable URLs.
-- Potato Labs index and experiment records with configuration, method, results tables and charts, limitations and reproduction notes.
-- Rot Index of company records with evidence statuses, sources and company responses; no opaque corporate score.
-- Editorial divisions (The Daily Rot, Deep Fried, Fresh Spuds), article pages with Markdown rendering, revision counts, correction notices, sponsored and AI-assisted disclosure.
-- Static policy pages: about, contact, manufacturers, media kit, advertise, data sources, editorial policy, privacy, terms, accessibility, corrections.
-
-**Editorial and administration**
-- Markdown editor with drafts, review, scheduling, publishing, retraction and revision history.
-- Product, company, category, source, claim, settings, user, media, audit and ingestion-job administration under role-based access control (owner, editor, moderator, member).
-- Corrections log and moderation queue with audit entries for every mutation.
-- Accounts with PBKDF2-SHA256 passwords, server-side sessions, CSRF tokens, same-origin checks and self-service deletion.
-- Community reviews with ownership and usage disclosure, helpful voting, reporting and moderation; saved products.
-
-**Research**
-- Source registry with reliability, permission status, schedule and last-run status.
-- Ingestion adapters for GitHub releases, npm versions and opt-in RSS with a permission gate, 15-second timeout, item cap, HTML stripping, duplicate detection, product matching and per-run job logs.
-- Nothing publishes automatically. Items enter an editorial queue only.
-- Local research worker CLI with dry-run default; authenticated ingestion and recalculation API for external workers.
-- JSON API (`/api/health`, `/api/products`, `/api/products/:slug`, `/api/sources`), sitemap, RSS, robots and generated SVG social cards.
-
-**Security**
-- CSP, frame denial, nosniff, referrer and permissions policies on every response.
-- Escaping template helper; conservative Markdown renderer that never passes raw HTML through.
-- Fail-closed administrative writes when `SESSION_SECRET` is absent.
-- Rate limiting on authentication, review submission, reports and ingestion endpoints.
-- Externally retrieved content treated as data only; no instruction following, no credentials, no execution.
-
-**Content**
-- 43 real product records across AI coding agents, assistants, subscriptions, local models, GPUs, mini PCs, single-board computers, homelab software and hosting.
-- 31 companies, 13 categories, 20 sources with reliability notes, 193 specification rows, 14 launch-MSRP price rows, 10 recorded marketing claims (all marked insufficient evidence) and 2 planned experiments with no results.
-- Isolated demonstration fixtures (reviews, ratings, articles, experiments, accounts) behind `--demo`, refused when `NODE_ENV=production`, and excluded from public queries.
-
-### Changed
-- Branding centralised in `src/lib/site.ts` and the settings table so a name or domain change is configuration, not a rewrite.
-- Local development serves the same application code as the Worker through a D1-compatible `bun:sqlite` adapter.
-
-### Security
-- No secrets in source; environment-only configuration; no default administrator account.
-- Upload and ingestion paths validate input and cap size and count.
-
-### Docs
-- README, architecture, project state, roadmap, deployment, operations, changelog and an asset manifest.
-- Public methodology, hype, editorial policy, data source and policy pages.
-
-### Known limitations
-- Not deployed; no domain purchased.
-- No real reviews, benchmarks, tests or articles.
-- UI verified by HTTP and unit tests only; no browser or assistive-technology review yet.
-- Ingestion never executed against the network in this environment.
-- In-memory rate limiting, `LIKE` search, no email delivery, no media upload path.
+**Public design (reference-led preview)**
+- `/preview/ref` and its page set: homepage, reviews, product, comparison, category, article, community.
+- Black and baby-blue palette, italic display type, editorial cards, SpudScore panel.
+- `docs/DESIGN_REFERENCE.md`.

@@ -4,13 +4,16 @@ Organised brand asset library for The Rotten Potato.
 
 Brand identity: a skeptical, grumpy potato mascot wearing baby-blue (#91C9E8) and black
 (#111214) over-ear headphones. The mascot never wears a crown. The wordmark is
-"The Rotten Potato" (the word "The" is part of the name). Tagline: "Digging beneath the hype."
+"The Rotten Potato" (the word "The" is part of the name). Slogan: "Your favorite tech company's least favorite website."
 
-Most files here are original, hand-authored SVG or derivations of the supplied brand kit.
-There is no third-party artwork and no stock photography. Six raster editorial illustrations
-were generated from the brand description in Phase II (section "Generated editorial
-illustrations"). One of them is a mascot illustration and is explicitly awaiting owner approval;
-the functional mascot in the interface remains the hand-authored SVG.
+Most vector files here are original, hand-authored SVG or derivations of the supplied brand kit.
+The expressive mascot is now the owner-supplied illustrated artwork (five poses, 14 Dec 2026).
+Those five images supersede every earlier mascot painting; the withdrawn files are listed in
+"Withdrawn artwork" below and are not served. There is no stock photography.
+
+**Product photography is deliberately absent.** No image in this library shows a real commercial
+product, and none may be used as if it did. Products without verified media render the branded
+placeholder described in `docs/DESIGN_REFERENCE.md`.
 
 ## Validation
 
@@ -24,6 +27,46 @@ embedded scripts, external references and filters. This is a structural check, n
 XML parse or a visual review.
 
 Last run: 34 files checked, 0 failures.
+
+## Approved mascot artwork — `public/img/brand/mascot/`
+
+The character: a skeptical, grumpy comic-style potato in baby-blue (`#91C9E8`) and black
+(`#111214`) over-ear headphones and a dark hoodie. No crown, no sweater, no 3D, no human anatomy.
+These five files are the **approved creative direction** and supersede all earlier mascot artwork.
+
+Originals are copied byte-for-byte into `source/` with the supplied dimensions in the file name.
+Every other file is a derivative: trimmed to the visible pixels, padded 8 px, resized with Lanczos,
+never stretched, never recoloured, alpha preserved. The build is reproducible:
+
+```
+python3 scripts/build-mascot-assets.py
+```
+
+Requires Pillow. It verifies that the alpha is genuine (transparent corners, at least 5% transparent
+pixels) and refuses a file whose background looks baked in.
+
+| Pose | Files | Trimmed size | Use |
+| --- | --- | --- | --- |
+| `thumbs-down` | `mascot-thumbs-down-{1000,640,480}.webp`, `.png` | 1057×1176 | Poor verdicts, error states, "no" editorials |
+| `close-up` | `mascot-close-up-{1000,640,480}.webp`, `.png` | 1304×1205 | Unrated and insufficient-evidence states, lead editorial |
+| `arms-crossed` | `mascot-arms-crossed-{640,480}.webp`, `.png` | 968×1188 | Default editorial pose, legacy media slot, empty states |
+| `hood-up` | `mascot-hood-up-{1000,640,480}.webp`, `.png` | 1024×1189 | Homepage hero, investigations, campaign art |
+| `standing` | `mascot-standing-{1000,640,480}.webp`, `.png` | 1021×1209 | Product side art, community band, press |
+
+`manifest.json` in the same folder records the source file, SHA-256, dimensions, transparency share,
+alt text and intended use for every pose. The PNGs are press exports; the WebP files are what the
+site serves.
+
+Rules for use:
+
+1. Never regenerate, redraw or restyle the character. Do not change the headphones or the hoodie.
+2. Do not put the mascot on every component. It belongs in the hero, editorial leads, community band,
+   empty and error states, and SpudScore "unrated" or "poor" states.
+3. Alt text must say it is an illustration, unless the surrounding label already does.
+4. Never place the mascot on, or next to, a manufacturer product photo in a way that suggests
+   endorsement.
+5. The simplified vector mark (`logo-mark.svg`, `mascot-mark.svg`) stays for favicons, small UI icons,
+   watermarks and the score panel.
 
 ## Supplied reference
 
@@ -136,7 +179,7 @@ of testing.
 | Path | Size | Purpose | Source | Status |
 | --- | --- | --- | --- | --- |
 | `lead-desk.webp` | 1600x864, 56 KB | Homepage lead story image: homelab bench, rack, monitor, graphics card | Generated, converted | Ready for editorial use |
-| `mascot-editorial.webp` | 1200x892, 72 KB | Expressive mascot at a desk, arms crossed, unimpressed | Generated, converted | **Awaiting owner approval.** It is an interpretation of the supplied kit, not the kit itself |
+| ~~`mascot-editorial.webp`~~ | 1200x892, 72 KB | Expressive mascot at a desk | Generated in Phase II | **Withdrawn.** Superseded by the owner-supplied artwork. Moved to `docs/quarantine/ai-product-renders/` |
 | `cat-ai.webp` | 1200x648, 40 KB | Category tile: artificial intelligence | Generated, converted | Ready for editorial use |
 | `cat-hardware.webp` | 1200x648, 36 KB | Category tile: computer hardware | Generated, converted | Ready for editorial use |
 | `cat-software.webp` | 1200x648, 24 KB | Category tile: software | Generated, converted | Ready for editorial use |
@@ -169,14 +212,24 @@ duplicate it. Reference values:
 Typography in the SVG files names `Bebas Neue` (display), `Inter` (text) and
 `JetBrains Mono` (data) with fallbacks.
 
+## Withdrawn artwork — `docs/quarantine/ai-product-renders/`
+
+Nine generated WebP files were withdrawn on 14 December 2026 and moved out of `public/` so they
+cannot be served by accident:
+
+- Eight product-shaped renders from `public/img/preview/` (GPU, mini PC, single-board computer,
+laptop, phone, headphones, vacuum, workspace). They were used as imagery for named commercial
+products. That breaks the platform's core promise and is now impossible in code.
+- The Phase II mascot illustration (`mascot-editorial.webp`), superseded by the approved artwork.
+
+The folder has its own README. Do not copy these files back into `public/`.
+
 ## Still needed from a designer or the owner
 
 These do **not** exist and must not be described as available:
 
-- Expressive illustrated mascot poses beyond the supplied sheet and the single generated
-  Phase II illustration (reading, testing hardware, holding a clipboard, reacting to a bad
-  benchmark), as vector or layered source. The generated illustration is raster only and needs
-  approval before it is treated as canon.
+- Mascot poses beyond the five supplied (reading, testing hardware, holding a clipboard,
+  celebrating a good benchmark) as layered or vector source, if the set needs to grow.
 - **Licensed product photography.** None exists. Product records have no photograph of the
   product, and no generated image is used as a substitute. This is the largest visual gap.
 - 3D / toon renders of the mascot for video, merchandise and campaign work.
@@ -190,6 +243,26 @@ These do **not** exist and must not be described as available:
 - Animated assets: logo stinger, lower thirds, motion templates.
 - Social PNG exports and platform-specific crops (profile, banner, story).
 - Any photography or illustration that could be mistaken for our own testing.
+
+## Original editorial diagrams and charts — `public/img/editorial/` (0.6.0)
+
+Original SVG artwork drawn for The Rotten Potato and used as article heroes. Each file is labelled
+"Original diagram" or "Original chart" on the article page, credited to The Rotten Potato under
+CC BY 4.0, and is never presented as a photograph, a benchmark result or a manufacturer image.
+Diagrams show structure, not measured numbers. The one chart plots figures reported in its source
+article and cites that source in the caption.
+
+| File | Kind | Used on |
+| --- | --- | --- |
+| `diagrams/forge-pipeline.svg` | Diagram | `forge-rust-compiler-backend-without-llvm` |
+| `diagrams/gboard-conveyor.svg` | Diagram | `google-gboard-conveyor-belt-keyboard` |
+| `diagrams/lvfs-flow.svg` | Diagram | `lvfs-three-million-firmware-updates-ai-crawlers` |
+| `diagrams/open-iov-four-vms.svg` | Diagram | `open-iov-rs-geforce-3090-four-vms` |
+| `diagrams/unreal-eula-5-9.svg` | Diagram | `unreal-engine-5-9-eula-source-conditions` |
+| `diagrams/crab-flow.svg` | Diagram | `crab-git-large-files-own-bucket` |
+| `charts/kernel-fixes-2026.svg` | Chart | `linux-kernel-security-fixes-500-percent-denominator` |
+
+Product-photo heroes reuse approved media from `public/media/products/`; they are not duplicated here.
 
 ## Rules that apply to every asset
 

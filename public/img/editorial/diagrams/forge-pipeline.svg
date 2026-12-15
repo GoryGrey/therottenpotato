@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" width="1200" height="675" role="img" aria-label="Diagram: Forge lowers rustc MIR to its own SSA form, then emits AArch64, x86-64 or WebAssembly without linking libLLVM.">
+  <rect width="1200" height="675" fill="#111214"/>
+  <rect x="0" y="0" width="1200" height="8" fill="#91C9E8"/>
+  <g stroke="#24282D" stroke-width="1">
+    <path d="M0 120h1200M0 240h1200M0 360h1200M0 480h1200M0 600h1200"/>
+    <path d="M120 0v675M360 0v675M600 0v675M840 0v675M1080 0v675"/>
+  </g>
+  <text x="64" y="72" font-family="'JetBrains Mono', Consolas, monospace" font-size="18" letter-spacing="4" fill="#91C9E8">ORIGINAL DIAGRAM · THE ROTTEN POTATO</text>
+  <text x="64" y="130" font-family="'Archivo', Arial, Helvetica, sans-serif" font-style="italic" font-weight="900" font-size="52" letter-spacing="-1" fill="#F2F2EF">FORGE: A SECOND BACK END FOR RUSTC</text>
+  <text x="64" y="168" font-family="'Inter', Arial, Helvetica, sans-serif" font-size="22" fill="#A7ADB5">Cargo.toml, Cargo.lock and workspaces stay as they are. The plugin links no libLLVM.</text>
+
+  <g font-family="'Inter', Arial, Helvetica, sans-serif" fill="#F2F2EF">
+    <rect x="64" y="250" width="230" height="120" rx="12" fill="#1A1D21" stroke="#2C3137" stroke-width="2"/>
+    <text x="84" y="288" font-family="'JetBrains Mono', Consolas, monospace" font-size="14" letter-spacing="2" fill="#91C9E8">01 · RUSTC</text>
+    <text x="84" y="322" font-size="24" font-weight="700">Rust front end</text>
+    <text x="84" y="350" font-size="17" fill="#A7ADB5">types, borrow check, MIR</text>
+
+    <rect x="344" y="250" width="230" height="120" rx="12" fill="#1A1D21" stroke="#2C3137" stroke-width="2"/>
+    <text x="364" y="288" font-family="'JetBrains Mono', Consolas, monospace" font-size="14" letter-spacing="2" fill="#91C9E8">02 · FORGE</text>
+    <text x="364" y="322" font-size="24" font-weight="700">Own SSA IR</text>
+    <text x="364" y="350" font-size="17" fill="#A7ADB5">lower MIR, optimise</text>
+
+    <rect x="624" y="234" width="230" height="70" rx="12" fill="#1A1D21" stroke="#2C3137" stroke-width="2"/>
+    <text x="644" y="277" font-size="22" font-weight="700">AArch64</text>
+    <rect x="624" y="316" width="230" height="70" rx="12" fill="#1A1D21" stroke="#2C3137" stroke-width="2"/>
+    <text x="644" y="359" font-size="22" font-weight="700">x86-64</text>
+    <rect x="624" y="398" width="230" height="70" rx="12" fill="#1A1D21" stroke="#2C3137" stroke-width="2"/>
+    <text x="644" y="441" font-size="22" font-weight="700">WebAssembly</text>
+
+    <rect x="914" y="250" width="222" height="120" rx="12" fill="#171A1E" stroke="#B99A66" stroke-width="2"/>
+    <text x="934" y="288" font-family="'JetBrains Mono', Consolas, monospace" font-size="14" letter-spacing="2" fill="#B99A66">SHARED STORE</text>
+    <text x="934" y="322" font-size="21" font-weight="700">~/.forge/store</text>
+    <text x="934" y="350" font-size="16" fill="#A7ADB5">content-addressed, reused across checkouts</text>
+  </g>
+
+  <g stroke="#91C9E8" stroke-width="4" fill="none" marker-end="url(#arrow)">
+    <path d="M294 310h42"/>
+    <path d="M574 310h42"/>
+    <path d="M854 310h52"/>
+  </g>
+  <g stroke="#91C9E8" stroke-width="2" fill="none" opacity="0.55">
+    <path d="M574 310H600V269h16M600 351h-26"/>
+    <path d="M600 310v133h16"/>
+  </g>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0L10 5L0 10z" fill="#91C9E8"/>
+    </marker>
+  </defs>
+
+  <text x="64" y="556" font-family="'JetBrains Mono', Consolas, monospace" font-size="16" fill="#B99A66">NO LIBLLVM LINKED</text>
+  <text x="64" y="586" font-family="'Inter', Arial, Helvetica, sans-serif" font-size="19" fill="#C9CDD1">One binary also covers test, watch, docker, size, timings, audit, unused, outdated and dist.</text>
+  <text x="64" y="626" font-family="'JetBrains Mono', Consolas, monospace" font-size="15" fill="#7F8791">Source: github.com/0xtlt/forge v0.2.1 (14 Dec 2026), read 15 Dec 2026 · Original diagram, The Rotten Potato</text>
+</svg>

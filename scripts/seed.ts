@@ -304,7 +304,7 @@ for (const product of PRODUCTS) {
       'USD',
       product.price_kind ?? null,
       product.price_period ?? null,
-      null,
+      product.price_verified_at ?? null,
       product.price_note ?? null,
       product.license ?? null,
       JSON.stringify(product.platforms ?? []),
@@ -453,7 +453,7 @@ const comparisons = [
 
 const settings: [string, string][] = [
   ['site.name', 'The Rotten Potato'],
-  ['site.tagline', 'Digging beneath the hype.'],
+  ['site.tagline', "Your favorite tech company's least favorite website."],
   ['site.domain', 'therottenpotato.com'],
   ['methodology.version', 'spudscore-1.0.0'],
   ['home.popular_comparisons', JSON.stringify(comparisons)],
@@ -665,7 +665,7 @@ if (withDemo) {
            seo_description, featured, sponsored, ai_assisted, correction_note, published_at, scheduled_for,
            created_at, updated_at, is_demo)
          VALUES (?, ?, ?, ?, ?, ?, ?, 'The Rotten Potato Editorial Desk (demo)', 'Demonstration fixture',
-                 'published', NULL, NULL, NULL, ?, 0, 0, NULL, ?, NULL, ?, ?, 1)`,
+                 'draft', NULL, NULL, NULL, ?, 0, 0, NULL, NULL, NULL, ?, ?, 1)`,
       )
       .bind(
         `demo_art_${article.slug}`,
@@ -676,7 +676,6 @@ if (withDemo) {
         article.division,
         article.format,
         article.featured ? 1 : 0,
-        article.publishedAt,
         now,
         now,
       )
@@ -697,11 +696,19 @@ if (withDemo) {
     }
   }
 
-  // Scores are computed from the fixtures through the real scoring engine.
+  // Fixtures exercise the real scoring engine so its maths can be reviewed, but
+  // their results are then taken back out of the product row: a fictional score
+  // must never sit in a production rating column.
   for (const product of DEMO_PRODUCTS) {
     await recalculateProductScore(db, `demo_prd_${product.slug}`);
   }
-  count('demo score snapshots', DEMO_PRODUCTS.length);
+  await db
+    .prepare(
+      `UPDATE products SET spudscore = NULL, score_status = 'unrated', score_confidence = 'low',
+         score_updated_at = NULL, rating_status = 'unrated' WHERE is_demo = 1`,
+    )
+    .run();
+  count('demo score snapshots (product row reset to unrated)', DEMO_PRODUCTS.length);
 }
 
 // ---------------------------------------------------------------------------

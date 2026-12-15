@@ -60,6 +60,15 @@ export const CATEGORIES: CategorySeed[] = [
     sort_order: 14,
   },
   {
+    slug: 'ai-applications',
+    name: 'AI applications',
+    parent_slug: 'ai',
+    description:
+      'Applications built on generative AI models, such as local image and video workflows and hosted creative tools. Scored with the general technology profile.',
+    scoring_profile: 'default',
+    sort_order: 15,
+  },
+  {
     slug: 'hardware',
     name: 'Computer hardware',
     parent_slug: null,
@@ -93,6 +102,47 @@ export const CATEGORIES: CategorySeed[] = [
     sort_order: 23,
   },
   {
+    slug: 'processors',
+    name: 'Processors',
+    parent_slug: 'hardware',
+    description:
+      'Desktop and embedded CPUs. Scored with the general technology profile until a dedicated processor profile is published.',
+    scoring_profile: 'default',
+    sort_order: 24,
+  },
+  {
+    slug: 'storage',
+    name: 'Storage',
+    parent_slug: 'hardware',
+    description: 'Solid-state drives, hard drives and NAS enclosures. Scored with the general technology profile.',
+    scoring_profile: 'default',
+    sort_order: 25,
+  },
+  {
+    slug: 'networking',
+    name: 'Networking',
+    parent_slug: 'hardware',
+    description: 'Access points, switches, routers and other home or small-office network equipment.',
+    scoring_profile: 'default',
+    sort_order: 26,
+  },
+  {
+    slug: 'homelab-hardware',
+    name: 'Homelab hardware',
+    parent_slug: 'hardware',
+    description: 'NAS units, compact servers and other equipment built for self-hosted labs.',
+    scoring_profile: 'default',
+    sort_order: 27,
+  },
+  {
+    slug: 'laptops',
+    name: 'Laptops',
+    parent_slug: 'hardware',
+    description: 'Portable computers, including modular and repairable designs. Scored with the general technology profile.',
+    scoring_profile: 'default',
+    sort_order: 28,
+  },
+  {
     slug: 'software',
     name: 'Software',
     parent_slug: null,
@@ -117,6 +167,22 @@ export const CATEGORIES: CategorySeed[] = [
     sort_order: 32,
   },
   {
+    slug: 'operating-systems',
+    name: 'Operating systems',
+    parent_slug: 'software',
+    description: 'Desktop, server and embedded operating systems, free or commercial.',
+    scoring_profile: 'default',
+    sort_order: 33,
+  },
+  {
+    slug: 'developer-tools',
+    name: 'Developer tools',
+    parent_slug: 'software',
+    description: 'Editors, runtimes and utilities that developers use every day.',
+    scoring_profile: 'default',
+    sort_order: 34,
+  },
+  {
     slug: 'emerging',
     name: 'Emerging technology',
     parent_slug: null,
@@ -124,5 +190,14 @@ export const CATEGORIES: CategorySeed[] = [
       'Robotics, 3D printing, edge computing, distributed systems and experimental architectures. Coverage starts when there is evidence to publish.',
     scoring_profile: 'default',
     sort_order: 40,
+  },
+  {
+    slug: 'emerging-computing',
+    name: 'Emerging computing platforms',
+    parent_slug: 'emerging',
+    description:
+      'Microcontrollers, edge AI developer kits and new computing architectures that sit outside the standard desktop and server categories.',
+    scoring_profile: 'default',
+    sort_order: 41,
   },
 ];

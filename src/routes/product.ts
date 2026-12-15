@@ -296,11 +296,11 @@ routes.get('/hype', async (c) => {
 
   const body = html`<div class="container page hype-page">
     <nav class="crumbs" aria-label="Breadcrumb">
-      <ol><li><a href="/">Home</a></li><li aria-current="page">Hype analysis</li></ol>
+      <ol><li><a href="/">Home</a></li><li aria-current="page">Claim checks</li></ol>
     </nav>
     <header class="page__header">
       <p class="eyebrow">Deep Fried · method</p>
-      <h1 class="page__title">Hype analysis: claims vs evidence</h1>
+      <h1 class="page__title">Claim checks: what they promised, what the evidence says</h1>
       <p class="page__lede">
         Marketing copy is recorded word for word, with its source. Each claim is then checked against independent
         evidence and given a transparent status. We publish the record; we do not accuse anyone of fraud.
@@ -390,7 +390,7 @@ routes.get('/hype', async (c) => {
     layout(
       c,
       {
-        title: 'Hype analysis: marketing claims vs evidence',
+        title: 'Claim checks: marketing claims against evidence',
         description:
           'How The Rotten Potato records marketing claims, checks them against independent evidence and publishes transparent claim statuses.',
         path: '/hype',

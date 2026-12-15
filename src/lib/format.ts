@@ -53,21 +53,18 @@ export function formatNumber(value: number | null | undefined, digits = 0): stri
 }
 
 export function scoreLabel(score: number | null | undefined): string {
-  if (score === null || score === undefined) return 'Unrated';
-  if (score >= 85) return 'Excellent';
-  if (score >= 70) return 'Good';
-  if (score >= 55) return 'Mixed';
-  if (score >= 40) return 'Weak';
-  return 'Poor';
+  if (score === null || score === undefined) return 'Still in the Dirt';
+  return verdictFor(score, 'rated').label;
 }
 
 export type ScoreTone = 'strong' | 'good' | 'mixed' | 'weak' | 'unrated';
 
+/** Legacy tone names, mapped onto the one verdict table in brand.ts. */
 export function scoreTone(score: number | null | undefined): ScoreTone {
   if (score === null || score === undefined) return 'unrated';
   if (score >= 80) return 'strong';
-  if (score >= 65) return 'good';
-  if (score >= 50) return 'mixed';
+  if (score >= 60) return 'good';
+  if (score >= 40) return 'mixed';
   return 'weak';
 }
 
@@ -80,11 +77,33 @@ export function pluralize(count: number, singular: string, plural?: string): str
   return `${count} ${count === 1 ? singular : (plural ?? `${singular}s`)}`;
 }
 
+/**
+ * Editorial divisions. The name is a navigation label and the tagline is the
+ * masthead line, so both are short enough to read at a glance.
+ */
+import { verdictFor } from './brand';
+
 export const DIVISIONS = {
-  daily_rot: { name: 'The Daily Rot', tagline: 'Technology news, minus the press release.', href: '/daily-rot' },
-  deep_fried: { name: 'Deep Fried', tagline: 'Investigations into the claims.', href: '/deep-fried' },
-  fresh_spuds: { name: 'Fresh Spuds', tagline: 'New technology worth watching.', href: '/fresh-spuds' },
-  labs: { name: 'Potato Labs', tagline: 'Reproducible testing and research.', href: '/labs' },
+  daily_rot: {
+    name: 'The Daily Rot',
+    tagline: 'Another day. Another questionable announcement.',
+    href: '/daily-rot',
+  },
+  deep_fried: {
+    name: 'Deep Fried',
+    tagline: "Let's see what they're not telling you.",
+    href: '/deep-fried',
+  },
+  fresh_spuds: {
+    name: 'Fresh Spuds',
+    tagline: "Cool shit you probably haven't heard of.",
+    href: '/fresh-spuds',
+  },
+  labs: {
+    name: 'Potato Labs',
+    tagline: "Because marketing departments don't run our benchmarks.",
+    href: '/labs',
+  },
 } as const;
 
 export type DivisionKey = keyof typeof DIVISIONS;

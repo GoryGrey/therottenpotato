@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" width="1200" height="675" role="img" aria-label="Chart: a reported 2026 Linux kernel slide shows changes accepted up 40 percent, bug fixes up 200 percent and security fixes up 500 percent compared with 2025.">
+  <rect width="1200" height="675" fill="#111214"/>
+  <rect x="0" y="0" width="1200" height="8" fill="#91C9E8"/>
+  <g stroke="#24282D" stroke-width="1">
+    <path d="M0 120h1200M0 240h1200M0 360h1200M0 480h1200M0 600h1200"/>
+    <path d="M120 0v675M360 0v675M600 0v675M840 0v675M1080 0v675"/>
+  </g>
+  <text x="64" y="72" font-family="'JetBrains Mono', Consolas, monospace" font-size="18" letter-spacing="4" fill="#91C9E8">ORIGINAL CHART · THE ROTTEN POTATO</text>
+  <text x="64" y="130" font-family="'Archivo', Arial, Helvetica, sans-serif" font-style="italic" font-weight="900" font-size="52" letter-spacing="-1" fill="#F2F2EF">LINUX KERNEL: WHAT THE 2026 SLIDE SAID</text>
+  <text x="64" y="168" font-family="'Inter', Arial, Helvetica, sans-serif" font-size="22" fill="#A7ADB5">Reported increases for 2026 against 2025. Bars are drawn to the stated multiple: 1.4×, 3× and 6×.</text>
+
+  <!-- baseline -->
+  <line x1="108" y1="520" x2="760" y2="520" stroke="#7F8791" stroke-width="2"/>
+  <text x="108" y="550" font-family="'JetBrains Mono', Consolas, monospace" font-size="14" fill="#7F8791">2025 LEVEL = 1×</text>
+
+  <!-- bars -->
+  <rect x="140" y="453" width="130" height="67" fill="#91C9E8"/>
+  <text x="140" y="440" font-family="'JetBrains Mono', Consolas, monospace" font-size="26" font-weight="700" fill="#F2F2EF">+40%</text>
+  <text x="140" y="552" font-family="'Inter', Arial, Helvetica, sans-serif" font-size="18" fill="#D7D9D6">Changes accepted</text>
+  <text x="140" y="576" font-family="'JetBrains Mono', Consolas, monospace" font-size="14" fill="#91C9E8">1.4× the 2025 level</text>
+
+  <rect x="330" y="376" width="130" height="144" fill="#91C9E8"/>
+  <text x="330" y="362" font-family="'JetBrains Mono', Consolas, monospace" font-size="26" font-weight="700" fill="#F2F2EF">+200%</text>
+  <text x="330" y="552" font-family="'Inter', Arial, Helvetica, sans-serif" font-size="18" fill="#D7D9D6">Bug fixes</text>
+  <text x="330" y="576" font-family="'JetBrains Mono', Consolas, monospace" font-size="14" fill="#91C9E8">3× the 2025 level</text>
+
+  <rect x="520" y="232" width="130" height="288" fill="#B99A66"/>
+  <text x="520" y="218" font-family="'JetBrains Mono', Consolas, monospace" font-size="26" font-weight="700" fill="#F2F2EF">+500%</text>
+  <text x="520" y="552" font-family="'Inter', Arial, Helvetica, sans-serif" font-size="18" fill="#D7D9D6">Security fixes</text>
+  <text x="520" y="576" font-family="'JetBrains Mono', Consolas, monospace" font-size="14" fill="#B99A66">6× the 2025 level</text>
+
+  <!-- mythos panel -->
+  <g font-family="'Inter', Arial, Helvetica, sans-serif" fill="#F2F2EF">
+    <rect x="790" y="232" width="346" height="288" rx="12" fill="#1A1D21" stroke="#2C3137" stroke-width="2"/>
+    <text x="814" y="270" font-family="'JetBrains Mono', Consolas, monospace" font-size="14" letter-spacing="2" fill="#B99A66">LWN'S WORKED EXAMPLE</text>
+    <text x="814" y="310" font-size="21">79 vulnerabilities reported</text>
+    <text x="814" y="340" font-size="16" fill="#A7ADB5">by one AI vendor's model, Mythos</text>
+    <path d="M814 360h298" stroke="#2C3137"/>
+    <text x="814" y="392" font-size="19">20 needed fixes</text>
+    <text x="814" y="422" font-size="16" fill="#A7ADB5">7 only exploitable with a malicious filesystem image</text>
+    <text x="814" y="454" font-size="16" fill="#A7ADB5">24 had no detail beyond a crash, 14 were not bugs, 3 were made up, 15 were already fixed</text>
+    <text x="814" y="492" font-size="15" fill="#7F8791">Source totals did not add up to 79.</text>
+  </g>
+
+  <text x="64" y="624" font-family="'JetBrains Mono', Consolas, monospace" font-size="15" fill="#7F8791">Figures as reported from Greg Kroah-Hartman's slide (8 Dec 2026) and LWN; the slide image has no alt text · Original chart</text>
+</svg>

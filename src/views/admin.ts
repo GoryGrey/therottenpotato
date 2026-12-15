@@ -18,6 +18,7 @@ const ADMIN_NAV: { section: string; href: string; label: string; role: SessionUs
   { section: 'articles', href: '/admin/articles', label: 'Editorial', role: 'editor' },
   { section: 'queue', href: '/admin/queue', label: 'Editorial queue', role: 'editor' },
   { section: 'sources', href: '/admin/sources', label: 'Sources', role: 'editor' },
+  { section: 'newsletter', href: '/admin/newsletter', label: 'Newsletter', role: 'editor' },
   { section: 'claims', href: '/admin/claims', label: 'Claim checks', role: 'editor' },
   { section: 'jobs', href: '/admin/jobs', label: 'Ingestion', role: 'editor' },
   { section: 'settings', href: '/admin/settings', label: 'Settings', role: 'editor' },
@@ -1128,7 +1129,7 @@ export function settingsPage(c: Context<AppEnv>, data: { settings: Record<string
           </div>
           <div class="field">
             <label for="s-tagline">Tagline</label>
-            <input class="input" id="s-tagline" name="site_tagline" maxlength="120" value="${s['site.tagline'] ?? 'Digging beneath the hype.'}" />
+            <input class="input" id="s-tagline" name="site_tagline" maxlength="120" value="${s['site.tagline'] ?? "Your favorite tech company's least favorite website."}" />
           </div>
           <div class="field">
             <label for="s-domain">Domain</label>

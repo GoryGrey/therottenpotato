@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" width="1200" height="675" role="img" aria-label="Diagram: Unreal Engine 5.9 EULA lets anyone publish engine source with conditions, but the engine is not open source and publishing a modified fork grants Epic a licence to those changes.">
+  <rect width="1200" height="675" fill="#111214"/>
+  <rect x="0" y="0" width="1200" height="8" fill="#91C9E8"/>
+  <g stroke="#24282D" stroke-width="1">
+    <path d="M0 120h1200M0 240h1200M0 360h1200M0 480h1200M0 600h1200"/>
+    <path d="M120 0v675M360 0v675M600 0v675M840 0v675M1080 0v675"/>
+  </g>
+  <text x="64" y="72" font-family="'JetBrains Mono', Consolas, monospace" font-size="18" letter-spacing="4" fill="#91C9E8">ORIGINAL DIAGRAM · THE ROTTEN POTATO</text>
+  <text x="64" y="130" font-family="'Archivo', Arial, Helvetica, sans-serif" font-style="italic" font-weight="900" font-size="50" letter-spacing="-1" fill="#F2F2EF">UNREAL ENGINE 5.9 EULA: CAN YOU PUBLISH A FORK?</text>
+  <text x="64" y="168" font-family="'Inter', Arial, Helvetica, sans-serif" font-size="22" fill="#A7ADB5">EULA update 23, dated 10 December 2026. A summary of the announcement, FAQ and change log, not legal advice.</text>
+
+  <g font-family="'Inter', Arial, Helvetica, sans-serif" fill="#F2F2EF">
+    <rect x="64" y="250" width="240" height="130" rx="12" fill="#1A1D21" stroke="#91C9E8" stroke-width="2"/>
+    <text x="84" y="286" font-family="'JetBrains Mono', Consolas, monospace" font-size="13" letter-spacing="2" fill="#91C9E8">QUESTION</text>
+    <text x="84" y="322" font-size="21" font-weight="700">Share engine source</text>
+    <text x="84" y="350" font-size="21" font-weight="700">or a modified fork?</text>
+
+    <rect x="370" y="228" width="360" height="188" rx="12" fill="#171A1E" stroke="#B99A66" stroke-width="2"/>
+    <text x="390" y="264" font-family="'JetBrains Mono', Consolas, monospace" font-size="13" letter-spacing="2" fill="#B99A66">THREE CONDITIONS</text>
+    <text x="390" y="300" font-size="18">1 · Include a copy of the EULA and say</text>
+    <text x="390" y="324" font-size="18">     the code is licensed under it</text>
+    <text x="390" y="356" font-size="18">2 · Add no restrictions of your own</text>
+    <text x="390" y="388" font-size="18">3 · Label a modified fork in the UI, readme,</text>
+    <text x="390" y="412" font-size="18">     release notes and download pages</text>
+
+    <rect x="796" y="228" width="340" height="188" rx="12" fill="#1A1D21" stroke="#2C3137" stroke-width="2"/>
+    <text x="816" y="264" font-family="'JetBrains Mono', Consolas, monospace" font-size="13" letter-spacing="2" fill="#E6B45C">WHAT YOU GIVE BACK</text>
+    <text x="816" y="300" font-size="18">Recipients get the right to use your</text>
+    <text x="816" y="324" font-size="18">changes under the EULA.</text>
+    <text x="816" y="358" font-size="18">Epic gets a licence to use and share</text>
+    <text x="816" y="382" font-size="18">your changes with the community.</text>
+    <text x="816" y="408" font-size="15" fill="#A7ADB5">Publishing a fork is optional.</text>
+
+    <rect x="64" y="454" width="340" height="118" rx="12" fill="#1A1D21" stroke="#2C3137" stroke-width="2"/>
+    <text x="84" y="488" font-family="'JetBrains Mono', Consolas, monospace" font-size="13" letter-spacing="2" fill="#7F8791">NOT OPEN SOURCE</text>
+    <text x="84" y="520" font-size="17">No MIT or GPL fork. Engine code stays</text>
+    <text x="84" y="544" font-size="17">under the EULA. Your own code stays yours.</text>
+
+    <rect x="430" y="454" width="340" height="118" rx="12" fill="#1A1D21" stroke="#2C3137" stroke-width="2"/>
+    <text x="450" y="488" font-family="'JetBrains Mono', Consolas, monospace" font-size="13" letter-spacing="2" fill="#91C9E8">SEATS</text>
+    <text x="450" y="520" font-size="17">Threshold rises from $1M to $10M.</text>
+    <text x="450" y="544" font-size="17">Linear content: no seat licence at any size.</text>
+
+    <rect x="796" y="454" width="340" height="118" rx="12" fill="#1A1D21" stroke="#2C3137" stroke-width="2"/>
+    <text x="816" y="488" font-family="'JetBrains Mono', Consolas, monospace" font-size="13" letter-spacing="2" fill="#91C9E8">ROYALTIES</text>
+    <text x="816" y="520" font-size="17">Unchanged: 5% after $1M lifetime gross,</text>
+    <text x="816" y="544" font-size="17">or 3.5% for eligible Launch Everywhere releases.</text>
+  </g>
+  <g stroke="#91C9E8" stroke-width="4" fill="none" marker-end="url(#a3)">
+    <path d="M304 315h54"/>
+    <path d="M730 315h54"/>
+  </g>
+  <defs>
+    <marker id="a3" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0L10 5L0 10z" fill="#91C9E8"/>
+    </marker>
+  </defs>
+
+  <text x="64" y="624" font-family="'JetBrains Mono', Consolas, monospace" font-size="15" fill="#7F8791">Source: Epic Games announcement, EULA change log and full EULA (10 Dec 2026), read 15 Dec 2026 · Original diagram, The Rotten Potato</text>
+</svg>

@@ -794,9 +794,10 @@
 .media__frame[data-slot='software'] { --art: url('/img/editorial/cat-software.webp'); }
 .media__frame[data-slot='emerging'] { --art: url('/img/editorial/cat-emerging.webp'); }
 .media__frame[data-slot='lead'] { --art: url('/img/editorial/lead-desk.webp'); }
-/* Falls back to the existing vector mascot until the editorial illustration arrives. */
+/* Owner-approved mascot artwork. The vector mark stays as the fallback. */
 .media__frame[data-slot='mascot'] {
-  --art: url('/img/editorial/mascot-editorial.webp'), url('/img/mascot-mark.svg');
+  --art: url('/img/brand/mascot/mascot-arms-crossed-640.webp'), url('/img/mascot-mark.svg');
+  background-color: #101317;
 }
 
 .media--square .media__frame { aspect-ratio: 1 / 1; }

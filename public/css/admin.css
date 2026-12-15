@@ -547,6 +547,7 @@ body.is-admin .site-footer {
 
 .admin-filter {
   display: flex;
+  flex-wrap: wrap;
   gap: var(--sp-2);
   align-items: center;
   flex-wrap: wrap;
@@ -576,6 +577,7 @@ body.is-admin .site-footer {
 
 .admin-row-actions {
   display: flex;
+  flex-wrap: wrap;
   gap: var(--sp-2);
   align-items: center;
   flex-wrap: wrap;
@@ -779,8 +781,12 @@ body.is-admin .site-footer {
   }
   .admin__nav {
     flex-direction: row;
+    flex-wrap: wrap;
     overflow-x: auto;
     scrollbar-width: none;
+  }
+  .admin__rail {
+    min-width: 0;
   }
   .admin__nav::-webkit-scrollbar {
     display: none;

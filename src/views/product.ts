@@ -284,7 +284,7 @@ function claimsSection(claims: ClaimRow[], fallbackClaims: string[]): RawHtml {
     <p class="evidence-note">
       Statuses describe the evidence, not the intent of the maker. A contradicted claim means our recorded
       measurement disagrees with the claim. It is not an allegation of fraud.
-      <a href="/hype">How hype analysis works</a>.
+      <a href="/hype">How claim checks work</a>.
     </p>
   </section>`;
 }

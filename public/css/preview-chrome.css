@@ -1,0 +1,154 @@
+/* Chrome shared by the three design concepts: the preview strip, the concept
+   index and a minimal reset. Concept stylesheets own everything below it. */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+}
+
+.concept-switch {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 1rem;
+  padding: 0.55rem clamp(1rem, 4vw, 3rem);
+  background: #111214;
+  color: #f2f2ef;
+  font: 500 0.75rem/1.3 ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  letter-spacing: 0.02em;
+}
+
+.concept-switch__tag {
+  padding: 0.2rem 0.5rem;
+  border-radius: 999px;
+  background: #91c9e8;
+  color: #111214;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-size: 0.68rem;
+}
+
+.concept-switch__name {
+  font-weight: 700;
+}
+
+.concept-switch__note {
+  opacity: 0.65;
+}
+
+.concept-switch__links {
+  display: flex;
+  gap: 0.75rem;
+  margin-left: auto;
+}
+
+.concept-switch__links a {
+  color: #91c9e8;
+  text-decoration: none;
+  font-weight: 700;
+}
+
+.concept-switch__links a:hover,
+.concept-switch__links a:focus-visible {
+  text-decoration: underline;
+}
+
+.demo-tag {
+  display: inline-block;
+  padding: 0.1rem 0.4rem;
+  border-radius: 4px;
+  background: #f2c94c;
+  color: #111214;
+  font: 800 0.62rem/1.4 ui-sans-serif, system-ui, sans-serif;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  vertical-align: middle;
+}
+
+/* Concept index */
+
+.index {
+  min-height: 100vh;
+  padding: clamp(2rem, 6vw, 5rem) clamp(1rem, 5vw, 4rem);
+  background: #f2f2ef;
+  color: #111214;
+  font-family: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+}
+
+.index__head {
+  max-width: 60rem;
+  margin: 0 auto 3rem;
+}
+
+.index__eyebrow {
+  font-size: 0.75rem;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #3d6a86;
+}
+
+.index h1 {
+  margin: 0.4rem 0 1rem;
+  font-size: clamp(2.2rem, 6vw, 4rem);
+  line-height: 1;
+  letter-spacing: -0.03em;
+}
+
+.index p {
+  font-size: 1.05rem;
+  line-height: 1.6;
+  color: #3c3f45;
+  max-width: 44rem;
+}
+
+.index__grid {
+  display: grid;
+  gap: 1.25rem;
+  max-width: 72rem;
+  margin: 0 auto;
+  grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr));
+}
+
+.index__card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  padding: 1.5rem;
+  border-radius: 18px;
+  background: #fff;
+  color: inherit;
+  text-decoration: none;
+  box-shadow: 0 10px 30px rgba(17, 18, 20, 0.08);
+  border-top: 6px solid #91c9e8;
+}
+
+.index__card h2 {
+  margin: 0;
+  font-size: 1.3rem;
+  letter-spacing: -0.01em;
+}
+
+.index__card p {
+  margin: 0;
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+
+.index__card span {
+  margin-top: auto;
+  font-weight: 700;
+  color: #2b5a75;
+}
+
+.index__card:hover,
+.index__card:focus-visible {
+  outline: 3px solid #91c9e8;
+  outline-offset: 3px;
+}

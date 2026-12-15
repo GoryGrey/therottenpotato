@@ -5,6 +5,7 @@ import { all } from '../lib/db';
 import { getArticleBySlug, getProductBySlug, listArticles, listCategories, listExperiments, listCompanies } from '../lib/repo';
 import { esc } from '../lib/html';
 import { BRAND } from '../lib/site';
+import { SERIES } from '../lib/series';
 import { formatDate } from '../lib/format';
 
 /**
@@ -26,6 +27,9 @@ const STATIC_PATHS = [
   '/fresh-spuds',
   '/rot-index',
   '/couch-potatoes',
+  '/series',
+  '/newsletter',
+  '/what-the-spud',
   '/methodology',
   '/hype',
   '/corrections',
@@ -79,7 +83,10 @@ routes.get('/sitemap.xml', async (c) => {
     listCompanies(c.env.DB, false),
   ]);
 
-  const urls: { loc: string; lastmod?: string }[] = STATIC_PATHS.map((path) => ({ loc: path }));
+  const urls: { loc: string; lastmod?: string }[] = [
+    ...STATIC_PATHS.map((path) => ({ loc: path })),
+    ...SERIES.map((def) => ({ loc: `/series/${def.slug}` })),
+  ];
   for (const category of categories) urls.push({ loc: `/category/${category.slug}` });
   for (const company of companies) urls.push({ loc: `/company/${company.slug}` });
   for (const product of products) urls.push({ loc: `/product/${product.slug}`, lastmod: product.updated_at });
@@ -257,10 +264,10 @@ ${mascot(900, 150, 2.2)}
   return svgToResponse(
     c,
     shell(`
-<text x="64" y="300" font-family="Bebas Neue, Impact, sans-serif" font-size="120" fill="#F2F2EF">DIGGING BENEATH</text>
-<text x="64" y="404" font-family="Bebas Neue, Impact, sans-serif" font-size="120" fill="#F2F2EF">THE HYPE.</text>
-<rect x="64" y="436" width="320" height="6" fill="#91C9E8"/>
-<text x="64" y="500" font-family="Inter, system-ui, sans-serif" font-size="28" fill="#D7D9D6">Evidence-backed ratings. Reproducible testing.</text>
+<text x="64" y="286" font-family="Bebas Neue, Impact, sans-serif" font-size="86" fill="#F2F2EF">Your favorite tech company's</text>
+<text x="64" y="376" font-family="Bebas Neue, Impact, sans-serif" font-size="86" fill="#F2F2EF">least favorite website.</text>
+<rect x="64" y="408" width="320" height="6" fill="#91C9E8"/>
+<text x="64" y="470" font-family="Inter, system-ui, sans-serif" font-size="28" fill="#D7D9D6">Independent reviews. Evidence first. No paid scores.</text>
 ${mascot(900, 120, 2.2)}
 `),
   );

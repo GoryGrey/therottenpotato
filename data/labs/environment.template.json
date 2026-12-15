@@ -1,0 +1,24 @@
+{
+  "_readme": "Blank Potato Labs environment template. Null values must be filled from your own machine. No measurement is recorded here. Run `bun run scripts/labs-export-env.ts` to detect basic facts, then fill the rest yourself.",
+  "schema": "potato-labs-environment-1",
+  "environment": {
+    "machine_id": null,
+    "cpu": null,
+    "cpu_cores": null,
+    "cpu_threads": null,
+    "ram_gb": null,
+    "ram_type": null,
+    "ram_speed_mt": null,
+    "gpu": null,
+    "gpu_vram_gb": null,
+    "gpu_driver": null,
+    "os": null,
+    "kernel": null,
+    "firmware": null,
+    "storage_device": null,
+    "software_versions": null,
+    "power_meter": null,
+    "ambient_c": null,
+    "thermal_note": null
+  }
+}

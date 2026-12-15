@@ -296,7 +296,7 @@ const mediaKit: PageDef = {
     <h2>Usage rules</h2>
     <ul>
       <li>Keep the name as “The Rotten Potato”. “The” is part of the name.</li>
-      <li>Keep the tagline “Digging beneath the hype.” unchanged.</li>
+      <li>Keep the official slogan, “Your favorite tech company’s least favorite website.”, unchanged.</li>
       <li>Do not add a crown, hat or costume to the mascot.</li>
       <li>Do not recolour the mascot or redraw the face.</li>
       <li>Do not stretch, outline, add glow or place the mark on a busy background without a solid plate.</li>

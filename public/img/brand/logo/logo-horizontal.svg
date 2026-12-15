@@ -20,5 +20,5 @@
   <text x="188" y="44" font-family="JetBrains Mono, ui-monospace, monospace" font-size="15" letter-spacing="6.5" fill="#91C9E8">THE</text>
   <text x="184" y="106" font-family="Bebas Neue, Impact, Haettenschweiler, sans-serif" font-size="70" letter-spacing="2" fill="#F2F2EF">ROTTEN POTATO</text>
   <rect x="188" y="118" width="196" height="3" fill="#91C9E8"/>
-  <text x="188" y="148" font-family="Inter, system-ui, sans-serif" font-size="18" fill="#D7D9D6">Digging beneath the hype.</text>
+  <text x="188" y="148" font-family="Inter, system-ui, sans-serif" font-size="14" fill="#D7D9D6">Your favorite tech company's least favorite website.</text>
 </svg>

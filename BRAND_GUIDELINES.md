@@ -10,7 +10,8 @@ This document describes the identity as implemented in `public/css/tokens.css`, 
 
 - The official name is **The Rotten Potato**. The word "The" is part of the name.
 - Never "Rotten Potato" in a headline or masthead. It may appear shortened only where space forces it, for example an app icon label, and the shortened form is "Rotten Potato".
-- The tagline is **Digging beneath the hype.** Use the full stop.
+- The official slogan is **Your favorite tech company's least favorite website.** Use the full stop. The supporting statement is "We like technology. We're just not particularly interested in kissing anyone's ass."
+- The slogan "Digging beneath the hype." is retired. Do not use it, and avoid the word "hype" in public copy. See `docs/BRAND_VOICE.md`.
 - The proposed domain is `therottenpotato.com`. The name and domain are pending legal clearance, so both are configurable: the canonical values live in `src/lib/site.ts` (`BRAND`), and the admin settings page stores `site.name`, `site.tagline`, `site.domain` and `site.contact` for the owner. Those stored values are not yet read by the document shell, which still renders the `BRAND` constants; wiring settings into the layout is a follow-up task, not a current behaviour.
 - Do not use "Rotten Tomatoes", "RT", tomato imagery, percentage-freshness badges or any certification-style mark. The name is a potato, not a tomato, and the rating system shares no terminology with any other aggregator.
 

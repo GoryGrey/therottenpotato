@@ -35,7 +35,6 @@ import {
   emptyArticleForm,
   emptyProductForm,
   jobsPage,
-  mediaPage,
   overviewPage,
   productFormPage,
   productsPage,
@@ -1395,13 +1394,7 @@ routes.get('/admin/jobs', async (c) => {
   return c.html(jobsPage(c, { jobs, items, selectedId }).toString());
 });
 
-routes.get('/admin/media', async (c) => {
-  const files = await all<{ filename: string; alt: string | null; credit: string | null; kind: string; created_at: string }>(
-    c.env.DB,
-    'SELECT filename, alt, credit, kind, created_at FROM media ORDER BY created_at DESC LIMIT 200',
-  );
-  return c.html(mediaPage(c, { files, storageReady: Boolean(c.env.FILES) }).toString());
-});
+/** /admin/media is served by routes/admin-media.ts, which owns provenance. */
 
 routes.get('/admin/users', async (c) => {
   const rows = await all<{

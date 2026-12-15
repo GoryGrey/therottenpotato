@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" width="1200" height="675" role="img" aria-label="Diagram: the Gboard Conveyor Belt Version has four motorised belt columns of 29 keys each, 116 keycaps in total.">
+  <rect width="1200" height="675" fill="#111214"/>
+  <rect x="0" y="0" width="1200" height="8" fill="#91C9E8"/>
+  <g stroke="#24282D" stroke-width="1">
+    <path d="M0 120h1200M0 240h1200M0 360h1200M0 480h1200M0 600h1200"/>
+    <path d="M120 0v675M360 0v675M600 0v675M840 0v675M1080 0v675"/>
+  </g>
+  <text x="64" y="72" font-family="'JetBrains Mono', Consolas, monospace" font-size="18" letter-spacing="4" fill="#91C9E8">ORIGINAL DIAGRAM · THE ROTTEN POTATO</text>
+  <text x="64" y="130" font-family="'Archivo', Arial, Helvetica, sans-serif" font-style="italic" font-weight="900" font-size="50" letter-spacing="-1" fill="#F2F2EF">GBOARD CONVEYOR BELT VERSION</text>
+  <text x="64" y="168" font-family="'Inter', Arial, Helvetica, sans-serif" font-size="22" fill="#A7ADB5">The keys move past your finger. Google Japan, proposal 15, announced 1 October 2026. Not for sale.</text>
+
+  <!-- four belt columns -->
+  <g>
+    <rect x="96" y="220" width="110" height="300" rx="32" fill="#1A1D21" stroke="#2C3137" stroke-width="3"/>
+    <rect x="232" y="220" width="110" height="300" rx="32" fill="#1A1D21" stroke="#2C3137" stroke-width="3"/>
+    <rect x="368" y="220" width="110" height="300" rx="32" fill="#1A1D21" stroke="#2C3137" stroke-width="3"/>
+    <rect x="504" y="220" width="110" height="300" rx="32" fill="#1A1D21" stroke="#2C3137" stroke-width="3"/>
+    <g fill="#91C9E8" opacity="0.9">
+      <rect x="112" y="240" width="78" height="26" rx="6"/><rect x="112" y="282" width="78" height="26" rx="6"/><rect x="112" y="324" width="78" height="26" rx="6"/><rect x="112" y="366" width="78" height="26" rx="6"/><rect x="112" y="408" width="78" height="26" rx="6"/><rect x="112" y="450" width="78" height="26" rx="6"/>
+      <rect x="248" y="240" width="78" height="26" rx="6"/><rect x="248" y="282" width="78" height="26" rx="6"/><rect x="248" y="324" width="78" height="26" rx="6"/><rect x="248" y="366" width="78" height="26" rx="6"/><rect x="248" y="408" width="78" height="26" rx="6"/><rect x="248" y="450" width="78" height="26" rx="6"/>
+      <rect x="384" y="240" width="78" height="26" rx="6"/><rect x="384" y="282" width="78" height="26" rx="6"/><rect x="384" y="324" width="78" height="26" rx="6"/><rect x="384" y="366" width="78" height="26" rx="6"/><rect x="384" y="408" width="78" height="26" rx="6"/><rect x="384" y="450" width="78" height="26" rx="6"/>
+      <rect x="520" y="240" width="78" height="26" rx="6"/><rect x="520" y="282" width="78" height="26" rx="6"/><rect x="520" y="324" width="78" height="26" rx="6"/><rect x="520" y="366" width="78" height="26" rx="6"/><rect x="520" y="408" width="78" height="26" rx="6"/><rect x="520" y="450" width="78" height="26" rx="6"/>
+    </g>
+    <text x="96" y="552" font-family="'JetBrains Mono', Consolas, monospace" font-size="15" fill="#91C9E8">29 KEYS</text>
+    <text x="232" y="552" font-family="'JetBrains Mono', Consolas, monospace" font-size="15" fill="#91C9E8">29 KEYS</text>
+    <text x="368" y="552" font-family="'JetBrains Mono', Consolas, monospace" font-size="15" fill="#91C9E8">29 KEYS</text>
+    <text x="504" y="552" font-family="'JetBrains Mono', Consolas, monospace" font-size="15" fill="#91C9E8">29 KEYS</text>
+    <text x="96" y="204" font-family="'JetBrains Mono', Consolas, monospace" font-size="16" letter-spacing="2" fill="#B99A66">4 COLUMNS × 29 = 116 KEYCAPS</text>
+  </g>
+
+  <!-- callout panel -->
+  <g font-family="'Inter', Arial, Helvetica, sans-serif" fill="#F2F2EF">
+    <rect x="690" y="214" width="446" height="310" rx="12" fill="#1A1D21" stroke="#2C3137" stroke-width="2"/>
+    <text x="714" y="252" font-family="'JetBrains Mono', Consolas, monospace" font-size="14" letter-spacing="2" fill="#91C9E8">BILL OF MATERIALS (BUILD GUIDE)</text>
+    <text x="714" y="292" font-size="20">Low-profile Kailh Choc V1 caps</text>
+    <text x="714" y="326" font-size="20">3D-printed belt links</text>
+    <text x="714" y="360" font-size="20">DC 6V N20 gear motor, 150 RPM</text>
+    <text x="714" y="394" font-size="20">DRV8833 motor driver</text>
+    <text x="714" y="428" font-size="20">ATOMS3 Lite controller</text>
+    <text x="714" y="462" font-size="20">Key map in the firmware</text>
+    <text x="714" y="500" font-size="17" fill="#A7ADB5">Open files: KiCad schematics and PCB layouts, firmware source, STL files, build guide.</text>
+  </g>
+  <text x="64" y="624" font-family="'JetBrains Mono', Consolas, monospace" font-size="15" fill="#7F8791">Source: google/mozc-devices, mozc-conveyorbelt README and build guide (read 15 Dec 2026) · Original diagram, The Rotten Potato</text>
+</svg>

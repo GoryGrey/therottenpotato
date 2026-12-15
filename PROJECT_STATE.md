@@ -1,7 +1,7 @@
 # Project state
 
-**Date:** 2026-12-12
-**Version:** 0.2.0 (Phase II)
+**Date:** 2026-12-15
+**Version:** 0.6.0 (Build a Publication Worth Visiting)
 **Environment:** local development only. Not deployed. No domain. No legal sign-off.
 
 This file is the persistent record of what is done, how it was checked, and what remains. Status labels are strict:
@@ -11,6 +11,97 @@ This file is the persistent record of what is done, how it was checked, and what
 - **Unverified** — implemented but not executed end to end.
 - **Demo only** — exists only as isolated fixture data.
 - **Deferred** — not built.
+
+## 0. Build a Publication Worth Visiting (15 December 2026, v0.6.0)
+
+Everything below is local. Nothing was deployed, no domain was bought, no paid service was activated, no manufacturer was contacted and no Windows scheduled task was registered.
+
+| Item | Status | Evidence |
+| --- | --- | --- |
+| Seven legacy pages in the public design | **Verified** | `/privacy`, `/terms`, `/accessibility`, `/data-sources`, `/contact`, `/media-kit`, `/manufacturers` served by `src/preview/ref/legal.ts`; each returns HTTP 200 with the official slogan and no retired copy |
+| Seven editorial series live | **Verified** | `src/lib/series.ts` registry: What the Spud?!, Straight Outta GitHub, Cheap Shit That Works, Corporate Compost, The Potato Patch, Worth a Damn?, The Weekend Fry-Up. `/series`, `/series/:slug`, `/what-the-spud` all 200; every series has at least one published story (5/3/3/3/3/2/1, 20 series-tagged + 21 untagged = 41 published). No empty series page is listed |
+| Published editorial | **Verified** | 41 published (was 5), all `voice_status = passed` on `voice-1.0.0`; divisions Daily Rot 19, Fresh Spuds 15, Deep Fried 7; 11 draft, 1 in review, 14 archived |
+| Original homepage imagery | **Verified** | Fresh out of the fryer lead plus three image cards use nine published heroes: two provenanced product photos (Raspberry Pi 5, Pi Zero 2 W) and seven original SVGs (6 diagrams, 1 chart) in `public/img/editorial/diagrams/` and `charts/`. Each SVG is labelled original on the page, credit `The Rotten Potato`, licence `CC BY 4.0` |
+| Homepage series feature | **Verified** | `src/preview/ref/home.ts` features one active series per day (`?series=slug` overrides), links every series, shows article heroes and "What moved on the scoreboard" from stored `score_updated_at` (no page-view tracking exists) |
+| Catalogue and review expansion | **Verified** | 62 real products (was 43), 45 companies (31), 22 categories (13), 54 accepted reviews (48), 47 with a comparable score (41); 5 rated, 10 provisional, 47 unrated; 10 approved product media, 52 honest placeholders. Evidence: `docs/CATALOG_EXPANSION.md` |
+| All 15 scored products verified | **Verified** | Newest `score_verifications` row is `ok` for each of the 5 rated and 10 provisional products (Pi 5 90.2; RX 9070 XT, Ryzen 7 9800X3D and ChatGPT Plus 90.0 provisional; RTX 4070 Super 85.3; Mac mini M4 84.6; RTX 4070 series unchanged) |
+| Specialized discovery | **Verified** | 14 beats, 49 discovery sources (39 feeds + 10 GitHub search queries), 68 monitored sources in `news_sources` (65 enabled, 3 disabled with reasons); 1,485 `news_items` stored with `beat`/`relevance`; `docs/DISCOVERY.md` |
+| Live research automation | **Verified** | `bun run scripts/research-daemon.ts --live --cycles 1 --budget 150000 --steps newsroom,discovery,drafts,reviews,scores,catalog,health,summary` exit 0 on 2026-12-15. Newsroom 68 found / 18 new; discovery 461 found / 1 new stored; drafts 8 prepared; reviews 0 new candidates; scores verified; catalog ok; summary report `.data/logs/reports/daily-2026-12-15.md` (`docs/AUTOMATION_SCHEDULING.md`) |
+| Repeat execution is idempotent | **Verified** | Second live cycle (`newsroom,discovery,scores,health,summary`) exit 0: newsroom 68 found / 0 new / 68 duplicate; discovery 461 found / 0 new / 155 duplicate / 305 stale / 1 off-topic; stored 0; `news_items` stayed 1,485; published stayed 41; scores unchanged (`.data/logs/live-cycle-060-repeat.log`) |
+| Get the Dirt. newsletter foundation | **Verified (delivery blocked)** | Over HTTP against the dev server: signup page 200; subscribe 303 and stored `subscribed` with `consent_version newsletter-consent-1.0.0`, consent time and source; repeat subscribe 303 with still one row; unsubscribe page 200 with the address masked; unsubscribe POST 303 and row `unsubscribed` with timestamp; owner login 303; `/admin/newsletter` 200 with the list; compose week 303, creating one draft issue from 40 articles, 0 reviews and 15 score updates (preview 200); public `/newsletter/issues` does not list the draft. Test subscriber and temporary owner were removed afterwards; the draft issue remains for owner preview. **No email provider exists, so nothing can be sent** (`docs/NEWSLETTER.md`) |
+| Manufacturer and media-kit pages | **Verified** | `/manufacturers` and `/media-kit` return 200 in the public design; `/manufacturers` states no relationship, loan or press credential exists; `/media-kit` lists the real asset library and refuses endorsement use |
+| Potato Labs framework | **Verified (zero results)** | `src/lib/labs.ts` procedure `labs-1.0.0`: 7 categories, 25 defined tests, environment schema, import validation and provenance rules; `/labs`, `/labs/how-it-works`, `/labs/:slug` 200; 2 planned experiments, 0 benchmarks, 0 lab measurements. Blank templates only in `data/labs/` (`docs/POTATO_LABS.md`) |
+| Audience retention | **Verified** | Series pages with "Other series" chips, article "More in <series>", related reading, share links, newsletter signup band in every footer and on every article, RSS link in `<head>`, sitemap including `/series`, `/series/:slug`, `/what-the-spud` and `/newsletter` |
+| Integrity safeguards | **Verified** | `scripts/audit-content.ts` extended for series, article hero provenance and files, approved-media provenance, newsletter consent, discovery registry/relevance/duplicates, daemon heartbeat and lab verification: **0 failures, 4 warnings**. 180 tests pass, `tsc --noEmit` clean, `dist/worker.js` builds. Brand scan still passes: no retired slogan or banned phrase in public templates |
+| Mobile layout | **Verified** | At 390 px in headless Chromium, `/`, `/series`, `/series/what-the-spud`, `/article/forge-rust-compiler-backend-without-llvm`, `/newsletter`, `/newsletter/issues`, `/media-kit`, `/manufacturers`, `/labs`, `/privacy`, `/data-sources`, `/reviews`, `/daily-rot` all report scroll width 390 and no element wider than the viewport |
+| Screenshots | **Verified (Chromium, desktop and mobile)** | `.data/shots/v6-*`: home, series index, What the Spud?!, article, newsletter, media kit, manufacturers, labs at 1440 px; home, series index, What the Spud?!, article, newsletter, media kit, manufacturers, labs at 390 px |
+| Scheduled task | **Deferred** | `scripts/install-task.ps1` updated to the full step list but **not run**; the owner's machine was not changed |
+| Email delivery | **Blocked** | No provider connected, no sending domain, no paid service. Issues stay `draft`; the public archive says nothing has gone out |
+| Deployment and domain | **Deferred** | Owner approval not given; local only |
+
+Defects found and fixed in this pass:
+
+1. The daemon summary read `COUNT(*)` under the wrong column alias after the new catalogue tables were added, so the daily report printed dashes. Fixed in `scripts/research-daemon.ts` (`one()` + first value).
+2. The content audit flagged `https://github.com/localhosthermit/crdesk` as a placeholder host because it matched `localhost` anywhere in the URL. Placeholder detection now parses the hostname and only matches real localhost, loopback, `.test` and example hosts.
+3. Long source URLs widened the mobile layout on article pages to 432 px. `.rp-article__body` and `.rp-prose` now wrap long links (`overflow-wrap: anywhere`).
+4. `.rp-section` set the shorthand `padding: 3.4rem 0` (and `2.4rem 0` on mobile), erasing the horizontal padding of any element using `.rp-wrap rp-section`. It now sets only top and bottom padding, so inner pages keep side padding at 390 px.
+5. A base `.rp-ico` size rule was missing, so un-sized inline icons (series chips, labs flask) rendered at their intrinsic size. Fixed in `public/css/ref.css`.
+
+Remaining gaps: 52 of 62 products still lack a licensable photo; the newsletter has no delivery provider; no scheduled task is registered; no Potato Labs benchmarks exist; no deployment or domain; the three `http://` links (Orange Pi 5 and two duskos.org pages) are deliberate because HTTPS fails there; 4 audit warnings remain (`products.price_without_verification_date` 1, `products.missing_release_date` 20, `reviews.accepted_without_numeric_score` 7, `links.not_https` 3); accessibility was checked by markup and layout, not by a screen reader; browser checks used headless Chromium only.
+
+## 0. Brand voice and editorial identity (14 December 2026, v0.5.0)
+
+| Item | Status | Evidence |
+| --- | --- | --- |
+| Official slogan and statement | **Verified** | `src/lib/brand.ts`; hero reads "Your favorite tech company's least favorite website.", supporting statement from the brief |
+| Retired slogan gone | **Verified** | no live occurrence in public templates, OG image, brand SVGs, seed defaults or the `site.tagline` setting; `src/lib/brand.test.ts` enforces it |
+| Voice specifications | **Verified** | `docs/BRAND_VOICE.md`, `docs/EDITORIAL_STYLE_GUIDE.md`, `docs/MASCOT_PERSONALITY.md` |
+| Central language library | **Verified** | `LANG` with tone levels and variants; `pick()` is deterministic per seed |
+| Verdict labels | **Verified** | `verdictFor()` on ranked bands; 1,001 one-decimal scores each match exactly one band (tested) |
+| Public copy rewritten | **Verified** | home, reviews, divisions, product, compare, search, 404, community, makers, footer, about, advertise, editorial policy, corrections |
+| What the Spud?! | **Verified (empty)** | `/what-the-spud` with an honest empty state; no qualifying sourced story was found |
+| Newsroom voice stage | **Verified** | `src/lib/editorial-voice.ts` voice-1.0.0 with 12 stages and validators; publish gate refuses failing drafts |
+| Articles rewritten | **Verified** | 2 originals rewritten, 3 new sourced articles published, 12 weak drafts archived, 4 left in the queue |
+| Review expansion | **Verified** | sitemap discovery added; 48 accepted reviews, 41 scored; 6 provisional products |
+| Media expansion | **Verified** | 6 approved images, 37 placeholders; Commons API tool added; no access control bypassed |
+| Scheduled worker | **Verified (dry run only)** | `scripts/research-daemon.ts` ran 3 cycles with heartbeat and logs; no Task Scheduler job registered |
+| Tests | **Verified** | 126 pass, 0 fail (was 93); typecheck clean |
+| Deployment | **Deferred** | No deploy, no domain, no paid service |
+
+## 0. Operational readiness (14 December 2026, v0.4.0)
+
+The approved design is now the public site. The platform has acquired real product photography, a newsroom that reads real feeds, a review harvest and a studio. Nothing is deployed.
+
+| Item | Status | Evidence |
+| --- | --- | --- |
+| Approved design on canonical routes | **Verified** | `/`, `/reviews`, `/product/:slug`, `/compare`, `/category/:slug`, `/article/:slug`, `/community`, `/search`, `/daily-rot`, `/deep-fried`, `/fresh-spuds`, `/labs`, `/companies`, `/company/:slug` all served by `src/preview/ref`, mounted first in `src/index.ts` |
+| Legacy index routes | **Verified** | `/products`, `/categories`, `/couch-potatoes`, `/rot-index` return 301 to a canonical page; `/preview` is 404 |
+| Authentic product photography | **Verified** | 5 of 43 real products have an approved, licence-checked photograph (Pi 5, Pi Zero 2 W, Mac mini M4, Arc B580, RTX 4090), acquired through Openverse and visually checked before approval. The other 38 keep the placeholder |
+| Media acquisition pipeline | **Verified** | `scripts/acquire-media.ts` read licences from the Openverse API, rejected NC/ND, wrong variants, group photos and video frames, downloaded 22.9 MB and optimised to WebP; `scripts/approve-media.ts` recorded the reviewer and note |
+| Demonstration isolation | **Verified** | `scripts/purge-demo.ts` removed every fixture; demo data now lives in `.data/demo.db` via `bun run db:seed:demo`. Content audit: 0 hard failures (was 2) |
+| Newsroom | **Verified** | `scripts/newsroom.ts --run --live` fetched 19 sources, stored 282 items, rejected 2 duplicates, built 12 cited drafts; a second cycle found 2 new items and 280 duplicates |
+| Review harvest | **Verified** | `scripts/harvest-reviews.ts` accepted 5 real publisher scores (39 reviews, 32 with a comparable score); `scripts/verify-scores.ts --fix` recomputed every real score, newest verification row for all 8 scored products is `ok` |
+| Studio | **Verified** | `/admin/newsroom`, `/admin/reviews`, `/admin/health`, `/admin/media` return 200 for an owner; screenshots taken at 1440 px |
+| Published editorial | **Verified** | 2 sourced articles published locally from edited research drafts; 10 drafts and 4 in-review items remain, 2 raw drafts archived as superseded |
+| Mobile layout | **Verified** | No horizontal overflow at 390 px on home, reviews, search, compare and the product page after the grid-track fix |
+| Test suite | **Verified** | 93 pass, 0 fail; typecheck clean; `dist/worker.js` builds |
+| Deployment | **Deferred** | Owner approval not given; no domain, no paid service, no public deploy |
+
+## 0.1 Brand and media pass (14 December 2026, v0.3.0)
+
+| Item | Status | Evidence |
+| --- | --- | --- |
+| Approved mascot library | **Verified** | Five poses imported from the owner's files, alpha checked, derivatives built, `public/img/brand/mascot/manifest.json` written |
+| Mascot in the public preview | **Verified** | Rendered in the homepage hero, editorial lead, community band and unrated/poor score states; screenshots at 1440 and 390 px |
+| Typography system | **Verified** | Archivo italic display + Inter body; typecheck and browser render checked |
+| Generated product imagery removed | **Verified** | `public/img/preview/` leaves the served tree; content audit reports 0 files used as product imagery (was 7) |
+| Verified-media placeholder | **Verified** | Every one of the 49 product records renders the "No verified image" placeholder because no approved media row exists |
+| `product_media` provenance | **Verified** | Table applied at runtime; admin library returns HTTP 200 with empty states; approve/reject/primary/dedup exercised in a throwaway database by the workstream |
+| Discovery job | **Verified** | `scripts/discover-media.ts` dry run respected robots.txt and recorded nothing |
+| Content audit | **Verified** | `scripts/audit-content.ts`: 2 hard failures (both demo-isolation), 9 warnings |
+| Live routes unchanged | **Verified** | `/` and the production page routes are untouched; the work sits at `/preview/ref` |
+| Approved product photography | **Deferred** | No licensed manufacturer media exists; all 49 products show the placeholder |
+| Admin uploads | **Deferred** | Requires the R2 `FILES` binding, which is not configured |
 
 ## 1. Phase II outcome
 
@@ -113,7 +204,7 @@ The API route is rate limited and dry-run by default. A missed sweep is not a fa
 
 ## 7. Known defects and risks
 
-1. **No licensed product photography.** Every image is an original illustration. Product pages have no photograph of the product, and nothing pretends otherwise. `public/img/editorial/mascot-editorial.webp` is a generated interpretation and needs owner approval.
+1. **No licensed product photography.** All 49 product records show the branded "No verified image" placeholder. The generated product renders are withdrawn and quarantined; the only expressive artwork in use is the owner-approved mascot set.
 2. **No scheduler.** See section 5. Research is manual or externally triggered.
 3. **Rate limiting is per isolate** (`rateLimit()` in `src/lib/auth.ts`): resets on cold start, not shared. Fine for an early site; replace with Durable Objects or KV before open registration.
 4. **Thin evidence is the norm.** 35 products are unrated, 3 are provisional on a single review, and only 5 are rated. No product has a community or lab channel score, so every rated overall is reviewer-led.
@@ -136,13 +227,13 @@ The API route is rate limited and dry-run by default. A missed sweep is not a fa
 | Whether to keep `'unsafe-inline'` in CSP | Security hardening | Kept for now because JSON-LD is inline |
 | Which editorial sources to enable | Copyright, terms, robots compliance | Seven syndicated feeds and several metadata APIs registered; only metadata sources are enabled by default |
 | Publisher excerpt policy | Legal exposure | Quote ≤20 words, link out, no republication; needs legal review |
-| Illustration approval | Brand consistency | Six generated images in use as editorial art, mascot pending approval |
+| Illustration approval | Brand consistency | Mascot artwork approved and integrated; generated product renders withdrawn |
 | Automated publication | Editorial credibility | Not supported; human approval required |
 | Monetisation | Independence guarantees | Infrastructure only, all switches off |
 
 ## 9. Next steps in dependency order
 
-1. Approve or reject the six illustrations; replace `mascot-editorial.webp` if it does not match the approved character.
+1. Approve the preview for promotion, then move `/preview/ref` onto the public routes. Obtain licensed manufacturer media for the products that need it most.
 2. Legal review of publisher excerpt use, privacy, terms, editorial policy and brand clearance.
 3. Choose and document a research trigger; run a first week of daily sweeps and triage the queue.
 4. Approve the four drafts through the editor, checking every citation, and publish the first real articles.

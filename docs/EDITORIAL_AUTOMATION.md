@@ -1,7 +1,10 @@
 # Editorial automation
 
 The research desk turns stored source rows into **cited drafts**. It does not write
-opinion, does not judge products and cannot publish.
+opinion, does not judge products and cannot publish. The voice pipeline in
+`src/lib/editorial-voice.ts` (`voice-1.0.0`) defines the twelve stages, the brand
+voice rules and the validators that guard them. See the last section for the
+stages, the checks and the honest limitation.
 
 ## What is automated
 
@@ -107,6 +110,72 @@ bun run scripts/generate-drafts.ts --kind comparison --category gpus
 - A human editor is the publishing gate. This is deliberate: automatic
   publication of factual claims would make the platform liable for errors it
   cannot yet detect.
+
+## Voice pipeline (voice-1.0.0)
+
+The newsroom and this desk share one workflow definition. Each stage carries the
+same sources forward; a citation that exists at discovery still exists at
+publication.
+
+| # | Stage | Owner | Gate |
+| --- | --- | --- | --- |
+| 1 | Source discovery | automated | Feed item has URL, title, date |
+| 2 | Source classification | automated | Division, source and product match recorded |
+| 3 | Evidence extraction | automated | Summary and related URLs stored |
+| 4 | Factual verification | human | A person has read the primary source |
+| 5 | Story selection | shared | Worth a reader's time, or dropped with a reason |
+| 6 | Editorial angle | human | One sentence saying why it matters |
+| 7 | Article composition | shared | Cited draft body exists |
+| 8 | Brand voice refinement | shared | House text in voice; no fact changed |
+| 9 | Final factual verification | human | Every number and quote rechecked after the edit |
+| 10 | Editorial approval | human | `scripts/publish-article.ts` gate passes |
+| 11 | Publication | human | Published, audited, not a demo |
+| 12 | Correction monitoring | human | Corrections change the record, never silently |
+
+### What each validator enforces
+
+`assessArticle()` runs on every draft and again at the publish gate. An error
+blocks publication; a warning needs a person to decide.
+
+| Rule | Severity | What it catches |
+| --- | --- | --- |
+| `banned-phrase` | error | Marketing filler from the published list in `src/lib/brand.ts` |
+| `no-sources` / `source-missing` | error | A body with no https citation, or one that dropped a declared source |
+| `no-sources-section` | error | A published article without a `## Sources` list |
+| `testing-claim` | error | "We tested / benchmarked / ran" unless the text explicitly says we did not |
+| `quote-unattributed` | error | A quotation with no source in the same paragraph |
+| `quote-not-in-evidence` | error | A quotation that does not appear in the cited source text |
+| `number-not-in-evidence` | error | A figure that is not in the cited source. Model names and dates are excluded |
+| `angle-missing` | error | Publication without an editorial angle |
+| `provisional-unmarked` | warning | A SpudScore quoted without saying rated or provisional |
+| voice warnings | warning | The word "hype", too many em dashes, potato puns, question density |
+
+The publish gate (`scripts/publish-article.ts`) now also requires `--angle` and
+`--verify`, and accepts `--evidence <file>` so quotations and figures are
+checked against the source text that was actually read. It writes
+`voice_status`, `voice_version`, `angle` and `fact_check_status` with the
+publication.
+
+### The limitation, stated plainly
+
+There is no language model in this runtime. Composition is a versioned template
+filled with captured source text, and the voice stage rewrites only house
+scaffolding (the draft banner and the closing note). It never edits a quotation
+or a number, because that is how invented facts get into print. Natural
+eeditorial prose is written by the owner, then checked by the gate.
+
+So the automated desk can produce a correctly cited skeleton in the house voice.
+It cannot produce a finished editorial, and this document does not claim it can.
+Published articles that came through a human rewrite are marked with
+`ai_assisted = 0` and an `angle`; drafts keep `ai_assisted = 1`.
+
+### What happened to the backlog
+
+On 14 December 2026 the desk rewrote three drafts into published articles
+(BRCMAX, Haiku and Open-IOV-RS), replaced the two earlier articles with
+rewritten versions, archived twelve weak drafts with a recorded reason
+(`scripts/archive-weak-drafts.ts`) and left two in the queue for the owner. No
+article was published to make the count look better.
 
 ## Known limitations
 
