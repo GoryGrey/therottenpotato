@@ -53,7 +53,7 @@ History commits (oldest first):
 
 ## 4. Secret scan detail
 
-- `bun run scripts/check-secrets.ts` → **PASS**: `Secret scan: 357 text file(s) scanned, 54 binary/large file(s) skipped, 411 path(s) checked.` (Final pass after all v0.8.0 docs and prompts were added.)
+- `bun run scripts/check-secrets.ts` → **PASS**: `Secret scan: 358 text file(s) scanned, 45 binary/large file(s) skipped, 403 path(s) checked.` (Final pass after all v0.8.0 docs and prompts were added.)
 - Historical pattern sweep across all four commits found no real tokens/keys. The only textual pattern matches were the detector regexes in `scripts/check-secrets.ts` and `scripts/export-public-seed.ts`.
 - Known throwaway values (`dev-local-only-secret-change-me`, `test-secret-value-that-is-long-enough`) appear only in development/test paths and are explicitly refused by `validateRuntimeConfig()` for `preview`, `staging` and `production`.
 - `.git/config` has no credential helper token, OAuth header or embedded password; only the public `origin` URL.
@@ -88,7 +88,7 @@ If the owner requires a public repository with no historical exposure, the only 
 
 ## 8. Checks run
 
-- `bun run scripts/check-secrets.ts` — PASS (final pass after all v0.8.0 docs: 411 paths checked, 357 text files scanned, 54 binary/large skipped).
+- `bun run scripts/check-secrets.ts` — PASS (final pass after all v0.8.0 docs: 403 paths checked, 358 text files scanned, 45 binary/large skipped).
 - History pattern sweep over all commits (`git rev-list --all`) — no real credentials; only detector regex matches.
 - `git grep -n 'cybergeek-l1-owner-unit'` in tracked worktree — none after sanitisation; JSON parse check confirms 12 runs with `potato-labs-unit-1`.
 - `bun test src/lib/public-seed.test.ts src/lib/labs.test.ts` — 21 pass, 0 fail, 295 assertions.

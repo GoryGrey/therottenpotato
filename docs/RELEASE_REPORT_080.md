@@ -61,7 +61,7 @@ Prepared:
 - Annotated tag `v0.7.0` preserved; v0.8.0 release commit and tag are created locally only.
 - Sanitized current tree: the machine label in `data/labs/results/cybergeek-l1-2026-12-15.json` was replaced; nine withdrawn AI product renders were removed from the current tree.
 - Full audit: `docs/GITHUB_RELEASE_AUDIT_080.md`. No credential shapes, private databases, subscriber rows, admin accounts or private operational tables were found in the current tree or the public seed.
-- Secret scan: **PASS** — 357 text files scanned, 54 binary/large skipped, 411 paths checked.
+- Secret scan: **PASS** — 358 text files scanned, 45 binary/large skipped, 403 paths checked.
 
 What would still become public in history:
 
@@ -192,7 +192,7 @@ Remaining security limitations:
 | `bun run scores:audit` | PASS; 0 failures, 1 warning (`cybergeek-nano-l1` has no snapshot) |
 | Fresh DB reconstruction + audits | PASS; content audit 0 failures/4 warnings; SpudScore audit PASS with 1 warning |
 | Browser smoke | 24 routes PASS; Chrome rendered home, an article and `/reviews` |
-| Secret scan | PASS; 357 text files, 411 paths |
+| Secret scan | PASS; 358 text files, 403 paths |
 | Backup + restore | PASS |
 | Sync tests | 11 focused tests pass (idempotency, incremental update, rollback, deletion protection, score/media rejection, auth fail-closed, private-table protection) |
 
