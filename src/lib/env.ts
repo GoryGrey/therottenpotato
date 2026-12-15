@@ -2,6 +2,8 @@ import type { D1Database, R2BucketLike } from './d1';
 
 export interface Bindings {
   DB: D1Database;
+  /** Static asset binding supplied by Freebuff Sites / Cloudflare Workers. */
+  ASSETS?: { fetch(request: Request): Promise<Response> };
   FILES?: R2BucketLike;
   /** Deployment environment: development, staging, production (or test). Defaults to development when unset. */
   APP_ENV?: string;
@@ -13,8 +15,21 @@ export interface Bindings {
   SESSION_SECRET?: string;
   /** Optional: bearer token for authenticated external research workers. */
   INGEST_TOKEN?: string;
+  /** Bearer token for the authenticated public-content sync endpoint. */
+  CONTENT_SYNC_TOKEN?: string;
   /** Optional: contact address published on policy pages. */
   CONTACT_EMAIL?: string;
+  /** "1" lets the Worker apply the bundled public snapshot to an empty or changed preview DB. */
+  AUTO_APPLY_PUBLIC_SEED?: string;
+  /** Newsletter provider boundary (names only; values come from the host secret store). */
+  NEWSLETTER_PROVIDER?: string;
+  NEWSLETTER_SEND_ENABLED?: string;
+  NEWSLETTER_APPROVED_BY?: string;
+  NEWSLETTER_FROM_EMAIL?: string;
+  NEWSLETTER_FROM_NAME?: string;
+  NEWSLETTER_REPLY_TO?: string;
+  NEWSLETTER_POSTAL_ADDRESS?: string;
+  RESEND_API_KEY?: string;
 }
 
 export interface ExecutionContext {
@@ -56,7 +71,7 @@ export function isDemo(env: Bindings): boolean {
 // should call assertRuntimeConfig(c.env) at the top of each deployment.
 // ---------------------------------------------------------------------------
 
-export type AppEnvironment = 'development' | 'staging' | 'production' | 'test';
+export type AppEnvironment = 'development' | 'preview' | 'staging' | 'production' | 'test';
 
 export interface RuntimeConfigIssue {
   field: 'APP_ENV' | 'DEMO_MODE' | 'SESSION_SECRET' | 'SITE_ORIGIN';
@@ -76,6 +91,7 @@ export function resolveAppEnvironment(value: string | undefined): AppEnvironment
   if (value === undefined || value === null || value.trim() === '') return 'development';
   const normalised = value.trim().toLowerCase();
   if (normalised === 'development' || normalised === 'dev' || normalised === 'local') return 'development';
+  if (normalised === 'preview') return 'preview';
   if (normalised === 'staging' || normalised === 'stage') return 'staging';
   if (normalised === 'production' || normalised === 'prod') return 'production';
   if (normalised === 'test') return 'test';
@@ -99,7 +115,7 @@ export function validateRuntimeConfig(env: RuntimeConfigInput): RuntimeConfigIss
     });
     return issues;
   }
-  const strict = environment === 'production' || environment === 'staging';
+  const strict = environment === 'production' || environment === 'staging' || environment === 'preview';
   if (!strict) return issues;
 
   if (env.DEMO_MODE === '1' || String(env.DEMO_MODE ?? '').toLowerCase() === 'true') {

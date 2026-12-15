@@ -1,8 +1,8 @@
 # Project state
 
 **Date:** 2026-12-15
-**Version:** 0.7.0 (The Road to Launch)
-**Environment:** local development only. Not deployed. No domain. No legal sign-off. Not pushed to GitHub.
+**Version:** 0.8.0 (The First Harvest)
+**Environment:** Freebuff Sites preview published; production not deployed. No domain. No legal sign-off. Not pushed to GitHub.
 
 This file is the persistent record of what is done, how it was checked, and what remains. Status labels are strict:
 
@@ -11,6 +11,20 @@ This file is the persistent record of what is done, how it was checked, and what
 - **Unverified** — implemented but not executed end to end.
 - **Demo only** — exists only as isolated fixture data.
 - **Deferred** — not built.
+
+## 0. The First Harvest (15 December 2026, v0.8.0)
+
+| Item | Status | Evidence |
+| --- | --- | --- |
+| Freebuff Sites preview | **Verified** | Published preview `https://therottenpotato-dg702w-preview.freebuff.site`; preview D1 seeded with 63 products, 43 published articles, 54 accepted reviews, 171 snapshots, 88 score verifications, 12 benchmarks and 12 approved media. Production `https://therottenpotato-dg702w.freebuff.site` is not deployed/published; `therottenpotato.freebuff.page` returns 404. `docs/FREEBUFF_SITES.md` |
+| Hosted content sync | **Verified (local workerd)** | Authenticated `POST /api/content-sync/apply`, `POST /api/content-sync/rollback`, `GET /api/content-sync/status`; bearer token fails closed, rate limited and `no-store`. Public-table allowlist only; private tables untouched; no deletes; before-images and publication history; media hashes verified. Local demo: 882 unchanged, then 1 article update, then rollback restored 1. `docs/CONTENT_SYNC.md` |
+| Preview bootstrap | **Verified** | Bundled public seed + published-media manifest applied idempotently on first preview request (`AUTO_APPLY_PUBLIC_SEED=1`). Preview home, product, Labs, article and signed-out admin redirect checked through an external reader. |
+| Software/service visuals | **Verified (tests; not visually reviewed)** | 37 software/service/model records use category-specific CSS/HTML record illustrations (terminal, service-node, model-layer) labelled as illustrations; no fake product imagery. `src/lib/product-visual.test.ts` |
+| PotatoBench 1.1.0 | **Verified (runner tests/build)** | Storage cache-policy and write-sync options, Linux `posix_fadvise` cache drop, per-write `sync_data`, counter fix; 3 Rust tests pass. Existing 12 results remain `labs-1.0.0` preliminary evidence; no new measurements claimed. `docs/POTATO_LABS_METHODOLOGY.md`, `docs/LOCAL_AI_BENCHMARKS.md` |
+| Security | **Verified** | Redirect-hop validation (`fetchWithSafeRedirects`), esbuild 0.28.2 (`bun audit`: 0 vulnerabilities), content-sync auth/rate limit, newsletter collection gated off without a provider, local QA owner and sessions removed. Remaining: CSP `'unsafe-inline'`, per-isolate rate limiting, no hosted admin account, no root licence. `docs/SECURITY_AUDIT.md` |
+| Checks | **Verified** | `bun run typecheck` exit 0; `bun test` **306 pass / 0 fail / 4,035 assertions / 20 files**; `bun run build` writes `dist/worker.js` + `site.manifest.json`; content audit 0 failures/4 warnings; SpudScore audit PASS (1 warning: `cybergeek-nano-l1` has no snapshot); fresh DB reconstruction + browser smoke PASS (24 routes); secret scan PASS; backup + restore drill PASS. |
+| GitHub release | **Prepared, not pushed** | Audit in `docs/GITHUB_RELEASE_AUDIT_080.md`; remote is public and empty; owner approval required. Current tree sanitises the benchmark machine label and removes withdrawn AI renders; history still contains them. |
+| Launch status | **NO-GO for public launch** | Preview only. Production, domain, GitHub push, email provider, legal review and owner approvals remain. |
 
 ## 0. The Road to Launch (15 December 2026, v0.7.0)
 

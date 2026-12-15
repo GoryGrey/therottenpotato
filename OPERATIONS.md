@@ -2,6 +2,8 @@
 
 Runbook for operating The Rotten Potato. Written for the owner as the only operator until other roles exist.
 
+**Current state (v0.8.0):** the Freebuff Sites preview is published at `https://therottenpotato-dg702w-preview.freebuff.site`; production is not deployed. Public content is updated with the authenticated sync CLI, not by copying files or editing D1 directly.
+
 ## 1. Daily checks (5 minutes)
 
 ```bash
@@ -13,6 +15,19 @@ curl -s https://<origin>/api/health
 - `/admin/audit`: unexpected changes, especially settings, user roles and published articles.
 - `/admin/queue`: items needing review, machine-prepared drafts waiting for an editor, failed jobs.
 - Corrections queue at `/corrections`.
+
+## 1a. Content sync and rollback
+
+```bash
+bun run sync:check                                  # local validation: seed, scores, media hashes
+bun run sync:status --url https://<origin>          # recent runs, counts, publication history
+bun run sync:hosted --url https://<origin>          # apply the public seed incrementally
+bun run sync:rollback --url https://<origin> --run <runId> --confirm
+```
+
+The token comes from `CONTENT_SYNC_TOKEN` or `.data/secrets/content-sync-token`; it is never printed. Sync only writes the public allowlist, never deletes remote rows, verifies scores and published-media digests, and records before-images for rollback. It never touches users, sessions, subscribers, newsletter issues, community, outreach or audit records. If the local network blocks the host, use a network that can reach it; the preview can also apply the bundled snapshot when `AUTO_APPLY_PUBLIC_SEED=1`.
+
+Before a sync: run `bun run backup` and `bun run restore:check`. After a sync: check `/api/health`, the homepage, one product, one article and `/labs`. Roll back the run if the content is wrong; do not edit D1 by hand.
 
 ## 2. Weekly checks
 
@@ -156,8 +171,8 @@ wrangler d1 export <database-name> --remote --output backup-$(date +%F).sql
 Restore drill (do this before trusting any backup): create a scratch database, apply the export, run `SELECT COUNT(*)` on `products`, `reviews` and `articles`, and compare with the live counts. Never test a restore by overwriting production.
 
 Wrangler 4.173.1 is installed as a devDependency and was used for the local workerd run. The
-production D1 export has **not** been executed, because nothing is deployed. Treat the remote
-path as unverified until the first drill passes. Workerd must be run with Node, not Bun
+production D1 export has **not** been executed, because production is not deployed. The preview
+D1 is live; treat the production remote path as unverified until the first drill passes. Workerd must be run with Node, not Bun
 (`node node_modules/wrangler/bin/wrangler.js dev`).
 
 ## 6. Corrections

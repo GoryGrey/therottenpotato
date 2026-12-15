@@ -11,7 +11,8 @@ describe('runtime configuration guard', () => {
     expect(resolveAppEnvironment('staging')).toBe('staging');
     expect(resolveAppEnvironment('PROD')).toBe('production');
     expect(resolveAppEnvironment('test')).toBe('test');
-    expect(resolveAppEnvironment('preview')).toBeNull();
+    expect(resolveAppEnvironment('preview')).toBe('preview');
+    expect(resolveAppEnvironment('qa-team')).toBeNull();
   });
 
   test('development stays permissive with demo mode and no secret', () => {
@@ -72,10 +73,13 @@ describe('runtime configuration guard', () => {
     }
   });
 
-  test('staging enforces the same rules as production', () => {
+  test('staging and preview enforce the same rules as production', () => {
     const issues = validateRuntimeConfig({ APP_ENV: 'staging', DEMO_MODE: '1', SITE_ORIGIN: 'https://staging.therottenpotato.com' });
     const fields = issues.map((issue) => issue.field).sort();
     expect(fields).toEqual(['DEMO_MODE', 'SESSION_SECRET']);
+    const previewIssues = validateRuntimeConfig({ APP_ENV: 'preview', DEMO_MODE: '1', SITE_ORIGIN: 'https://preview.freebuff.site' });
+    expect(previewIssues.map((issue) => issue.field).sort()).toEqual(['DEMO_MODE', 'SESSION_SECRET']);
+    expect(validateRuntimeConfig({ APP_ENV: 'preview', DEMO_MODE: '0', SESSION_SECRET: GOOD_SECRET, SITE_ORIGIN: 'https://preview.freebuff.site' })).toEqual([]);
   });
 
   test('production passes with a long secret, demo off and an https origin', () => {

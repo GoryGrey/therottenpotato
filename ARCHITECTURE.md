@@ -45,7 +45,7 @@ migrations/           generated SQL mirror of schema.ts
 ## Route modules
 
 `src/index.ts` mounts, in order: `pages`, `home`, `catalog`, `product`, `compare`,
-`editorial`, `auth`, `community`, `admin`, `api`, `feeds`.
+`editorial`, `auth`, `community`, `admin`, `api`, `content-sync`, `feeds`.
 
 Each module exports `routes`. Never register the same path twice. Paths:
 
@@ -130,3 +130,14 @@ bun run dev              # http://127.0.0.1:8787
 
 `DEMO_MODE=0 bun run dev` hides every demo row: use this to check that fixture
 data cannot reach production views.
+
+## v0.8.0 hosting and content sync
+
+- **Host:** Freebuff Sites runs the built `dist/worker.js` with `public/` as static assets. The root `site.manifest.json` is the deploy manifest (`entrypoint: worker.js`, `assetsDirectory: public`). Preview and production have separate D1 databases and secrets. See `docs/FREEBUFF_SITES.md`.
+- **Runtime environments:** `APP_ENV` accepts `development`, `preview`, `staging`, `production` and `test`. `preview`, `staging` and `production` enforce a 32+ character `SESSION_SECRET`, an HTTPS `SITE_ORIGIN` and no `DEMO_MODE`.
+- **Public seed:** `data/seed/public-content.json` contains only allowlisted public tables. `data/seed/public-media-manifest.json` records the SHA-256 of the actual published WebP files (which can differ from `product_media.content_hash`, the source-asset digest).
+- **Bundled bootstrap:** `src/lib/bundled-seed.ts` imports both files. When `AUTO_APPLY_PUBLIC_SEED=1`, the Worker applies the snapshot idempotently on the first non-sync request. This exists because the owner's local ISP blocks `freebuff.site`/`freebuff.page`; it is not a substitute for the authenticated endpoint.
+- **Sync engine:** `src/lib/content-sync.ts` diffs the seed against the target, upserts only changed rows, never deletes remote rows, records before-images in `content_sync_changes`, publication history in `content_publication_history`, media digests in `content_sync_media`, and run logs in `content_sync_runs`. Private tables are protected by an allowlist.
+- **Sync API:** `POST /api/content-sync/apply`, `POST /api/content-sync/rollback` (requires `confirm: true`) and `GET /api/content-sync/status`. All require `Authorization: Bearer $CONTENT_SYNC_TOKEN`, fail closed with 503 when unset, are rate limited and return `Cache-Control: no-store`.
+- **CLI:** `bun run sync:check`, `sync:hosted`, `sync:status`, `sync:rollback`; the token comes from `CONTENT_SYNC_TOKEN` or `.data/secrets/content-sync-token` and is never printed. See `docs/CONTENT_SYNC.md`.
+- **Software visuals:** `src/preview/ref/parts.ts` renders CSS/HTML record illustrations for software, service and model categories; hardware without an approved photo keeps the honest placeholder. No generated product imagery is used.

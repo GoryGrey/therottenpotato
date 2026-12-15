@@ -1,6 +1,7 @@
 # dependencies and build output
 node_modules/
 dist/
+site.manifest.json
 coverage/
 
 # local databases, backups, logs and scratch QA files
@@ -19,6 +20,8 @@ coverage/
 .env
 .env.*
 !.env.example
+.dev.vars
+.dev.vars.*
 *.pem
 *.key
 *.p12

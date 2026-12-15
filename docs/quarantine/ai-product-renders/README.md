@@ -1,7 +1,9 @@
 # Quarantined: generated product renders
 
-These files were removed from `public/` on 14 December 2026. They are kept here only as a record of
-what was withdrawn, so nobody reuses them by accident.
+These files were removed from `public/` on 14 December 2026. They were kept here as a record of
+what was withdrawn, so nobody reuses them by accident. On 15 December 2026, during v0.8.0 release
+sanitisation, the image files were removed from the current repository tree; they remain in Git
+history (added in commit `9bd6b9e`, v0.6.0) and this README keeps the record of what existed.
 
 **Do not copy these into `public/`.** They are AI-generated pictures of hardware that do not
 correspond to the products they were used for. Using them as product imagery breaks the platform's

@@ -1,12 +1,12 @@
 {
   "schema": "potato-labs-results-1",
-  "submitted_by": "Potato Labs (owner machine cybergeek-l1-owner-unit)",
+  "submitted_by": "Potato Labs (potato-labs-unit-1)",
   "runs": [
     {
       "product_slug": "cybergeek-nano-l1",
       "experiment_slug": "cybergeek-l1-platform-baseline-2026-12",
       "environment": {
-        "machine_id": "cybergeek-l1-owner-unit",
+        "machine_id": "potato-labs-unit-1",
         "cpu": "AMD Ryzen 7 5700U with Radeon Graphics",
         "cpu_cores": 8,
         "cpu_threads": 16,
@@ -46,7 +46,7 @@
       "product_slug": "cybergeek-nano-l1",
       "experiment_slug": "cybergeek-l1-platform-baseline-2026-12",
       "environment": {
-        "machine_id": "cybergeek-l1-owner-unit",
+        "machine_id": "potato-labs-unit-1",
         "cpu": "AMD Ryzen 7 5700U with Radeon Graphics",
         "cpu_cores": 8,
         "cpu_threads": 16,
@@ -86,7 +86,7 @@
       "product_slug": "cybergeek-nano-l1",
       "experiment_slug": "cybergeek-l1-platform-baseline-2026-12",
       "environment": {
-        "machine_id": "cybergeek-l1-owner-unit",
+        "machine_id": "potato-labs-unit-1",
         "cpu": "AMD Ryzen 7 5700U with Radeon Graphics",
         "cpu_cores": 8,
         "cpu_threads": 16,
@@ -125,7 +125,7 @@
       "product_slug": "cybergeek-nano-l1",
       "experiment_slug": "cybergeek-l1-platform-baseline-2026-12",
       "environment": {
-        "machine_id": "cybergeek-l1-owner-unit",
+        "machine_id": "potato-labs-unit-1",
         "cpu": "AMD Ryzen 7 5700U with Radeon Graphics",
         "cpu_cores": 8,
         "cpu_threads": 16,
@@ -165,7 +165,7 @@
       "product_slug": "cybergeek-nano-l1",
       "experiment_slug": "cybergeek-l1-platform-baseline-2026-12",
       "environment": {
-        "machine_id": "cybergeek-l1-owner-unit",
+        "machine_id": "potato-labs-unit-1",
         "cpu": "AMD Ryzen 7 5700U with Radeon Graphics",
         "cpu_cores": 8,
         "cpu_threads": 16,
@@ -206,7 +206,7 @@
       "product_slug": "cybergeek-nano-l1",
       "experiment_slug": "cybergeek-l1-platform-baseline-2026-12",
       "environment": {
-        "machine_id": "cybergeek-l1-owner-unit",
+        "machine_id": "potato-labs-unit-1",
         "cpu": "AMD Ryzen 7 5700U with Radeon Graphics",
         "cpu_cores": 8,
         "cpu_threads": 16,
@@ -247,7 +247,7 @@
       "product_slug": "cybergeek-nano-l1",
       "experiment_slug": "cybergeek-l1-platform-baseline-2026-12",
       "environment": {
-        "machine_id": "cybergeek-l1-owner-unit",
+        "machine_id": "potato-labs-unit-1",
         "cpu": "AMD Ryzen 7 5700U with Radeon Graphics",
         "cpu_cores": 8,
         "cpu_threads": 16,
@@ -289,7 +289,7 @@
       "product_slug": "cybergeek-nano-l1",
       "experiment_slug": "cybergeek-l1-platform-baseline-2026-12",
       "environment": {
-        "machine_id": "cybergeek-l1-owner-unit",
+        "machine_id": "potato-labs-unit-1",
         "cpu": "AMD Ryzen 7 5700U with Radeon Graphics",
         "cpu_cores": 8,
         "cpu_threads": 16,
@@ -331,7 +331,7 @@
       "product_slug": "cybergeek-nano-l1",
       "experiment_slug": "cybergeek-l1-platform-baseline-2026-12",
       "environment": {
-        "machine_id": "cybergeek-l1-owner-unit",
+        "machine_id": "potato-labs-unit-1",
         "cpu": "AMD Ryzen 7 5700U with Radeon Graphics",
         "cpu_cores": 8,
         "cpu_threads": 16,
@@ -373,7 +373,7 @@
       "product_slug": "cybergeek-nano-l1",
       "experiment_slug": "cybergeek-l1-platform-baseline-2026-12",
       "environment": {
-        "machine_id": "cybergeek-l1-owner-unit",
+        "machine_id": "potato-labs-unit-1",
         "cpu": "AMD Ryzen 7 5700U with Radeon Graphics",
         "cpu_cores": 8,
         "cpu_threads": 16,
@@ -413,7 +413,7 @@
       "product_slug": "cybergeek-nano-l1",
       "experiment_slug": "cybergeek-l1-platform-baseline-2026-12",
       "environment": {
-        "machine_id": "cybergeek-l1-owner-unit",
+        "machine_id": "potato-labs-unit-1",
         "cpu": "AMD Ryzen 7 5700U with Radeon Graphics",
         "cpu_cores": 8,
         "cpu_threads": 16,
@@ -453,7 +453,7 @@
       "product_slug": "cybergeek-nano-l1",
       "experiment_slug": "cybergeek-l1-platform-baseline-2026-12",
       "environment": {
-        "machine_id": "cybergeek-l1-owner-unit",
+        "machine_id": "potato-labs-unit-1",
         "cpu": "AMD Ryzen 7 5700U with Radeon Graphics",
         "cpu_cores": 8,
         "cpu_threads": 16,

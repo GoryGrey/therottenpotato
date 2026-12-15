@@ -1,6 +1,6 @@
 # Launch checklist — The Rotten Potato
 
-**Status at v0.7.0 (15 December 2026): NOT READY TO LAUNCH.** The release candidate is complete locally and passes its release gates, but the launch itself is blocked on owner decisions and external dependencies listed below. Nothing is deployed, purchased or registered.
+**Status at v0.8.0 (15 December 2026): PREVIEW PUBLISHED; NOT READY FOR PRODUCTION LAUNCH.** The Freebuff Sites preview at `https://therottenpotato-dg702w-preview.freebuff.site` is published and seeded. Production is not deployed or published, no domain has been purchased, no email provider is connected and nothing is pushed to GitHub. The remaining launch gates are owner decisions and external dependencies listed below.
 
 How to use: copy this file into the owner's launch log (or tick it in place) only when the evidence exists. Every box needs a date, a command output or a link — "looks fine" is not evidence.
 
@@ -11,20 +11,23 @@ Legend: `[ ]` open · `[x]` verified in this workspace (evidence path) · `[BLOC
 ## A. Release candidate gates (local, before any deployment)
 
 - [x] Type check passes: `bun run typecheck` exit 0.
-- [x] Full test suite passes: `bun test` all green.
-- [x] Production build succeeds: `bun run build` writes `dist/worker.js` + `dist/manifest.json`.
+- [x] Full test suite passes: `bun test` — **306 pass, 0 fail, 4,035 assertions, 20 files**.
+- [x] Production build succeeds: `bun run build` writes `dist/worker.js` + `site.manifest.json`.
 - [x] Content integrity audit passes with **0 hard failures**: `bun run audit:content` exit 0 (warnings recorded in the completion report).
 - [x] Editorial quality gate enforced at publish (CLI + admin editor): `src/lib/editorial-gate.ts`, tests in `src/lib/editorial-gate.test.ts`; audit fails on any published article that breaks it.
 - [x] Every published article has a recorded editorial review (reviews + outcomes in `docs/EDITORIAL_REVIEW_070.md`; weak pieces rewritten or unpublished).
 - [x] Every displayed SpudScore is recomputed from stored reviews and verified (`bun run scripts/verify-scores.ts`; newest verification row `ok` for every scored product).
 - [x] All approved product imagery has provenance rows (`product_media`, source/licence/attribution) and no generated product renders are served.
 - [x] Potato Labs results are real, imported through `labs:import` with raw logs attached, and marked preliminary until independently reproduced.
-- [x] Security audit complete with no unresolved critical/high findings (`docs/SECURITY_AUDIT.md`).
+- [x] Security audit complete with no unresolved critical/high findings (`docs/SECURITY_AUDIT.md`); F9 esbuild advisory fixed (`bun audit` 0 vulnerabilities) and F12 redirect validation fixed.
+- [x] Published preview checked at `https://therottenpotato-dg702w-preview.freebuff.site` (home, product, Labs, article, signed-out admin redirect); production is not deployed.
+- [x] Authenticated content sync and rollback demonstrated on local workerd (882 unchanged, 1 article update, rollback restored 1).
 - [x] Backup and restore demonstrated locally: `bun run scripts/backup.ts --label prelaunch` then `bun run scripts/restore-check.ts` pass; record the backup filename and SHA-256.
 - [x] Public pages checked at 390 / 768 / 1440 px and automated accessibility checks run (`docs/PUBLIC_EXPERIENCE_AND_A11Y.md`); manual screen-reader pass still open (see E).
 - [x] Desktop and mobile screenshots captured and inspected for the release report.
-- [ ] **Clean pre-launch state in the database:** no test accounts, no demo rows. `bun run scripts/launch-check.ts --target production` passed with evidence. *(At the v0.7.0 candidate the local QA owner `owner@example.invalid` still exists and must be deleted or replaced by the real owner; the launch check flags it.)*
-- [ ] Fresh local backup taken after the final content edits (`bun run scripts/backup.ts --label prelaunch`).
+- [x] **Clean pre-launch state in the working database:** local QA owner `owner@example.invalid` and its sessions removed; 0 users, 0 sessions, 0 subscribers, 0 demo products/articles. The hosted seed contains no users or subscribers.
+- [x] Fresh local backup taken after the final content edits (`bun run backup --label v080-clean`) and restore drill passed (SHA-256, integrity, 43 table counts).
+- [ ] `bun run scripts/launch-check.ts --target production` passed with evidence for the final production config (owner action).
 
 ## B. Owner decisions (must be explicit before any cloud action)
 
@@ -69,7 +72,7 @@ Legend: `[ ]` open · `[x]` verified in this workspace (evidence path) · `[BLOC
 ## E. Security, privacy and compliance
 
 - [x] Security findings report written (`docs/SECURITY_AUDIT.md`); no open critical/high issues.
-- [ ] Dependency advisory (esbuild, dev-only) resolved: update `esbuild`/`wrangler`, refresh lockfile, re-run `bun audit`, typecheck, tests and build.
+- [x] Dependency advisory resolved: `esbuild` 0.28.2, lockfile refreshed, `bun audit` 0 vulnerabilities, typecheck/tests/build pass.
 - [ ] CSP `'unsafe-inline'` migration completed or explicitly accepted in writing (JSON-LD nonce work).
 - [ ] Distributed rate limiting / WAF choice decided before open registration; Cloudflare free managed rules considered.
 - [ ] Email verification, password reset and MFA decision recorded (currently absent; requires an email provider).

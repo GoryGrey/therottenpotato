@@ -2,6 +2,7 @@ import type { Context } from 'hono';
 import type { AppEnv } from '../../lib/env';
 import { html, jsonLd, type RawHtml } from '../../lib/html';
 import { NEWSLETTER } from '../../lib/newsletter';
+import { newsletterCollectionEnabled } from '../../lib/newsletter-provider';
 import { BRAND } from '../../lib/site';
 import { BRAND_IDENTITY, LANG, pick } from '../../lib/brand';
 
@@ -155,9 +156,12 @@ ${body}
       <p class="rp-kicker">The newsletter</p>
       <h2>${NEWSLETTER.name}</h2>
       <p>${NEWSLETTER.tagline}</p>
-      <p class="rp-signup__note">No issue is being sent yet: there is no email provider connected. Your address and consent are stored so the list is ready when delivery is approved. <a href="/newsletter">What gets stored</a>.</p>
+      ${newsletterCollectionEnabled(c.env as unknown as Record<string, string | undefined>)
+        ? html`<p class="rp-signup__note">No issue is being sent yet: delivery is not active. Your address and consent are stored so the list is ready when delivery is approved. <a href="/newsletter">What gets stored</a>.</p>`
+        : html`<p class="rp-signup__note">Signup is paused: no email provider is configured, so no address is collected. <a href="/newsletter">Read the status</a>.</p>`}
     </div>
-    <form class="rp-form rp-signup__form" action="/newsletter/subscribe" method="post" novalidate>
+    ${newsletterCollectionEnabled(c.env as unknown as Record<string, string | undefined>)
+      ? html`<form class="rp-form rp-signup__form" action="/newsletter/subscribe" method="post" novalidate>
       <input type="hidden" name="_csrf" value="${c.get('csrf')}" />
       <input type="hidden" name="source" value="footer" />
       <div class="rp-skip" aria-hidden="true">
@@ -168,7 +172,8 @@ ${body}
       <input class="rp-input" id="footer-nl-email" type="email" name="email" required maxlength="254" autocomplete="email" inputmode="email" placeholder="you@example.com" />
       <label class="rp-check"><input type="checkbox" name="consent" value="1" required /><span>${NEWSLETTER.consentText}</span></label>
       <button class="rp-btn rp-btn--primary" type="submit">Sign me up</button>
-    </form>
+    </form>`
+      : html`<p class="rp-signup__note"><a class="rp-btn rp-btn--ghost" href="/newsletter">Newsletter status</a></p>`}
   </div>
 </section>
 <footer class="rp-footer">

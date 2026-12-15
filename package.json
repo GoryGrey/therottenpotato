@@ -1,6 +1,6 @@
 {
   "name": "the-rotten-potato",
-  "version": "0.7.0",
+  "version": "0.8.0",
   "private": true,
   "type": "module",
   "description": "The Rotten Potato - independent technology intelligence platform",
@@ -53,14 +53,18 @@
     "secrets:check": "bun run scripts/check-secrets.ts",
     "smoke": "bun run scripts/smoke.ts",
     "launch:check": "bun run scripts/launch-check.ts",
-    "deploy:check": "bun run scripts/deploy-check.ts"
+    "deploy:check": "bun run scripts/deploy-check.ts",
+    "sync:check": "bun run scripts/sync-hosted.ts --check",
+    "sync:hosted": "bun run scripts/sync-hosted.ts",
+    "sync:status": "bun run scripts/sync-hosted.ts --status",
+    "sync:rollback": "bun run scripts/sync-hosted.ts --rollback --confirm"
   },
   "dependencies": {
     "hono": "^4.6.14"
   },
   "devDependencies": {
     "@types/bun": "^1.1.14",
-    "esbuild": "^0.24.0",
+    "esbuild": "^0.28.2",
     "typescript": "^5.7.2",
     "wrangler": "^4.173.1"
   }

@@ -1,6 +1,6 @@
 # Potato Labs
 
-**Status:** first real results imported. `benchmarks` holds 12 non-demo rows from one machine, the CyberGeek Nano L1 (AMD Ryzen 7 5700U, 32 GB DDR4-3200, Windows 11 Pro). Every row is `preliminary`, every row has a raw log attachment with a recorded SHA-256, and no row counts towards a SpudScore. Two planned experiments remain planned. No other machine has results yet.
+**Status:** first real results imported. `benchmarks` holds 12 non-demo rows from one machine, the CyberGeek Nano L1 (AMD Ryzen 7 5700U, 32 GB DDR4-3200, Windows 11 Pro), produced with `potato-labs-runner` 1.0.0 under procedure `labs-1.0.0`. Every row is `preliminary`, every row has a raw log attachment with a recorded SHA-256, and no row counts towards a SpudScore. Two planned experiments remain planned. No other machine has results yet. The portable runner is now 1.1.0 with the `labs-1.1.0` storage method (cache drop where supported, durable random-write sync option); no 1.1.0 results have been imported.
 
 ## What exists
 
@@ -9,7 +9,9 @@
 | Test catalogue, environment schema, validation | `src/lib/labs.ts` (procedure `labs-1.0.0`) |
 | Import, attachment handling, verification logic | `src/lib/labs-import.ts` |
 | CLI: list tests, print a template, import results, check status | `scripts/import-lab-results.ts` |
-| Portable benchmark runner (dependency-free Rust) | `labs/bench-runner/` |
+| Portable benchmark runner (dependency-free Rust, now 1.1.0) | `labs/bench-runner/`, `labs/bench-runner/README.md` |
+| Storage method addendum `labs-1.1.0` | `docs/POTATO_LABS_METHODOLOGY.md` section 3a |
+| Local AI benchmark investigation and CPU-only plan | `docs/LOCAL_AI_BENCHMARKS.md` |
 | Real results and raw logs | `data/labs/results/cybergeek-l1-2026-12-15.json`, `data/labs/results/raw/cybergeek-l1-2026-12-15/` |
 | Blank environment sheet for the owner's machine | `scripts/labs-export-env.ts` |
 | Public pages: `/labs`, `/labs/how-it-works`, `/labs/:slug` | `src/preview/ref/labs.ts` |
@@ -158,14 +160,49 @@ The CyberGeek Nano L1 run is recorded in `data/labs/results/cybergeek-l1-2026-12
 
 Every row carries the full environment, config and caveat notes. The hardware was verified on the machine itself (CPU, cores, threads, RAM, GPU, driver, OS build, BIOS, NVMe model); ambient temperature and wall power were not measured. The chart is `public/img/editorial/charts/cybergeek-l1-benchmarks-2026.svg` and the method is in `docs/POTATO_LABS_METHODOLOGY.md`.
 
+## Runner 1.1.0 and the labs-1.1.0 storage addendum
+
+The original 12 rows remain exactly as imported: runner 1.0.0, procedure `labs-1.0.0`, reads
+cache-warm and random writes buffered with a final flush outside the timer. Nothing in this release
+rewrites them. Runner 1.1.0 adds two options for future measurements:
+
+- `--cache-policy drop-if-supported` (new default) calls `posix_fadvise(POSIX_FADV_DONTNEED)` on
+the test file before each read on Linux, with no root and no global cache drop. Windows and macOS
+have no portable per-file drop; the log says `cache_dropped=no cache_drop_backend=unsupported_os`
+and those reads stay cache-warm. `--cache-policy warm` keeps the 1.0.0 read behaviour.
+- `--random-write-sync each` (new default) calls `sync_data()` after every random 4K write inside
+the timer, measuring a durable write rate. `--random-write-sync final` keeps the 1.0.0 buffered
+behaviour. The sequential write test still writes a fresh file and includes `sync_all` in the timer;
+it is short (512 MB) and can sit inside an SSD's SLC cache.
+
+The runner header records `runner_version`, `procedure=labs-1.1.0`, cache policy, whether the drop
+actually happened, and the write sync mode. Runner 1.1.0 also fixes a 1.0.0 log bug that printed the
+same counter for `rand_read_ops` and `rand_write_ops`; the 1.0.0 IOPS values were computed separately
+and are unaffected. See `docs/POTATO_LABS_METHODOLOGY.md` section 3a for the full comparison and the
+config keys to record (`read_cache_policy`, `rand4k_write_sync`, `seq_write_sync`, `cache_dropped`,
+`runner_version`).
+
+**Version note:** the web catalogue constant `PROCEDURE_VERSION` in `src/lib/labs.ts` is still
+`labs-1.0.0` in this workstream so existing rows and public copy stay consistent. Until a follow-up
+bumps it, the importer stamps imported rows with `labs-1.0.0`; the runner header and these config
+keys identify 1.1.0 runs unambiguously.
+
+## Local AI benchmarks (plan only)
+
+`docs/LOCAL_AI_BENCHMARKS.md` records the investigation for a safe, reproducible CPU-only local AI
+benchmark on the two remaining machines: the KAMRUI AM02 (Ryzen 7 3750H, Ubuntu) and the Dell laptop
+(Core i7-3520M). It uses small quantised GGUF models with `llama.cpp`/`llama-bench`, records model
+checksums and thread counts, requires no cloud API or paid service, and gives portable instructions
+for both machines. **No local AI measurement exists yet**; no row is fabricated.
+
 ## What is still missing
 
 - **No independent reproduction.** All 12 rows come from one machine and stay `preliminary`. The KAMRUI AM02 (Ubuntu) and the Dell i7-3520M laptop have no results yet; the portable runner and README are ready for them.
 - **No power, thermal or sustained-load measurement.** No wall meter, ambient temperature probe or 30-minute load test exists.
-- **Storage caveats remain.** Reads did not drop the OS page cache and the sequential write test times a fresh 512 MB file including flush. A dedicated storage method (cache drop or larger files) is future work.
+- **Storage caveats remain for the existing 12 rows.** Their reads did not drop the OS page cache and their random writes were buffered. Runner 1.1.0 provides a Linux per-file cache drop and `fdatasync`-per-write mode, but no 1.1.0 storage row has been measured or imported. Windows still has no portable cache drop. A sustained-fill or preconditioned write test is still future work.
 - **No editor verification tool.** `internal_verified` is reserved and unreachable from scripts; a future studio workflow would need an explicit, audited action.
 - **No public submission form.** Results come from an owner-controlled machine by design.
-- **No AI inference benchmark** on this machine (no local model was benchmarked).
+- **No AI inference benchmark** on any machine yet. The safe CPU-only plan and portable instructions are in `docs/LOCAL_AI_BENCHMARKS.md`; actual measurements must come from the owner's machines.
 - **No score impact.** None of the 12 rows is a `dim:` dimension row, so no SpudScore uses them.
 
 ## What was checked

@@ -30,14 +30,16 @@ if (result.errors.length > 0) {
   process.exit(1);
 }
 
+// Sites resolves module and asset paths relative to the manifest file, so the
+// manifest lives at the workspace root and points into dist/ and public/.
 const manifest = {
-  entrypoint: 'dist/worker.js',
+  entrypoint: 'worker.js',
   compatibilityDate,
   modules: [{ name: 'worker.js', type: 'esm', path: 'dist/worker.js' }],
   assetsDirectory: 'public',
   spa: false,
 };
 
-await writeFile('dist/manifest.json', JSON.stringify(manifest, null, 2));
-console.log('Wrote dist/worker.js and dist/manifest.json');
+await writeFile('site.manifest.json', JSON.stringify(manifest, null, 2));
+console.log('Wrote dist/worker.js and site.manifest.json');
 console.log('Deploy only after the owner approves production hosting (see DEPLOYMENT.md).');

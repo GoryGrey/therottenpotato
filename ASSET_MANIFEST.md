@@ -215,7 +215,8 @@ Typography in the SVG files names `Bebas Neue` (display), `Inter` (text) and
 ## Withdrawn artwork — `docs/quarantine/ai-product-renders/`
 
 Nine generated WebP files were withdrawn on 14 December 2026 and moved out of `public/` so they
-cannot be served by accident:
+cannot be served by accident. In v0.8.0 the nine files were removed from the current tree; they
+remain in Git history (`9bd6b9e`/`v0.6.0` and `1d308fa`/`v0.7.0`) and must not be restored:
 
 - Eight product-shaped renders from `public/img/preview/` (GPU, mini PC, single-board computer,
 laptop, phone, headphones, vacuum, workspace). They were used as imagery for named commercial
@@ -275,6 +276,12 @@ Product-photo heroes reuse approved media from `public/media/products/`; they ar
 | `data/labs/results/cybergeek-l1-2026-12-15.json` + `data/labs/results/raw/cybergeek-l1-2026-12-15/*.log` | Result JSON + raw text logs | Original benchmark evidence: raw outputs, environment, method and limitations | Potato Labs run on 15 December 2026, original | Published as `preliminary`; raw attachments copied with SHA-256 |
 
 Product photos added: 2 (total approved product media 12 of 63 products; 51 keep the designed placeholder). Chart files: 2 original charts (was 1). Diagrams unchanged (6). Mascot artwork unchanged. No generated or AI product images were added.
+
+## v0.8.0 additions
+
+- **Software/service record illustrations:** 37 software, service and model records now render category-specific CSS/HTML motifs (terminal lines, service nodes, model layers) in `src/preview/ref/parts.ts` and `public/css/ref.css`. They are labelled as record illustrations, use no `<img>` and are not product photography. Hardware without an approved photo keeps the honest placeholder.
+- **Published-media manifest:** `data/seed/public-media-manifest.json` records the SHA-256 and byte size of the 12 published WebP files. The sync verifier checks these actual bytes; `product_media.content_hash` remains the original source-asset digest.
+- **Withdrawn AI renders:** the nine `.webp` files under `docs/quarantine/ai-product-renders/` were removed from the current tree. The README remains as a historical note; the files are still in Git history.
 
 ## Rules that apply to every asset
 

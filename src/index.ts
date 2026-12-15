@@ -21,6 +21,9 @@ import { routes as studioRoutes } from './routes/admin-newsroom';
 import { routes as adminNewsletterRoutes } from './routes/admin-newsletter';
 import { routes as adminOutreachRoutes } from './routes/admin-outreach';
 import { routes as apiRoutes } from './routes/api';
+import { routes as contentSyncRoutes } from './routes/content-sync';
+import { BUNDLED_MEDIA_MANIFEST, BUNDLED_PUBLIC_SEED } from './lib/bundled-seed';
+import { applyBundledSeedIfNeeded, type ContentSyncRuntime } from './lib/content-sync';
 import { routes as feedsRoutes } from './routes/feeds';
 import { routes as pagesRoutes } from './routes/pages';
 import { routes as queueRoutes } from './routes/queue';
@@ -30,7 +33,35 @@ import { notFoundBody, refShell } from './preview/ref/layout';
 
 const app = new Hono<AppEnv>();
 
+/** Static files served by the Worker asset binding (Sites / Cloudflare). */
+const STATIC_ASSET_RE = /\.(?:css|js|mjs|svg|png|jpe?g|gif|webp|avif|woff2?|ttf|otf|ico|webmanifest)$/i;
+const STATIC_ASSET_PREFIXES = ['/img/', '/fonts/', '/media/', '/css/', '/js/'];
+
+function isStaticAssetPath(pathname: string): boolean {
+  return STATIC_ASSET_RE.test(pathname) || STATIC_ASSET_PREFIXES.some((prefix) => pathname.startsWith(prefix));
+}
+
+function assetCacheControl(pathname: string): string {
+  if (/\.(?:css|js|mjs)$/i.test(pathname)) return 'public, max-age=3600';
+  if (/\.(?:woff2?|ttf|otf)$/i.test(pathname)) return 'public, max-age=604800';
+  return 'public, max-age=86400';
+}
+
 app.use('*', async (c, next) => {
+  const requestUrl = new URL(c.req.url);
+  if (
+    (c.req.method === 'GET' || c.req.method === 'HEAD') &&
+    c.env.ASSETS &&
+    isStaticAssetPath(requestUrl.pathname)
+  ) {
+    const asset = await c.env.ASSETS.fetch(c.req.raw);
+    if (asset.status !== 404) {
+      const headers = new Headers(asset.headers);
+      headers.set('Cache-Control', assetCacheControl(requestUrl.pathname));
+      headers.set('X-Content-Type-Options', 'nosniff');
+      return new Response(asset.body, { status: asset.status, headers });
+    }
+  }
   if (!c.env.DB) {
     return c.text('Database binding DB is not configured.', 500);
   }
@@ -38,6 +69,9 @@ app.use('*', async (c, next) => {
   // or a missing/non-HTTPS origin. Development stays permissive.
   assertRuntimeConfig(c.env);
   await ensureSchema(c.env.DB);
+  if (c.env.AUTO_APPLY_PUBLIC_SEED === '1' && !requestUrl.pathname.startsWith('/api/content-sync/')) {
+    await ensureBundledPublicSeed(c.env, requestUrl.origin);
+  }
   const configuredOrigin = c.env.SITE_ORIGIN?.replace(/\/$/, '');
   c.set('origin', configuredOrigin ?? new URL(c.req.url).origin);
   c.set('demoMode', c.env.DEMO_MODE === '1');
@@ -105,6 +139,7 @@ app.use(
 // its page set (home, reviews, product, article, comparison, category, search,
 // division indexes, community) wins over the earlier research-design handlers.
 app.route('/', publicRoutes);
+app.route('/', contentSyncRoutes);
 
 app.route('/', pagesRoutes);
 app.route('/', homeRoutes);
@@ -168,6 +203,32 @@ async function brandingSettings(db: Bindings['DB']): Promise<{ name: string; tag
   } catch {
     return { name: BRAND.name, tagline: BRAND.tagline };
   }
+}
+
+let bundledSeedPromise: Promise<void> | null = null;
+
+/**
+ * Apply the bundled public snapshot when AUTO_APPLY_PUBLIC_SEED=1. This is how
+ * a Freebuff Sites preview gets its public content when the local network
+ * blocks direct HTTPS to the preview host. It is idempotent and only touches
+ * public tables. Errors reset the promise so the next request can retry.
+ */
+async function ensureBundledPublicSeed(env: Bindings, requestOrigin: string): Promise<void> {
+  if (!bundledSeedPromise) {
+    const runtime: ContentSyncRuntime = {
+      ASSETS: env.ASSETS,
+      origin: env.SITE_ORIGIN ?? requestOrigin,
+      SITE_ORIGIN: env.SITE_ORIGIN,
+    };
+    bundledSeedPromise = applyBundledSeedIfNeeded(env.DB, BUNDLED_PUBLIC_SEED, runtime, BUNDLED_MEDIA_MANIFEST)
+      .then(() => undefined)
+      .catch((error) => {
+        bundledSeedPromise = null;
+        console.error('Bundled public seed apply failed', error);
+        throw error;
+      });
+  }
+  await bundledSeedPromise;
 }
 
 export default {

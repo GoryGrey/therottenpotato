@@ -8,7 +8,7 @@ import {
   type Division,
 } from './editorial-voice';
 import { all, exec, one, scalar } from './db';
-import { isSafeExternalUrl, stripInvisibleChars } from './security';
+import { fetchWithSafeRedirects, isSafeExternalUrl, stripInvisibleChars } from './security';
 
 /**
  * The newsroom: automated discovery of current technology stories.
@@ -595,15 +595,23 @@ export async function fetchFeed(
   if (!isSafeExternalUrl(source.feed_url)) {
     throw new FeedError('Refusing to fetch a non-public or non-web feed URL.');
   }
-  const response = await fetchImpl(source.feed_url, {
-    headers: {
-      'user-agent': USER_AGENT,
-      accept: 'application/rss+xml, application/atom+xml, application/xml;q=0.9, text/xml;q=0.8, */*;q=0.5',
-      'accept-language': 'en-GB,en;q=0.8',
-    },
-    redirect: 'follow',
-    signal: timeoutSignal(20_000),
-  });
+  let response: Response;
+  try {
+    response = await fetchWithSafeRedirects(
+      source.feed_url,
+      {
+        headers: {
+          'user-agent': USER_AGENT,
+          accept: 'application/rss+xml, application/atom+xml, application/xml;q=0.9, text/xml;q=0.8, */*;q=0.5',
+          'accept-language': 'en-GB,en;q=0.8',
+        },
+        signal: timeoutSignal(20_000),
+      },
+      { fetchImpl, httpsOnly: source.feed_url.startsWith('https://') },
+    );
+  } catch (error) {
+    throw new FeedError(`Feed fetch refused or failed: ${(error as Error).message}`);
+  }
   if (!response.ok) {
     throw new FeedError(`HTTP ${response.status} from ${source.feed_url}`);
   }

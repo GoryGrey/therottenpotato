@@ -126,3 +126,48 @@ export function sameOriginReturnPath(
     return fallback;
   }
 }
+
+export class UnsafeFetchError extends Error {}
+
+/**
+ * Fetch a public URL and validate every redirect hop before following it.
+ * Redirects are handled manually so a public URL cannot bounce the request to
+ * loopback, a private network, a metadata endpoint or a non-web scheme. Once a
+ * request has used HTTPS, later hops must stay on HTTPS.
+ */
+export async function fetchWithSafeRedirects(
+  input: string | URL,
+  init: RequestInit = {},
+  options: { fetchImpl?: typeof fetch; maxRedirects?: number; httpsOnly?: boolean } = {},
+): Promise<Response> {
+  const fetchImpl = options.fetchImpl ?? fetch;
+  let current = new URL(String(input));
+  let httpsRequired = options.httpsOnly === true || current.protocol === 'https:';
+  const maxRedirects = options.maxRedirects ?? 5;
+  for (let hop = 0; ; hop += 1) {
+    if (!isSafeExternalUrl(current.toString(), { httpsOnly: httpsRequired })) {
+      throw new UnsafeFetchError('Refusing to fetch a non-public or disallowed URL.');
+    }
+    const response = await fetchImpl(current.toString(), { ...init, redirect: 'manual' });
+    if (response.status >= 300 && response.status < 400) {
+      const location = response.headers.get('location');
+      if (!location) return response;
+      if (hop >= maxRedirects) throw new UnsafeFetchError('Too many redirects.');
+      let next: URL;
+      try {
+        next = new URL(location, current);
+      } catch {
+        throw new UnsafeFetchError('Invalid redirect target.');
+      }
+      if (current.protocol === 'https:' || next.protocol === 'https:') httpsRequired = true;
+      try {
+        await response.body?.cancel();
+      } catch {
+        /* body may already be empty */
+      }
+      current = next;
+      continue;
+    }
+    return response;
+  }
+}

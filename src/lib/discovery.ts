@@ -1,5 +1,6 @@
 import type { D1Database } from './d1';
 import { all, exec, one } from './db';
+import { fetchWithSafeRedirects } from './security';
 import {
   DUPLICATE_THRESHOLD,
   FeedError,
@@ -1273,14 +1274,18 @@ export async function fetchGithubSearch(
   const url = buildGithubSearchUrl(source.feed_url, now, options.perPage ?? 15, options.maxAgeDays ?? DEFAULT_MAX_AGE_DAYS);
   let response: Response;
   try {
-    response = await fetchImpl(url, {
-      headers: {
-        'user-agent': USER_AGENT,
-        accept: 'application/vnd.github+json',
-        'x-github-api-version': '2022-11-28',
+    response = await fetchWithSafeRedirects(
+      url,
+      {
+        headers: {
+          'user-agent': USER_AGENT,
+          accept: 'application/vnd.github+json',
+          'x-github-api-version': '2022-11-28',
+        },
+        signal: typeof AbortSignal !== 'undefined' && AbortSignal.timeout ? AbortSignal.timeout(20_000) : undefined,
       },
-      signal: typeof AbortSignal !== 'undefined' && AbortSignal.timeout ? AbortSignal.timeout(20_000) : undefined,
-    });
+      { fetchImpl, httpsOnly: true },
+    );
   } catch (error) {
     throw new DiscoveryError(`GitHub search request failed: ${String((error as Error)?.message ?? error)}`);
   }

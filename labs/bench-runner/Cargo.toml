@@ -1,6 +1,6 @@
 [package]
 name = "potato-labs-runner"
-version = "1.0.0"
+version = "1.1.0"
 edition = "2021"
 description = "Portable, dependency-free benchmark runner for Potato Labs. No external crates."
 license = "MIT"

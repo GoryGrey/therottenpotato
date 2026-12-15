@@ -73,21 +73,21 @@ runStep('target config and launch checks', [
 // 2. Build artifact checks.
 const artifactIssues: string[] = [];
 const workerPath = 'dist/worker.js';
-const manifestPath = 'dist/manifest.json';
+const manifestPath = 'site.manifest.json';
 if (!existsSync(workerPath)) artifactIssues.push('dist/worker.js is missing');
 else {
   const bytes = statSync(workerPath).size;
   if (bytes < 10_000) artifactIssues.push(`dist/worker.js is suspiciously small (${bytes} bytes)`);
   else if (bytes > 64 * 1024 * 1024) artifactIssues.push(`dist/worker.js exceeds the 64 MiB Worker size limit (${bytes} bytes)`);
 }
-if (!existsSync(manifestPath)) artifactIssues.push('dist/manifest.json is missing');
+if (!existsSync(manifestPath)) artifactIssues.push('site.manifest.json is missing');
 else {
   try {
     const manifest = JSON.parse(readFileSync(manifestPath, 'utf8')) as { entrypoint?: string; compatibilityDate?: string; assetsDirectory?: string };
-    if (manifest.entrypoint !== workerPath) artifactIssues.push('dist/manifest.json entrypoint is not dist/worker.js');
-    if (manifest.assetsDirectory !== 'public') artifactIssues.push('dist/manifest.json assetsDirectory is not public');
+    if (manifest.entrypoint !== 'worker.js') artifactIssues.push('site.manifest.json entrypoint is not the worker.js module name');
+    if (manifest.assetsDirectory !== 'public') artifactIssues.push('site.manifest.json assetsDirectory is not public');
   } catch (error) {
-    artifactIssues.push(`dist/manifest.json is not valid JSON: ${(error as Error).message}`);
+    artifactIssues.push(`site.manifest.json is not valid JSON: ${(error as Error).message}`);
   }
 }
 const publicFiles: { size: number }[] = [];
@@ -113,7 +113,7 @@ results.push({
   durationMs: 0,
   summary:
     artifactIssues.length === 0
-      ? `dist/worker.js (${existsSync(workerPath) ? (statSync(workerPath).size / 1024).toFixed(0) : 0} KiB), dist/manifest.json and ${publicFiles.length} public files present`
+      ? `dist/worker.js (${existsSync(workerPath) ? (statSync(workerPath).size / 1024).toFixed(0) : 0} KiB), site.manifest.json and ${publicFiles.length} public files present`
       : artifactIssues.join('; '),
   outputTail: artifactIssues.join('\n'),
 });

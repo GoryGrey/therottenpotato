@@ -1,7 +1,7 @@
-# Security audit — v0.7.0 prelaunch
+# Security audit — v0.8.0 prelaunch
 
 **Date:** 15 December 2026
-**Scope:** The Rotten Potato application code in `src/`, `scripts/` and the local build/deployment configuration. Local development runtime and the Worker bundle. Not a penetration test of a deployed site; nothing is deployed.
+**Scope:** The Rotten Potato application code in `src/`, `scripts/`, the local build/deployment configuration and the published Freebuff Sites preview. Local development runtime and the Worker bundle. Not a penetration test; the preview is public but production is not deployed.
 **Method:** Manual code review of authentication, sessions, CSRF, authorisation, input handling, fetch paths and data exposure; targeted reproduction tests; `bun audit` for dependency advisories; automated regression tests added in `src/lib/security.test.ts`.
 
 Status labels: **Fixed** = code changed and a regression test or reproduction confirms the new behaviour. **Accepted risk** = reviewed and documented, not changed. **Owner action** = outside the codebase or this workstream.
@@ -18,12 +18,12 @@ Status labels: **Fixed** = code changed and a regression test or reproduction co
 | F6 | Low | Media storage keys accepted `%2e%2e` (defence in depth for any downstream URL decoding) | **Fixed** |
 | F7 | Low | Admin/account pages had no explicit `Cache-Control: no-store`; missing COOP/CORP/HSTS headers | **Fixed** |
 | F8 | Low | Malformed stored password hash could throw instead of failing sign-in | **Fixed** |
-| F9 | Moderate (dev only) | `esbuild <= 0.24.2` advisory GHSA-67mh-4wv8-2f99 via dev dependencies | **Owner action** (lockfile/dependency bump) |
+| F9 | Moderate (dev only) | `esbuild <= 0.24.2` advisory GHSA-67mh-4wv8-2f99 via dev dependencies | **Fixed** (`esbuild` 0.28.2; `bun audit` 0 vulnerabilities) |
 | F10 | Low | CSP still allows `script-src 'unsafe-inline'` | **Accepted risk** (documented, migration path below) |
 | F11 | Low | Rate limiting is in-memory per isolate; client IP is taken from request headers | **Accepted risk** |
-| F12 | Low | `fetch` follows redirects without re-validating each hop | **Accepted risk** (documented) |
+| F12 | Low | `fetch` follows redirects without re-validating each hop | **Fixed** (`fetchWithSafeRedirects` validates every hop) |
 
-No critical or high-severity finding was found in the reviewed code.
+No critical or high-severity finding was found in the reviewed code. v0.8.0 closes F9 and F12 and adds authenticated content sync, newsletter collection gating and release hygiene; see section 7.
 
 ## 2. Findings and remediation
 
@@ -41,7 +41,7 @@ No critical or high-severity finding was found in the reviewed code.
 
 **Evidence / tests.** `src/lib/security.test.ts` — 24 tests: private hostname matrix, URL matrix, adapters refusing private endpoints with zero fetch calls, newsroom feed refusal, review-harvest refusal, `Form.url`, and `safeUrl`. Existing ingestion test "the JSON adapter refuses a non-https endpoint" still passes.
 
-**Residual (F12).** Fetches still use `redirect: 'follow'`; a public URL could redirect to a private address at request time. Cloudflare Workers do not allow public fetches to private network addresses, and the production runtime is Workers. On a self-hosted runtime, restrict outbound egress or move to a manual redirect loop. Recorded as an accepted residual risk.
+**Residual (F12).** Fixed in v0.8.0: `fetchWithSafeRedirects` uses `redirect: 'manual'` and validates every hop. Workers also block private-network fetches; self-hosted deployments should still restrict outbound egress.
 
 ### F2 — Unbounded request bodies (Moderate → Fixed)
 
@@ -103,21 +103,11 @@ No critical or high-severity finding was found in the reviewed code.
 
 **Test.** "password hashes verify and malformed stored hashes fail closed".
 
-### F9 — Dependency advisory (Moderate, dev only → Owner action)
+### F9 — Dependency advisory (Moderate, dev only → Fixed)
 
-**Evidence.** `bun audit` (Bun 1.4.2, 15 Dec 2026):
+**Evidence.** `bun audit` (Bun 1.4.2, 15 Dec 2026) previously reported GHSA-67mh-4wv8-2f99 for the dev-only esbuild server. The direct dependency was raised to `esbuild@^0.28.2` and the lockfile regenerated.
 
-```
-esbuild@0.24.2, 0.28.2
-  (direct dependency)
-  wrangler > esbuild
-  moderate: esbuild enables any website to send any requests to the development server and read the response (<=0.24.2) - GHSA-67mh-4wv8-2f99
-1 vulnerability (1 moderate)
-```
-
-The advisory affects the esbuild dev server; the production Worker bundle does not include esbuild. `package.json` and the lockfile were outside this workstream's edit scope, so the advisory remains open.
-
-**Remediation for the owner/release workstream.** Raise the `esbuild` devDependency to a patched release (≥0.25) and regenerate `bun.lock` (`bun add -d esbuild@^0.25 && bun install`), then re-run `bun audit`, `bun run typecheck`, `bun test`, `bun run build`. If wrangler pins an older esbuild transitively, add a `resolutions`/override entry or upgrade wrangler.
+**Result.** `bun audit` now reports **0 vulnerabilities (140 packages checked)**. `bun run typecheck`, `bun test` (306 pass) and `bun run build` pass with the new version. The production Worker bundle does not include esbuild.
 
 ### F10 — CSP `script-src 'unsafe-inline'` (Low → Accepted)
 
@@ -135,9 +125,13 @@ The advisory affects the esbuild dev server; the production Worker bundle does n
 
 **Recommendation.** Before open registration or high traffic, move counters to Durable Objects or KV/D1, and terminate TLS only at the trusted proxy that sets the client-IP header. Keep per-account limits as they are.
 
-### F12 — Redirect handling in server-side fetches (Low → Accepted)
+### F12 — Redirect handling in server-side fetches (Low → Fixed)
 
-See F1 residual. Initial and adapter URLs are validated; redirect hops are followed by the runtime. Workers block private-network fetches; self-hosted deployments should restrict outbound access.
+**Evidence.** Initial and adapter URLs were validated, but `fetch` followed redirects without re-checking each hop. A public URL could redirect to a private or downgraded target on a non-Workers runtime.
+
+**Fix.** `src/lib/security.ts` adds `UnsafeFetchError` and `fetchWithSafeRedirects`: it uses `redirect: 'manual'`, validates every `Location` against the public-host/HTTPS rules, blocks private/loopback/link-local/downgrade targets and caps the hop count. It is used by `src/lib/ingest.ts`, `src/lib/newsroom.ts`, `src/lib/review-harvest.ts` and `src/lib/discovery.ts`. Regression coverage is in `src/lib/security.test.ts`.
+
+**Residual.** Workers already block private-network fetches; self-hosted deployments should still restrict outbound egress.
 
 ## 3. Controls verified (no finding)
 
@@ -161,15 +155,16 @@ See F1 residual. Initial and adapter URLs are validated; redirect hops are follo
 
 | Check | Result |
 | --- | --- |
-| `bun test src/lib/security.test.ts` | **24 pass, 0 fail**, 145 assertions (new suite) |
+| `bun test src/lib/security.test.ts` | **25 pass, 0 fail**, 154 assertions (includes redirect-hop coverage) |
 | `bun test src/lib/ingest.test.ts src/lib/newsletter.test.ts src/lib/editorial.test.ts src/routes/catalog.test.ts src/views/product.test.ts` | **84 pass, 0 fail** (existing suites touched by shared libs) |
-| `bun run typecheck` | My files are clean. TypeScript reported errors in files owned by parallel workstreams at the time of the run: `src/lib/newsroom-attention.test.ts`, `src/preview/ref/pages.ts`, `src/routes/feeds.ts`. Re-run after those workstreams land. |
-| `bun audit` | 1 moderate advisory (esbuild, dev only) — F9 |
+| `bun run typecheck` | exit 0 |
+| `bun test` | **306 pass, 0 fail, 4,035 assertions, 20 files** |
+| `bun audit` | **0 vulnerabilities** (140 packages) |
 | Secret/token regex scan over `src scripts data public docs labs` | No matches; no `.env` files present |
 
 ## 5. Remaining risks and owner actions
 
-1. **Dependency advisory (F9).** Update `esbuild`/`wrangler` dev dependencies and refresh the lockfile before CI is enabled.
+1. **Dependency advisory (F9).** Fixed: `esbuild` 0.28.2, `bun audit` clean. Keep the lockfile current.
 2. **CSP nonce migration (F10).** Remove `'unsafe-inline'` from `script-src` once both layouts emit nonces on their JSON-LD blocks.
 3. **Distributed rate limiting (F11).** Replace the per-isolate map with Durable Objects/KV before open registration or paid traffic; trust `cf-connecting-ip` only behind Cloudflare or a proxy that overwrites client IP headers.
 4. **MFA, email verification, password reset.** Still not implemented; require an email-provider decision (see `docs/NEWSLETTER.md`). Until then, owner/editor accounts rely on long unique passwords.
@@ -183,3 +178,23 @@ See F1 residual. Initial and adapter URLs are validated; redirect hops are follo
 
 - New: `src/lib/security.ts`, `src/lib/security.test.ts`, `docs/SECURITY_AUDIT.md`.
 - Modified: `src/index.ts` (body limit, cookie parsing, headers, no-store), `src/lib/auth.ts` (`readCookie`, hardened `verifyPassword`), `src/lib/forms.ts` (`safeNext` control characters, `Form.url` public-host check, cookie helper), `src/lib/ingest.ts` (URL guard in `safeUrl`/`httpGet`/adapters, invisible-character cleanup), `src/lib/newsroom.ts` (feed URL guard, invisible-character cleanup), `src/lib/review-harvest.ts` (public-https guard), `src/lib/media.ts` (reject `%` in storage keys), `src/routes/admin.ts` (source endpoint validation), `src/routes/community.ts` (safe referer redirect).
+
+## 7. v0.8.0 update (15 December 2026)
+
+### New controls
+
+- **Content sync authentication.** `POST /api/content-sync/apply`, `POST /api/content-sync/rollback` and `GET /api/content-sync/status` require `Authorization: Bearer $CONTENT_SYNC_TOKEN`. The token must be at least 16 characters; comparison is constant-time; the route fails closed with 503 when unset, returns 401 for a wrong token, is rate limited to 40 requests/hour/IP and returns `Cache-Control: no-store`. The token is never logged or returned.
+- **Private-table protection.** Sync writes only the public allowlist. It never deletes remote rows, records before-images for rollback, and reports stale remote rows as `remoteExtra`. Users, sessions, subscribers, newsletter issues, community, outreach and audit tables are never touched.
+- **Newsletter collection gating.** With no provider configured, `/newsletter` hides the form and says signup is paused; `POST /newsletter/subscribe` returns 503 and stores nothing. No personal data is collected before delivery exists.
+- **Secrets and release hygiene.** Preview secrets live only in ignored `.data/secrets/` and the Sites secret store. The local QA owner `owner@example.invalid` and its sessions were removed from `.data/rottenpotato.db`; the hosted seed contains no users or subscribers. Secret scan PASS (409 paths, 355 text files).
+- **Backups.** Clean backup + restore drill PASS (SHA-256, integrity check, 43 table counts).
+- **Dependency audit.** `bun audit`: 0 vulnerabilities after `esbuild` 0.28.2.
+
+### Remaining risks
+
+1. **CSP `'unsafe-inline'` (F10).** Still accepted; JSON-LD blocks are inline. Migrate to per-request nonces before tightening.
+2. **Per-isolate rate limiting (F11).** Still accepted; counters reset on cold start and do not coordinate across isolates. Move to Durable Objects/KV before open registration or paid traffic.
+3. **No hosted admin account.** The preview has no user rows, so admin sign-in cannot be tested there. Signed-out `/admin` redirects to `/login`; owner bootstrap remains an owner action.
+4. **Local network block.** The owner's ISP blocks `freebuff.site` and `freebuff.page`; preview verification used an external reader and local workerd. This is an operational limitation, not a code vulnerability.
+5. **No root `LICENSE`.** Brand/mascot redistribution approval is still required before a public GitHub push.
+6. **No independent penetration test.** This remains code review plus targeted tests by the implementation team.

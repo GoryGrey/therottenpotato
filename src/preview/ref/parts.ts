@@ -6,7 +6,7 @@ import { verdictFor } from '../../lib/brand';
 
 /** Pieces shared by every reference-design page. */
 
-export function icon(name: 'chip' | 'flask' | 'layers' | 'doc' | 'arrow' | 'check' | 'cross' | 'potato' | 'compare' | 'star' | 'cpu' | 'software' | 'future'): RawHtml {
+export function icon(name: 'chip' | 'flask' | 'layers' | 'doc' | 'arrow' | 'check' | 'cross' | 'potato' | 'compare' | 'star' | 'cpu' | 'software' | 'future' | 'terminal' | 'cloud'): RawHtml {
   const paths: Record<string, string> = {
     chip: '<rect x="7" y="7" width="10" height="10" rx="2"/><path d="M9 3v4M15 3v4M9 17v4M15 17v4M3 9h4M3 15h4M17 9h4M17 15h4"/>',
     flask: '<path d="M9 3h6M10 3v5L4.6 17.4A2 2 0 0 0 6.4 20h11.2a2 2 0 0 0 1.8-2.6L14 8V3"/><path d="M7.5 14h9"/>',
@@ -20,6 +20,8 @@ export function icon(name: 'chip' | 'flask' | 'layers' | 'doc' | 'arrow' | 'chec
     star: '<path d="m12 3 2.7 5.6 6.1.8-4.5 4.2 1.1 6-5.4-3-5.4 3 1.1-6L3.2 9.4l6.1-.8L12 3Z"/>',
     cpu: '<rect x="6" y="6" width="12" height="12" rx="2"/><rect x="10" y="10" width="4" height="4"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/>',
     software: '<rect x="3" y="4" width="18" height="14" rx="2"/><path d="M3 8h18M8 20h8"/>',
+    terminal: '<rect x="3" y="4" width="18" height="15" rx="2"/><path d="m7 9 3 3-3 3M12 15h5"/>',
+    cloud: '<path d="M7 18h10a4 4 0 0 0 .6-7.96A6 6 0 0 0 6 9.5 4.25 4.25 0 0 0 7 18Z"/>',
     future: '<path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5 18 18M18 6l-2.5 2.5M8.5 15.5 6 18"/><circle cx="12" cy="12" r="3"/>',
   };
   return raw(
@@ -39,10 +41,46 @@ export function listText(value: string | null | undefined): string[] {
   return [value];
 }
 
+export type ProductRecordKind = 'software' | 'service' | 'model';
+
+export interface ProductRecordInfo {
+  kind: ProductRecordKind;
+  label: string;
+}
+
+/**
+ * Categories whose records are software, services or downloadable models rather
+ * than physical products. They get a category illustration instead of an
+ * empty photo frame. No manufacturer logo or product screenshot is implied.
+ */
+export const PRODUCT_RECORD_CATEGORIES: Record<string, ProductRecordInfo> = {
+  'ai-coding-agents': { kind: 'software', label: 'AI coding agent' },
+  'ai-assistants': { kind: 'software', label: 'AI assistant tool' },
+  'developer-tools': { kind: 'software', label: 'Developer tool' },
+  'operating-systems': { kind: 'software', label: 'Operating system' },
+  'homelab-software': { kind: 'software', label: 'Homelab software' },
+  'ai-applications': { kind: 'software', label: 'AI application' },
+  'local-ai-models': { kind: 'model', label: 'Local AI model' },
+  'ai-subscriptions': { kind: 'service', label: 'AI subscription' },
+  hosting: { kind: 'service', label: 'Hosting service' },
+  software: { kind: 'software', label: 'Software' },
+};
+
+export function productRecordInfo(category: string | null | undefined): ProductRecordInfo | null {
+  if (!category) return null;
+  return PRODUCT_RECORD_CATEGORIES[category] ?? null;
+}
+
 export function categoryIcon(slug: string): RawHtml {
+  const record = productRecordInfo(slug);
+  if (record) {
+    if (record.kind === 'model') return icon('layers');
+    if (record.kind === 'service') return icon('cloud');
+    if (slug === 'ai-coding-agents' || slug === 'ai-assistants' || slug === 'developer-tools') return icon('terminal');
+    return icon('software');
+  }
   if (slug === 'ai') return icon('cpu');
   if (slug === 'hardware') return icon('chip');
-  if (slug === 'software') return icon('software');
   return icon('future');
 }
 
@@ -87,10 +125,46 @@ export function tag(text: string, variant: 'blue' | 'green' | 'amber' | 'muted' 
   return html`<span class="rp-tag rp-tag--${variant}">${text}</span>`;
 }
 
+/** One abstract category illustration, built from CSS and markup only. */
+function recordIllustration(kind: ProductRecordKind): RawHtml {
+  if (kind === 'model') {
+    return html`<span class="rp-precord rp-precord--model" aria-hidden="true">
+      <span class="rp-precord__window">
+        <span class="rp-precord__chrome"><i></i><i></i><i></i></span>
+        <span class="rp-precord__layers"><span></span><span></span><span></span></span>
+      </span>
+    </span>`;
+  }
+  if (kind === 'service') {
+    return html`<span class="rp-precord rp-precord--service" aria-hidden="true">
+      <span class="rp-precord__window">
+        <span class="rp-precord__chrome"><i></i><i></i><i></i></span>
+        <span class="rp-precord__nodes">
+          <span class="rp-precord__node"></span><span class="rp-precord__link"></span>
+          <span class="rp-precord__node rp-precord__node--core"></span><span class="rp-precord__link"></span>
+          <span class="rp-precord__node"></span>
+        </span>
+      </span>
+    </span>`;
+  }
+  return html`<span class="rp-precord rp-precord--software" aria-hidden="true">
+    <span class="rp-precord__window">
+      <span class="rp-precord__chrome"><i></i><i></i><i></i></span>
+      <span class="rp-precord__body">
+        <span class="rp-precord__row"><span class="rp-precord__prompt">&gt;</span><span class="rp-precord__bar"></span></span>
+        <span class="rp-precord__row"><span class="rp-precord__bar"></span></span>
+        <span class="rp-precord__row"><span class="rp-precord__bar"></span></span>
+        <span class="rp-precord__row"><span class="rp-precord__prompt">&gt;</span><span class="rp-precord__cursor"></span></span>
+      </span>
+    </span>
+  </span>`;
+}
+
 /**
  * The only allowed ways to show a product: an approved, provenance-checked
- * image from product_media, or an honest branded placeholder. There is no
- * fallback image and no generated product render anywhere in this design.
+ * image from product_media, a category illustration for software/service/model
+ * records, or an honest branded placeholder for physical products. There is no
+ * fallback photo and no generated product render anywhere in this design.
  */
 export function productVisual(opts: {
   name: string;
@@ -111,6 +185,19 @@ export function productVisual(opts: {
       loading="${opts.eager ? 'eager' : 'lazy'}"
       decoding="async"
     />`;
+  }
+  const record = productRecordInfo(opts.category);
+  if (record) {
+    const kindLabel = record.kind === 'service' ? 'Service' : record.kind === 'model' ? 'Model' : 'Software';
+    return html`<span class="rp-pmedia rp-pmedia--${size} rp-pmedia--record rp-pmedia--${record.kind}" role="img" aria-label="${record.label} category illustration for ${opts.name}. No verified logo or screenshot is on file.">
+      ${recordIllustration(record.kind)}
+      <span class="rp-pmedia__copy">
+        <span class="rp-pmedia__flag">${kindLabel} record · illustration</span>
+        <span class="rp-pmedia__line">${size === 'hero'
+          ? `${record.label}. No authorised logo or screenshot is on file; this panel is a category illustration, not a product screenshot.`
+          : `${record.label}. No verified logo or screenshot on file.`}</span>
+      </span>
+    </span>`;
   }
   return html`<span class="rp-pmedia rp-pmedia--${size}" role="img" aria-label="No verified product image is available for ${opts.name}">
     ${size === 'hero' ? null : html`<span class="rp-pmedia__glyph" aria-hidden="true">${categoryIcon(opts.category ?? '')}</span>`}

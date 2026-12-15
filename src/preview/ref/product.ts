@@ -4,7 +4,7 @@ import { html, markdown, truncate } from '../../lib/html';
 import { all } from '../../lib/db';
 import { refShell } from './layout';
 import { loadPreviewProduct, money, demoTag, mediaSrc } from '../shared';
-import { breadcrumbNav, icon, listText, productVisual, spudPanel } from './parts';
+import { breadcrumbNav, icon, listText, productRecordInfo, productVisual, spudPanel } from './parts';
 import { verdictFor } from '../../lib/brand';
 import { formatDate, DIVISIONS, type DivisionKey } from '../../lib/format';
 import type { ProductBundle } from '../../lib/repo';
@@ -89,6 +89,7 @@ product.get('/product/:slug', async (c) => {
   const origin = (c.get('origin') ?? '').replace(/\/+$/, '');
   const categoryName = p.category_name ?? p.category_slug;
   const mediaUrl = bundle.media ? mediaSrc(bundle.media) : null;
+  const recordInfo = productRecordInfo(p.category_slug);
   const compareWith = bundle.alternatives[0] ?? null;
   const crumbs = [
     { name: 'Home', href: '/' },
@@ -108,10 +109,12 @@ product.get('/product/:slug', async (c) => {
   <article class="rp-wrap rp-product">
     <section class="rp-product__hero">
       <div class="rp-product__media">
-        ${productVisual({ name: p.name, media: bundle.media, size: 'hero', eager: true })}
+        ${productVisual({ name: p.name, media: bundle.media, size: 'hero', eager: true, category: p.category_slug })}
         <p class="rp-photo-note">${bundle.media
           ? `Image: ${bundle.media.attribution ?? bundle.media.license_name ?? 'source recorded in the media library'}.`
-          : 'No licensed photo of this product yet. We will not substitute a generated or borrowed picture.'}</p>
+          : recordInfo
+            ? `${recordInfo.label} record illustration. No authorised logo or screenshot is on file; this panel is generated from the category, not a product screenshot.`
+            : 'No licensed photo of this product yet. We will not substitute a generated or borrowed picture.'}</p>
       </div>
       <div class="rp-product__intro">
         <p class="rp-kicker">${categoryName} ${demoTag(p.is_demo)}</p>

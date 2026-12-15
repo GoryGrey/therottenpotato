@@ -5,6 +5,7 @@ import { refShell } from './layout';
 import { checkMutation, clientIp, str } from '../../lib/forms';
 import { rateLimit } from '../../lib/auth';
 import { formatDate } from '../../lib/format';
+import { newsletterCollectionEnabled } from '../../lib/newsletter-provider';
 import {
   NEWSLETTER,
   formatWeekRange,
@@ -64,8 +65,9 @@ function formFields(c: Context<AppEnv>, opts: { display?: string; errors?: strin
 
 function signupPage(
   c: Context<AppEnv>,
-  opts: { notice?: string; errors?: string[]; email?: string; status?: 200 | 400 | 429 } = {},
+  opts: { notice?: string; errors?: string[]; email?: string; status?: 200 | 400 | 429 | 503 } = {},
 ): Response {
+  const collectionEnabled = newsletterCollectionEnabled(c.env as unknown as Record<string, string | undefined>);
   const body = html`
   <section class="rp-masthead">
     <div class="rp-wrap">
@@ -75,7 +77,7 @@ function signupPage(
       <p class="rp-chiprow">
         <span class="rp-tag rp-tag--blue">Weekly, when there is something real</span>
         <span class="rp-tag rp-tag--muted">No paid placement</span>
-        <span class="rp-tag rp-tag--amber">Delivery not active yet</span>
+        <span class="rp-tag rp-tag--amber">${collectionEnabled ? 'Delivery not active yet' : 'Signup paused'}</span>
       </p>
     </div>
   </section>
@@ -93,13 +95,16 @@ function signupPage(
       <li>New independent review evidence and scores that actually moved.</li>
       <li>Nothing invented to fill a section. Some weeks are thin, and the issue will say so.</li>
     </ul>
-    <h2>Sign up</h2>
-    ${formFields(c, { errors: opts.errors, email: opts.email })}
+    <h2>${collectionEnabled ? 'Sign up' : 'Signup is paused'}</h2>
+    ${collectionEnabled
+      ? html`${formFields(c, { errors: opts.errors, email: opts.email })}
     <p class="rp-fineprint">
       We store your email address, the consent wording above, the time you agreed and the page you came from.
       Nothing else. No tracking pixels, no opens, no clicks. Read the <a href="/privacy">privacy page</a>.
       You can unsubscribe from any email, or with the link that is stored with your record.
-    </p>
+    </p>`
+      : html`<div class="rp-notice" role="note"><b>No email provider is configured, so public signup is turned off and no address is collected.</b></div>
+    <p>When a delivery provider is configured and approved, the form will open here. Any addresses collected before the pause stay on the list with their consent records, and none can be sent mail until delivery is switched on.</p>`}
     <h2>Past issues</h2>
     <p><a href="/newsletter/issues">The archive</a> lists only issues that have actually gone out. Right now that is none, and the page says so.</p>
     <p class="rp-fineprint">A draft is never shown here as an issue. When delivery is approved, the first real issue will appear in the archive.</p>
@@ -128,6 +133,12 @@ newsletter.get('/newsletter', (c) => {
 newsletter.post('/newsletter/subscribe', async (c) => {
   const guard = await checkMutation(c, { allowAnonymous: true });
   if (!guard.ok) return guard.response;
+  if (!newsletterCollectionEnabled(c.env as unknown as Record<string, string | undefined>)) {
+    return signupPage(c, {
+      notice: 'Signup is paused: no email provider is configured, so nothing was stored.',
+      status: 503,
+    });
+  }
   const form = guard.form;
   // Honeypot: a filled hidden field gets a quiet success and no record.
   if (str(form, 'website').trim() !== '') {

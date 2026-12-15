@@ -17,6 +17,8 @@ import { hashLocalAsset, normaliseStorageKey } from './media';
 import { Form, safeNext } from './forms';
 import { esc, html, jsonForScript, markdown } from './html';
 import {
+  UnsafeFetchError,
+  fetchWithSafeRedirects,
   isPrivateHostname,
   isSafeExternalUrl,
   sameOriginReturnPath,
@@ -344,6 +346,50 @@ describe('untrusted text and output escaping', () => {
     expect(v6.status).toBe(0);
     expect(called).toBe(false);
   });
+
+  test('safe fetch re-validates every redirect hop and blocks private or downgrade targets', async () => {
+    const urls: string[] = [];
+    const redirectTo = (location: string, status = 302) =>
+      (async (input: string | URL | Request, init?: RequestInit) => {
+        urls.push(String(input));
+        expect(init?.redirect).toBe('manual');
+        return new Response(null, { status, headers: { location } });
+      }) as unknown as typeof fetch;
+
+    await expect(
+      fetchWithSafeRedirects('https://example.com/feed', {}, { fetchImpl: redirectTo('http://127.0.0.1/admin') }),
+    ).rejects.toBeInstanceOf(UnsafeFetchError);
+    expect(urls).toEqual(['https://example.com/feed']);
+
+    const downgradeUrls: string[] = [];
+    const downgrade = (async (input: string | URL | Request) => {
+      downgradeUrls.push(String(input));
+      return new Response(null, { status: 301, headers: { location: 'http://example.com/plain' } });
+    }) as unknown as typeof fetch;
+    await expect(
+      fetchWithSafeRedirects('https://example.com/start', {}, { fetchImpl: downgrade, httpsOnly: true }),
+    ).rejects.toBeInstanceOf(UnsafeFetchError);
+    expect(downgradeUrls).toEqual(['https://example.com/start']);
+
+    const hops: string[] = [];
+    const chain = (async (input: string | URL | Request) => {
+      const url = String(input);
+      hops.push(url);
+      if (url === 'https://example.com/start') {
+        return new Response(null, { status: 302, headers: { location: '/next' } });
+      }
+      return new Response('ok', { status: 200 });
+    }) as unknown as typeof fetch;
+    const response = await fetchWithSafeRedirects('https://example.com/start', {}, { fetchImpl: chain, httpsOnly: true });
+    expect(response.status).toBe(200);
+    expect(await response.text()).toBe('ok');
+    expect(hops).toEqual(['https://example.com/start', 'https://example.com/next']);
+
+    const loop = (async () => new Response(null, { status: 302, headers: { location: '/loop' } })) as unknown as typeof fetch;
+    await expect(
+      fetchWithSafeRedirects('https://example.com/loop', {}, { fetchImpl: loop, maxRedirects: 2 }),
+    ).rejects.toBeInstanceOf(UnsafeFetchError);
+  });
 });
 
 describe('HTTP middleware', () => {
@@ -414,6 +460,8 @@ describe('HTTP middleware', () => {
     );
     expect(noCsrf.status).toBe(403);
 
+    // A configured provider opens collection (the default with none returns 503).
+    env.NEWSLETTER_PROVIDER = 'sandbox';
     const sameOrigin = await app.fetch(
       new Request('http://test.local/newsletter/subscribe', {
         method: 'POST',

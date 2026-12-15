@@ -10,6 +10,7 @@
 //!   latency  --working-set-mb 128 --stride-bytes 64  pointer-chase latency
 //!   sha256   --mb 128 --runs 3 [--threads N]         SHA-256 throughput (single or multi thread)
 //!   storage  --dir <path> --size-mb 512 --block-kb 1024 --runtime-s 5 --runs 3
+//!            [--cache-policy warm|drop|drop-if-supported] [--random-write-sync each|final]
 //!   info                                             build and platform information
 
 use std::env;
@@ -58,7 +59,7 @@ fn run_mem(args: &[String]) {
     let runs: usize = arg(args, "runs", "5").parse().unwrap_or(5);
     let n = array_mb * 1024 * 1024 / 8;
     let mut a = vec![0.0f64; n];
-    let mut b = vec![1.0f64; n];
+    let b = vec![1.0f64; n];
     let mut c = vec![0.0f64; n];
     for (i, v) in a.iter_mut().enumerate() {
         *v = (i % 997) as f64;
@@ -292,7 +293,111 @@ fn run_sha256(args: &[String]) {
 // storage
 // ---------------------------------------------------------------------------
 
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+enum CachePolicy {
+    Warm,
+    Drop,
+    DropIfSupported,
+}
+
+impl CachePolicy {
+    fn parse(value: &str) -> Result<Self, String> {
+        match value.trim().to_lowercase().as_str() {
+            "warm" | "off" | "none" => Ok(Self::Warm),
+            "drop" | "cold" => Ok(Self::Drop),
+            "drop-if-supported" | "auto" => Ok(Self::DropIfSupported),
+            other => Err(format!(
+                "Invalid --cache-policy value \"{}\". Use warm, drop or drop-if-supported.",
+                other
+            )),
+        }
+    }
+
+    fn label(self) -> &'static str {
+        match self {
+            Self::Warm => "warm",
+            Self::Drop => "drop",
+            Self::DropIfSupported => "drop-if-supported",
+        }
+    }
+
+    fn requests_drop(self) -> bool {
+        matches!(self, Self::Drop | Self::DropIfSupported)
+    }
+}
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+enum WriteSyncMode {
+    Each,
+    Final,
+}
+
+impl WriteSyncMode {
+    fn parse(value: &str) -> Result<Self, String> {
+        match value.trim().to_lowercase().as_str() {
+            "each" | "sync-each" | "fdatasync-each" => Ok(Self::Each),
+            "final" | "buffered" => Ok(Self::Final),
+            other => Err(format!(
+                "Invalid --random-write-sync value \"{}\". Use each or final.",
+                other
+            )),
+        }
+    }
+
+    fn label(self) -> &'static str {
+        match self {
+            Self::Each => "each",
+            Self::Final => "final",
+        }
+    }
+}
+
+/// Drop the page cache for one file on Linux with posix_fadvise(POSIX_FADV_DONTNEED).
+/// This needs no root privileges and does not touch other processes' cache. Other
+/// operating systems do not expose a portable per-file equivalent here, so the
+/// caller reports that the file was not dropped and the read remains cache-warm.
+#[cfg(target_os = "linux")]
+fn drop_file_cache(file: &File) -> Result<(), i32> {
+    use std::os::unix::io::AsRawFd;
+    extern "C" {
+        fn posix_fadvise(fd: i32, offset: i64, len: i64, advice: i32) -> i32;
+    }
+    const POSIX_FADV_DONTNEED: i32 = 4;
+    let rc = unsafe { posix_fadvise(file.as_raw_fd(), 0, 0, POSIX_FADV_DONTNEED) };
+    if rc == 0 {
+        Ok(())
+    } else {
+        Err(rc)
+    }
+}
+
+#[cfg(not(target_os = "linux"))]
+fn drop_file_cache(_file: &File) -> Result<(), i32> {
+    Err(-1)
+}
+
 fn run_storage(args: &[String]) {
+    let cache_policy_arg = arg(args, "cache-policy", "drop-if-supported");
+    let cache_policy = match CachePolicy::parse(&cache_policy_arg) {
+        Ok(value) => value,
+        Err(message) => {
+            eprintln!("{}", message);
+            std::process::exit(2);
+        }
+    };
+    let write_sync_arg = arg(args, "random-write-sync", "each");
+    let write_sync = match WriteSyncMode::parse(&write_sync_arg) {
+        Ok(value) => value,
+        Err(message) => {
+            eprintln!("{}", message);
+            std::process::exit(2);
+        }
+    };
+    let drop_supported = cfg!(target_os = "linux");
+    let drop_reads = cache_policy.requests_drop() && drop_supported;
+    if cache_policy == CachePolicy::Drop && !drop_supported {
+        eprintln!("warning: --cache-policy drop is not supported on this OS; reads stay cache-warm");
+    }
     let dir: PathBuf = PathBuf::from(arg(args, "dir", "."));
     let size_mb: u64 = arg(args, "size-mb", "512").parse().unwrap_or(512);
     let block_kb: usize = arg(args, "block-kb", "1024").parse().unwrap_or(1024);
@@ -308,14 +413,27 @@ fn run_storage(args: &[String]) {
         let _ = fs::create_dir_all(parent);
     }
     let _ = fs::remove_file(&path);
+    let cache_dropped = if drop_reads { "yes" } else { "no" };
+    let cache_backend = if drop_reads {
+        "posix_fadvise_dontneed"
+    } else if cache_policy.requests_drop() {
+        "unsupported_os"
+    } else {
+        "warm_requested"
+    };
     println!(
-        "storage dir={} file={} size_mb={} block_kb={} runtime_ms={} queue_depth=1 runs={} cache_dropped=no",
+        "storage dir={} file={} size_mb={} block_kb={} runtime_ms={} queue_depth=1 runs={} runner_version={} procedure=labs-1.1.0 cache_policy={} cache_dropped={} cache_drop_backend={} seq_write_sync=all_inside_timer rand4k_write_sync={}",
         dir.display(),
         path.display(),
         size_mb,
         block_kb,
         runtime_ms,
-        runs
+        runs,
+        env!("CARGO_PKG_VERSION"),
+        cache_policy.label(),
+        cache_dropped,
+        cache_backend,
+        write_sync.label()
     );
     let mut seq_writes = Vec::new();
     let mut seq_reads = Vec::new();
@@ -337,8 +455,17 @@ fn run_storage(args: &[String]) {
         let wsecs = t.elapsed().as_secs_f64();
         let write_mbs = total_bytes as f64 / wsecs / 1e6;
 
-        // Sequential read.
+        // Sequential read. On Linux with a drop policy, evict this file from the
+        // page cache first so the read measures storage rather than RAM.
         let mut f = File::open(&path).expect("open test file");
+        if drop_reads {
+            if let Err(code) = drop_file_cache(&f) {
+                println!(
+                    "storage warning=cache_drop_failed run={} stage=seq_read code={}",
+                    run, code
+                );
+            }
+        }
         let t = Instant::now();
         let mut buf = vec![0u8; block_kb * 1024];
         let mut read_bytes: u64 = 0;
@@ -355,22 +482,32 @@ fn run_storage(args: &[String]) {
 
         // Random 4K read for the recorded duration.
         let mut f = File::open(&path).expect("open test file");
+        if drop_reads {
+            if let Err(code) = drop_file_cache(&f) {
+                println!(
+                    "storage warning=cache_drop_failed run={} stage=rand_read code={}",
+                    run, code
+                );
+            }
+        }
         let max_block = (total_bytes / 4096).saturating_sub(1).max(1);
         let mut rng = 0xD1B54A32D192ED03u64 ^ (run as u64);
         let mut rbuf = [0u8; 4096];
         let t = Instant::now();
-        let mut ops: u64 = 0;
+        let mut read_ops: u64 = 0;
         while t.elapsed().as_millis() < runtime_ms as u128 {
             let off = (xorshift(&mut rng) % max_block) * 4096;
             f.seek(SeekFrom::Start(off)).expect("seek");
             f.read_exact(&mut rbuf).expect("read 4k");
-            ops += 1;
+            read_ops += 1;
         }
         let rr_secs = t.elapsed().as_secs_f64();
-        let rr_iops = ops as f64 / rr_secs;
+        let rr_iops = read_ops as f64 / rr_secs;
         drop(f);
 
-        // Random 4K write for the recorded duration.
+        // Random 4K write for the recorded duration. With the default "each"
+        // mode every write is followed by fdatasync inside the timer; "final"
+        // keeps the buffered 1.0.0 behaviour with one flush after the timer.
         let mut f = OpenOptions::new()
             .read(true)
             .write(true)
@@ -379,27 +516,34 @@ fn run_storage(args: &[String]) {
         let wbuf = [0x5Au8; 4096];
         let mut rng = 0x94D049BB133111EBu64 ^ (run as u64);
         let t = Instant::now();
-        let mut ops: u64 = 0;
+        let mut write_ops: u64 = 0;
         while t.elapsed().as_millis() < runtime_ms as u128 {
             let off = (xorshift(&mut rng) % max_block) * 4096;
             f.seek(SeekFrom::Start(off)).expect("seek");
             f.write_all(&wbuf).expect("write 4k");
-            ops += 1;
+            if write_sync == WriteSyncMode::Each {
+                f.sync_data().expect("sync random write");
+            }
+            write_ops += 1;
         }
         let rw_secs = t.elapsed().as_secs_f64();
-        let rw_iops = ops as f64 / rw_secs;
-        f.sync_all().expect("flush random writes");
+        let rw_iops = write_ops as f64 / rw_secs;
+        if write_sync == WriteSyncMode::Final {
+            f.sync_all().expect("flush random writes");
+        }
         drop(f);
 
         println!(
-            "storage run={} seq_write_mbs={} seq_read_mbs={} rand4k_read_iops={} rand4k_write_iops={} rand_read_ops={} rand_write_ops={}",
+            "storage run={} seq_write_mbs={} seq_read_mbs={} rand4k_read_iops={} rand4k_write_iops={} rand_read_ops={} rand_write_ops={} cache_dropped={} rand4k_write_sync={}",
             run,
             fmt3(write_mbs),
             fmt3(read_mbs),
             fmt3(rr_iops),
             fmt3(rw_iops),
-            ops,
-            ops
+            read_ops,
+            write_ops,
+            cache_dropped,
+            write_sync.label()
         );
         seq_writes.push(write_mbs);
         seq_reads.push(read_mbs);
@@ -424,6 +568,39 @@ fn run_info() {
     println!("runner name=potato-labs-runner version={}", env!("CARGO_PKG_VERSION"));
     println!("runner arch={} os={}", std::env::consts::ARCH, std::env::consts::OS);
     println!("runner logical_cpus={}", thread::available_parallelism().map(|n| n.get()).unwrap_or(0));
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn cache_policy_parses_expected_names() {
+        assert_eq!(CachePolicy::parse("warm").unwrap(), CachePolicy::Warm);
+        assert_eq!(CachePolicy::parse("drop").unwrap(), CachePolicy::Drop);
+        assert_eq!(
+            CachePolicy::parse("drop-if-supported").unwrap(),
+            CachePolicy::DropIfSupported
+        );
+        assert_eq!(CachePolicy::parse("auto").unwrap(), CachePolicy::DropIfSupported);
+        assert!(CachePolicy::parse("sometimes").is_err());
+    }
+
+    #[test]
+    fn write_sync_parses_expected_names() {
+        assert_eq!(WriteSyncMode::parse("each").unwrap(), WriteSyncMode::Each);
+        assert_eq!(WriteSyncMode::parse("sync-each").unwrap(), WriteSyncMode::Each);
+        assert_eq!(WriteSyncMode::parse("final").unwrap(), WriteSyncMode::Final);
+        assert_eq!(WriteSyncMode::parse("buffered").unwrap(), WriteSyncMode::Final);
+        assert!(WriteSyncMode::parse("never").is_err());
+    }
+
+    #[test]
+    fn median_handles_even_and_odd_samples() {
+        assert_eq!(median(vec![3.0, 1.0, 2.0]), 2.0);
+        assert_eq!(median(vec![4.0, 1.0, 3.0, 2.0]), 2.5);
+        assert!(median(Vec::new()).is_nan());
+    }
 }
 
 fn main() {

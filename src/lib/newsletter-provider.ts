@@ -95,6 +95,16 @@ export function providerNameFromEnv(env: NewsletterRuntimeEnv): string {
 }
 
 /**
+ * Public signup collection is open only when a provider has been selected.
+ * With no provider (the default on a fresh preview), the form is disabled and
+ * no email address is collected.
+ */
+export function newsletterCollectionEnabled(env: NewsletterRuntimeEnv): boolean {
+  const provider = providerNameFromEnv(env);
+  return provider === 'sandbox' || provider === 'resend';
+}
+
+/**
  * Strict validation of the server-side send settings. Any missing or malformed
  * value blocks sending; nothing defaults to a real provider.
  */

@@ -56,6 +56,7 @@ const CONFLICTS: Record<string, ConflictSpec> = {
   reviews: { conflict: ['product_id', 'url'], keepId: true },
   claim_checks: { conflict: ['id'], keepId: true },
   score_snapshots: { conflict: ['id'], keepId: true },
+  score_verifications: { conflict: ['id'], keepId: true },
   experiments: { conflict: ['slug'], keepId: true },
   benchmarks: { conflict: ['id'], keepId: true },
   articles: { conflict: ['slug'], keepId: true },

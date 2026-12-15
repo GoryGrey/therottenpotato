@@ -633,10 +633,17 @@ export function ensurePhase2Schema(db: D1Database): Promise<void> {
   const existing = phase2Ready.get(key);
   if (existing) return existing;
   const promise = (async () => {
-    await db.exec(PHASE2_SQL);
+    // D1's exec() is not reliable for multi-statement SQL in Workers/workerd;
+    // split into single prepared statements, as every other ensure* function does.
+    const statements = PHASE2_SQL.split(/;\s*(?:\r?\n|$)/)
+      .map((statement) => statement.trim())
+      .filter((statement) => statement.length > 0);
+    for (const statement of statements) {
+      await db.prepare(statement).run();
+    }
     for (const statement of PHASE2_ALTERS) {
       try {
-        await db.exec(statement);
+        await db.prepare(statement).run();
       } catch (error) {
         const message = String((error as Error)?.message ?? error).toLowerCase();
         if (message.includes('duplicate column')) continue;

@@ -2,7 +2,7 @@ import type { D1Database } from './d1';
 import { all, exec, one } from './db';
 import { ensurePhase2Schema } from './schema';
 import type { SourceRow } from './repo';
-import { isSafeExternalUrl, stripInvisibleChars } from './security';
+import { fetchWithSafeRedirects, isSafeExternalUrl, stripInvisibleChars } from './security';
 
 /**
  * Research / ingestion pipeline.
@@ -247,10 +247,10 @@ async function httpGet(
   if (options.conditional?.etag) headers['if-none-match'] = options.conditional.etag;
   if (options.conditional?.lastModified) headers['if-modified-since'] = options.conditional.lastModified;
   // Defence in depth: refuse loopback, private-network and non-web URLs even if
-  // a source row was edited directly in the database. Redirect targets are
-  // still followed by the platform fetch; see docs/SECURITY_AUDIT.md.
+  // a source row was edited directly in the database. Every redirect hop is
+  // re-validated before it is followed (see fetchWithSafeRedirects).
   if (!isSafeExternalUrl(url)) throw new Error('Refusing to fetch a non-public or non-web URL.');
-  const response = await options.fetchImpl(url, { signal: options.signal, headers });
+  const response = await fetchWithSafeRedirects(url, { signal: options.signal, headers }, { fetchImpl: options.fetchImpl, httpsOnly: url.startsWith('https://') });
   return {
     response,
     notModified: response.status === 304,

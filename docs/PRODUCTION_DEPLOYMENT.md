@@ -1,6 +1,6 @@
 # Production deployment guide — Cloudflare Workers + D1
 
-**Status:** preparation only. Nothing is deployed. No Cloudflare resource, D1 database, domain, DNS record, secret or cron trigger exists for this project. Every command below that creates or changes something requires explicit owner approval first.
+**Status:** preview deployed; production not deployed. A published Freebuff Sites preview runs at `https://therottenpotato-dg702w-preview.freebuff.site` with its own D1 database and secrets. Production (`https://therottenpotato-dg702w.freebuff.site`) is not deployed or published; no domain has been bought and no paid service is active. Every production command below requires explicit owner approval first. Verified allowances are in `docs/FREEBUFF_SITES.md`; content sync is in `docs/CONTENT_SYNC.md`.
 
 **Last checked:** 15 December 2026 (Wrangler 4.173.1 is the installed devDependency; Cloudflare documentation links are listed in `docs/OPERATING_COSTS.md`). This guide complements the older `DEPLOYMENT.md` and `OPERATIONS.md`; where they disagree, this document and `docs/CLOUDFLARE_AUTOMATION.md` are the current plan.
 
@@ -15,31 +15,31 @@ Browser
 Worker "rotten-potato" (src/index.ts, Hono)
   ├─ Workers Static Assets (binding ASSETS, directory ./public)  → CSS, JS, fonts, images, robots.txt
   ├─ D1 binding DB → database "rotten-potato-prod"               → products, reviews, articles, leads, users, subscribers
-  ├─ Secrets (SESSION_SECRET, optional INGEST_TOKEN)             → CSRF signing / authenticated sweeps
+  ├─ Secrets (SESSION_SECRET, CONTENT_SYNC_TOKEN, optional INGEST_TOKEN) → CSRF signing / authenticated sync and sweeps
   └─ Optional later: R2 binding FILES                            → media uploads (not enabled)
 Local owner machine (not in the request path)
   ├─ .data/rottenpotato.db (SQLite) — research daemon, editorial studio experiments, backups
   ├─ scripts/launch-check.ts, scripts/deploy-check.ts — pre-deploy gates
-  └─ Explicit exports/imports to move approved content into D1 (no automatic sync)
+  └─ Authenticated content sync (scripts/sync-hosted.ts) to move approved public content into D1
 ```
 
 What each piece needs:
 
 | Requirement | Decision for this app | Status |
 | --- | --- | --- |
-| Compute | Cloudflare Worker built from `src/index.ts` (bundled by Wrangler; `scripts/build.ts` produces the equivalent `dist/worker.js`) | Bundle builds locally; not deployed |
-| Database | One D1 database per environment, bound as `DB` | Config placeholders created; no database exists |
-| Media and assets | Static assets served from `./public` via the `ASSETS` binding. Current library is 103 files / ~7.8 MiB, largest 0.78 MiB — well inside limits (20,000 files Free / 100,000 Paid, 25 MiB per file). R2 is optional and **not** configured | Not deployed |
+| Compute | Cloudflare Worker built from `src/index.ts` (bundled by Wrangler; `scripts/build.ts` produces the equivalent `dist/worker.js`) | Preview deployed; production not deployed |
+| Database | One D1 database per environment, bound as `DB` | Preview D1 exists and is seeded; production database not created |
+| Media and assets | Static assets served from `./public` via the `ASSETS` binding. Current library is 103 files / ~7.8 MiB, largest 0.78 MiB — well inside limits (20,000 files Free / 100,000 Paid, 25 MiB per file). R2 is optional and **not** configured | Preview deployed; production not deployed |
 | Scheduled automation | Local Windows task for the research daemon. No Cron Trigger in config and no `scheduled()` handler in the Worker (`docs/CLOUDFLARE_AUTOMATION.md`) | Local only; not registered |
 | Custom domain + HTTPS | Cloudflare custom domain route after the domain is bought; Universal SSL is automatic | Not purchased / not configured |
 | Email delivery | Cloudflare Email Routing (inbound only) can forward contact mail; newsletter sending needs a chosen provider (Resend, Brevo, MailerLite or Cloudflare Email Sending). **No provider is connected** | Blocked on owner decision |
 | Backups | Local SQLite `VACUUM INTO` + manifest (verified); production D1 exports and Time Travel (7 days Free / 30 days Paid) | Local verified; D1 paths untested |
 | Logging / monitoring | `observability.enabled: true` in Wrangler config; Cloudflare Workers Logs is included on both plans (since 1 Dec 2026: Free 0.5 GB/day ingestion, 7-day retention; Paid 50 GB/cycle + 10 GB-month). `/api/health`, `/admin/health`, audit log | Config present; no live monitoring yet |
-| Deployment / rollback | `wrangler deploy` / `wrangler versions` / `wrangler rollback`; previous versions retained 30 days | Scripted checks exist; never executed against Cloudflare |
+| Deployment / rollback | Freebuff Sites deploy/rollback; `wrangler deploy` / `wrangler versions` / `wrangler rollback` for the portable path | Preview deployed; production not deployed. Content rollback is available through `sync:rollback` |
 
 ### Local SQLite and D1 do not sync
 
-`.data/rottenpotato.db` and production D1 are separate databases. Nothing copies rows between them. Moving content is a deliberate export/import step, and secrets/operational tables (`sessions`, `users`, `newsletter_subscribers`, `.data/logs/`) never travel in a content import. Full detail: `docs/CLOUDFLARE_AUTOMATION.md`.
+`.data/rottenpotato.db` and production D1 are separate databases. Nothing copies rows between them automatically. Moving public content is a deliberate, authenticated sync step (`bun run sync:hosted --url <origin>`), and secrets/operational tables (`sessions`, `users`, `newsletter_subscribers`, `.data/logs/`) never travel in a content sync. Full detail: `docs/CONTENT_SYNC.md` and `docs/CLOUDFLARE_AUTOMATION.md`.
 
 ---
 
@@ -80,7 +80,7 @@ A committed `.env.example` documents expected local variables (no real values). 
 
 ## 4. Step-by-step deployment (staging first, then production)
 
-> Do not run step 4 onward until the owner has approved each action marked **[OWNER]**. None of these commands has been executed against Cloudflare yet.
+> Do not run production step 4 onward until the owner has approved each action marked **[OWNER]**. The preview has been deployed through Freebuff Sites; the production commands below have not been executed.
 
 ### 4.1 Pre-flight on the owner machine
 

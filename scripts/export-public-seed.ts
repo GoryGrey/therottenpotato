@@ -17,7 +17,8 @@
  */
 
 import { Database } from 'bun:sqlite';
-import { existsSync, mkdirSync, writeFileSync } from 'node:fs';
+import { createHash } from 'node:crypto';
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 
 export const PUBLIC_SEED_SCHEMA = 'the-rotten-potato-public-seed-1';
@@ -54,7 +55,6 @@ export const EXCLUDED_TABLES = [
   'ingestion_sweeps',
   'ingestion_cursors',
   'product_versions',
-  'score_verifications',
   'media',
 ] as const;
 
@@ -103,6 +103,11 @@ export const PUBLIC_TABLES: readonly TableSpec[] = [
   },
   { name: 'claim_checks', where: 'is_demo = 0', orderBy: 'id' },
   { name: 'score_snapshots', where: 'is_demo = 0', orderBy: 'product_id, computed_at, id' },
+  {
+    name: 'score_verifications',
+    where: 'product_id IN (SELECT id FROM products WHERE is_demo = 0)',
+    orderBy: 'product_id, computed_at, id',
+  },
   { name: 'experiments', where: 'is_demo = 0', orderBy: 'slug' },
   { name: 'benchmarks', where: 'is_demo = 0', orderBy: 'id' },
   {
@@ -196,9 +201,18 @@ export interface ExportOptions {
   publicDir?: string;
 }
 
+export interface PublicMediaManifestEntry {
+  storageKey: string;
+  sha256: string;
+  bytes: number;
+}
+
+export const PUBLIC_MEDIA_MANIFEST_FILENAME = 'public-media-manifest.json';
+
 export interface ExportReport {
   seed: PublicSeed;
   outPath: string;
+  mediaManifestPath: string;
   counts: Record<string, number>;
   skipped: { productMediaWithoutFile: string[]; disallowedSettings: string[] };
   emails: string[];
@@ -256,6 +270,43 @@ export function buildPublicSeed(options: ExportOptions = {}): ExportReport {
         }
         rows = kept;
       }
+      if (spec.name === 'benchmarks') {
+        // Public seed: anonymise the machine label, remove local scratch paths and
+        // keep each distinct test machine distinguishable with a stable alias.
+        const aliases = new Map<string, string>();
+        const aliasFor = (raw: string): string => {
+          const existing = aliases.get(raw);
+          if (existing) return existing;
+          const alias = `potato-labs-unit-${aliases.size + 1}`;
+          aliases.set(raw, alias);
+          return alias;
+        };
+        rows = rows.map((row) => {
+          const out = { ...row };
+          const rawMachine = typeof out.machine_id === 'string' ? out.machine_id.trim() : '';
+          const alias = rawMachine ? aliasFor(rawMachine) : '';
+          if (alias) out.machine_id = alias;
+          if (typeof out.submitted_by === 'string') {
+            out.submitted_by = alias ? `Potato Labs (${alias})` : out.submitted_by.replace(/owner machine/i, 'owner test unit');
+          }
+          if (typeof out.environment_json === 'string') {
+            try {
+              const env = JSON.parse(out.environment_json) as Record<string, unknown>;
+              if (rawMachine && env && typeof env === 'object' && typeof env.machine_id === 'string') {
+                env.machine_id = alias;
+                out.environment_json = JSON.stringify(env);
+              }
+            } catch {
+              /* leave malformed evidence untouched */
+            }
+          }
+          if (typeof out.attachment_path === 'string' && out.attachment_path.trim()) {
+            const file = out.attachment_path.split(/[\\/]/).pop();
+            if (file) out.attachment_path = `raw/${file}`;
+          }
+          return out;
+        });
+      }
       rows = rows.filter((row) => (spec.extraFilter ? spec.extraFilter(row) : true));
       tables[spec.name] = { columns, rows };
       counts[spec.name] = rows.length;
@@ -278,11 +329,33 @@ export function buildPublicSeed(options: ExportOptions = {}): ExportReport {
     throw new Error(`Public seed scan failed:\n  - ${scan.findings.join('\n  - ')}`);
   }
 
+  // The published media files can differ from the original source asset hash
+  // stored in product_media.content_hash (for example after WebP optimisation).
+  // The sync verifier checks the actual published bytes against this manifest.
+  const mediaManifest: PublicMediaManifestEntry[] = (tables.product_media?.rows ?? [])
+    .map((row) => {
+      const key = typeof row.storage_key === 'string' ? row.storage_key.trim() : '';
+      if (!key.startsWith('/') || key.includes('..') || key.includes('\\')) {
+        throw new Error(`Unsafe product_media storage_key: ${key || String(row.id)}`);
+      }
+      const file = resolve('public', key.replace(/^\/+/, ''));
+      const bytes = readFileSync(file);
+      return {
+        storageKey: key,
+        sha256: createHash('sha256').update(bytes).digest('hex'),
+        bytes: bytes.byteLength,
+      };
+    })
+    .sort((a, b) => a.storageKey.localeCompare(b.storageKey));
+  const mediaManifestPath = resolve(dirname(resolve(outPath)), PUBLIC_MEDIA_MANIFEST_FILENAME);
+
   mkdirSync(dirname(resolve(outPath)), { recursive: true });
   writeFileSync(resolve(outPath), serialised);
+  writeFileSync(mediaManifestPath, `${JSON.stringify(mediaManifest, null, 2)}\n`);
   return {
     seed,
     outPath: resolve(outPath),
+    mediaManifestPath,
     counts,
     skipped: { productMediaWithoutFile: skippedMedia, disallowedSettings },
     emails: scan.emails,
@@ -302,6 +375,7 @@ if (import.meta.main) {
       outPath: argValue(args, '--out') ?? 'data/seed/public-content.json',
     });
     console.log(`Public seed written: ${report.outPath}`);
+    console.log(`Published media manifest: ${report.mediaManifestPath} (${report.seed.tables.product_media?.rows.length ?? 0} file(s))`);
     console.log('Tables exported:');
     for (const [name, count] of Object.entries(report.counts)) {
       console.log(`  ${name.padEnd(20)} ${String(count).padStart(5)}`);

@@ -2,6 +2,43 @@
 
 All notable changes to this project are documented here. The format follows Keep a Changelog. This project uses semantic versioning once it has a public release; until then, minor versions mark milestones.
 
+## [0.8.0] — 2026-12-15
+
+**The First Harvest.** Freebuff Sites now hosts a published preview, public content can be synchronised and rolled back safely, Freebuff is documented as the operational newsroom, software/service records get honest visuals, and the remaining practical security and release checks are closed. Production is not deployed and nothing is pushed to GitHub.
+
+### Added
+
+- **Freebuff Sites preview** at `https://therottenpotato-dg702w-preview.freebuff.site` with a preview D1 database, five preview secrets, and the bundled public snapshot applied idempotently on first request. Production environment exists but is not deployed/published; `therottenpotato.freebuff.page` is not active. Verified allowances and deploy/rollback steps are in `docs/FREEBUFF_SITES.md`.
+- **Authenticated content sync** (`src/lib/content-sync.ts`, `src/routes/content-sync.ts`, `scripts/sync-hosted.ts`): stable IDs, incremental upserts, duplicate prevention, public-table allowlist, no deletes, score and media verification, publication history, before-image rollback, sync logs and private-table protection. CLI: `sync:check`, `sync:hosted`, `sync:status`, `sync:rollback`. `docs/CONTENT_SYNC.md`.
+- **Bundled preview seed** (`src/lib/bundled-seed.ts`, `data/seed/public-media-manifest.json`): the public seed and actual published-media digests ship with the Worker so a preview can seed itself when the owner's network cannot reach the host. Score-verification rows are now public evidence in the seed.
+- **Newsroom operating procedure**: `docs/NEWSROOM_OPERATIONS.md` and `prompts/DAILY_NEWSROOM.md`, `WEEKLY_NEWSROOM.md`, `PRODUCT_RESEARCH.md`, `POTATO_LABS.md`; Freebuff is the owner-initiated newsroom, with no arbitrary publication quotas.
+- **Software/service record visuals**: 37 software/service/model records use category-specific CSS/HTML illustrations (terminal, service-node, model-layer) labelled as illustrations; no fake commercial imagery.
+- **PotatoBench 1.1.0**: storage cache-policy and write-sync options, Linux cache drop, per-write sync, counter fix, portable local-AI benchmark plan and instructions for the owner's other machines. Existing 12 results remain preliminary `labs-1.0.0` evidence.
+
+### Changed
+
+- `bun run build` now writes root `site.manifest.json` for Freebuff Sites; deploy checks and docs use it.
+- Newsletter public collection is disabled when no provider is configured: the page says signup is paused and `POST /newsletter/subscribe` returns 503 without storing an address.
+- `esbuild` upgraded to 0.28.2; `bun audit` reports 0 vulnerabilities.
+- Local QA owner `owner@example.invalid` and its sessions removed from `.data/rottenpotato.db`.
+
+### Fixed
+
+- **Redirect validation:** server-side fetches use `fetchWithSafeRedirects`, validating every redirect hop and blocking private/loopback/downgrade targets.
+- **D1/workerd schema bootstrap:** `ensurePhase2Schema` no longer sends multi-statement SQL through `db.exec`; it uses individual prepared statements.
+- **Preview media verification:** asset checks use the site origin rather than an arbitrary host, and compare published WebP bytes against the media manifest.
+- **Fresh-database SpudScore audit:** score-verification evidence is included in the public seed and importer, so a clean reconstruction passes.
+
+### Security
+
+- Content sync fails closed without a token, uses constant-time comparison, rate limiting and `no-store`; private tables are never written.
+- Withdrawn AI product renders removed from the current tree (they remain in Git history); benchmark machine label sanitised in the current tree.
+- Secret scan PASS; backup + restore drill PASS; fresh DB content audit 0 failures/4 warnings; SpudScore audit PASS with one warning.
+
+### Checks
+
+- `bun run typecheck` exit 0; `bun test` **306 pass / 0 fail / 4,035 assertions / 20 files**; `bun run build` exit 0; `bun audit` 0 vulnerabilities; browser smoke 24 routes PASS.
+
 ## [0.7.0] — 2026-12-15
 
 **The Road to Launch.** Every published article is reviewed against its sources, a reusable editorial gate blocks unreviewed automated drafts, Potato Labs has its first real measured results, and the repository, security, accessibility, automation, outreach, newsletter, deployment and CI foundations are ready for owner review. Still not deployed; email delivery is still blocked; nothing was pushed to GitHub.

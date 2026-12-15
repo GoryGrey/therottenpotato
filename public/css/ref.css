@@ -485,6 +485,69 @@ body.rp {
 .rp-pmedia--hero .rp-pmedia__line { font-size: 0.85rem; max-width: 30ch; }
 .rp-pmedia--compare { min-height: 180px; }
 .rp-pmedia--compare .rp-pmedia__art { width: 52%; max-width: 180px; }
+
+/* Software/service/model record illustration: CSS and markup only, never a
+   logo, screenshot or generated product image. */
+.rp-pmedia--record {
+  align-items: stretch;
+  background:
+    radial-gradient(circle at 74% 28%, rgba(145, 201, 232, 0.16), transparent 46%),
+    linear-gradient(135deg, rgba(145, 201, 232, 0.1), transparent 62%),
+    #0f1215;
+}
+.rp-pmedia--record .rp-pmedia__copy {
+  position: absolute; left: 0; right: 0; bottom: 0; max-width: none; z-index: 2;
+  padding: 1.8rem 0.85rem 0.75rem;
+  background: linear-gradient(0deg, rgba(13, 16, 19, 0.98) 36%, rgba(13, 16, 19, 0.76) 70%, rgba(13, 16, 19, 0) 100%);
+}
+.rp-pmedia--record .rp-pmedia__line { display: block; }
+.rp-precord {
+  position: absolute; inset: 0; z-index: 1; display: flex; align-items: center; justify-content: center;
+  padding: 0.75rem 0.85rem 3.4rem; pointer-events: none;
+}
+.rp-precord__window {
+  width: min(88%, 260px); overflow: hidden;
+  border: 1px solid rgba(145, 201, 232, 0.28); border-radius: 6px;
+  background: linear-gradient(160deg, rgba(28, 32, 36, 0.97), rgba(14, 17, 20, 0.97));
+  box-shadow: 0 18px 32px -24px rgba(0, 0, 0, 0.9);
+}
+.rp-precord__chrome {
+  display: flex; align-items: center; gap: 4px; padding: 0.42rem 0.55rem;
+  border-bottom: 1px solid rgba(145, 201, 232, 0.16); background: rgba(145, 201, 232, 0.06);
+}
+.rp-precord__chrome i { display: block; width: 6px; height: 6px; border-radius: 50%; background: #3a424a; }
+.rp-precord__chrome i:first-child { background: rgba(145, 201, 232, 0.55); }
+.rp-precord__body { display: grid; gap: 0.38rem; padding: 0.65rem 0.7rem 0.75rem; }
+.rp-precord__row { display: flex; align-items: center; gap: 0.35rem; min-height: 7px; }
+.rp-precord__prompt { font-family: var(--font-mono); font-size: 0.58rem; line-height: 0.7; color: var(--rp-blue); opacity: 0.85; }
+.rp-precord__bar { display: block; height: 5px; border-radius: 2px; background: rgba(215, 217, 214, 0.28); }
+.rp-precord__row:nth-child(1) .rp-precord__bar { width: 58%; }
+.rp-precord__row:nth-child(2) .rp-precord__bar { width: 78%; margin-left: 0.7rem; }
+.rp-precord__row:nth-child(3) .rp-precord__bar { width: 46%; margin-left: 0.7rem; background: rgba(145, 201, 232, 0.5); }
+.rp-precord__cursor { display: block; width: 6px; height: 8px; background: var(--rp-blue); opacity: 0.8; }
+.rp-precord__layers { display: grid; justify-items: center; gap: 5px; padding: 1rem 0.8rem 1.1rem; }
+.rp-precord__layers span { display: block; height: 8px; border-radius: 3px; border: 1px solid rgba(145, 201, 232, 0.38); background: rgba(145, 201, 232, 0.1); }
+.rp-precord__layers span:nth-child(1) { width: 54%; }
+.rp-precord__layers span:nth-child(2) { width: 74%; background: rgba(145, 201, 232, 0.16); }
+.rp-precord__layers span:nth-child(3) { width: 94%; }
+.rp-precord__nodes { display: flex; align-items: center; justify-content: center; padding: 1.15rem 0.7rem; }
+.rp-precord__node { display: block; width: 14px; height: 14px; border-radius: 50%; border: 1px solid rgba(145, 201, 232, 0.5); background: #171b1f; }
+.rp-precord__node--core { width: 22px; height: 22px; background: rgba(145, 201, 232, 0.25); border-color: rgba(145, 201, 232, 0.85); }
+.rp-precord__link { display: block; width: clamp(18px, 16%, 42px); height: 1px; background: rgba(145, 201, 232, 0.4); }
+.rp-pmedia--hero.rp-pmedia--record .rp-pmedia__copy {
+  padding: 2.4rem 1.3rem 1.2rem; max-width: none;
+  background: linear-gradient(0deg, rgba(13, 16, 19, 0.97) 42%, rgba(13, 16, 19, 0.72) 74%, rgba(13, 16, 19, 0) 100%);
+}
+.rp-pmedia--hero.rp-pmedia--record .rp-pmedia__line { max-width: 48ch; }
+.rp-pmedia--hero .rp-precord { justify-content: flex-end; padding: 1.2rem 1.4rem 5.2rem 1.2rem; }
+.rp-pmedia--hero .rp-precord__window { width: min(54%, 300px); }
+.rp-pmedia--compare .rp-precord { padding-bottom: 3.6rem; }
+.rp-pmedia--compare .rp-precord__window { width: min(78%, 260px); }
+@media (max-width: 640px) {
+  .rp-pmedia--hero .rp-precord { justify-content: center; padding: 0.9rem 0.9rem 6rem; }
+  .rp-pmedia--hero .rp-precord__window { width: min(82%, 260px); }
+  .rp-pmedia--hero.rp-pmedia--record .rp-pmedia__copy { padding: 1.6rem 1rem 1rem; }
+}
 .rp-pcard__media::after {
   content: ''; position: absolute; inset: 0; pointer-events: none;
   background: linear-gradient(180deg, rgba(17, 18, 20, 0.06) 0%, rgba(17, 18, 20, 0.34) 100%);

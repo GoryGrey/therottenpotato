@@ -1,8 +1,8 @@
 # Deployment
 
-**Status: not deployed.** No host has been configured, no domain has been bought, no production database exists. Deployment, publishing and domain purchase require the owner's explicit authorisation.
+**Status: preview deployed; production not deployed.** A published Freebuff Sites preview runs at `https://therottenpotato-dg702w-preview.freebuff.site` with its own D1 database. Production (`https://therottenpotato-dg702w.freebuff.site`) is not deployed or published, no domain has been bought and no paid service is active. Production publishing and domain purchase require the owner's explicit authorisation.
 
-This document describes the intended path and what has actually been verified.
+This document describes the path and what has actually been verified. Verified allowances and the current deployment IDs are in `docs/FREEBUFF_SITES.md`; content sync is in `docs/CONTENT_SYNC.md`.
 
 ## 1. What the build produces
 
@@ -12,12 +12,12 @@ bun run build
 
 Outputs:
 
-- `dist/worker.js` — single ES-module Worker bundle (about 494 kB, unminified, no source maps, no secrets).
-- `dist/manifest.json`:
+- `dist/worker.js` — single ES-module Worker bundle (about 2.2 MB with the bundled public seed, unminified, no source maps, no secrets).
+- `site.manifest.json` (repository root):
 
 ```json
 {
-  "entrypoint": "dist/worker.js",
+  "entrypoint": "worker.js",
   "compatibilityDate": "2025-09-01",
   "modules": [{ "name": "worker.js", "type": "esm", "path": "dist/worker.js" }],
   "assetsDirectory": "public",
@@ -32,8 +32,9 @@ Everything in `public/` is uploaded as static assets: CSS, client JS, SVG logo a
 - A Freebuff Sites project with a preview and a production environment.
 - A D1 database bound as `DB` (required — the app returns 500 without it).
 - `SESSION_SECRET` (required before admin use; admin writes fail closed without it).
-- `SITE_ORIGIN` (recommended: canonical absolute URLs for sitemap, RSS, Open Graph, CSRF-safe redirects).
-- Optional: `INGEST_TOKEN` for external research workers, `CONTACT_EMAIL` for the contact page, `FILES` (R2) if media uploads are added later.
+- `SITE_ORIGIN` (required in preview/staging/production: canonical absolute URLs for sitemap, RSS, Open Graph, CSRF-safe redirects).
+- `CONTENT_SYNC_TOKEN` (required for authenticated content sync; the endpoints fail closed without it).
+- Optional: `AUTO_APPLY_PUBLIC_SEED=1` for a preview that should seed itself from the bundled snapshot; `INGEST_TOKEN` for external research workers; `CONTACT_EMAIL` for the contact page; `FILES` (R2) if media uploads are added later.
 
 `DEMO_MODE` must **not** be set in production. Leaving it unset hides every demonstration row.
 
@@ -57,7 +58,9 @@ Set these in Sites → Secrets (or `sites_setup` with `set_secret`), never in th
 | Name | Required | Notes |
 | --- | --- | --- |
 | `SESSION_SECRET` | Yes, before admin use | 32+ random characters, e.g. `openssl rand -base64 48`. Signs CSRF tokens. Admin writes refuse to run without it |
-| `SITE_ORIGIN` | Recommended | e.g. `https://therottenpotato.com`, no trailing slash |
+| `SITE_ORIGIN` | Yes in preview/staging/production | e.g. `https://therottenpotato-dg702w-preview.freebuff.site`, no trailing slash |
+| `CONTENT_SYNC_TOKEN` | Yes for content sync | 16+ random characters. Bearer token for `/api/content-sync/*`; never logged |
+| `AUTO_APPLY_PUBLIC_SEED` | Optional (preview only) | `1` applies the bundled public snapshot idempotently on first request |
 | `INGEST_TOKEN` | Optional | Bearer token for `/api/ingest/*`. Generate separately from the session secret |
 | `CONTACT_EMAIL` | Optional | Published contact address. No address is invented if unset |
 | `DEMO_MODE` | Must stay unset | `1` exposes demonstration fixtures |
@@ -78,14 +81,14 @@ For production, either create the owner against a copy of the production D1 data
 ## 6. Deploy steps
 
 1. `bun run verify` — type check and tests must pass.
-2. `bun run build` — writes `dist/`.
-3. Deploy the bundle to the **preview** environment with `dist/manifest.json`.
+2. `bun run build` — writes `dist/worker.js` and `site.manifest.json`.
+3. Deploy the bundle to the **preview** environment with `site.manifest.json`.
 4. Open the preview and check: homepage, a product record, comparison, search, `/api/health`, `/robots.txt`, `/rss.xml`, `/sitemap.xml`, an OG card, and a signed-out `/admin` redirect.
 5. Create the owner account, sign in, and confirm a write works (for example, edit a product summary) and that it appears in the audit log.
 6. Confirm `DEMO_MODE` is absent and that a demo slug returns 404.
 7. Only then publish to production, after explicit owner approval.
 
-The platform has not been deployed, so steps 3–7 have not been executed.
+The preview has been deployed and checked. Production steps have not been executed; there is no hosted admin account yet, so step 5 remains an owner action.
 
 ## 7. Custom domain
 
@@ -99,18 +102,19 @@ The platform has not been deployed, so steps 3–7 have not been executed.
 ## 8. Post-deploy checks
 
 ```bash
-curl -sI https://<origin>/ | head -20          # 200, CSP, HSTS at the edge
-curl -s  https://<origin>/api/health           # {"ok":true,...}
-curl -s  https://<origin>/robots.txt
-curl -s  https://<origin>/sitemap.xml | head
-curl -s -o /dev/null -w '%{http_code}\n' https://<origin>/admin   # 303
+curl -sI https://therottenpotato-dg702w-preview.freebuff.site/ | head -20
+curl -s  https://therottenpotato-dg702w-preview.freebuff.site/api/health   # {"ok":true,...}
+curl -s  https://therottenpotato-dg702w-preview.freebuff.site/robots.txt
+curl -s  https://therottenpotato-dg702w-preview.freebuff.site/sitemap.xml | head
+curl -s -o /dev/null -w '%{http_code}\n' https://therottenpotato-dg702w-preview.freebuff.site/admin   # 303
 ```
 
 Then in a browser: keyboard navigation, focus order, the compare tray, a mobile width, and a slow connection. None of these have been performed as part of this build.
 
 ## 9. Rollback
 
-- Redeploy the previous `dist/manifest.json` build. The Worker and assets are versioned by the host; there is no in-place migration to undo.
+- Redeploy the previous `site.manifest.json` build. The Worker and assets are versioned by the host; there is no in-place migration to undo.
+- Content rollback: `bun run sync:rollback --url <origin> --run <runId> --confirm` restores the before-images of one successful sync run. It never touches private tables.
 - Schema changes are additive by convention. Never drop columns in the same release that changes behaviour; ship a compatibility release first.
 - If data is damaged, restore the last verified D1 export (see `OPERATIONS.md`) before redeploying.
 
@@ -125,7 +129,7 @@ wrangler d1 execute rotten-potato --file=migrations/0001_init.sql --remote
 wrangler deploy --assets public --name rotten-potato
 ```
 
-Add the D1 binding in `wrangler.jsonc`/`wrangler.toml` as `DB`, set secrets with `wrangler secret put`, and keep `compatibility_date` aligned with `scripts/build.ts`. Wrangler is not installed in this workspace and this path has not been executed.
+Add the D1 binding in `wrangler.jsonc`/`wrangler.toml` as `DB`, set secrets with `wrangler secret put`, and keep `compatibility_date` aligned with `scripts/build.ts`. Wrangler 4.173.1 is installed locally and was used for the workerd verification; the alternative host path itself has not been executed.
 
 Leaving Workers means replacing `src/lib/d1.ts` and the query layer's binding type; the SQL is SQLite-dialect and portable to Turso, or translatable to Postgres with a query audit.
 
@@ -133,14 +137,19 @@ Leaving Workers means replacing `src/lib/d1.ts` and the query layer's binding ty
 
 All figures are the published free-tier shape at the time of writing and must be re-verified against the provider's current pricing before launch.
 
-| Resource | Free-tier assumption | What happens at the limit |
-| --- | --- | --- |
-| Worker requests | ~100,000/day | Requests are rejected or billed |
-| D1 storage | ~5 GB | Writes fail; reads continue |
-| D1 row reads | ~5,000,000/day | Queries fail |
-| D1 row writes | ~100,000/day | Writes fail; the app logs the error |
-| R2 storage | ~10 GB (if used) | Uploads fail |
+Verified Freebuff Sites preview allowances (15 December 2026; see `docs/FREEBUFF_SITES.md` for the full list):
 
-Scaling thresholds for this application: catalogue pages read dozens of rows per request, so request volume, not row count, is the first limit. Ingestion jobs read and write in small batches. The likely first paid costs are D1 reads (heavily cached pages reduce them) and Worker requests. There is no background job runner on the free tier; ingestion must be triggered by the owner.
+| Resource | Allowance |
+| --- | --- |
+| Site requests | 200,000/month; 20,000/day |
+| CPU time | 10,000,000 ms/month; 1,000,000 ms/day |
+| D1 storage | 200,000,000 bytes |
+| D1 reads | 100,000,000 rows/month |
+| D1 writes | 200,000/month; 20,000/day |
+| R2 storage | 2,000,000,000 bytes (if used) |
+| Secrets | 25 across environments |
+| Published sites | 20 free sites |
 
-Estimated current operating cost: **£0 / $0**, because nothing is deployed. Expected first paid tier: one Worker + D1 paid plan, order of a few dollars per month, plus the domain.
+Scaling thresholds for this application: catalogue pages read dozens of rows per request, so request volume and D1 writes are the first limits. Ingestion jobs read and write in small batches. There is no background job runner on the free tier; ingestion must be triggered by the owner.
+
+Current operating cost: **$0**. No paid service or domain has been purchased. Production publishing remains an owner decision.

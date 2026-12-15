@@ -1,6 +1,7 @@
 # Potato Labs methodology
 
-**Procedure:** `labs-1.0.0` · **First run:** 15 December 2026 · **Runner:** `potato-labs-runner` 1.0.0
+**Existing results:** procedure `labs-1.0.0` · runner `potato-labs-runner` 1.0.0 · first run 15 December 2026
+**Current runner:** `potato-labs-runner` 1.1.0 · storage method `labs-1.1.0` (see section 3a; no results imported with it yet)
 
 This document records how Potato Labs measures hardware, how the hardware is verified, what each
 test does and does not mean, and how a result gets published. The machine-readable test catalogue
@@ -66,6 +67,55 @@ The full environment, config and notes are stored with every benchmark row and i
 `data/labs/results/cybergeek-l1-2026-12-15.json`. Individual trial values are in the raw logs under
 `data/labs/results/raw/cybergeek-l1-2026-12-15/` (committed; `info.log` holds the runner's environment output and the 7 test logs match the SHA-256 digests in the results JSON).
 
+## 3a. Storage methodology addendum: labs-1.1.0 (runner 1.1.0)
+
+The twelve CyberGeek rows above were produced by runner 1.0.0 under procedure `labs-1.0.0`. Their
+storage caveats are part of the record: reads did not drop the page cache, the sequential write
+included a flush, and random 4K writes were buffered with the final flush outside the timer. They
+stay unchanged and `preliminary`. Runner 1.1.0 adds the `labs-1.1.0` storage method for future runs:
+
+| Storage test | `labs-1.0.0` / runner 1.0.0 (existing rows) | `labs-1.1.0` / runner 1.1.0 |
+| --- | --- | --- |
+| Sequential read | Buffered, page cache not dropped; cache-warm upper bound | `--cache-policy drop-if-supported` (default) calls `posix_fadvise(POSIX_FADV_DONTNEED)` on the test file before the timed read on Linux. No root and no global cache drop. Windows/macOS log `cache_dropped=no` and stay warm. `--cache-policy warm` keeps the old behaviour. |
+| Random 4K read | Buffered, cache-warm | Same per-file drop before the timed random read on Linux when the policy requests it; otherwise warm and labelled. |
+| Sequential write | Fresh file, 1 MB blocks, `sync_all` inside timer | Same test, now explicitly logged as `seq_write_sync=all_inside_timer`. A 512 MB file can sit inside an SSD's SLC cache, so this is not a sustained-fill result. |
+| Random 4K write | Buffered for 5 s; final flush after the timer | Default `--random-write-sync each`: `sync_data` after every 4K write inside the timer, measuring a durable/synchronised write rate. `--random-write-sync final` keeps the 1.0.0 buffered behaviour. |
+
+The run header records `runner_version`, `procedure=labs-1.1.0`, `cache_policy`, `cache_dropped`,
+`cache_drop_backend`, `seq_write_sync` and `rand4k_write_sync`; each run line also records
+`cache_dropped` and `rand4k_write_sync`. The existing median keys are unchanged. Runner 1.1.0 also
+fixes a 1.0.0 log bug where `rand_read_ops` and `rand_write_ops` printed the same counter; the 1.0.0
+IOPS values were computed separately and are unaffected.
+
+**Reading the limits honestly:**
+
+- On Linux, `posix_fadvise(POSIX_FADV_DONTNEED)` evicts clean pages for that file only. It does not
+  flush other workloads or the whole system, and it may not evict pages that another process still
+  holds. The runner calls it before each read; the raw log records any failure as
+  `storage warning=cache_drop_failed`.
+- On Windows (including the CyberGeek L1 and likely the Dell laptop), the runner has no portable
+  per-file drop. Its default policy logs `cache_dropped=no cache_drop_backend=unsupported_os`. Those
+  reads are cache-warm and must be labelled `read_cache_policy: "warm_unsupported"` in the results
+  config. A cold-cache comparison needs a Linux run (for example the KAMRUI Ubuntu machine or a
+  Linux live USB), with the OS recorded as part of the environment.
+- Even with a cache drop, read figures assume queue depth 1 and no preconditioning. The 512 MB file
+  is a short test on a drive with a large SLC cache. Neither the sequential write nor the random
+  write test pre-fills the drive or measures sustained behaviour after the SLC cache fills.
+- A 1.0.0 config (`cache_dropped` not recorded, buffered random write) and a 1.1.0 config (drop
+  policy and/or `each` sync) are different configurations. They are not treated as reproductions of
+  each other. Record `read_cache_policy`, `rand4k_write_sync`, `seq_write_sync`, `cache_dropped` and
+  `runner_version` in `config` for every new storage row; the importer accepts these extra lower-case
+  keys and includes them in `config_key`.
+
+The catalogue constant `PROCEDURE_VERSION` in `src/lib/labs.ts` still reads `labs-1.0.0` in this
+workstream so the existing rows and public pages remain consistent. Until a follow-up bumps that
+constant and the matching page copy, imported rows are stamped `procedure_version = labs-1.0.0`;
+keep `runner_version` and the storage policy keys in `config` so a reader can tell them apart from
+the original 12 rows.
+
+Local AI inference is still an investigation, not a result. The safe CPU-only plan for the KAMRUI
+AM02 and Dell laptop is in `docs/LOCAL_AI_BENCHMARKS.md`; no local AI measurement exists yet.
+
 ### Deterministic gzip input
 
 The gzip test builds a text-like file from repeated numbered lines with a simple counter-derived
@@ -82,9 +132,12 @@ generator is a different test.
 - No wall power meter or internal power sensor was recorded. No sustained-load thermal test ran.
 - The pointer-chase procedure asks for thread pinning; pinning was not applied on Windows and is
   recorded as a limitation.
-- Read and random storage tests use buffered I/O without dropping the page cache, so read figures
-  are cache-warm upper bounds. The sequential write test includes a flush and uses a 512 MB file.
-  These numbers are not comparable to vendor SSD claims or dedicated disk tools.
+- The existing 12 rows (procedure `labs-1.0.0`) used buffered I/O without dropping the page cache,
+  so their read figures are cache-warm upper bounds. The sequential write test includes a flush and
+  uses a 512 MB file. These numbers are not comparable to vendor SSD claims or dedicated disk tools.
+- Runner 1.1.0 (`labs-1.1.0` storage addendum) can drop the test file's cache per run on Linux and
+  flush every random 4K write inside the timer; Windows/macOS still cannot drop the cache portably
+  and must label those reads warm. No machine has imported a 1.1.0 result yet.
 - SHA-256 throughput measures the runner's implementation. Build time includes storage speed. A
   4.139-second build of a tiny dependency-free crate is a repeatability workload, not a large
   project build benchmark.

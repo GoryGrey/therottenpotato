@@ -2,7 +2,9 @@
 
 **Name:** Get the Dirt.
 **Supporting copy:** Interesting tech, questionable corporate decisions and cool shit from the depths of GitHub. Straight to your inbox.
-**Status (15 December 2026, v0.7.0):** subscriber list, consent record, unsubscribe path, weekly issue composer, studio preview, branded email template and a guarded provider boundary work locally. **Delivery is still blocked.** No provider account exists, no credentials are set, no send flag is on, and no route or command in the site calls the send function. Nothing can be sent.
+**Status (15 December 2026, v0.8.0):** subscriber list, consent record, unsubscribe path, weekly issue composer, studio preview, branded email template and a guarded provider boundary work locally. **Delivery is still blocked.** No provider account exists, no credentials are set, no send flag is on, and no route or command in the site calls the send function. Nothing can be sent.
+
+**Public collection is gated.** When `NEWSLETTER_PROVIDER` is not `sandbox` or `resend`, the public `/newsletter` page says signup is paused and `POST /newsletter/subscribe` returns **503** without storing an address. The hosted preview has no provider configured, so it collects nothing. This is deliberate: no unnecessary personal data is collected before delivery exists.
 
 ## What exists
 
@@ -10,8 +12,8 @@
 | --- | --- | --- |
 | Subscriber and consent tables | `newsletter_subscribers` (via `ensureNewsletterSchema()` in `src/lib/newsletter.ts`) | Verified in tests and over HTTP |
 | Issue table | `newsletter_issues` (same module) | Verified in tests and over HTTP |
-| Public signup page | `GET /newsletter` in `src/preview/ref/newsletter.ts` | 200; consent wording shown |
-| Signup handler | `POST /newsletter/subscribe` | CSRF + same-origin + rate limit + honeypot; explicit consent required |
+| Public signup page | `GET /newsletter` in `src/preview/ref/newsletter.ts` | 200; when no provider is configured it states signup is paused and shows no form |
+| Signup handler | `POST /newsletter/subscribe` | CSRF + same-origin + rate limit + honeypot; explicit consent required; **503 and no write when collection is disabled** |
 | Unsubscribe | `GET/POST /newsletter/unsubscribe?token=…` | Token link, no login needed; masked address; idempotent |
 | Issue archive | `GET /newsletter/issues`, `GET /newsletter/issues/:slug` | Lists only `published` issues; none exist and the page says so |
 | Studio list and issues | `/admin/newsletter`, `/admin/newsletter/issues`, `/issues/:id` | Real counts, consent evidence, compose/edit/preview, ready/draft toggle |

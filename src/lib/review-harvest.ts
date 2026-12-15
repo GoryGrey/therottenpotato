@@ -1,6 +1,6 @@
 import type { D1Database } from './d1';
 import { all, exec, nowIso, one } from './db';
-import { isSafeExternalUrl } from './security';
+import { fetchWithSafeRedirects, isSafeExternalUrl } from './security';
 
 /**
  * Independent review harvest.
@@ -382,11 +382,14 @@ const robotsCache = new Map<string, { rules: RobotsRules; allow: boolean } | nul
 export async function robotsFor(origin: string, fetchImpl: typeof fetch = fetch): Promise<{ rules: RobotsRules; allow: boolean } | null> {
   if (robotsCache.has(origin)) return robotsCache.get(origin) ?? null;
   try {
-    const response = await fetchImpl(`${origin}/robots.txt`, {
-      headers: { 'user-agent': BOT_AGENT, accept: 'text/plain' },
-      redirect: 'follow',
-      signal: AbortSignal.timeout(15_000),
-    });
+    const response = await fetchWithSafeRedirects(
+      `${origin}/robots.txt`,
+      {
+        headers: { 'user-agent': BOT_AGENT, accept: 'text/plain' },
+        signal: AbortSignal.timeout(15_000),
+      },
+      { fetchImpl, httpsOnly: true },
+    );
     if (!response.ok) {
       // A site without robots.txt allows everything; a 403/5xx is treated as
       // "no rule published" but is noted by the caller.
@@ -424,11 +427,14 @@ export async function fetchPage(url: string, fetchImpl: typeof fetch = fetch): P
   }
 
   try {
-    const response = await fetchImpl(url, {
-      headers: { 'user-agent': BOT_AGENT, accept: 'text/html,application/xhtml+xml' },
-      redirect: 'follow',
-      signal: AbortSignal.timeout(25_000),
-    });
+    const response = await fetchWithSafeRedirects(
+      url,
+      {
+        headers: { 'user-agent': BOT_AGENT, accept: 'text/html,application/xhtml+xml' },
+        signal: AbortSignal.timeout(25_000),
+      },
+      { fetchImpl, httpsOnly: true },
+    );
     if (!response.ok) return { status: response.status, url, body: null, note: `HTTP ${response.status}` };
     const type = response.headers.get('content-type') ?? '';
     if (!type.includes('html')) return { status: response.status, url, body: null, note: `Not an HTML page (${type || 'unknown type'}).` };

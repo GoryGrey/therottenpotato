@@ -132,8 +132,10 @@ content from the working database into the repository, run the exporter above.
 ```bash
 bun run dev                      # http://127.0.0.1:8787 (RP_PORT overrides; DEMO_MODE=0 for production-like)
 bun run typecheck                # tsc --noEmit
-bun test                         # unit + integration tests (292 at the time of writing)
-bun run build                    # dist/worker.js + dist/manifest.json
+bun test                         # unit + integration tests (306 at the time of writing)
+bun run build                    # dist/worker.js + site.manifest.json
+bun run sync:check               # validate public seed, scores and published-media manifest
+bun run sync:status --url http://127.0.0.1:8789   # hosted sync status (local workerd example)
 bun run audit:content            # read-only content integrity audit; exit 1 on a hard failure
 bun run scripts/import-public-seed.ts --check
 bun run scripts/init-fresh-db.ts --db .data/fresh.db
@@ -141,7 +143,7 @@ DB_PATH=.data/fresh.db bun run audit:content
 bun run scripts/smoke.ts --db .data/fresh.db --port 8799 [--browser]
 bun run scripts/check-secrets.ts
 bun audit --audit-level=high     # blocks high/critical
-bun audit                        # full report (currently 1 moderate advisory, see below)
+bun audit                        # full report (currently 0 vulnerabilities)
 bun run scripts/launch-check.ts --target production --config-only   # pre-launch, owner-pending fails by design
 ```
 
@@ -151,12 +153,9 @@ checks signed-out `/admin*` routes redirect, and with `--browser` renders `/`, a
 and `/reviews` in headless Chrome via `--dump-dom` (skips with a notice when no Chrome binary is
 found). It stops the server before exiting and never mutates the database.
 
-**Dependency audit note.** `bun audit` reports one moderate advisory:
-`esbuild <=0.24.2` (GHSA-67mh-4wv8-2f99, dev server request exposure), pulled in by the dev-only
-`wrangler`/`esbuild` toolchain. It does not affect the deployed bundle's runtime dependencies
-(`hono` only). CI blocks on high/critical (`--audit-level=high`) and prints the full report as an
-informational warning. Remediation is tracked in `docs/SECURITY_AUDIT.md`; upgrading `esbuild`
-requires a `package.json`/lockfile update by the owner.
+**Dependency audit note.** `bun audit` reports **0 vulnerabilities** (140 packages) after the
+direct `esbuild` dependency was raised to 0.28.2. The dev-only advisory GHSA-67mh-4wv8-2f99 is
+closed. CI still blocks on high/critical (`--audit-level=high`) and prints the full report.
 
 ## 5. CI workflows (`.github/workflows/ci.yml`)
 
@@ -201,8 +200,8 @@ documented commands were run; log: `.data/repo-reconstruction/logs/final-reconst
 | --- | --- | --- |
 | Install | `bun install --frozen-lockfile` | exit 0 — 88 packages installed in 32.2 s |
 | Typecheck | `bun run typecheck` | exit 0 |
-| Tests | `bun test` | exit 0 — **292 pass, 0 fail**, 3,898 assertions, 18 files (12.8 s) |
-| Build | `bun run build` | exit 0 — `dist/worker.js` + `dist/manifest.json` |
+| Tests | `bun test` | exit 0 — **306 pass, 0 fail**, 4,035 assertions, 20 files |
+| Build | `bun run build` | exit 0 — `dist/worker.js` + `site.manifest.json` |
 | Fresh database | `bun run scripts/init-fresh-db.ts --db .data/reconstruction.db --force` | exit 0 (seed + public seed imported) |
 | Content audit | `DB_PATH=.data/reconstruction.db bun run audit:content` | **exit 0 — 0 hard failures, 4 warnings** |
 | Smoke | `bun run scripts/smoke.ts --db .data/reconstruction.db --port 18806 --browser` | exit 0 — 24 public routes OK; Chrome rendered `/` (42,170 bytes), `/article/alpine-3-25-linux-7-3-postgresql-16` (18,927 bytes) and `/reviews` (31,819 bytes), each with an `h1` |
@@ -215,6 +214,7 @@ Fresh database parity with the working database at export time:
 | accepted reviews (`is_demo = 0`) | 54 | matches exported seed |
 | published articles (`is_demo = 0`) | 43 | matches exported seed (includes 2 new Potato Labs articles published after the previous export) |
 | approved product_media | 12 | files exist under `public/media/products/` |
+| score_verifications | 88 | public score evidence, now included in the seed |
 | benchmarks | 12 | original Potato Labs results |
 | experiments (`is_demo = 0`) | 3 | 2 planned + 1 completed |
 | users / newsletter_subscribers / newsletter_issues / news_items | 0 / 0 / 0 / 0 | private tables are not imported |
@@ -229,18 +229,19 @@ users, subscribers or newsletter issues exist in the fresh database.
 
 ## 7. Local release checklist
 
-Run from a feature/release branch (`release/0.7.0`). Do not push or tag without owner approval.
+Run from a feature/release branch (`release/0.8.0`). Do not push or tag without owner approval.
 
 1. `git status --short` — review every changed/untracked path; nothing from `.data/` should appear.
 2. If the working database changed: `bun run scripts/export-public-seed.ts`; inspect counts and the
    public seed scan result.
 3. `bun run typecheck` — exit 0.
 4. `bun test` — all pass.
-5. `bun run build` — writes `dist/worker.js` + `dist/manifest.json`.
+5. `bun run build` — writes `dist/worker.js` + `site.manifest.json`.
 6. `bun run scripts/import-public-seed.ts --check`.
 7. `bun run scripts/init-fresh-db.ts --db .data/release-check.db --force`.
 8. `DB_PATH=.data/release-check.db bun run audit:content` — exit 0, zero hard failures; review
-   warnings.
+   warnings. Also run `DB_PATH=.data/release-check.db bun run scores:audit` — PASS (one warning for
+   the unrated CyberGeek product with no snapshot).
 9. `bun run scripts/smoke.ts --db .data/release-check.db --port 8799 --browser` — exit 0.
 10. `bun run scripts/check-secrets.ts` — exit 0.
 11. `bun audit --audit-level=high` — exit 0; review full `bun audit` output.
@@ -249,14 +250,17 @@ Run from a feature/release branch (`release/0.7.0`). Do not push or tag without 
 13. Update `CHANGELOG.md`, `PROJECT_STATE.md`, `README.md`, `ASSET_MANIFEST.md` and the relevant
     `docs/` reports; record evidence paths and remaining blockers.
 14. `git diff --stat` and `git diff --cached --check`; stage only release files; commit locally.
-15. Tag the verified commit (annotated, e.g. `v0.7.0`).
-16. **Owner approval gate:** `git push origin release/0.7.0 --tags` only after the owner has reviewed
-    what would become public (section 8) and approved the repository contents. Never force-push.
+15. Tag the verified commit (annotated, e.g. `v0.8.0`).
+16. **Owner approval gate:** `git push origin release/0.8.0 --tags` only after the owner has reviewed
+    what would become public (section 8 and `docs/GITHUB_RELEASE_AUDIT_080.md`) and approved the
+    repository contents. Never force-push.
 
 ## 8. What would become public if the repository is pushed
 
-The v0.7.0 work is committed locally on `release/0.7.0` (parent `9bd6b9e`). The tracked plus
-untracked non-ignored set is **394 paths, about 14 MB**: `public/` 106 files, `src/` 94,
+The v0.8.0 work is prepared locally on `release/0.8.0` (parent `1d308fa`, tag `v0.7.0`). The
+tracked plus untracked non-ignored set is larger than the v0.7.0 tree; the exact audit and
+history exposures are in `docs/GITHUB_RELEASE_AUDIT_080.md`. The tracked plus
+untracked non-ignored set at v0.7.0 was **394 paths, about 14 MB**: `public/` 106 files, `src/` 94,
 `data/` 65 (including the 8 published raw benchmark logs), `scripts/` 45, `docs/` 45, `labs/` 7,
 `migrations/` 6, 25 root files/config, `.github/workflows/ci.yml`. Nothing from `.data/`, `dist/`,
 `node_modules/` or `labs/bench-runner/target/` is included.
@@ -298,16 +302,16 @@ Public-safety review (no push performed):
 ## 9. Version and tag procedure
 
 - `v0.6.0` is an annotated tag on commit `9bd6b9e` (`v0.6.0: Build a Publication Worth Visiting`).
-- `v0.7.0` is an annotated tag on the verified v0.7.0 release commit on `release/0.7.0`
-  (`v0.7.0: The Road to Launch`). Both tags are local; nothing has been pushed.
-- Existing history: `73ba960` (foundation) → `01936f7` (Phase II) → `9bd6b9e` (v0.6.0) → v0.7.0.
+- `v0.7.0` is an annotated tag on commit `1d308fa` (`v0.7.0: The Road to Launch`).
+- `v0.8.0` is prepared on `release/0.8.0` (parent `1d308fa`); tag it only after the final checks.
+- Existing history: `73ba960` (foundation) → `01936f7` (Phase II) → `9bd6b9e` (v0.6.0) → `1d308fa` (v0.7.0) → v0.8.0.
 - Remote `origin` is `https://github.com/GoryGrey/therottenpotato.git`; it was reachable and empty
   at the start of this release. Nothing has been pushed.
-- Synchronise only after the owner approves the public contents:
+- Synchronise only after the owner approves the public contents and reads `docs/GITHUB_RELEASE_AUDIT_080.md`:
 
 ```bash
 # Only after owner approval. Never force-push:
-git push origin release/0.7.0 --tags
+git push origin release/0.8.0 --tags
 ```
 
 Never rewrite or force-push existing history; `main` fast-forwards from the release branch when the
@@ -315,9 +319,10 @@ owner is ready.
 
 ## 10. Deployment handoff
 
-Deployment configuration, staging/production separation, demo guards, cost estimates and the
-step-by-step launch guide live in `docs/PRODUCTION_DEPLOYMENT.md`, `docs/OPERATING_COSTS.md` and
-`docs/LAUNCH_CHECKLIST.md`. Pre-launch validation: `bun run scripts/launch-check.ts --target
+The Freebuff Sites preview is published at `https://therottenpotato-dg702w-preview.freebuff.site`;
+production is not deployed. Deployment configuration, staging/production separation, demo guards,
+cost estimates and the step-by-step launch guide live in `docs/FREEBUFF_SITES.md`,
+`docs/PRODUCTION_DEPLOYMENT.md`, `docs/OPERATING_COSTS.md` and `docs/LAUNCH_CHECKLIST.md`. Pre-launch validation: `bun run scripts/launch-check.ts --target
 production --config-only` (and without `--config-only` for database/backup checks). Placeholder
 database ids and domains are expected to fail until the owner creates the D1 databases, buys the
 domain and sets the secrets — do not deploy, modify DNS or purchase anything without explicit owner

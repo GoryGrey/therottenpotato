@@ -18,7 +18,7 @@ if (-not (Test-Path $bin)) { $bin = Join-Path "target\release" "potato-labs-runn
 $threads = [Environment]::ProcessorCount
 & $bin sha256 --mb 128 --runs 3 --threads $threads | Tee-Object -FilePath (Join-Path $out "sha256-multi.log")
 New-Item -ItemType Directory -Force -Path ".scratch" | Out-Null
-& $bin storage --dir .scratch --size-mb 512 --block-kb 1024 --runtime-s 5 --runs 3 | Tee-Object -FilePath (Join-Path $out "storage.log")
+& $bin storage --dir .scratch --size-mb 512 --block-kb 1024 --runtime-s 5 --runs 3 --cache-policy drop-if-supported --random-write-sync each | Tee-Object -FilePath (Join-Path $out "storage.log")
 Remove-Item -Recurse -Force ".scratch" -ErrorAction SilentlyContinue
 
 Write-Host "Raw logs written to $out"

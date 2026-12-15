@@ -17,7 +17,8 @@ if [ -f "${BIN}.exe" ]; then BIN="${BIN}.exe"; fi
 THREADS="$(nproc 2>/dev/null || sysctl -n hw.ncpu 2>/dev/null || echo 4)"
 "$BIN" sha256 --mb 128 --runs 3 --threads "$THREADS" | tee "$OUT/sha256-multi.log"
 mkdir -p .scratch
-"$BIN" storage --dir .scratch --size-mb 512 --block-kb 1024 --runtime-s 5 --runs 3 | tee "$OUT/storage.log"
+"$BIN" storage --dir .scratch --size-mb 512 --block-kb 1024 --runtime-s 5 --runs 3 \
+  --cache-policy drop-if-supported --random-write-sync each | tee "$OUT/storage.log"
 rm -rf .scratch
 
 echo "Raw logs written to $OUT"

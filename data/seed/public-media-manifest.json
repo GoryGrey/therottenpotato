@@ -1,0 +1,62 @@
+[
+  {
+    "storageKey": "/media/products/amd-radeon-rx-7900-xtx-72e1a1be03b9.webp",
+    "sha256": "023c06dac5f0bf249aa9e865ab7c951b93385d50c7a0b45e6260a85ea93eaa79",
+    "bytes": 61300
+  },
+  {
+    "storageKey": "/media/products/amd-radeon-rx-9070-xt-b7825de09696.webp",
+    "sha256": "097aa00a2c821f4d0ce533370e9a3cd6cfbe14b0d189f47dbeba1855f4f39b20",
+    "bytes": 60876
+  },
+  {
+    "storageKey": "/media/products/apple-mac-mini-m4-0b0dd95c4ae3.webp",
+    "sha256": "c77b5796b7e86d116eb2883f0b5864455e263b2f5c5d24e5ffcdfac2213422f6",
+    "bytes": 201002
+  },
+  {
+    "storageKey": "/media/products/framework-laptop-13-17b73d6dd549.webp",
+    "sha256": "7f60d1537b57dcfc6ba84f9d52a79d3683df2681c5404a69b1a3ba8cf5c1a537",
+    "bytes": 157688
+  },
+  {
+    "storageKey": "/media/products/intel-arc-b580-364fd6a10dad.webp",
+    "sha256": "3380b9ec8f07017dd458a44ed9ea1e79648d7c070a252eafad5d4113ebe62f15",
+    "bytes": 48698
+  },
+  {
+    "storageKey": "/media/products/nvidia-geforce-rtx-4090-1732d5d81196.webp",
+    "sha256": "154c828f5b455f1dbecb0de11576fa11b102b526af102f3f12ee938f2e7a32e0",
+    "bytes": 113316
+  },
+  {
+    "storageKey": "/media/products/nvidia-geforce-rtx-5070-7b0e88024da0.webp",
+    "sha256": "0c45a436772d89e3fd86018821620d0ce0d5ea459a23565d556c43fa9cd82985",
+    "bytes": 126470
+  },
+  {
+    "storageKey": "/media/products/nvidia-geforce-rtx-5090-56909a3c0399.webp",
+    "sha256": "81e40ad5488b6afbdd34e144e6a834e172b0dedf2939fe916cd8a96a7900e534",
+    "bytes": 50710
+  },
+  {
+    "storageKey": "/media/products/raspberry-pi-4-model-b-293403aa6959.webp",
+    "sha256": "68ca31f31d5af42ea92853c5674049bbfa4945722bd56f011ff2fcdcb139e941",
+    "bytes": 264026
+  },
+  {
+    "storageKey": "/media/products/raspberry-pi-5-8gb-77a724485f6b.webp",
+    "sha256": "5d0a64aa4fc5e36b27a843ac18dc9941736d66fa44b9471a40cfa7423af3545c",
+    "bytes": 182644
+  },
+  {
+    "storageKey": "/media/products/raspberry-pi-pico-2-ef0b46331855.webp",
+    "sha256": "dba57390192dd5b97b096efe40df0a12fdda1f3fdc71ff138383e2a0ac3e5fd2",
+    "bytes": 147874
+  },
+  {
+    "storageKey": "/media/products/raspberry-pi-zero-2-w-449c4d55e165.webp",
+    "sha256": "3944bc2af6011e6c225732595fc989474662dbf5e231286bc0e36037cec35f73",
+    "bytes": 113704
+  }
+]
