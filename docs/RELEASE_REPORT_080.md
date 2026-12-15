@@ -75,7 +75,8 @@ What would still become public in history:
 
 - Version: **0.8.0 “The First Harvest”**.
 - Branch: `release/0.8.0`.
-- Release commit: `RELEASE_COMMIT_PLACEHOLDER`.
+- Release commit: `b2a6761f77b22d4866cb7911a6107514ced63839`.
+- Report commit: recorded in the final release message; the report was committed immediately after the release commit.
 - Previous verified release: `1d308fa` (`v0.7.0`).
 - Tag: `v0.8.0` (local annotated tag; not pushed).
 
