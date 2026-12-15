@@ -1,0 +1,4 @@
+build project=potato-labs-runner version=1.0.0 toolchain="rustc 1.85.1 (4eb161250 2025-03-15); cargo 1.85.1 (d73d2caf9 2024-12-31)" command="cargo build --release" cores_used=default_parallel state=clean_cold_cache runs=3
+build run=1 seconds=4.077 exit=0 binary_bytes=252416
+build run=2 seconds=4.139 exit=0 binary_bytes=252416
+build run=3 seconds=4.257 exit=0 binary_bytes=252416

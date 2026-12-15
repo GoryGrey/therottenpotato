@@ -1,0 +1,45 @@
+{
+  "slug": "edible-tensegrity-robot-nature-communications",
+  "verdict": "keep",
+  "title": "A rolling robot made of biscuits and gelatin, powered by baking soda",
+  "dek": "Nature Communications published an edible tensegrity robot with no electronics, a fluidic logic valve and an estimated 1,075 calories.",
+  "angle": "The absurd premise hides a real design question: rescue robots should not leave waste, and fluidic control needs no chip.",
+  "division": "daily_rot",
+  "series": "what-the-spud",
+  "series_order": null,
+  "summary": "Every figure and quote matches the Nature Communications paper abstract or the TechXplore report, including the 54.1% carbohydrate figure, 4 cm/s speed, 16 cm in four steps, 1.6 m drop test, 1,075 calories and the open-loop control limitation. Kept as published.",
+  "strengths": [
+    "Paper title, author list, date and DOI verified",
+    "Figures attributed to the paper or TechXplore rather than claimed as first-hand",
+    "Limitations and future work clearly separated from results"
+  ],
+  "issues": [
+    {
+      "severity": "low",
+      "type": "fact",
+      "detail": "The headline says 'biscuits' while the paper says 'food-grade cookies' (British English usage; the body uses cookies). The headline also simplifies 'powered by baking soda' from the citric acid and sodium bicarbonate reaction, which the body explains correctly."
+    }
+  ],
+  "sources_checked": [
+    {
+      "url": "https://www.nature.com/articles/s41467-026-79994-5",
+      "status": "verified",
+      "note": "Nature Communications, published 2 Dec 2026, open access. Confirms title, Yu et al., cookies, gelatin membranes, citric acid + sodium bicarbonate, monostable fluidic valve, 54.1% carbohydrate, in vitro and mice tests, stiff-compliant coupled architecture."
+    },
+    {
+      "url": "https://doi.org/10.1038/s41467-026-79994-5",
+      "status": "verified",
+      "note": "Resolves to the same article."
+    },
+    {
+      "url": "https://techxplore.com/news/2026-12-edible-robot-disaster-survivors.html",
+      "status": "verified",
+      "note": "Paul Arnold, 9 Dec 2026. Confirms 4 cm/s, 16 cm in four steps, 1.6 m drops, 1,075 calories, 11-12 apples, seven-day mouse diet, open-loop control quote, edible sensors and wildlife vaccine plans."
+    }
+  ],
+  "corrections": [],
+  "value_to_reader": "Explains a silly-sounding paper properly: what was built, what was measured and what is still missing.",
+  "originality": "Primary-source reporting with the mouse-protocol detail and a clear-eyed limitation section.",
+  "voice_notes": "The humour comes from the facts, as the style guide asks. One dry line about the mice works.",
+  "unpublish_reason": null
+}

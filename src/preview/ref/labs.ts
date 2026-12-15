@@ -7,6 +7,7 @@ import { icon, sectionHead } from './parts';
 import { formatDate } from '../../lib/format';
 import type { ArticleRow, ExperimentRow } from '../../lib/repo';
 import { LABS_SCHEMA, PROCEDURE_VERSION, VERIFICATION_LABELS, ensureLabsSchema, testsByCategory } from '../../lib/labs';
+import { breadcrumbNode, jsonLdGraph, organizationNode } from './seo';
 
 /**
  * Potato Labs, canonical pages.
@@ -36,6 +37,7 @@ interface LabBenchRow {
   run_count: number | null;
   notes: string | null;
   attachment_path: string | null;
+  attachment_sha256: string | null;
   environment_json: string | null;
   product_name: string | null;
   product_slug: string | null;
@@ -59,7 +61,7 @@ async function loadBenchmarks(db: AppEnv['Bindings']['DB'], demo: boolean, exper
   return all<LabBenchRow>(
     db,
     `SELECT b.id, b.product_id, b.experiment_id, b.test_key, b.test_label, b.metric, b.value, b.unit,
-            b.verification, b.recorded_at, b.run_count, b.notes, b.attachment_path, b.environment_json,
+            b.verification, b.recorded_at, b.run_count, b.notes, b.attachment_path, b.attachment_sha256, b.environment_json,
             p.name AS product_name, p.slug AS product_slug
        FROM benchmarks b
        LEFT JOIN products p ON p.id = b.product_id
@@ -68,6 +70,17 @@ async function loadBenchmarks(db: AppEnv['Bindings']['DB'], demo: boolean, exper
       LIMIT 200`,
     params,
   );
+}
+
+/**
+ * Public label for a raw benchmark attachment. Shows the archived file name and a short digest
+ * prefix, never the local scratch path recorded at import time.
+ */
+export function rawAttachmentLabel(path: string | null, sha256?: string | null): string {
+  if (!path) return '—';
+  const file = path.split(/[\\/]/).pop() || path;
+  const digest = sha256 && sha256.length >= 12 ? ` · sha256 ${sha256.slice(0, 12)}…` : '';
+  return `raw/${file}${digest}`;
 }
 
 function verificationTag(verification: string): ReturnType<typeof html> {
@@ -96,6 +109,12 @@ labs.get('/labs', async (c) => {
   ]);
 
   const groups = testsByCategory();
+  const testedProducts = new Set(benchmarks.map((row) => row.product_id)).size;
+  const labsDescription =
+    benchmarks.length > 0
+      ? `Potato Labs: ${benchmarks.length} original benchmark result${benchmarks.length === 1 ? '' : 's'} on file with the machine, method and raw logs, plus the tests we define and how a run is checked.`
+      : 'The Potato Labs testing framework: tests, required environment, procedure and honest status. No original benchmark results exist yet.';
+  const origin = c.get('origin') ?? '';
   const body = html`
   <section class="rp-masthead">
     <div class="rp-wrap">
@@ -117,6 +136,7 @@ labs.get('/labs', async (c) => {
     ? html`<section class="rp-wrap rp-section">
         <div class="rp-emptyband">
           <p class="rp-kicker">The honest status</p>
+          <h2 class="rp-sr">Bench status</h2>
           <h3>No original benchmarks yet.</h3>
           <p>
             We have not tested any hardware or software on our own bench. There are zero Potato Labs result rows in the
@@ -136,7 +156,7 @@ labs.get('/labs', async (c) => {
       </section>`
     : html`<section class="rp-wrap rp-section">
         ${sectionHead('Results on file', { note: 'Filtered to original Potato Labs rows. Demo fixtures are hidden unless demo mode is on.' })}
-        <div class="rp-table-wrap">
+        <div class="rp-table-wrap" role="region" aria-label="Potato Labs results table" tabindex="0">
           <table class="rp-table">
             <thead><tr><th scope="col">Test</th><th scope="col">Product</th><th scope="col">Result</th><th scope="col">Verification</th><th scope="col">Recorded</th></tr></thead>
             <tbody>
@@ -156,7 +176,7 @@ labs.get('/labs', async (c) => {
       </section>`}
 
   <section class="rp-wrap rp-section">
-    ${sectionHead('Planned experiments', { note: 'Questions we intend to answer. Planned is not the same as done.' })}
+    ${sectionHead('Experiment records', { note: 'Planned means not run yet. A result appears only when benchmark rows exist.' })}
     ${experiments.length === 0
       ? html`<p class="rp-empty">No experiment record exists yet.</p>`
       : html`<ul class="rp-list rp-list--two">
@@ -236,7 +256,9 @@ labs.get('/labs', async (c) => {
       <li><b>Third-party reported.</b> A number from a review or a manufacturer. It is not our test and it does not enter the Labs channel.</li>
       <li><b>Aggregated reviews.</b> Publisher scores used by the SpudScore reviewer channel. They are labelled as aggregated and live on the product pages, not here.</li>
     </ul>
-    <p class="rp-fineprint">${icon('flask')} Zero products have been tested by Potato Labs at the time of writing.</p>
+    <p class="rp-fineprint">${icon('flask')} ${testedProducts === 0
+      ? 'No product has been tested by Potato Labs yet at the time of writing.'
+      : `${testedProducts} product${testedProducts === 1 ? ' has' : 's have'} at least one original Potato Labs measurement on file.`}</p>
   </section>`;
 
   return c.html(
@@ -244,16 +266,42 @@ labs.get('/labs', async (c) => {
       c,
       {
         title: 'Potato Labs',
-        description: 'The Potato Labs testing framework: tests, required environment, procedure and honest status. No original benchmark results exist yet.',
+        description: labsDescription,
+        canonical: '/labs',
         active: 'labs',
         bodyClass: 'rp-page',
+        jsonLd: jsonLdGraph(
+          organizationNode(origin),
+          breadcrumbNode(origin, [{ name: 'Home', href: '/' }, { name: 'Potato Labs', href: '/labs' }]),
+        ),
       },
       body,
     ).toString(),
   );
 });
 
-labs.get('/labs/how-it-works', (c) => {
+labs.get('/labs/how-it-works', async (c) => {
+  const demo = c.get('demoMode');
+  const [benchmarks, experimentRows] = await Promise.all([loadBenchmarks(c.env.DB, demo), loadExperiments(c.env.DB, demo)]);
+  const testedProducts = new Set(benchmarks.map((row) => row.product_id)).size;
+  const testedMachines = new Set(
+    benchmarks
+      .map((row) => {
+        if (!row.environment_json) return null;
+        try {
+          const env = JSON.parse(row.environment_json) as { machine_id?: unknown };
+          return typeof env.machine_id === 'string' ? env.machine_id : null;
+        } catch {
+          return null;
+        }
+      })
+      .filter(Boolean),
+  ).size;
+  const todayText =
+    benchmarks.length === 0
+      ? 'No hardware or software has been tested by Potato Labs yet. The benchmarks table holds zero original rows. The lab desk says so at the top of the page. The framework below exists so the first real run has a place to go.'
+      : `Potato Labs holds ${benchmarks.length} original benchmark result${benchmarks.length === 1 ? '' : 's'} on file, covering ${testedProducts} product${testedProducts === 1 ? '' : 's'} on ${testedMachines || 1} machine${testedMachines === 1 ? '' : 's'}, across ${experimentRows.length} experiment record${experimentRows.length === 1 ? '' : 's'}. Every row records its environment, configuration, run count and raw attachment; the lab desk lists them. Results start as Preliminary until a second independent machine reproduces the test.`;
+  const origin = c.get('origin') ?? '';
   const body = html`
   <section class="rp-masthead">
     <div class="rp-wrap">
@@ -267,7 +315,7 @@ labs.get('/labs/how-it-works', (c) => {
   </section>
   <section class="rp-wrap rp-section rp-prose">
     <h2>Today</h2>
-    <p>No hardware or software has been tested by Potato Labs. The <code>benchmarks</code> table holds zero original rows. The <a href="/labs">lab desk</a> says the same thing at the top of the page. The framework below exists so the first real run has a place to go, not to imply that it already happened.</p>
+    <p>${todayText} See the <a href="/labs">lab desk</a> for the current list.</p>
 
     <h2>What a run records</h2>
     <ol>
@@ -275,7 +323,7 @@ labs.get('/labs/how-it-works', (c) => {
       <li><b>Environment.</b> Machine label, CPU model, cores and threads, RAM type/size/speed, GPU and driver, OS and kernel, BIOS/firmware, storage device, software versions and a thermal note. Power tests also require a meter model.</li>
       <li><b>Configuration.</b> The tool and exact version plus the settings that change the result: model and quantisation for AI, block size and queue depth for storage, resolution and API for rendering, and so on.</li>
       <li><b>Value and run count.</b> A finite positive number and how many runs it summarises. The procedure defines what to report (usually the median of three or five).</li>
-      <li><b>Raw attachment.</b> Optional but expected: the tool log or result file, copied into <code>.data/labs/raw/&lt;run-id&gt;/</code> with its SHA-256 recorded.</li>
+      <li><b>Raw attachment.</b> Optional but expected: the tool log or result file, stored with its SHA-256 recorded. Published runs keep the raw logs in <code>data/labs/results/raw/</code> in the public code repository.</li>
     </ol>
 
     <h2>Verification levels</h2>
@@ -314,7 +362,24 @@ labs.get('/labs/how-it-works', (c) => {
   return c.html(
     refShell(
       c,
-      { title: 'Potato Labs method', description: 'How Potato Labs validates, labels and publishes original results. No original results exist yet.', active: 'labs', bodyClass: 'rp-page' },
+      {
+        title: 'Potato Labs method',
+        description:
+          benchmarks.length > 0
+            ? `How Potato Labs validates, labels and publishes its own benchmark results. ${benchmarks.length} original result${benchmarks.length === 1 ? '' : 's'} currently on file.`
+            : 'How Potato Labs validates, labels and publishes original results. No original results exist yet.',
+        canonical: '/labs/how-it-works',
+        active: 'labs',
+        bodyClass: 'rp-page',
+        jsonLd: jsonLdGraph(
+          organizationNode(origin),
+          breadcrumbNode(origin, [
+            { name: 'Home', href: '/' },
+            { name: 'Potato Labs', href: '/labs' },
+            { name: 'How it works', href: '/labs/how-it-works' },
+          ]),
+        ),
+      },
       body,
     ).toString(),
   );
@@ -376,6 +441,7 @@ labs.get('/labs/:slug', async (c) => {
     ${isPlanned || benchmarks.length === 0
       ? html`<div class="rp-emptyband">
           <p class="rp-kicker">Honest status</p>
+          <h2 class="rp-sr">Experiment status</h2>
           <h3>${isPlanned ? 'This experiment is planned. No measurements exist.' : 'No original result is on file for this experiment.'}</h3>
           <p>
             ${isPlanned
@@ -383,7 +449,7 @@ labs.get('/labs/:slug', async (c) => {
               : 'The record exists, but Potato Labs holds no benchmark rows for it. A missing result is left missing.'}
           </p>
         </div>`
-      : html`<div class="rp-table-wrap"><table class="rp-table">
+      : html`<div class="rp-table-wrap" role="region" aria-label="Experiment results table" tabindex="0"><table class="rp-table">
           <thead><tr><th scope="col">Test</th><th scope="col">Product</th><th scope="col">Result</th><th scope="col">Verification</th><th scope="col">Runs</th><th scope="col">Recorded</th><th scope="col">Raw</th></tr></thead>
           <tbody>
             ${benchmarks.map(
@@ -394,11 +460,12 @@ labs.get('/labs/:slug', async (c) => {
                 <td>${verificationTag(row.verification)}</td>
                 <td>${row.run_count ?? '—'}</td>
                 <td>${formatDate(row.recorded_at)}</td>
-                <td>${row.attachment_path ? html`<span class="rp-fineprint">${row.attachment_path}</span>` : '—'}</td>
+                <td>${row.attachment_path ? html`<span class="rp-fineprint">${rawAttachmentLabel(row.attachment_path, row.attachment_sha256)}</span>` : '—'}</td>
               </tr>`,
             )}
           </tbody>
-        </table></div>`}
+        </table></div>
+        <p class="rp-fineprint">The Raw column names the archived log file and the first 12 characters of its recorded SHA-256. Published raw logs live under <code>data/labs/results/raw/</code> in the public code repository.</p>`}
   </section>
 
   <section class="rp-wrap rp-section">
@@ -432,7 +499,21 @@ labs.get('/labs/:slug', async (c) => {
   return c.html(
     refShell(
       c,
-      { title: experiment.title, description: experiment.question ?? 'A Potato Labs experiment record.', active: 'labs', bodyClass: 'rp-page' },
+      {
+        title: experiment.title,
+        description: experiment.question ?? 'A Potato Labs experiment record.',
+        canonical: `/labs/${experiment.slug}`,
+        active: 'labs',
+        bodyClass: 'rp-page',
+        jsonLd: jsonLdGraph(
+          organizationNode(c.get('origin') ?? ''),
+          breadcrumbNode(c.get('origin') ?? '', [
+            { name: 'Home', href: '/' },
+            { name: 'Potato Labs', href: '/labs' },
+            { name: experiment.title },
+          ]),
+        ),
+      },
       body,
     ).toString(),
   );

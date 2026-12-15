@@ -1,6 +1,7 @@
 import type { Context } from 'hono';
 import type { AppEnv, SessionUser } from './env';
-import { SESSION_COOKIE, hasRole, isSameOrigin, verifyCsrf } from './auth';
+import { SESSION_COOKIE, hasRole, isSameOrigin, readCookie, verifyCsrf } from './auth';
+import { isSafeExternalUrl } from './security';
 
 /**
  * Form reading, validation and mutation guards.
@@ -11,13 +12,7 @@ import { SESSION_COOKIE, hasRole, isSameOrigin, verifyCsrf } from './auth';
  */
 
 export function sessionTokenFromRequest(c: Context<AppEnv>): string | undefined {
-  const header = c.req.header('cookie');
-  if (!header) return undefined;
-  for (const part of header.split(';')) {
-    const [key, ...rest] = part.trim().split('=');
-    if (key === SESSION_COOKIE) return decodeURIComponent(rest.join('='));
-  }
-  return undefined;
+  return readCookie(c.req.header('cookie'), SESSION_COOKIE);
 }
 
 export function clientIp(c: Context<AppEnv>): string {
@@ -81,7 +76,7 @@ export function priceToCents(input: string): number | null {
 export function safeNext(value: string | null | undefined, fallback = '/'): string {
   if (!value) return fallback;
   if (!value.startsWith('/') || value.startsWith('//')) return fallback;
-  if (value.includes('\\') || value.includes('\n') || value.includes('\r')) return fallback;
+  if (value.includes('\\') || /[\u0000-\u001f\u007f]/.test(value)) return fallback;
   return value.slice(0, 300);
 }
 
@@ -186,6 +181,10 @@ export class Form {
   url(key: string, label: string): string | null {
     const raw = this.value(key);
     if (!raw) return null;
+    if (!isSafeExternalUrl(raw)) {
+      this.errors.push(`${label} must be a public web address starting with https://`);
+      return null;
+    }
     try {
       const url = new URL(raw);
       if (url.protocol !== 'https:' && url.protocol !== 'http:') throw new Error('scheme');

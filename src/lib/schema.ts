@@ -485,6 +485,25 @@ CREATE TABLE IF NOT EXISTS hype_audits (
   computed_at TEXT NOT NULL,
   is_demo INTEGER NOT NULL DEFAULT 0
 );
+
+-- Private manufacturer outreach workflow (v0.7.0). Never public, never seeded.
+CREATE TABLE IF NOT EXISTS outreach_prospects (
+  id TEXT PRIMARY KEY,
+  company_name TEXT NOT NULL,
+  website TEXT,
+  segment TEXT NOT NULL DEFAULT 'other' CHECK (segment IN ('budget_hardware', 'mini_pc', 'accessories', 'emerging_tech', 'other')),
+  contact_name TEXT,
+  contact_email TEXT,
+  status TEXT NOT NULL DEFAULT 'researching' CHECK (status IN ('researching', 'queued', 'contacted', 'replied', 'declined', 'unit_requested', 'unit_received', 'closed')),
+  last_contacted_at TEXT,
+  follow_up_at TEXT,
+  disclosure_status TEXT NOT NULL DEFAULT 'not_discussed' CHECK (disclosure_status IN ('not_discussed', 'disclosed_no_consideration', 'disclosed_review_unit', 'declined_unit', 'not_applicable')),
+  notes TEXT,
+  created_at TEXT NOT NULL,
+  updated_at TEXT NOT NULL
+);
+CREATE INDEX IF NOT EXISTS idx_outreach_status ON outreach_prospects(status, updated_at);
+CREATE INDEX IF NOT EXISTS idx_outreach_segment ON outreach_prospects(segment);
 `;
 
 /**
@@ -632,3 +651,54 @@ export function ensurePhase2Schema(db: D1Database): Promise<void> {
   return promise;
 }
 
+
+/**
+ * Private manufacturer outreach workflow (v0.7.0).
+ *
+ * One row per company the owner or an editor is researching or contacting.
+ * The table is private: there is no public query and no seed rows. The SQL is
+ * also part of SCHEMA_SQL, so ensureSchema() creates it on existing databases;
+ * ensureOutreachSchema() exists for tests and callers that need it explicitly.
+ * migrations/0006_outreach.sql is the reviewed mirror.
+ */
+export const OUTREACH_SQL = `
+CREATE TABLE IF NOT EXISTS outreach_prospects (
+  id TEXT PRIMARY KEY,
+  company_name TEXT NOT NULL,
+  website TEXT,
+  segment TEXT NOT NULL DEFAULT 'other' CHECK (segment IN ('budget_hardware', 'mini_pc', 'accessories', 'emerging_tech', 'other')),
+  contact_name TEXT,
+  contact_email TEXT,
+  status TEXT NOT NULL DEFAULT 'researching' CHECK (status IN ('researching', 'queued', 'contacted', 'replied', 'declined', 'unit_requested', 'unit_received', 'closed')),
+  last_contacted_at TEXT,
+  follow_up_at TEXT,
+  disclosure_status TEXT NOT NULL DEFAULT 'not_discussed' CHECK (disclosure_status IN ('not_discussed', 'disclosed_no_consideration', 'disclosed_review_unit', 'declined_unit', 'not_applicable')),
+  notes TEXT,
+  created_at TEXT NOT NULL,
+  updated_at TEXT NOT NULL
+);
+CREATE INDEX IF NOT EXISTS idx_outreach_status ON outreach_prospects(status, updated_at);
+CREATE INDEX IF NOT EXISTS idx_outreach_segment ON outreach_prospects(segment);
+`;
+
+const outreachReady = new WeakMap<object, Promise<void>>();
+
+/** Idempotent creation of the private outreach table. Safe on every call. */
+export function ensureOutreachSchema(db: D1Database): Promise<void> {
+  const key = db as unknown as object;
+  const existing = outreachReady.get(key);
+  if (existing) return existing;
+  const promise = (async () => {
+    const statements = OUTREACH_SQL.split(/;\s*(?:\r?\n|$)/)
+      .map((statement) => statement.trim())
+      .filter((statement) => statement.length > 0);
+    for (const statement of statements) {
+      await db.prepare(statement).run();
+    }
+  })().catch((error) => {
+    outreachReady.delete(key);
+    throw error;
+  });
+  outreachReady.set(key, promise);
+  return promise;
+}

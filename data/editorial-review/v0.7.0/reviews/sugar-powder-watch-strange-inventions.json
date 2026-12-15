@@ -1,0 +1,39 @@
+{
+  "slug": "sugar-powder-watch-strange-inventions",
+  "verdict": "keep",
+  "title": "A watch that tells the time by drawing digits in sugar powder",
+  "dek": "A Netherlands-based maker built a wearable display out of powdered sugar and a moving magnet. It is not for the impatient, which is sort of the point.",
+  "angle": "A display can be a physical medium that has to be redrawn, and a maker project can exist for joy rather than utility.",
+  "division": "daily_rot",
+  "series": "what-the-spud",
+  "series_order": null,
+  "summary": "The Verge piece, YouTube video and maker's shop support the facts, and the article is careful to list what it could not confirm (draw time, smudging, power, availability). Kept as published.",
+  "strengths": [
+    "Verge author, date and headline verified exactly",
+    "Lists the unknowns instead of filling them with guesses",
+    "Correctly checks the maker's shop page and describes the featured product accurately"
+  ],
+  "issues": [],
+  "sources_checked": [
+    {
+      "url": "https://www.theverge.com/tech/1042052/custom-watch-draws-time-sand-sugar-3d-printed-strange-inventions",
+      "status": "verified",
+      "note": "Andrew Liszewski, 25 Nov 2026. Confirms Netherlands-based maker named Jens, chunky but wearable, powdered sugar display, cylindrical magnet, accuracy caveat, and headline 'not for the impatient'."
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=XJEIBeV9rTw",
+      "status": "verified",
+      "note": "Video title 'I Built a Watch That Draws Time', channel 'Strange Inventions'."
+    },
+    {
+      "url": "https://strangeinventionslab.com/",
+      "status": "verified",
+      "note": "Site tagline 'Curious creations, made for you'; featured product is the Fidget Spinner Synthesizer, limited to 5 units, signed by the maker."
+    }
+  ],
+  "corrections": [],
+  "value_to_reader": "A short, honest look at a strange display project that tells the reader what is known and what is not.",
+  "originality": "Adds the shop check and the explicit list of unknown details.",
+  "voice_notes": "Light and dry; no invented jokes about facts. Good.",
+  "unpublish_reason": null
+}

@@ -1,0 +1,5 @@
+gzip bench tool=gzip tool_version="gzip 1.15" input_bytes=136949110 level=6 runs=3 threads=1
+gzip run=1 compress_mbs=68.236 decompress_mbs=218.404 archive_bytes=13607667 compress_s=2.007 decompress_s=0.627
+gzip run=2 compress_mbs=74.680 decompress_mbs=218.753 archive_bytes=13607667 compress_s=1.834 decompress_s=0.626
+gzip run=3 compress_mbs=75.639 decompress_mbs=213.839 archive_bytes=13607667 compress_s=1.811 decompress_s=0.640
+gzip median compress_mbs=74.680 decompress_mbs=218.404

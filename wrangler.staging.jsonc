@@ -1,0 +1,36 @@
+{
+  // STAGING configuration for The Rotten Potato (Cloudflare Workers + D1).
+  // Placeholders must be replaced on the owner's machine; no secrets live here.
+  // Deploy only after the owner approves: see docs/PRODUCTION_DEPLOYMENT.md.
+  //   npx wrangler deploy --config wrangler.staging.jsonc
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "rotten-potato-staging",
+  "main": "src/index.ts",
+  "compatibility_date": "2025-09-01",
+  "compatibility_flags": [],
+  "assets": {
+    "directory": "./public",
+    "binding": "ASSETS"
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "rotten-potato-staging",
+      "database_id": "<REPLACE_WITH_STAGING_D1_DATABASE_ID>",
+      "migrations_dir": "migrations"
+    }
+  ],
+  "vars": {
+    "APP_ENV": "staging",
+    "DEMO_MODE": "0",
+    "SITE_ORIGIN": "https://<REPLACE_WITH_STAGING_HOSTNAME>"
+  },
+  // Optional R2 bucket for future media uploads. Not enabled by default:
+  // images currently ship as static assets under public/.
+  // "r2_buckets": [{ "binding": "FILES", "bucket_name": "rotten-potato-media-staging" }],
+  // A custom domain / workers.dev route is added only after owner approval.
+  // "routes": [{ "pattern": "staging.therottenpotato.com", "custom_domain": true }],
+  "observability": {
+    "enabled": true
+  }
+}

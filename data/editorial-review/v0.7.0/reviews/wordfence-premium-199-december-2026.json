@@ -1,0 +1,42 @@
+{
+  "slug": "wordfence-premium-199-december-2026",
+  "verdict": "keep",
+  "title": "Wordfence Premium goes to $199, and legacy plans jump 40%",
+  "dek": "The annual licence rises to $199 on 3 December, legacy Premium plans go up 40%, and the company credits open-weight models for the threat.",
+  "angle": "Security vendors are pricing against AI-assisted attacks; the receipt is a 40% jump for legacy customers.",
+  "division": "daily_rot",
+  "series": null,
+  "series_order": null,
+  "summary": "Accurate on the numbers and appropriately sceptical about the reason given for them. It lists every new price and volume tier, reports the legacy 40% increase and the free-plugin carve-out, and then says plainly that the threat argument is the vendor's own and is not measurable from the post. The distinction between the checkable price list and the vendor's explanation is the most valuable thing in it.",
+  "strengths": [
+    "Every price and discount tier matches the announcement exactly.",
+    "Notes the legacy 40% increase, which is easy to miss in the headline.",
+    "Confirms the free plugin is unchanged from the comments, not assumed.",
+    "Correctly labels the threat narrative as the vendor's argument with no supporting figures in the post.",
+    "Gives the reader an actionable point: check the renewal date and new rate."
+  ],
+  "issues": [
+    {
+      "severity": "low",
+      "type": "writing",
+      "detail": "The headline 'as AI exploit tools sharpen the pitch' is ambiguous: it could mean attackers sharpen their pitch rather than the vendor sharpening its sales pitch. The article correctly treats the AI threat claim as the vendor's own argument, so 'sharpen the pitch' may overstate the link between the threat and the increase. A headline about the $199 price and 40% legacy jump would be cleaner."
+    }
+  ],
+  "sources_checked": [
+    {
+      "url": "https://www.wordfence.com/blog/2026/11/wordfence-price-increase-coming-december-3-2026",
+      "status": "verified",
+      "note": "Confirms 3 November 2026 announcement, 3 December 2026 effective date, Premium $199, Care $890, Response $1,900, legacy Premium 40% increase, volume tiers ($179.10 / $169.15 / $159.20 / $149.25), early renewal up to one year before expiry, free plugin unchanged (comment), GLM 5.3 / DeepSeek 4.1 Flash, PRISM and Eclipse, and that no attack figures or cost data are given."
+    },
+    {
+      "url": "https://www.wordfence.com/products/pricing/",
+      "status": "verified",
+      "note": "Confirms current pricing page shows Free $0, Premium $199/year, Care $890/year, Response $1,900/year."
+    }
+  ],
+  "corrections": [],
+  "value_to_reader": "Gives a WordPress site owner the new prices, the legacy renewal hit, the free-tier answer and a clear warning that the AI threat explanation is an argument rather than evidence.",
+  "originality": "Separates the checkable price list from the unverifiable threat rationale.",
+  "voice_notes": "Dry and sceptical without being dismissive. Keep as published; the optional headline tweak is cosmetic.",
+  "unpublish_reason": null
+}

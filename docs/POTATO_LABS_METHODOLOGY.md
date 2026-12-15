@@ -1,0 +1,110 @@
+# Potato Labs methodology
+
+**Procedure:** `labs-1.0.0` · **First run:** 15 December 2026 · **Runner:** `potato-labs-runner` 1.0.0
+
+This document records how Potato Labs measures hardware, how the hardware is verified, what each
+test does and does not mean, and how a result gets published. The machine-readable test catalogue
+lives in `src/lib/labs.ts`. Import validation lives in `src/lib/labs-import.ts`.
+
+## 1. Principles
+
+1. **No fabricated data.** Every number comes from a raw log produced on a real machine. If a test
+   was not run, there is no row. If hardware was not accessed, nothing is claimed about it.
+2. **Method beside the number.** Every result carries the environment, the config keys that change
+   its meaning, the run count, the median, the procedure and the caveats.
+3. **One machine is preliminary.** A result from one machine label is `preliminary`. Only a second,
+   independent machine with the same hardware identity and configuration promotes matching rows to
+   `reproduced`. Nothing in the import path sets `internal_verified`.
+4. **Separate from SpudScore.** Imported tests use keys such as `memory.stream_copy_gbs`, not
+   `dim:` score dimensions. A test result does not change a SpudScore. Converting a validated result
+   into a scoring channel is a separate editorial decision.
+5. **Original vs third party.** These rows are our own runs on our own hardware. Third-party review
+   aggregation is a different evidence channel and is never presented as Potato Labs testing.
+
+## 2. Hardware verification
+
+Before the first run, the machine's configuration was read from the operating system itself, not
+from a product listing:
+
+| Field | Tool | CyberGeek L1 result |
+| --- | --- | --- |
+| CPU model, cores, threads | PowerShell `Win32_Processor` | AMD Ryzen 7 5700U with Radeon Graphics; 8 cores, 16 threads |
+| Installed RAM and speed | PowerShell `Win32_PhysicalMemory` / `Win32_ComputerSystem` | 2 x 16 GB A-DATA DDR4-3200 (SMBIOS type DDR4); 32 GB installed, 28.89 GB usable |
+| GPU and driver | PowerShell `Win32_VideoController` | AMD Radeon(TM) Graphics, driver 31.0.21923.11000, shared system memory (0 GB dedicated) |
+| OS and build | PowerShell `Win32_OperatingSystem` | Microsoft Windows 11 Pro 64-bit, 10.0.26300 build 26300 |
+| Firmware | PowerShell `Win32_BIOS` | L1 1.03, release date 26 November 2023 |
+| Storage | PowerShell `Get-PhysicalDisk` / `Get-Partition` | C: is an ADATA LEGEND 700 GOLD 1 TB NVMe; a USB ASMT 2115 drive exists but was not tested |
+
+The product record `cybergeek-nano-l1` in `data/products.ts` uses those verified facts. Its release
+date and price are left absent because they were not verified; it has no score and no reviews.
+
+## 3. The portable runner
+
+Source: `labs/bench-runner` (Rust 2021, standard library only, no crates). Commands are listed in
+`labs/bench-runner/README.md`; `run-all.sh` and `run-all.ps1` save runner logs under `labs/bench-runner/raw/`.
+The same source is intended for the KAMRUI AM02 (Ubuntu) and the older Dell i7-3520M laptop. No
+result exists for either machine yet.
+
+### Tests performed on the CyberGeek L1
+
+| Test key | What the tool does | Parameters | Trials and statistic |
+| --- | --- | --- | --- |
+| `memory.stream_copy_gbs` | STREAM-style Copy (`c[i] = a[i]`) over three private arrays of `f64` | 128 MiB per array, single thread | 5 runs, median |
+| `memory.stream_triad_gbs` | STREAM-style Triad (`a[i] = b[i] + 3.0*c[i]`) | 128 MiB per array, single thread | 5 runs, median |
+| `memory.latency_ns` | Random cyclic pointer chase over a random permutation of 64-byte cache lines | 128 MiB working set, 64-byte stride, single thread, not pinned | 5 runs, median ns per dependent load |
+| `cpu.sha256_single_mb_s` | Runner's own FIPS 180-4 SHA-256 over a fixed buffer | 128 MiB per run, block 64 bytes, 1 thread | 3 runs, median MB/s |
+| `cpu.sha256_multi_mb_s` | Same implementation across worker threads | 128 MiB per thread, 16 threads, 64-byte blocks | 3 runs, median aggregate MB/s |
+| `software.gzip_compress_mbs` | System gzip level 6 writing a fresh archive | gzip 1.15, level 6, 136,949,110-byte deterministic text-like input | 3 runs, median MB/s |
+| `software.gzip_decompress_mbs` | gzip decompressing the archive to the null device | same archive (13,607,667 bytes) | 3 runs, median MB/s |
+| `software.build_time_seconds` | `cargo clean` then `cargo build --release` of the dependency-free runner | rustc/cargo 1.85.1, release profile, default parallelism, cold cache | 3 clean builds, median seconds |
+| `storage.seq_read_mbs` | Read the 512 MB test file with 1 MB blocks | C: NVMe, NTFS, queue depth 1, OS cache not dropped | 3 runs, median MB/s |
+| `storage.seq_write_mbs` | Write a fresh 512 MB file with 1 MB blocks, then `sync_all` | C: NVMe, NTFS, queue depth 1, file 0.5 GB | 3 fresh files, median MB/s including flush |
+| `storage.rand_4k_read_iops` | Random aligned 4K reads for 5 seconds | C: NVMe, NTFS, queue depth 1, buffered (cache-warm) | 3 runs, median IOPS |
+| `storage.rand_4k_write_iops` | Random aligned 4K writes for 5 seconds | C: NVMe, NTFS, queue depth 1, buffered; final flush outside timer | 3 runs, median IOPS |
+
+The full environment, config and notes are stored with every benchmark row and in
+`data/labs/results/cybergeek-l1-2026-12-15.json`. Individual trial values are in the raw logs under
+`data/labs/results/raw/cybergeek-l1-2026-12-15/` (committed; `info.log` holds the runner's environment output and the 7 test logs match the SHA-256 digests in the results JSON).
+
+### Deterministic gzip input
+
+The gzip test builds a text-like file from repeated numbered lines with a simple counter-derived
+token, so the same version regenerates the same 136,949,110-byte input. The archive produced at
+level 6 was 13,607,667 bytes. Compression ratio and speed depend on the input, so a different
+generator is a different test.
+
+## 4. Conditions and limitations
+
+- Single machine, single operating system, single session on 15 December 2026.
+- Tests ran sequentially on an otherwise idle machine. Background operating-system activity was not
+  disabled.
+- Ambient temperature was not measured; cooling was as shipped; no fan profile was changed.
+- No wall power meter or internal power sensor was recorded. No sustained-load thermal test ran.
+- The pointer-chase procedure asks for thread pinning; pinning was not applied on Windows and is
+  recorded as a limitation.
+- Read and random storage tests use buffered I/O without dropping the page cache, so read figures
+  are cache-warm upper bounds. The sequential write test includes a flush and uses a 512 MB file.
+  These numbers are not comparable to vendor SSD claims or dedicated disk tools.
+- SHA-256 throughput measures the runner's implementation. Build time includes storage speed. A
+  4.139-second build of a tiny dependency-free crate is a repeatability workload, not a large
+  project build benchmark.
+- Results are not comparable to Cinebench, Geekbench, CrystalDiskMark or official STREAM figures.
+
+## 5. Import and verification
+
+1. Write a results JSON with schema `potato-labs-results-1` including every run, its environment,
+   config, `recorded_at`, `run_count` and raw attachment path.
+2. Dry run: `bun run scripts/import-lab-results.ts --file <results.json>`.
+3. Import: add `--live`. Raw attachments are copied to `.data/labs/raw/<run-id>/` with SHA-256. The published raw logs stay in the repository under `data/labs/results/raw/<run-date>/`, and public pages display only the archived file name and digest prefix.
+4. The first machine's rows are `preliminary`. A matching run from a different `machine_id` with
+   the same hardware identity (CPU, cores, threads, RAM, GPU, OS, kernel, firmware, storage device)
+   and the same test configuration marks both rows `reproduced`.
+5. Re-importing the same file is a no-op: 12 duplicate rows, 0 new rows (verified on 15 December 2026).
+
+## 6. Publication and corrections
+
+Published Potato Labs articles link to the results file, the raw logs and the same numbers in the
+database. A correction follows the normal corrections policy and never silently edits a measurement:
+the raw log stays, and a wrong entry is corrected with a note. The public pages `/labs` and
+`/labs/:slug` show the verification label and run count for each row, and state that a planned
+experiment is not evidence.

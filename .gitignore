@@ -12,6 +12,8 @@ coverage/
 *.sqlite
 *.sqlite3
 *.log
+# published raw benchmark logs are versioned evidence, not scratch logs
+!data/labs/results/raw/**/*.log
 
 # secrets and local environment
 .env

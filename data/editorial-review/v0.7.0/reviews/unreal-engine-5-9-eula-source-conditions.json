@@ -1,0 +1,50 @@
+{
+  "slug": "unreal-engine-5-9-eula-source-conditions",
+  "verdict": "keep",
+  "title": "Epic lets you publish Unreal Engine source. The EULA still owns it.",
+  "dek": "Unreal Engine 5.9's new licence allows public source forks, raises the free seat threshold to $10 million and claims a licence to changes you publish in source form.",
+  "angle": "The EULA is more open in one direction and tighter in another, and developers should read the conditions before they fork.",
+  "division": "deep_fried",
+  "series": null,
+  "series_order": null,
+  "summary": "A careful walk through the Unreal Engine 5.9 EULA announcement, change log and EULA text. Every condition, threshold, refund rule and the AI-agent acceptance clause matches the primary documents. It avoids legal advice and says so. The headline and dek are accurate.",
+  "strengths": [
+    "Reads the change log as well as the announcement and catches hosted-environment revenue, Ports and the Release Form.",
+    "States the core distinction plainly: you can publish the source, but it is not open source.",
+    "Attributes the legal text and includes a sensible 'ask a lawyer' caveat.",
+    "Explains the revenue test, linear content and AI-agent seats clearly."
+  ],
+  "issues": [
+    {
+      "severity": "low",
+      "type": "fact",
+      "detail": "The phrase 'a licence to your changes' in the dek is accurate but broad: the EULA grants Epic a licence to Modified Code distributed publicly in source form, not to private modifications. The body states this correctly."
+    }
+  ],
+  "sources_checked": [
+    {
+      "url": "https://www.unrealengine.com/news/whats-changing-in-the-unreal-engine-eula-with-5-9",
+      "status": "verified",
+      "note": "10 Dec 2026. Source publication allowed with three conditions; no MIT/GPL; licence back to Epic; $10M threshold counting advances and funds raised; linear content free at any size; live uses still need seats above threshold; one seat per person, AI agents do not need a seat; 5% after $1M, 3.5% Launch Everywhere; refund terms (on/after 10 Nov 2026 full, older prorated); declining keeps old terms; Section 18 hosted-platform rules."
+    },
+    {
+      "url": "https://www.unrealengine.com/eula-change-log/unreal",
+      "status": "verified",
+      "note": "Update 23 (10 Dec 2026): source distribution, Engine Products replacing Engine Tools with fork notice and Release Form, Contributions replaced by licence to Epic for public Modified Code, revenue threshold $1M to $10M, Linear Products, hosted-environment revenue and Ports, AI agents permitted."
+    },
+    {
+      "url": "https://www.unrealengine.com/eula/unrealengine",
+      "status": "verified",
+      "note": "Last updated 10 December 2026. Acceptance clause covers downloading or using through an AI agent; Section 5 licence to Epic for publicly distributed Modified Code; Section 20 Release Form before distributing Engine Products."
+    },
+    {
+      "url": "https://www.unrealengine.com/news/unreal-engine-5-9-is-now-available",
+      "status": "partial",
+      "note": "Release announcement cited for context; specific EULA claims are supported by the three primary documents above."
+    }
+  ],
+  "corrections": [],
+  "value_to_reader": "Saves a developer from assuming the new source rule means open source, and points out the licence-back clause, the hosted-revenue change and the refund window.",
+  "originality": "Reads the change log and EULA rather than only the announcement, and surfaces points the announcement leaves out.",
+  "voice_notes": "Direct, slightly dry ('The bit to read twice'), no filler. No banned phrases. Keep as is."
+}

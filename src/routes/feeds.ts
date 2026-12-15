@@ -15,23 +15,22 @@ import { formatDate } from '../lib/format';
 
 export const routes = new Hono<AppEnv>();
 
+// Canonical, indexable pages only. Redirects (/products, /categories,
+// /rot-index, /couch-potatoes) and the /what-the-spud alias (canonical
+// /series/what-the-spud) are deliberately left out of the sitemap.
 const STATIC_PATHS = [
   '/',
-  '/products',
-  '/categories',
   '/companies',
   '/compare',
   '/labs',
+  '/labs/how-it-works',
   '/daily-rot',
   '/deep-fried',
   '/fresh-spuds',
-  '/rot-index',
-  '/couch-potatoes',
   '/series',
   '/newsletter',
-  '/what-the-spud',
+  '/newsletter/issues',
   '/methodology',
-  '/hype',
   '/corrections',
   '/data-sources',
   '/about',
@@ -57,7 +56,9 @@ routes.get('/robots.txt', (c) => {
     'Disallow: /account',
     'Disallow: /login',
     'Disallow: /register',
+    'Disallow: /logout',
     'Disallow: /search',
+    'Disallow: /newsletter/unsubscribe',
     '',
     `Sitemap: ${origin}/sitemap.xml`,
     '',
@@ -69,7 +70,7 @@ routes.get('/robots.txt', (c) => {
 
 routes.get('/sitemap.xml', async (c) => {
   const origin = c.get('origin');
-  const [products, articles, categories, experiments, companies] = await Promise.all([
+  const [products, articles, categories, experiments, companies, seriesRows, issueRows] = await Promise.all([
     all<{ slug: string; updated_at: string }>(
       c.env.DB,
       'SELECT slug, updated_at FROM products WHERE is_demo = 0 ORDER BY updated_at DESC LIMIT 4000',
@@ -81,17 +82,28 @@ routes.get('/sitemap.xml', async (c) => {
     listCategories(c.env.DB),
     listExperiments(c.env.DB, false),
     listCompanies(c.env.DB, false),
+    all<{ series: string }>(
+      c.env.DB,
+      "SELECT DISTINCT series FROM articles WHERE is_demo = 0 AND status = 'published' AND series IS NOT NULL",
+    ).catch(() => []),
+    all<{ slug: string; updated_at: string }>(
+      c.env.DB,
+      "SELECT slug, updated_at FROM newsletter_issues WHERE status = 'published' ORDER BY updated_at DESC LIMIT 500",
+    ).catch(() => []),
   ]);
 
+  const publishedSeries = new Set(seriesRows.map((row) => row.series));
   const urls: { loc: string; lastmod?: string }[] = [
     ...STATIC_PATHS.map((path) => ({ loc: path })),
-    ...SERIES.map((def) => ({ loc: `/series/${def.slug}` })),
+    // A series page is listed once it holds at least one real published story.
+    ...SERIES.filter((def) => publishedSeries.has(def.slug)).map((def) => ({ loc: `/series/${def.slug}` })),
   ];
   for (const category of categories) urls.push({ loc: `/category/${category.slug}` });
   for (const company of companies) urls.push({ loc: `/company/${company.slug}` });
   for (const product of products) urls.push({ loc: `/product/${product.slug}`, lastmod: product.updated_at });
   for (const article of articles) urls.push({ loc: `/article/${article.slug}`, lastmod: article.updated_at });
   for (const experiment of experiments) urls.push({ loc: `/labs/${experiment.slug}`, lastmod: experiment.created_at });
+  for (const issue of issueRows) urls.push({ loc: `/newsletter/issues/${issue.slug}`, lastmod: issue.updated_at });
 
   const seen = new Set<string>();
   const entries = urls
@@ -114,6 +126,19 @@ routes.get('/sitemap.xml', async (c) => {
   return c.body(xml, 200);
 });
 
+function divisionLabel(division: string): string {
+  if (division === 'labs') return 'Potato Labs';
+  if (division === 'deep_fried') return 'Deep Fried';
+  if (division === 'fresh_spuds') return 'Fresh Spuds';
+  return 'The Daily Rot';
+}
+
+function rssSeriesName(article: unknown): string | null {
+  const series = (article as { series?: string | null } | null)?.series;
+  if (!series) return null;
+  return SERIES.find((def) => def.slug === series)?.name ?? null;
+}
+
 routes.get('/rss.xml', async (c) => {
   const origin = c.get('origin');
   const { rows } = await listArticles(c.env.DB, { limit: 40, demo: false });
@@ -126,6 +151,7 @@ routes.get('/rss.xml', async (c) => {
       <guid isPermaLink="true">${esc(link)}</guid>
       <pubDate>${new Date(article.published_at ?? article.created_at).toUTCString()}</pubDate>
       <description>${esc(article.dek ?? '')}</description>
+      <category>${esc(divisionLabel(article.division))}</category>${rssSeriesName(article) ? `\n      <category>${esc(rssSeriesName(article) as string)}</category>` : ''}
     </item>`;
     })
     .join('\n');

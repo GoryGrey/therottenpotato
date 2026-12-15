@@ -1,0 +1,80 @@
+{
+  "slug": "cheap-shit-raspberry-pi-zero-2-w",
+  "verdict": "rewrite",
+  "title": "Cheap Shit That Works: the $15 Raspberry Pi Zero 2 W",
+  "dek": "It is a real computer, it costs fifteen dollars and it will not replace your desktop. Both halves of that sentence matter.",
+  "angle": "The $15 board is genuinely useful for light always-on jobs and genuinely not a desktop, and the old reviews say so.",
+  "division": "fresh_spuds",
+  "series": "cheap-shit-that-works",
+  "series_order": 1,
+  "summary": "Specs, price, production date, review scores and the unrated status all check out against the product page and the record. The body repeats its title and dek at the top, claims the official page mentions use as a limited desktop (it does not; reviewers do), and overstates the price check when the record itself has no verified price date. Rewrite fixes those and keeps the strong 'entry ticket, not the bill' argument.",
+  "strengths": [
+    "Tells the reader what the board is good for and what it is not, with concrete examples.",
+    "Explains plainly why an old, well-reviewed board is still unrated under the 48-month rule.",
+    "Warns that the $15 headline does not include storage, power or adapters.",
+    "Voice is specific and unsentimental."
+  ],
+  "issues": [
+    {
+      "severity": "medium",
+      "type": "fact",
+      "detail": "'The official page also mentions its use as a limited desktop' is not supported by the product page. Raspberry Pi pitches smart-home and IoT uses (security cameras, Bluetooth speakers); the 'limited desktop' framing comes from reviewers."
+    },
+    {
+      "severity": "medium",
+      "type": "writing",
+      "detail": "Body begins with the title as a level-one heading and repeats the dek (CRLF line endings)."
+    },
+    {
+      "severity": "low",
+      "type": "fact",
+      "detail": "'We checked that page on 15 December 2026 and the price was still $15' is stronger than the record: the product record has price_verified_at = null (msrp_launch) and the content audit flags the missing date. The page does still carry the '$15' tagline. Rephrase to attribute the tagline to the page and note that the record has not re-verified a retail price."
+    },
+    {
+      "severity": "low",
+      "type": "source",
+      "detail": "The ZDNET quote normalises 'it's' to 'it is'. Use the published wording. The WIRED and Tom's Hardware pages were partially paywalled or truncated on fetch; quotes are as recorded in the database."
+    }
+  ],
+  "sources_checked": [
+    {
+      "url": "https://www.raspberrypi.com/products/raspberry-pi-zero-2-w/",
+      "status": "verified",
+      "note": "Page calls it 'Your tiny, tiny $15 computer'. Specs: 65mm x 30mm, 1GHz quad-core 64-bit Arm Cortex-A53, 512MB SDRAM, 2.4GHz 802.11 b/g/n, Bluetooth 4.2, mini HDMI, micro USB OTG and power, microSD, CSI-2, unpopulated 40-pin HAT footprint. 'Will remain in production until at least January 2030'. Pitched for smart-home/IoT projects (security cameras, Bluetooth speakers). No mention of a limited desktop."
+    },
+    {
+      "url": "https://www.wired.com/story/raspberry-pi-zero-2-w-review",
+      "status": "partial",
+      "note": "Page fetch returned only title/byline/date (28 Oct 2021). Score 8/10 and verdict quote are as recorded in the database and accepted review row."
+    },
+    {
+      "url": "https://www.zdnet.com/article/raspberry-pi-zero-2-w-review-performance-in-a-small-form-factor",
+      "status": "verified",
+      "note": "4 Nov 2021, 4.0/5. Conclusion: 'If you need a low-cost, single-board device, it's well worth the investment.' Pro: only 512MB RAM; GPIO header needs soldering."
+    },
+    {
+      "url": "https://www.trustedreviews.com/reviews/raspberry-pi-zero-2-w",
+      "status": "verified",
+      "note": "16 Nov 2021, 4.5/5. Says the quad-core chip boosts performance 'to the point where you can even use this as a desktop computer.' First reviewed 15/11/2021; $15 USA RRP."
+    },
+    {
+      "url": "https://www.tomshardware.com/reviews/raspberry-pi-zero-2-w-review",
+      "status": "partial",
+      "note": "28 Oct 2021. Fetched extract confirms a 1GHz quad-core Cortex-A53, shared BCM2710A1 die, early hands-on. Numeric score: none recorded. Quote is as recorded in the database; the verdict box was not in the fetched extract."
+    },
+    {
+      "url": "local://rottenpotato.db",
+      "status": "verified",
+      "note": "products: spudscore null, status unrated, confidence low, price 1500 USD msrp_launch, price_verified_at null. Four accepted reviews from 2021; newest snapshot sample_size 0 so none counted (all older than 48 months)."
+    }
+  ],
+  "corrections": [
+    "Removed the duplicated title heading and standfirst from the body.",
+    "Removed the unsupported claim that the official page mentions use as a limited desktop; replaced it with the smart-home/IoT uses the page does list, and attributes the limited-desktop framing to reviewers.",
+    "Rephrased the price check to quote the product page's $15 tagline and note that the record has not re-verified a retail price.",
+    "Quoted ZDNET's wording exactly ('it's', not 'it is')."
+  ],
+  "value_to_reader": "Helps a reader decide whether a $15 board fits a specific always-on job, what it will really cost, and why old praise is no longer a score.",
+  "originality": "Uses the product page, four old reviews and the scoring rule to make an honest budget recommendation; not a press-release rewrite.",
+  "voice_notes": "Voice is good: blunt, practical, a little funny. Rewrite keeps it and removes only the inaccuracies."
+}

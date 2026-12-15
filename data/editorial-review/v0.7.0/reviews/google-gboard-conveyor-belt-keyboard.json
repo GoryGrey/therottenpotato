@@ -1,0 +1,45 @@
+{
+  "slug": "google-gboard-conveyor-belt-keyboard",
+  "verdict": "keep",
+  "title": "Google Japan's new keyboard moves the keys past your finger on four belts",
+  "dek": "The Gboard Conveyor Belt Version carries 116 keycaps on four looping columns. Google will not sell you one, but it published the schematics, firmware and STLs.",
+  "angle": "It is a joke keyboard that is also a real open-hardware build, which is more than most annual gags manage.",
+  "division": "daily_rot",
+  "series": "what-the-spud",
+  "series_order": null,
+  "summary": "The Google Japan blog, the GitHub README and the build guide confirm the date, series number, 29 keys per belt, 116 total, all listed components and the 'not an official Google product' disclaimer. Kept as published.",
+  "strengths": [
+    "Every component number matches the build guide bill of materials",
+    "Catches the FAQ detail about 10/1 and 101-key keyboards",
+    "States plainly that there is no typing performance data"
+  ],
+  "issues": [
+    {
+      "severity": "low",
+      "type": "fact",
+      "detail": "'Upper and lower case can both be typed directly, which removes the need for a Shift key' - the direct upper/lower input is in the blog; the no-Shift conclusion is a reasonable inference rather than a stated claim."
+    }
+  ],
+  "sources_checked": [
+    {
+      "url": "https://blog.google/intl/ja-jp/products/android-chrome-play/gboard-2026/",
+      "status": "verified",
+      "note": "Published 1 Oct 2026. Confirms 15th proposal, 29 keys per belt, upper and lower case direct input, one-handed use, tea/mouse line, second-unit line, 101-key FAQ, no release plans, open-source design link."
+    },
+    {
+      "url": "https://github.com/google/mozc-devices/tree/main/mozc-conveyorbelt",
+      "status": "verified",
+      "note": "Directory contains board, firmware, stls and build guides; README says released 1 Oct 2026 and not an official Google product."
+    },
+    {
+      "url": "https://github.com/google/mozc-devices/blob/main/mozc-conveyorbelt/buildguide.md",
+      "status": "verified",
+      "note": "Confirms 29 x 4 = 116 belt links, Kailh Choc V1 switches and keycaps, DC6V N20 150 RPM motor, DRV8833, ATOMS3 Lite, Moving Keys Edition and Bluetooth Connection Edition marked coming soon; board/README.md is also 'Coming soon'."
+    }
+  ],
+  "corrections": [],
+  "value_to_reader": "Gives the reader the real spec behind the annual Google Japan joke and points to the files needed to build it.",
+  "originality": "Reads the build guide rather than just the blog post.",
+  "voice_notes": "The closing comparison to concept renders is a fair, dry opinion. Stays in voice.",
+  "unpublish_reason": null
+}

@@ -44,6 +44,12 @@ export const COMPANIES: CompanySeed[] = [
     description: 'Makes small-form-factor mini PCs, mostly with AMD or Intel mobile processors.',
   },
   {
+    slug: 'cybergeek',
+    name: 'CyberGeek',
+    website: 'https://cybergeekpc.com',
+    description: 'Sells compact mini PCs under the CyberGeek Nano name, commonly with AMD Ryzen or Intel N-series processors and Windows or Linux preinstalled.',
+  },
+  {
     slug: 'minisforum',
     name: 'MINISFORUM',
     website: 'https://minisforum.com',

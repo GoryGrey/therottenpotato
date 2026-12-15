@@ -1,0 +1,45 @@
+{
+  "slug": "bibites-digital-life-simulation",
+  "verdict": "keep",
+  "title": "The Bibites has been simulating digital evolution since 2017",
+  "dek": "An artificial-life project by Léo Caussan, now in Steam Early Access, where neural-network creatures evolve and players inspect their brains.",
+  "angle": "A long-running independent simulation that treats evolution as the game and lets players open the brains.",
+  "division": "fresh_spuds",
+  "series": "the-potato-patch",
+  "series_order": null,
+  "summary": "The official site and Steam listing confirm the attribution, dates, developer, price and feature description. The community projects named in the article exist in the GitHub search, and the piece correctly labels the 'proving life need not be carbon-based' line and the audience figure as project claims. Kept as published.",
+  "strengths": [
+    "Correctly separates the simulation's promotional claims from results",
+    "Explains the three systems (appearance, neural brains, body simulation) clearly",
+    "States plainly that nobody here has played it"
+  ],
+  "issues": [
+    {
+      "severity": "low",
+      "type": "fact",
+      "detail": "The site says the project captured 'hundreds of thousands of researchers, scientists, students, and viewers'. The article shortens this to 'researchers and students'. Since it is already flagged as an unverified promotional claim, the compression is minor."
+    }
+  ],
+  "sources_checked": [
+    {
+      "url": "https://thebibites.com/",
+      "status": "verified",
+      "note": "Confirms Léo Caussan, 2017, passion project, aim to prove life need not be carbon-based, procedural appearance, neural networks, energy conservation/physics/metabolism/digestion, hundreds of thousands claim, Omnia Studios."
+    },
+    {
+      "url": "https://store.steampowered.com/app/2736860/",
+      "status": "verified",
+      "note": "Confirms Omnia Studios developer/publisher, Early Access release 4 Mar 2025, $9.99 on 15 Dec 2026, neural-network and Challenge Mode description."
+    },
+    {
+      "url": "https://github.com/search?q=the+bibites&type=repositories",
+      "status": "verified",
+      "note": "Top results include TheBibites/Bibites_Shared_Content, JustinBrownDev/Bibitinator (file editor), MeltingDiamond/TBMM (mod manager) and Sponky745/Aeneites (JS implementation)."
+    }
+  ],
+  "corrections": [],
+  "value_to_reader": "Introduces a long-running independent simulation and tells the reader what is real tooling around it and what is only a claim.",
+  "originality": "Adds the community-tool ecosystem check rather than repeating the store blurb.",
+  "voice_notes": "Dry and even; does not oversell an Early Access game.",
+  "unpublish_reason": null
+}

@@ -1,0 +1,39 @@
+{
+  "slug": "powermove-video-editor-extensions-agent",
+  "verdict": "keep",
+  "title": "Powermove is a video editor whose missing features are written on demand",
+  "dek": "A native macOS editor built around a small kernel, where panels, effects and an AI agent all commit through the same undo history.",
+  "angle": "The editor is a small core plus replaceable parts, and the agent writes the parts.",
+  "division": "fresh_spuds",
+  "series": "straight-outta-github",
+  "series_order": null,
+  "summary": "Every product claim, price, architecture detail and benchmark figure matches the repository README, and the article correctly labels the performance comparisons as the developer's own numbers. Kept as published.",
+  "strengths": [
+    "Pricing and agent-credential boundaries stated exactly as the README describes them",
+    "Kernel, extension API and sandbox claims all supported by the README",
+    "Benchmarks clearly labelled as unverified developer figures"
+  ],
+  "issues": [],
+  "sources_checked": [
+    {
+      "url": "https://github.com/iterative-computer/powermove",
+      "status": "verified",
+      "note": "README confirms Rust + GPUI + Metal, AGPL-3.0-or-later, created Aug 2026, Aero/Claude Code/Codex, Aerolite $9.99/month with 1,000 credits, kernel architecture, V8 isolates, Store helper processes, validation/smoke-test/hot reload, Undo Extension Change and the 660MB/4.10GB, 65fps/18fps, 2.8s/10.2s comparisons."
+    },
+    {
+      "url": "https://github.com/iterative-computer/powermove/releases/latest",
+      "status": "verified",
+      "note": "Resolves to v2.1.2, published 12 Dec 2026."
+    },
+    {
+      "url": "https://trypowermove.com",
+      "status": "verified",
+      "note": "Project site returns HTTP 200."
+    }
+  ],
+  "corrections": [],
+  "value_to_reader": "Shows why the extension-first architecture is different and what the agent actually does, plus the real platform and subscription limits.",
+  "originality": "Good technical reading of a new project; no hands-on claims.",
+  "voice_notes": "Measured and skeptical. The caveats section does the work the voice asks for.",
+  "unpublish_reason": null
+}

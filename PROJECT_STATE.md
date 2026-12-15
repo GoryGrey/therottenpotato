@@ -1,8 +1,8 @@
 # Project state
 
 **Date:** 2026-12-15
-**Version:** 0.6.0 (Build a Publication Worth Visiting)
-**Environment:** local development only. Not deployed. No domain. No legal sign-off.
+**Version:** 0.7.0 (The Road to Launch)
+**Environment:** local development only. Not deployed. No domain. No legal sign-off. Not pushed to GitHub.
 
 This file is the persistent record of what is done, how it was checked, and what remains. Status labels are strict:
 
@@ -11,6 +11,32 @@ This file is the persistent record of what is done, how it was checked, and what
 - **Unverified** — implemented but not executed end to end.
 - **Demo only** — exists only as isolated fixture data.
 - **Deferred** — not built.
+
+## 0. The Road to Launch (15 December 2026, v0.7.0)
+
+Everything below is local on branch `release/0.7.0`. Nothing was deployed, pushed, bought, registered as a permanent task, sent by email or contacted. Full evidence is in `docs/RELEASE_REPORT_070.md` and the topic reports.
+
+| Item | Status | Evidence |
+| --- | --- | --- |
+| Git checkpoint and repository hygiene | **Verified** | v0.6.0 checkpoint commit `9bd6b9e` tagged `v0.6.0`; `origin` set to https://github.com/GoryGrey/therottenpotato.git (not pushed); `.gitignore` blocks `.data/`, `.freebuff/`, `.cloud-attachments/`, env/keys/logs; secret scan of 394 public-safe paths PASS (340 text files); database backup `.data/backups/` + restore drill PASS |
+| Editorial review of all 41 published articles | **Verified** | Every cited URL checked by three reviewer groups; 27 keep (copy-desk corrections applied), 14 rewritten, 0 unpublished; 46 corrections; 153 source checks (145 verified, 6 partial, 2 read-only DB checks). Ledger: `docs/EDITORIAL_REVIEW_070.md`, records `data/editorial-review/v0.7.0/reviews/` |
+| Reusable editorial quality gate | **Verified** | `src/lib/editorial-gate.ts` `editorial-gate-1.0.0` (11 tests). Enforced in `scripts/publish-article.ts`, the admin article form (`angle` field, gate on publish) and `scripts/audit-content.ts`. Automated/AI drafts need named fact-checker + reviewer + review note. All 41 reviewed bodies re-published through the gate (0 failures) |
+| Potato Labs real results | **Verified (single machine, preliminary)** | 12 measured tests on CyberGeek L1 imported from raw logs (`data/labs/results/cybergeek-l1-2026-12-15.json`, 8 raw logs committed under `data/labs/results/raw/cybergeek-l1-2026-12-15/` with a `.gitignore` exception, `-text` attribute and SHA-256 match); 29 test definitions; 3 experiments (1 completed + 2 planned); runner `labs/bench-runner/` (Rust std only); all 12 rows `preliminary`; 2 original lab articles published |
+| First Potato Labs articles | **Verified** | `potato-labs-cybergeek-l1-first-benchmarks` (original chart hero `public/img/editorial/charts/cybergeek-l1-benchmarks-2026.svg`, CC BY 4.0) and `potato-labs-portable-runner-method-and-limits`; published total 43; gate PASS |
+| Product imagery | **Verified** | 12 of 63 products have approved provenanced photos (was 10): added RTX 5070 and Framework Laptop 13 (both CC0 Wikimedia Commons, visually checked). 51 placeholders; 37 software/service records with no appropriate photo. `docs/MEDIA_IMAGE_COVERAGE_070.md` |
+| SpudScore integrity | **Verified** | `scripts/audit-spudscore.ts` PASS 0 failures, 1 warning (new unrated product has no snapshot yet): 63/63 reproduce, 15/15 scored verified ok, 54/54 review provenance live, 47/47 normalization, 0 duplicate URLs, COI/version exclusions correct, 12 benchmarks in no score. `docs/SPUDSCORE_AUDIT_070.md`; 31 scoring tests |
+| Public experience, SEO, accessibility, performance | **Verified (automated/headless)** | 29 routes unique title/description/canonical, structured data, robots.txt, cleaned sitemap, richer RSS; axe-core 4.10.2: 0 violations across 15 pages × 2 widths after fixes; 60 layout checks at 390/768/1440 px: 0 overflow; self-hosted fonts (no third-party requests); desktop LCP max 264 ms, CLS 0, TBT 31 ms (unthrottled local headless). `docs/PUBLIC_EXPERIENCE_AND_A11Y.md` |
+| Newsroom automation and attention dashboard | **Verified** | `src/lib/newsroom-attention.ts` + `scripts/newsroom-attention.ts`; `/admin/newsroom` shows "Needs attention" + "Editorial topic selection" over real rows; daemon heartbeat in `settings`; quality-first drafting (21-day max age); temporary Windows task `RottenPotatoQATest-*` registered, started (last result 0), then removed and confirmed absent; permanent task NOT registered; `docs/CLOUDFLARE_AUTOMATION.md` added |
+| Get the Dirt. newsletter readiness | **Verified (delivery blocked)** | Provider boundary `newsletter-provider-1.0.0`: sending fails closed unless explicitly enabled with provider/approver/from/postal; sandbox adapter never calls network; branded HTML + text template; studio sandboxed preview; delivery eligibility = 0 confirmed subscribers. HTTP flow re-verified on a DB copy (consent, duplicate, unsubscribe, admin, compose, preview, no send route). Provider pricing documented (Resend primary). 38 newsletter tests. `docs/NEWSLETTER.md` |
+| Manufacturer outreach workflow | **Verified** | Private table `outreach_prospects` (`migrations/0006_outreach.sql`), editor-only `/admin/outreach` studio, status transitions, audit rows, 4 segment templates with claim linter and safe placeholders, 19 tests; HTTP drill 21/21 checks on a temp DB copy. No contact data seeded; no sending. `docs/MANUFACTURER_OUTREACH.md` |
+| Security audit | **Verified (automated)** | 8 issues fixed (2 moderate, 6 low) with 24 regression tests (`src/lib/security.test.ts`): SSRF guards, 2 MiB body limit, cookie handling, same-origin redirects, security headers/`no-store`, invisible-char stripping, media path validation, hash verify fail-closed. 1 moderate dev-only esbuild advisory open; 3 low accepted risks (CSP inline scripts, per-isolate rate limit, redirect following). `docs/SECURITY_AUDIT.md` |
+| Production deployment and costs | **Verified (config/docs only)** | Dev/staging/prod separation (`wrangler.staging.jsonc`, `wrangler.production.jsonc`, `.env.example`); runtime guard wired into `src/index.ts`; `scripts/launch-check.ts` and `scripts/deploy-check.ts`; verified pricing 15 Dec 2026; estimated ~$0.93/mo at 1k–10k visitors, ~$0.93–$25.93 at 100k, ~$25.04–$25.93 at 1M. `docs/PRODUCTION_DEPLOYMENT.md`, `docs/OPERATING_COSTS.md`, `docs/LAUNCH_CHECKLIST.md`. Nothing deployed/bought |
+| CI and repository reconstruction | **Verified** | `.github/workflows/ci.yml` (verify + security jobs, no credentials); `scripts/export-public-seed.ts` / `import-public-seed.ts` / `init-fresh-db.ts` / `smoke.ts` / `check-secrets.ts`; `data/seed/public-content.json` excludes private tables; clean-room copy reconstruction (394 files): install, typecheck, **292 tests pass**, build, fresh DB, audit 0 failures/4 warnings, smoke 24 routes + Chrome render. `docs/CI_AND_RELEASE.md` |
+| Checks | **Verified** | `bun run typecheck` exit 0; `bun test` 292 pass / 0 fail / 3,898 assertions / 18 files; `bun run build` writes `dist/worker.js`; `bun run audit:content` exit 0, 0 failures, 4 warnings; `scripts/audit-spudscore.ts` pass; `scripts/verify-scores.ts` dry run all ok; 24 public routes 200; admin routes 303 when signed out |
+| Screenshots | **Verified (headless Chrome, desktop and mobile)** | `.data/shots/v7-{home,reviews,product,article,labs,experiment,series,newsletter,mediakit,manufacturers}-{d,m}.png`: 10 at 1440 px, 10 at 390 px. Viewed: home desktop/mobile (resized), product, article, labs, experiment, reviews desktop |
+| Launch status | **NO-GO for public launch** | Local release candidate ready; blocked on owner approval for GitHub push, deployment/domain, email provider, legal review, permanent scheduler and removal of the local test owner account |
+
+Remaining gaps: 51 placeholders; no email provider; no registered task; single-machine preliminary benchmarks (no power/thermal/AI/other two machines); no deployment/domain/legal sign-off; no screen-reader/manual accessibility or non-Chromium browser testing; one moderate dev-only esbuild advisory; local test owner account; 4 audit warnings (1 price without date, 21 release dates missing, 7 reviews unscored, 3 deliberate http links); `.data` QA evidence is not committed (only summaries, seed, raw lab logs and review records are).
 
 ## 0. Build a Publication Worth Visiting (15 December 2026, v0.6.0)
 

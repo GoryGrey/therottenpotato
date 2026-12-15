@@ -1,6 +1,6 @@
 # Potato Labs
 
-**Status:** framework delivered, no original measurements. `benchmarks` holds zero non-demo rows and no product has been tested by Potato Labs. Nothing in this document or the code changes that fact.
+**Status:** first real results imported. `benchmarks` holds 12 non-demo rows from one machine, the CyberGeek Nano L1 (AMD Ryzen 7 5700U, 32 GB DDR4-3200, Windows 11 Pro). Every row is `preliminary`, every row has a raw log attachment with a recorded SHA-256, and no row counts towards a SpudScore. Two planned experiments remain planned. No other machine has results yet.
 
 ## What exists
 
@@ -9,24 +9,26 @@
 | Test catalogue, environment schema, validation | `src/lib/labs.ts` (procedure `labs-1.0.0`) |
 | Import, attachment handling, verification logic | `src/lib/labs-import.ts` |
 | CLI: list tests, print a template, import results, check status | `scripts/import-lab-results.ts` |
+| Portable benchmark runner (dependency-free Rust) | `labs/bench-runner/` |
+| Real results and raw logs | `data/labs/results/cybergeek-l1-2026-12-15.json`, `data/labs/results/raw/cybergeek-l1-2026-12-15/` |
 | Blank environment sheet for the owner's machine | `scripts/labs-export-env.ts` |
 | Public pages: `/labs`, `/labs/how-it-works`, `/labs/:slug` | `src/preview/ref/labs.ts` |
 | Blank starter files (no numbers) | `data/labs/` |
 | Tests | `src/lib/labs.test.ts` |
 
-The public `/labs` page states at the top that no original benchmarks exist. The existing `/labs/:slug` records are `planned` experiments with a method and no result.
+The public `/labs` page reads the real counts from the database: 12 original benchmark rows and 3 experiments, two of them still planned. The completed experiment is `/labs/cybergeek-l1-platform-baseline-2026-12` and lists every measured row with its raw-log path, run count and preliminary label. First published articles: `/article/potato-labs-cybergeek-l1-first-benchmarks` and `/article/potato-labs-portable-runner-method-and-limits`.
 
 ## Test catalogue
 
-Seven categories, 25 tests. Each test fixes the unit, direction, required environment, required configuration keys, procedure, what counts as a valid run and its caveats.
+Seven categories, 29 tests. Each test fixes the unit, direction, required environment, required configuration keys, procedure, what counts as a valid run and its caveats.
 
 | Category | Tests |
 | --- | --- |
-| CPU benchmarks | Cinebench 2024 multi/single, Geekbench 6 single/multi, 7-Zip MIPS, kernel or project build time |
+| CPU benchmarks | Cinebench 2024 multi/single, Geekbench 6 single/multi, 7-Zip MIPS, kernel or project build time, SHA-256 single-thread and all-thread throughput |
 | Memory benchmarks | STREAM Copy, STREAM Triad, pointer-chase latency |
 | Storage benchmarks | Sequential read, sequential write, random 4K read IOPS, random 4K write IOPS |
 | Local AI inference | Prompt evaluation tokens/s, generation tokens/s, time to first token, peak memory use |
-| Software performance | Project build time, application cold start, rendered workload frame rate |
+| Software performance | Project build time, application cold start, rendered workload frame rate, gzip compression and decompression throughput |
 | Power consumption | Idle watts, sustained load watts, energy per completed task |
 | System behaviour and specifications | Cold boot seconds, suspend/resume seconds |
 
@@ -135,18 +137,41 @@ Each run has a stable `lab_run_id` derived from the test, product, value, unit, 
 
 Additive ALTERs on `benchmarks` (`ensureLabsSchema` in `src/lib/labs.ts`): `lab_run_id`, `environment_json`, `config_key`, `hardware_key`, `machine_id`, `procedure_version`, `run_count`, `submitted_by`, `attachment_path`, `attachment_sha256`, `attachment_media_type`, `notes`. Existing rows are untouched.
 
+## The first real results (15 December 2026)
+
+The CyberGeek Nano L1 run is recorded in `data/labs/results/cybergeek-l1-2026-12-15.json`. All twelve medians were imported with `scripts/import-lab-results.ts --live` as `preliminary`; a repeated dry run reported 12 duplicates and 0 new rows. Raw logs are committed in `data/labs/results/raw/cybergeek-l1-2026-12-15/` (the 7 per-test logs plus `info.log`, the runner's environment output) and copied to `.data/labs/raw/<run-id>/` with SHA-256 hashes during import. The public experiment page shows only the archived file name and digest prefix, not the local import path.
+
+| Test | Median | Unit | Runs |
+| --- | --- | --- | --- |
+| `memory.stream_copy_gbs` | 12.718 | GB/s | 5 |
+| `memory.stream_triad_gbs` | 15.952 | GB/s | 5 |
+| `memory.latency_ns` | 112.446 | ns | 5 |
+| `cpu.sha256_single_mb_s` | 275.909 | MB/s | 3 |
+| `cpu.sha256_multi_mb_s` | 1370.055 | MB/s | 3 |
+| `software.gzip_compress_mbs` | 74.680 | MB/s | 3 |
+| `software.gzip_decompress_mbs` | 218.404 | MB/s | 3 |
+| `software.build_time_seconds` | 4.139 | s | 3 |
+| `storage.seq_read_mbs` | 5353.126 | MB/s | 3 (cache-warm) |
+| `storage.seq_write_mbs` | 35.219 | MB/s | 3 (fresh file + flush) |
+| `storage.rand_4k_read_iops` | 144963.174 | IOPS | 3 (cache-warm) |
+| `storage.rand_4k_write_iops` | 138577.025 | IOPS | 3 (buffered) |
+
+Every row carries the full environment, config and caveat notes. The hardware was verified on the machine itself (CPU, cores, threads, RAM, GPU, driver, OS build, BIOS, NVMe model); ambient temperature and wall power were not measured. The chart is `public/img/editorial/charts/cybergeek-l1-benchmarks-2026.svg` and the method is in `docs/POTATO_LABS_METHODOLOGY.md`.
+
 ## What is still missing
 
-- **No hardware has been tested.** Zero original benchmark rows exist; 25 tests are defined and none has a result.
-- **No raw logs on file.** `.data/labs/raw/` is empty.
+- **No independent reproduction.** All 12 rows come from one machine and stay `preliminary`. The KAMRUI AM02 (Ubuntu) and the Dell i7-3520M laptop have no results yet; the portable runner and README are ready for them.
+- **No power, thermal or sustained-load measurement.** No wall meter, ambient temperature probe or 30-minute load test exists.
+- **Storage caveats remain.** Reads did not drop the OS page cache and the sequential write test times a fresh 512 MB file including flush. A dedicated storage method (cache drop or larger files) is future work.
 - **No editor verification tool.** `internal_verified` is reserved and unreachable from scripts; a future studio workflow would need an explicit, audited action.
 - **No public submission form.** Results come from an owner-controlled machine by design.
-- **No automatic experiment creation from tests.** A run must target an existing product; an experiment link is optional.
-- **Sustained-thermal testing** has no dedicated test yet. The `thermal_note` field records conditions but cannot prove throttling behaviour.
+- **No AI inference benchmark** on this machine (no local model was benchmarked).
+- **No score impact.** None of the 12 rows is a `dim:` dimension row, so no SpudScore uses them.
 
 ## What was checked
 
 - `bun run typecheck` clean.
-- `bun test src/lib/labs.test.ts`: catalogue coverage, validation failures, dry-run, idempotent import, independent reproduction, attachment hash mismatch rejection, whole-file rejection, zero state.
-- `bun run scripts/import-lab-results.ts --list-tests`, `--template`, `--status`.
-- Live database left unchanged: `labs --status` shows 0 benchmark rows.
+- `bun test src/lib/labs.test.ts`: 18 pass, catalogue coverage, validation failures, dry-run, idempotent import, independent reproduction, attachment hash mismatch rejection, whole-file rejection.
+- `bun run scripts/import-lab-results.ts --file data/labs/results/cybergeek-l1-2026-12-15.json` dry run: accepted 12 planned; `--live`: 12 imported, 0 rejected; repeat dry run: 12 duplicates, 0 planned.
+- `bun run scripts/import-lab-results.ts --status`: 3 experiments, 12 original benchmark rows, 0 reproduced, 12 preliminary.
+- `bun run audit:content`: labs checks pass (12 rows, none marked verified without reproduction); the single gate failure reported at the time of writing belongs to a separate article outside this workstream.

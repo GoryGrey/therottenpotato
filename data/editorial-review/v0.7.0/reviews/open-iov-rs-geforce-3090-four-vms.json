@@ -1,0 +1,62 @@
+{
+  "slug": "open-iov-rs-geforce-3090-four-vms",
+  "verdict": "keep",
+  "title": "Four VMs on one RTX 3090, no vGPU licence. It works, and it is fragile.",
+  "dek": "Open-IOV-RS keeps CUDA within half a percent of passthrough by faking the GPU's management processor. The OpenGL cost and the pinned driver are the honest part.",
+  "angle": "Nvidia's vGPU licence is a business boundary, not a silicon one, and the price of crossing it is a pinned driver and no independent security audit.",
+  "division": "deep_fried",
+  "series": null,
+  "series_order": null,
+  "summary": "A strong investigation that reads the primary sources properly. Every performance number matches the developer's published comparison and the coverage. It keeps the legal question open, states that the figures are the author's own, and surfaces the warnings that a cheerleading write-up would leave out. The explanation of how Open-IOV emulates the GPU System Processor is clear enough for a reader who has never run a VFIO setup.",
+  "strengths": [
+    "Gets the mechanism right: an emulated GSP per VM, unmodified guest drivers, no vGPU licence.",
+    "Reports both the near-passthrough compute numbers and the costs on small operations.",
+    "Treats the legal question honestly instead of declaring the licence bypass settled.",
+    "Surfaces the project's own warnings: can crash the host or lose data, not for untrusted guests, AI-assisted security review without independent human audit.",
+    "Says clearly it has not run the software and nobody has independently reproduced the figures."
+  ],
+  "issues": [
+    {
+      "severity": "low",
+      "type": "writing",
+      "detail": "'fell from 28,966 frames per second to 19,050, about a third slower' is slightly loose. 19,050 FPS is about 65.8% of the passthrough rate, so the drop is about a third less throughput. Prefer 'about a third less' as the source headline does."
+    },
+    {
+      "severity": "low",
+      "type": "fact",
+      "detail": "'NVENC video encoding through the Shared Hardware path' could not be confirmed in the checked coverage, which names NVENC but not a 'Shared Hardware path'. Either cite the exact description or drop the phrase."
+    },
+    {
+      "severity": "low",
+      "type": "source",
+      "detail": "No direct link to the Open-IOV-RS repository is listed, only the production guide. Add https://github.com/luke/open-iov-rs to the Sources list."
+    }
+  ],
+  "sources_checked": [
+    {
+      "url": "https://www.tomshardware.com/pc-components/gpus/open-source-project-splits-one-geforce-rtx-3090-between-four-virtual-machines-without-nvidias-vgpu-license-developers-tests-show-near-passthrough-cuda-speed-but-a-third-less-opengl-performance",
+      "status": "verified",
+      "note": "Confirms the performance table: 837.7 vs 842.2 GB/s memory bandwidth, 26.12 vs 25.98 TFLOPS FP32, 0.85 vs 3.94 ms for 64MB alloc/use/free (4.6x), and the 'a third less OpenGL performance' framing."
+    },
+    {
+      "url": "https://www.computerbase.de/news/grafikkarten/eine-gpu-fuer-viele-pcs-open-iov-ueberwindet-nvidias-geforce-beschraenkungen.100764/",
+      "status": "verified",
+      "note": "Confirms four VMs each with 4 of 24 GB, heterogeneous workloads, Rasmusson on RTX 2080 Super Max-Q and DGX Spark, Hubbard adding RTX 3090/5090 and Windows guests, kernel 6.13 floor, drivers 570.144/572.83, fixed 1/2/4/8 GB slices, no host GPU use, no display output, AI-assisted security review and the crash/data-loss warning."
+    },
+    {
+      "url": "https://github.com/luke/open-iov-3090-rs/blob/main/docs/PRODUCTION_GUIDE.md",
+      "status": "verified",
+      "note": "Confirms RTX 3090 GA102, GSP firmware 570.144, Proxmox/Linux 7.0 target, guest 570.144, mdev profiles pci-4g (max 4) and pci-8g (max 2), and the performance table."
+    },
+    {
+      "url": "https://chipdispatch.com/articles/four-vms-one-rtx-3090-open-iov-splits-geforce-without-nvidia-license",
+      "status": "verified",
+      "note": "Confirms README warnings ('can crash the host or lose data', must not be relied on to isolate untrusted guests, AI-assisted security review with no independent human audit), Open-IOV 1.0.1 folding the Rust fork in, and that no third party has reproduced the results."
+    }
+  ],
+  "corrections": [],
+  "value_to_reader": "Shows a homelab reader what one consumer GPU can now be split into, what it costs in small-operation latency and driver lock-in, and why it is not a sandbox.",
+  "originality": "Pulls the technical mechanism, the numbers and the caveats into one argument. Not a rewritten press release.",
+  "voice_notes": "Confident, sceptical and readable. 'This is not a sandbox' lands because the evidence is on the page. Keep as published with the optional small fixes.",
+  "unpublish_reason": null
+}

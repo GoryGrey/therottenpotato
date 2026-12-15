@@ -126,7 +126,7 @@ export function normaliseStorageKey(value: string | null | undefined): string | 
   const trimmed = value.trim();
   if (!trimmed) return null;
   if (!trimmed.startsWith('/')) return null;
-  if (trimmed.includes('..') || trimmed.includes('\\') || trimmed.includes('//')) return null;
+  if (trimmed.includes('..') || trimmed.includes('\\') || trimmed.includes('//') || trimmed.includes('%')) return null;
   if (!/^\/[A-Za-z0-9._~!$&'()*+,;=:@%/-]+$/.test(trimmed)) return null;
   return trimmed;
 }

@@ -1,0 +1,59 @@
+{
+  "slug": "worth-a-damn-chatgpt-plus",
+  "verdict": "rewrite",
+  "title": "Worth a Damn? ChatGPT Plus has a 90.0 SpudScore and one review behind it",
+  "dek": "Provisional means provisional. One review, one 9/10 and a low-confidence label are not a verdict yet.",
+  "angle": "A 90.0 score with one review behind it shows how the provisional rule works: it stops a single enthusiastic review from becoming a verdict.",
+  "division": "daily_rot",
+  "series": "worth-a-damn",
+  "series_order": 3,
+  "summary": "The central point (one review, provisional, low confidence) is correct and the record matches the database. Two things need fixing. The CNET verdict is presented as a verbatim quotation but is a paraphrase; CNET's actual wording is available and is used in the rewrite. The explanation of the thresholds is also wrong: it says a product needs three reviews at reliability 55 'before it can carry any number at all', which contradicts the provisional score it is describing. The body also repeats its title and dek at the top.",
+  "strengths": [
+    "Explains why a provisional score exists instead of hiding it.",
+    "States the price, limits and evaluation scope from the product record.",
+    "Makes the useful point that a subscription is a moving target, so a review ages faster than one of a graphics card.",
+    "Says what would settle it: two more independent scored reviews."
+  ],
+  "issues": [
+    {
+      "severity": "high",
+      "type": "fact",
+      "detail": "Methodology explanation: 'A product needs at least three comparable reviews from three distinct sources, with a mean source reliability of at least 55, before it can carry any number at all. Below that, the score stays provisional and keeps the marker.' The scoring method says 1-2 counted reviews produce a provisional number; zero counted reviews produce unrated. The 55 threshold is for a rated reviewer channel; a reviewer-led overall rating needs mean reliability of 65. Corrected in the rewrite."
+    },
+    {
+      "severity": "medium",
+      "type": "source",
+      "detail": "The CNET verdict quoted in the article ('ChatGPT Plus has evolved, bringing reasoning models and better image generation. Worth your money.') is a paraphrase, not CNET's wording. CNET's summary reads: 'ChatGPT Plus has evolved over the last year, bringing with it \"reasoning\" models, better image generation and more studio tools. It's worth your money.'"
+    },
+    {
+      "severity": "medium",
+      "type": "writing",
+      "detail": "Body begins with the title as a level-one heading and repeats the dek (CRLF line endings)."
+    }
+  ],
+  "sources_checked": [
+    {
+      "url": "https://www.cnet.com/tech/services-and-software/chatgpt-plus-review",
+      "status": "verified",
+      "note": "Updated 16 June 2025. Score 9.0. Subtitle: 'ChatGPT Plus has evolved over the last year, bringing with it \"reasoning\" models, better image generation and more studio tools. It's worth your money.' Confirms $20/month and the Ziff Davis disclosure (Ziff Davis, CNET's parent, filed a lawsuit against OpenAI in April)."
+    },
+    {
+      "url": "local://rottenpotato.db",
+      "status": "verified",
+      "note": "products: spudscore 90.0, status provisional, confidence low, evaluation_scope not_tested, price $20/month list checked 2026-12-15 via price trackers, limits list matches. reviews: one accepted CNET review, score 9/10, reliability 72. Newest score_verification ok, counted 1."
+    },
+    {
+      "url": "docs/SCORING_METHODOLOGY.md",
+      "status": "verified",
+      "note": "Reviewer channel: unrated with no counted reviews; provisional with 1-2 or a failed rated test; rated with 3+ reviews from 3+ sources and mean reliability >=55. Overall reviewer-led rated requires 3+ distinct sources and mean reliability >=65. ChatGPT Plus at 1 review is provisional."
+    }
+  ],
+  "corrections": [
+    "Removed the duplicated title heading and standfirst from the body.",
+    "Replaced the paraphrased CNET verdict with CNET's actual wording and noted its update date and the Ziff Davis disclosure.",
+    "Corrected the thresholds explanation: one or two counted reviews give a provisional number; zero counted reviews give unrated; rated needs 3+ reviews at mean reliability 55, and a reviewer-led overall rating needs mean reliability 65."
+  ],
+  "value_to_reader": "Shows concretely what 'provisional' means and why one 9/10 review should not decide a $20 monthly subscription.",
+  "originality": "Ties the score mechanics to the subscription's changing nature; not a review rewrite.",
+  "voice_notes": "Voice is right, direct and a little dry. Keep."
+}

@@ -3,14 +3,15 @@ import type { AppEnv } from '../../lib/env';
 import { all } from '../../lib/db';
 import { html, markdown, truncate } from '../../lib/html';
 import { listProducts, getArticleBySlug, getArticleRelations } from '../../lib/repo';
-import { listSeries, seriesBySlug } from '../../lib/series';
+import { SERIES, listSeries, seriesBySlug } from '../../lib/series';
 import type { ArticleRow, ProductRow } from '../../lib/repo';
 import { refShell, readMinutes } from './layout';
 import { formatDate, DIVISIONS, type DivisionKey } from '../../lib/format';
 import { searchAll } from '../../lib/repo';
 import { loadPreview, loadPreviewProduct, IMG, demoTag, money } from '../shared';
 import { getArticleHero, HERO_KIND_LABELS } from '../../lib/article-media';
-import { articleCard, icon, productCard, productVisual, scoreChip, sectionHead, storyRow, tag, tone } from './parts';
+import { articleCard, breadcrumbNav, icon, productCard, productVisual, scoreChip, sectionHead, storyRow, tag, tone } from './parts';
+import { breadcrumbNode, collectionPageNode, jsonLdGraph, newsArticleNode, organizationNode } from './seo';
 import { BRAND } from '../../lib/site';
 import { LANG, pick } from '../../lib/brand';
 
@@ -41,7 +42,20 @@ pages.get('/reviews', async (c) => {
       )}
     </ul>
   </section>`;
-  return c.html(refShell(c, { title: 'Reviews', active: 'reviews', bodyClass: 'rp-page' }, body).toString());
+  return c.html(
+    refShell(
+      c,
+      {
+        title: 'Reviews',
+        description: 'Every product with an evidence-backed SpudScore, every product still waiting for enough evidence, and the method behind both.',
+        active: 'reviews',
+        canonical: '/reviews',
+        bodyClass: 'rp-page',
+        jsonLd: jsonLdGraph(organizationNode(c.get('origin') ?? ''), breadcrumbNode(c.get('origin') ?? '', [{ name: 'Home', href: '/' }, { name: 'Reviews' }])),
+      },
+      body,
+    ).toString(),
+  );
 });
 
 pages.get('/category/:slug', async (c) => {
@@ -67,7 +81,32 @@ pages.get('/category/:slug', async (c) => {
     ${sectionHead(`${listing.total} product${listing.total === 1 ? '' : 's'}`, { href: '/reviews', link: 'All scores' })}
     ${listing.rows.length ? html`<div class="rp-grid rp-grid--4">${listing.rows.map((p) => productCard(p))}</div>` : html`<p class="rp-empty">Nothing here yet. A product gets added when we hold a record and a source, not when a catalogue needs filling.</p>`}
   </section>`;
-  return c.html(refShell(c, { title: category.name, active: 'research', bodyClass: 'rp-page' }, body).toString());
+  const origin = c.get('origin') ?? '';
+  return c.html(
+    refShell(
+      c,
+      {
+        title: category.name,
+        description: `${category.name} records on The Rotten Potato: ${listing.total} product${listing.total === 1 ? '' : 's'} with evidence, scores and honest gaps.`,
+        active: 'research',
+        canonical: `/category/${category.slug}`,
+        bodyClass: 'rp-page',
+        jsonLd: jsonLdGraph(
+          organizationNode(origin),
+          collectionPageNode({
+            origin,
+            path: `/category/${category.slug}`,
+            name: category.name,
+            description: category.description ?? `${listing.total} product records in ${category.name}.`,
+            items: listing.rows.slice(0, 12).map((row) => ({ name: row.name, slug: row.slug })),
+            itemBase: '/product/',
+          }),
+          breadcrumbNode(origin, [{ name: 'Home', href: '/' }, { name: 'Categories', href: '/reviews' }, { name: category.name }]),
+        ),
+      },
+      body,
+    ).toString(),
+  );
 });
 
 pages.get('/compare', async (c) => {
@@ -104,7 +143,7 @@ pages.get('/compare', async (c) => {
         </article>`,
       )}
     </div>
-    <div class="rp-table-wrap"><table class="rp-table rp-table--compare">
+    <div class="rp-table-wrap" role="region" aria-label="Comparison table" tabindex="0"><table class="rp-table rp-table--compare">
       <thead><tr><th scope="col">Measure</th><th scope="col">${a.product.name}</th><th scope="col">${b.product.name}</th></tr></thead>
       <tbody>
         ${row('SpudScore', a.product.spudscore?.toFixed(1) ?? 'Unrated', b.product.spudscore?.toFixed(1) ?? 'Unrated', true)}
@@ -116,7 +155,27 @@ pages.get('/compare', async (c) => {
     </table></div>
     <p class="rp-fineprint">Specifications are manufacturer-published, not tested here. Scores use the published SpudScore method. <a href="/methodology">Read it</a>. No link on this page is an affiliate link.</p>
   </section>`;
-  return c.html(refShell(c, { title: `${a.product.name} vs ${b.product.name}`, bodyClass: 'rp-page' }, body).toString());
+  const origin = c.get('origin') ?? '';
+  return c.html(
+    refShell(
+      c,
+      {
+        title: `${a.product.name} vs ${b.product.name}`,
+        description: `${a.product.name} compared with ${b.product.name}: SpudScore, evidence status, price and published specifications. Every figure has its source.`,
+        canonical: `/compare?a=${a.product.slug}&b=${b.product.slug}`,
+        bodyClass: 'rp-page',
+        jsonLd: jsonLdGraph(
+          organizationNode(origin),
+          breadcrumbNode(origin, [
+            { name: 'Home', href: '/' },
+            { name: 'Compare', href: '/compare' },
+            { name: `${a.product.name} vs ${b.product.name}` },
+          ]),
+        ),
+      },
+      body,
+    ).toString(),
+  );
 });
 
 pages.get('/article/:slug', async (c) => {
@@ -134,6 +193,30 @@ pages.get('/article/:slug', async (c) => {
   const seriesSlug = row.series ?? null;
   const seriesDef = seriesSlug ? seriesBySlug(seriesSlug) : null;
   const seriesRows = seriesDef ? (await listSeries(db, seriesDef.slug, demo, 8)).filter((entry) => entry.slug !== article.slug).slice(0, 5) : [];
+  const relatedBundles = (
+    await Promise.all(relations.products.slice(0, 3).map((p) => loadPreviewProduct(db, p.slug, demo)))
+  ).filter((bundle): bundle is NonNullable<typeof bundle> => Boolean(bundle));
+  const labsBundles = relatedBundles.filter((bundle) => bundle.benchmarks.length > 0);
+  const divisionPath =
+    article.division === 'deep_fried'
+      ? '/deep-fried'
+      : article.division === 'fresh_spuds'
+        ? '/fresh-spuds'
+        : article.division === 'labs'
+          ? '/labs'
+          : '/daily-rot';
+  const crumbs = [
+    { name: 'Home', href: '/' },
+    { name: divisionName, href: divisionPath },
+    { name: article.title },
+  ];
+  const publishedDate = article.published_at ?? article.created_at;
+  const updatedIso = article.updated_at ?? publishedDate;
+  const showUpdated = updatedIso.slice(0, 10) > publishedDate.slice(0, 10);
+  const wordCount = article.body_md.split(/\s+/).filter(Boolean).length;
+  const minutes = readMinutes(article.body_md);
+  const factStatus =
+    (article as unknown as { fact_check_status?: string | null }).fact_check_status ?? null;
   const productIds = relations.products.map((p) => p.id);
   const candidates = await all<ArticleRow>(
     db,
@@ -164,17 +247,27 @@ pages.get('/article/:slug', async (c) => {
   const shareText = encodeURIComponent(article.title);
   const shareUrl = encodeURIComponent(permalink);
   const body = html`
+  ${breadcrumbNav(crumbs)}
   <article class="rp-article">
     <div class="rp-wrap rp-article__head">
       <p class="rp-kicker">${divisionName}${seriesDef ? html` · <a href="/series/${seriesDef.slug}">${seriesDef.name}</a>` : null} ${demoTag(article.is_demo)}</p>
       <h1>${article.title}</h1>
       ${article.dek ? html`<p class="rp-article__dek">${article.dek}</p>` : null}
-      <p class="rp-article__byline">${article.author_name}${article.author_role && !article.author_name.toLowerCase().includes(article.author_role.toLowerCase()) ? ` · ${article.author_role}` : ''} · ${formatDate(article.published_at ?? article.created_at)} · ${readMinutes(article.body_md)} min read</p>
+      <p class="rp-article__byline">${article.author_name}${article.author_role && !article.author_name.toLowerCase().includes(article.author_role.toLowerCase()) ? ` · ${article.author_role}` : ''} · ${formatDate(publishedDate)}${showUpdated ? ` · Updated ${formatDate(updatedIso)}` : ''} · ${minutes} min read</p>
+      <p class="rp-article__note">
+        <span>Published ${formatDate(publishedDate)}</span>
+        ${showUpdated ? html`<span>Updated ${formatDate(updatedIso)}</span>` : null}
+        ${factStatus === 'verified'
+          ? html`<span>Sources checked against the cited documents</span>`
+          : html`<span>Fact-check status: ${factStatus ?? 'not recorded'}</span>`}
+        ${article.ai_assisted === 1 ? html`<span>AI-assisted draft, edited and checked by a person</span>` : null}
+        <span><a href="/editorial-policy">Editorial policy</a> · <a href="/corrections">Report a correction</a></span>
+      </p>
     </div>
     <div class="rp-wrap">
       ${hero
         ? html`<figure class="rp-article__figure">
-            <img class="rp-article__cover" src="${hero.url}" alt="${HERO_KIND_LABELS[hero.kind]} for ${article.title}" loading="eager" decoding="async" />
+            <img class="rp-article__cover" src="${hero.url}" alt="${HERO_KIND_LABELS[hero.kind]} for ${article.title}" loading="eager" fetchpriority="high" decoding="async" />
             <figcaption class="rp-article__credit">
               ${HERO_KIND_LABELS[hero.kind]}${hero.credit ? html` · ${hero.credit}` : null}${hero.license ? html` · ${hero.license}` : null}${hero.source_url ? html` · <a href="${hero.source_url}" rel="noopener noreferrer nofollow">Source</a>` : null}
             </figcaption>
@@ -186,21 +279,57 @@ pages.get('/article/:slug', async (c) => {
       ${article.is_demo ? html`<p class="rp-fineprint">Demonstration fixture, never published: it describes no real product or event.</p>` : null}
     </div>
     <div class="rp-wrap rp-article__body">
+      <h2 class="rp-sr">Full story</h2>
       ${markdown(article.body_md)}
-      <aside class="rp-article__signup">
+      <section class="rp-article__signup">
         <p class="rp-kicker">The newsletter</p>
         <h2>Get the Dirt.</h2>
         <p>Interesting tech, questionable corporate decisions and cool shit from the depths of GitHub. Straight to your inbox — once delivery exists. No issue is being sent yet.</p>
         <p><a class="rp-btn rp-btn--primary" href="/newsletter">Sign up for the newsletter ${icon('arrow')}</a></p>
-      </aside>
-      ${relations.products.length
-        ? html`<aside class="rp-article__related">
+      </section>
+      ${relatedBundles.length
+        ? html`<section class="rp-article__related">
             <h2>Products in this story</h2>
-            <div class="rp-grid rp-grid--3">${relations.products.map((p) => productCard(p))}</div>
-          </aside>`
+            <div class="rp-grid rp-grid--3">
+              ${relatedBundles.map((bundle) =>
+                productCard({
+                  ...bundle.product,
+                  review_count: bundle.reviews.filter((review) => review.status === 'accepted').length,
+                  media: bundle.media,
+                }),
+              )}
+            </div>
+            <p class="rp-chiprow">
+              ${relatedBundles
+                .filter((bundle) => bundle.product.company_slug)
+                .map(
+                  (bundle) =>
+                    html`<a class="rp-tag rp-tag--muted" href="/company/${bundle.product.company_slug}">More from ${bundle.product.company_name ?? bundle.product.company_slug}</a>`,
+                )}
+              ${relatedBundles.length >= 2
+                ? html`<a class="rp-tag rp-tag--blue" href="/compare?a=${relatedBundles[0]!.product.slug}&amp;b=${relatedBundles[1]!.product.slug}">Compare these products ${icon('compare')}</a>`
+                : null}
+            </p>
+          </section>`
+        : null}
+      ${labsBundles.length
+        ? html`<section class="rp-article__related">
+            <h2>Potato Labs on these products</h2>
+            <ul class="rp-list">
+              ${labsBundles.map(
+                (bundle) => html`<li><a href="/product/${bundle.product.slug}#labs">
+                  <span class="rp-list__main"><b>${bundle.product.name}</b><em>${bundle.benchmarks.length} original Potato Labs measurement${bundle.benchmarks.length === 1 ? '' : 's'}: ${bundle.benchmarks
+                    .slice(0, 2)
+                    .map((row) => `${row.test_label} ${row.value}${row.unit ? ` ${row.unit}` : ''}`)
+                    .join(' · ')}</em></span>
+                </a></li>`,
+              )}
+            </ul>
+            <p class="rp-fineprint">Our own measurements, kept separate from aggregated review scores. <a href="/labs">All lab results</a>.</p>
+          </section>`
         : null}
       ${seriesRows.length && seriesDef
-        ? html`<aside class="rp-article__related">
+        ? html`<section class="rp-article__related">
             <h2>More in ${seriesDef.name}</h2>
             <ul class="rp-list">
               ${seriesRows.map(
@@ -211,10 +340,10 @@ pages.get('/article/:slug', async (c) => {
               )}
             </ul>
             <p><a class="rp-tag rp-tag--blue" href="/series/${seriesDef.slug}">All of ${seriesDef.name} ${icon('arrow')}</a></p>
-          </aside>`
+          </section>`
         : null}
       ${related.length
-        ? html`<aside class="rp-article__related">
+        ? html`<section class="rp-article__related">
             <h2>Related reading</h2>
             <ul class="rp-list">
               ${related.map(
@@ -223,9 +352,10 @@ pages.get('/article/:slug', async (c) => {
                 </a></li>`,
               )}
             </ul>
-          </aside>`
+            <p><a class="rp-tag rp-tag--blue" href="${divisionPath}">More from ${divisionName} ${icon('arrow')}</a></p>
+          </section>`
         : null}
-      <aside class="rp-article__share">
+      <section class="rp-article__share">
         <h2>Share this story</h2>
         <p class="rp-chiprow">
           <a class="rp-tag rp-tag--blue" href="${permalink}" rel="bookmark">Permalink</a>
@@ -234,38 +364,46 @@ pages.get('/article/:slug', async (c) => {
           <a class="rp-tag rp-tag--blue" href="https://mastodonshare.com/?text=${shareText}%20${shareUrl}" rel="noopener noreferrer nofollow">Share on Mastodon</a>
           <a class="rp-tag rp-tag--muted" href="/rss.xml">RSS</a>
         </p>
-      </aside>
+      </section>
     </div>
   </article>`;
-  const published = article.published_at ?? article.created_at;
-  const articleUrl = `${origin}/article/${article.slug}`;
-  const jsonLdData = {
-    '@context': 'https://schema.org',
-    '@type': 'NewsArticle',
-    headline: article.title,
-    description: article.dek ?? undefined,
-    datePublished: published,
-    dateModified: article.updated_at,
-    author: { '@type': 'Organization', name: article.author_name },
-    publisher: { '@type': 'Organization', name: BRAND.name },
-    mainEntityOfPage: articleUrl,
-    image: hero ? (hero.url.startsWith('http') ? hero.url : `${origin}${hero.url}`) : `${origin}/og/article-${article.slug}.svg`,
-    isAccessibleForFree: true,
-  };
+  const activeKey = article.division === 'deep_fried' ? 'deep' : article.division === 'fresh_spuds' ? 'fresh' : article.division === 'labs' ? 'labs' : 'daily';
   return c.html(
     refShell(
       c,
       {
         title: article.title,
-        description: article.dek ?? undefined,
-        active: 'daily',
+        description: article.dek ?? `${divisionName} story from ${BRAND.name}.`,
+        active: activeKey,
         bodyClass: 'rp-page',
         canonical: `/article/${article.slug}`,
         type: 'article',
         image: `/og/article-${article.slug}.svg`,
-        published,
-        modified: article.updated_at,
-        jsonLd: jsonLdData,
+        imageAlt: `Social card for: ${article.title}`,
+        published: publishedDate,
+        modified: updatedIso,
+        section: divisionName,
+        tags: [divisionName, ...(seriesDef ? [seriesDef.name] : [])],
+        jsonLd: jsonLdGraph(
+          organizationNode(origin),
+          newsArticleNode({
+            origin,
+            slug: article.slug,
+            title: article.title,
+            dek: article.dek,
+            authorName: article.author_name,
+            authorRole: article.author_role,
+            published: publishedDate,
+            modified: updatedIso,
+            divisionName,
+            seriesName: seriesDef?.name ?? null,
+            heroUrl: hero?.url ?? null,
+            wordCount,
+            minutes,
+            products: relatedBundles.map((bundle) => ({ name: bundle.product.name, slug: bundle.product.slug })),
+          }),
+          breadcrumbNode(origin, crumbs),
+        ),
       },
       body,
     ).toString(),
@@ -327,7 +465,19 @@ pages.get('/community', async (c) => {
         </div>`
       : html`<p class="rp-empty">No community review has been approved yet. When one arrives, a person reads it first. We are not going to invent owners to fill the page.</p>`}
   </section>`;
-  return c.html(refShell(c, { title: 'Community reviews', active: 'community', bodyClass: 'rp-page' }, body).toString());
+  return c.html(
+    refShell(
+      c,
+      {
+        title: 'Community reviews',
+        description: 'Owner reviews from readers of The Rotten Potato. Moderated, disclosed, and kept separate from publisher review scores.',
+        active: 'community',
+        canonical: '/community',
+        bodyClass: 'rp-page',
+      },
+      body,
+    ).toString(),
+  );
 });
 
 /**
@@ -361,6 +511,7 @@ for (const division of DIVISION_PAGES) {
       </div>
     </section>
     <section class="rp-wrap rp-section">
+      <h2 class="rp-sr">Latest in ${meta.name}</h2>
       ${lead
         ? html`<div class="rp-latest">
             <div class="rp-latest__cards">
@@ -373,7 +524,24 @@ for (const division of DIVISION_PAGES) {
         : html`<p class="rp-empty">Nothing is published here yet. Drafts arrive with their sources and wait for a person. An empty section is not a reason to publish something.</p>`}
       <p class="rp-fineprint">Every factual story keeps its source links and dates on the page. If we cannot evidence it, it does not go out.</p>
     </section>`;
-    return c.html(refShell(c, { title: meta.name, description: meta.tagline, active: division.active, bodyClass: 'rp-page' }, body).toString());
+    const origin = c.get('origin') ?? '';
+    return c.html(
+      refShell(
+        c,
+        {
+          title: meta.name,
+          description: `${meta.tagline}. ${pick(division.lang.lede, division.key)}`,
+          active: division.active,
+          canonical: division.path,
+          bodyClass: 'rp-page',
+          jsonLd: jsonLdGraph(
+            organizationNode(origin),
+            breadcrumbNode(origin, [{ name: 'Home', href: '/' }, { name: meta.name, href: division.path }]),
+          ),
+        },
+        body,
+      ).toString(),
+    );
   });
 }
 
@@ -382,7 +550,35 @@ pages.get('/search', async (c) => {
   const demo = c.get('demoMode');
   const q = (c.req.query('q') ?? '').trim().slice(0, 80);
   const results = q.length >= 2 ? await searchAll(c.env.DB, q, demo) : { products: [], articles: [], companies: [] };
-  const total = results.products.length + results.articles.length + results.companies.length;
+  // Search relevance: exact and prefix name matches first, then title matches,
+  // then the rest. No click tracking, no hidden ranking model.
+  const ql = q.toLowerCase();
+  const productRank = (row: ProductRow): number => {
+    const name = row.name.toLowerCase();
+    let rank = 0;
+    if (name === ql) rank += 100;
+    else if (name.startsWith(ql)) rank += 60;
+    else if (name.includes(ql)) rank += 30;
+    if ((row.company_name ?? '').toLowerCase().includes(ql)) rank += 10;
+    if (row.spudscore != null) rank += 1;
+    return rank;
+  };
+  const articleRank = (row: ArticleRow): number => {
+    const title = row.title.toLowerCase();
+    let rank = 0;
+    if (title.startsWith(ql)) rank += 40;
+    else if (title.includes(ql)) rank += 25;
+    if ((row.dek ?? '').toLowerCase().includes(ql)) rank += 10;
+    return rank;
+  };
+  const sortedProducts = [...results.products].sort((a, b) => productRank(b) - productRank(a));
+  const sortedArticles = [...results.articles].sort(
+    (a, b) => articleRank(b) - articleRank(a) || String(b.published_at ?? '').localeCompare(String(a.published_at ?? '')),
+  );
+  const matchedSeries = q.length >= 2
+    ? SERIES.filter((def) => `${def.name} ${def.tagline} ${def.description}`.toLowerCase().includes(ql)).slice(0, 4)
+    : [];
+  const total = results.products.length + results.articles.length + results.companies.length + matchedSeries.length;
   const body = html`
   <section class="rp-masthead">
     <div class="rp-wrap">
@@ -393,7 +589,7 @@ pages.get('/search', async (c) => {
         <input id="search-q" type="search" name="q" value="${q}" placeholder="Product, AI model, maker…" />
         <button class="rp-btn rp-btn--primary" type="submit">Search</button>
       </form>
-      ${q.length >= 2 ? html`<p class="rp-fineprint" role="status">${total} result${total === 1 ? '' : 's'}: ${results.products.length} products, ${results.articles.length} articles, ${results.companies.length} makers.</p>` : null}
+      ${q.length >= 2 ? html`<p class="rp-fineprint" role="status">${total} result${total === 1 ? '' : 's'}: ${results.products.length} products, ${results.articles.length} articles, ${results.companies.length} makers${matchedSeries.length ? `, ${matchedSeries.length} series` : ''}. Sorted by name and title match.</p>` : null}
     </div>
   </section>
   <section class="rp-wrap rp-section">
@@ -402,11 +598,17 @@ pages.get('/search', async (c) => {
       : total === 0
         ? html`<p class="rp-empty"><b>${pick(LANG.searchEmpty, q)}</b> We only index records we hold, so an empty result is a real answer. Try a shorter word, or the maker's name.</p>`
         : html`
-          ${results.products.length ? html`<h2 class="rp-h2">Products</h2><div class="rp-grid rp-grid--4">${results.products.map((p) => productCard(p))}</div>` : null}
-          ${results.articles.length
+          ${matchedSeries.length
+            ? html`<h2 class="rp-h2">Series</h2>
+                <ul class="rp-list rp-list--two">${matchedSeries.map(
+                  (def) => html`<li><a href="/series/${def.slug}"><span class="rp-list__main"><b>${def.name}</b><em>${def.tagline}</em></span></a></li>`,
+                )}</ul>`
+            : null}
+          ${sortedProducts.length ? html`<h2 class="rp-h2${matchedSeries.length ? ' rp-h2--spaced' : ''}">Products</h2><div class="rp-grid rp-grid--4">${sortedProducts.map((p) => productCard(p))}</div>` : null}
+          ${sortedArticles.length
             ? html`<h2 class="rp-h2 rp-h2--spaced">Articles</h2>
-                <ul class="rp-list">${results.articles.map(
-                  (row) => html`<li><a href="/article/${row.slug}"><span class="rp-list__main"><b>${row.title}</b><em>${row.division.replace('_', ' ')} · ${formatDate(row.published_at)}</em></span></a></li>`,
+                <ul class="rp-list">${sortedArticles.map(
+                  (row) => html`<li><a href="/article/${row.slug}"><span class="rp-list__main"><b>${row.title}</b><em>${DIVISIONS[row.division as DivisionKey]?.name ?? row.division.replace('_', ' ')} · ${formatDate(row.published_at)}</em></span></a></li>`,
                 )}</ul>`
             : null}
           ${results.companies.length
@@ -416,7 +618,18 @@ pages.get('/search', async (c) => {
                 )}</ul>`
             : null}`}
   </section>`;
-  return c.html(refShell(c, { title: q.length >= 2 ? `Search: ${q}` : 'Search', noindex: true, bodyClass: 'rp-page' }, body).toString());
+  return c.html(
+    refShell(
+      c,
+      {
+        title: q.length >= 2 ? `Search: ${q}` : 'Search',
+        description: 'Search The Rotten Potato product records, reviews, articles, series and makers.',
+        noindex: true,
+        bodyClass: 'rp-page',
+      },
+      body,
+    ).toString(),
+  );
 });
 
 /**
@@ -458,7 +671,18 @@ pages.get('/companies', async (c) => {
       )}
     </ul>
   </section>`;
-  return c.html(refShell(c, { title: 'Makers', bodyClass: 'rp-page' }, body).toString());
+  return c.html(
+    refShell(
+      c,
+      {
+        title: 'Makers',
+        description: 'The companies and makers with a product record on The Rotten Potato, and how many products each one has.',
+        canonical: '/companies',
+        bodyClass: 'rp-page',
+      },
+      body,
+    ).toString(),
+  );
 });
 
 /** One maker: their record plus the products we hold. */
@@ -496,5 +720,21 @@ pages.get('/company/:slug', async (c) => {
       ? html`<div class="rp-grid rp-grid--4">${products.map((p) => productCard(p))}</div>`
       : html`<p class="rp-empty">No product from this maker is on file yet.</p>`}
   </section>`;
-  return c.html(refShell(c, { title: company.name, description: company.description ?? undefined, bodyClass: 'rp-page' }, body).toString());
+  const origin = c.get('origin') ?? '';
+  return c.html(
+    refShell(
+      c,
+      {
+        title: company.name,
+        description: `${company.description ? `${company.description.replace(/\s+$/, '')} ` : ''}${company.name}: ${products.length} product${products.length === 1 ? '' : 's'} on file with evidence and scores where they exist.`,
+        canonical: `/company/${c.req.param('slug')}`,
+        bodyClass: 'rp-page',
+        jsonLd: jsonLdGraph(
+          organizationNode(origin),
+          breadcrumbNode(origin, [{ name: 'Home', href: '/' }, { name: 'Makers', href: '/companies' }, { name: company.name }]),
+        ),
+      },
+      body,
+    ).toString(),
+  );
 });

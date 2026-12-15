@@ -1,0 +1,47 @@
+{
+  "slug": "solidigm-2-5tb-plc-nand-isscc",
+  "verdict": "keep",
+  "title": "Solidigm's 240-layer NAND reaches 2.5 Tb per die. The endurance figures are missing.",
+  "dek": "Five bits per cell buys 20% more capacity per package than the competition's 2 Tb QLC. It also halves the voltage margin, and the only customers named are hyperscalers who mostly read.",
+  "angle": "The density record is real, but the product is aimed at read-mostly hyperscale storage, so the missing endurance figures are the story.",
+  "division": "deep_fried",
+  "series": null,
+  "series_order": null,
+  "summary": "A solid analysis of a conference disclosure. Every core figure matches the ISSCC advance program and the trade coverage, and the article correctly frames the announcement as read-only for desktop buyers. The explanation of why PLC is a trade (32 threshold states, narrower margins, more error correction) gives the reader the context the capacity headline leaves out.",
+  "strengths": [
+    "Leads with the number and immediately names the missing figure that matters.",
+    "Accurately reports the comparison: 2.5 Tb PLC on 240 layers vs 2 Tb QLC on 332 layers, and the resulting package-capacity advantage.",
+    "Explains the engineering trade in plain language without overclaiming.",
+    "Says clearly it is a conference paper, not a product, and that endurance, retention and latency are undisclosed.",
+    "Correctly tells the reader this is not about their next desktop SSD yet."
+  ],
+  "issues": [
+    {
+      "severity": "low",
+      "type": "fact",
+      "detail": "The article says Kioxia/SanDisk's 332-layer BiCS10 QLC device 'holds 2 Tb per package'. The cited report and other coverage describe a 2 Tb device/die; 'per package' is imprecise. Change to 'per die' or 'device'."
+    }
+  ],
+  "sources_checked": [
+    {
+      "url": "https://www.tomshardware.com/pc-components/storage/solidigm-packs-2-5-tb-into-240-layer-plc-3d-nand-for-hyperscale-ssds-5-bit-per-cell-floating-gate-memory-targets-read-intensive-hyperscale-ssds",
+      "status": "verified",
+      "note": "Confirms the Kioxia/SanDisk 332-layer BiCS10 QLC figure of 37.6 Gb/mm2 vs 2 Tb and the +20% capacity-per-package claim."
+    },
+    {
+      "url": "https://submissions.mirasmart.com/ISSCC2027/PDF/ISSCC2027AdvanceProgram.pdf",
+      "status": "verified",
+      "note": "Additional check via search result: ISSCC 2027 session 30.4 lists 'A 2.5Tb 5b/Cell 240-Layer Floating-Gate 3D-NAND Flash Memory ... for a 31Gb/mm2 Bit Density and Hyperscale SSD Deployment', Solidigm, February 2027."
+    },
+    {
+      "url": "https://hwbusters.com/news/solidigm-fits-2-5-tb-into-a-240-layer-plc-nand-die-out-storing-332-layer-qlc/",
+      "status": "verified",
+      "note": "Additional check: confirms 31 Gb/mm2, no product name or shipping date, ~83 mm2 estimated die size is a third-party estimate, 25% more per die than 2 Tb QLC, and that endurance/retention figures are not disclosed."
+    }
+  ],
+  "corrections": [],
+  "value_to_reader": "Gives the reader the real comparison behind the density claim and a clear answer to whether PLC matters to them today: not yet, and the endurance numbers will decide it.",
+  "originality": "Original framing of the trade-offs; not a rewritten press release.",
+  "voice_notes": "Measured, technically literate, avoids mockery. Fits Deep Fried: evidence first, then the gap. Keep as published.",
+  "unpublish_reason": null
+}

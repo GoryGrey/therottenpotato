@@ -19,6 +19,7 @@ const ADMIN_NAV: { section: string; href: string; label: string; role: SessionUs
   { section: 'queue', href: '/admin/queue', label: 'Editorial queue', role: 'editor' },
   { section: 'sources', href: '/admin/sources', label: 'Sources', role: 'editor' },
   { section: 'newsletter', href: '/admin/newsletter', label: 'Newsletter', role: 'editor' },
+  { section: 'outreach', href: '/admin/outreach', label: 'Outreach', role: 'editor' },
   { section: 'claims', href: '/admin/claims', label: 'Claim checks', role: 'editor' },
   { section: 'jobs', href: '/admin/jobs', label: 'Ingestion', role: 'editor' },
   { section: 'settings', href: '/admin/settings', label: 'Settings', role: 'editor' },
@@ -772,6 +773,7 @@ export interface ArticleFormValues {
   title: string;
   slug: string;
   dek: string;
+  angle: string;
   division: string;
   format: string;
   author_name: string;
@@ -794,6 +796,7 @@ export function emptyArticleForm(authorName: string, authorRole: string): Articl
     title: '',
     slug: '',
     dek: '',
+    angle: '',
     division: 'daily_rot',
     format: 'news',
     author_name: authorName,
@@ -840,6 +843,11 @@ export function articleFormPage(
         <div class="field">
           <label for="a-dek">Standfirst</label>
           <textarea class="textarea textarea--short" id="a-dek" name="dek" maxlength="400">${v.dek}</textarea>
+        </div>
+        <div class="field">
+          <label for="a-angle">Editorial angle (required to publish)</label>
+          <input class="input" id="a-angle" name="angle" maxlength="300" value="${v.angle}" placeholder="One sentence: why does this story matter?" />
+          <p class="field__hint">The editorial quality gate checks this before publication; it is not shown as a byline.</p>
         </div>
         <div class="form-grid">
           <div class="field">

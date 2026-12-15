@@ -1,0 +1,64 @@
+{
+  "slug": "corporate-compost-hp-dynamic-security",
+  "verdict": "rewrite",
+  "title": "Corporate Compost: HP's printers still decide which ink counts as ink",
+  "dek": "HP calls it Dynamic Security. Its own support page says a firmware update can block a cartridge that worked yesterday, including one you already bought.",
+  "angle": "HP's own support page and dated court coverage document a remote switch over which cartridges work after the sale.",
+  "division": "deep_fried",
+  "series": "corporate-compost",
+  "series_order": 1,
+  "summary": "A well-evidenced investigation. Every HP quote is verbatim from the support page; the settlement and dismissal coverage, the March 2026 EPEAT story and the June 2026 HP response with its figures all check out against the primary sources. The only structural defect is the duplicated title and dek at the top of the body (with CRLF line endings). Rewrite removes the duplication and lightly tightens the opening; the argument and sources stay.",
+  "strengths": [
+    "Quotes HP's own support document instead of relying on critics.",
+    "Gives both sides: HP's counterfeit and quality argument is reported fairly with its own numbers.",
+    "Separates documented facts from the judgement about motive.",
+    "Actionable ending: check the model and the firmware update setting."
+  ],
+  "issues": [
+    {
+      "severity": "medium",
+      "type": "writing",
+      "detail": "Body begins with the title as a level-one heading and repeats the dek (CRLF line endings)."
+    },
+    {
+      "severity": "low",
+      "type": "fact",
+      "detail": "The settlement details from Ars Technica are accurate: HP agreed to continue disclosures for a list of 'Class Printers', including that Dynamic Security is designed to block cartridges using a non-HP chip and may be delivered through periodic firmware updates, and paid no monetary damages to the class. The fetched article extract only showed the headline and a side note; the disclosure wording was confirmed against the settlement notice and agreement."
+    }
+  ],
+  "sources_checked": [
+    {
+      "url": "https://support.hp.com/us-en/document/ish_7470520-7449625-16",
+      "status": "verified",
+      "note": "Verbatim: 'Dynamic security equipped printers are intended to work only with cartridges that have new or reused HP chips or electronic circuitry.' Firmware updates 'can also block cartridges using a non-HP chip or modified or non-HP circuitry from working in the printer, including cartridges that work today.' Enrolling in Instant Ink or using ePrint requires automatic online firmware updates. Non-HP cartridge use does not void warranty, but attributable failure or damage is not covered."
+    },
+    {
+      "url": "https://arstechnica.com/gadgets/2025/03/hp-avoids-monetary-damages-over-bricked-printers-in-class-action-settlement/",
+      "status": "verified",
+      "note": "19 March 2025. Headline confirms no monetary damages. Disclosure requirements for 'Class Printers', including Dynamic Security blocking non-HP chips and arriving through periodic firmware updates, confirmed via the settlement notice (support.hp.com/us-en/document/ish_11775540-11775594-16) and settlement agreement."
+    },
+    {
+      "url": "https://www.reuters.com/legal/government/hp-defeats-us-consumer-lawsuit-over-ink-cartridge-replacements-2025-10-01",
+      "status": "verified",
+      "note": "1 Oct 2025. Federal judge dismissed proposed class action accusing HP of forcing US customers to pay inflated prices for HP ink by blocking some third-party cartridges."
+    },
+    {
+      "url": "https://arstechnica.com/gadgets/2026/03/hp-has-new-incentive-to-stop-blocking-third-party-ink-in-its-printers",
+      "status": "verified",
+      "note": "12 March 2026. EPEAT 2.0 bans firmware updates that brick third-party ink; Int'l ITC skeptical; quote 'HP released firmware 2602A/B on January 29, 2026 across eleven printer models' matches."
+    },
+    {
+      "url": "https://www.hp.com/us-en/newsroom/blogs/2026/protecting-the-promise-behind-every-hp-printer-cartridge.html",
+      "status": "verified",
+      "note": "18 June 2026, Joe Pacula, SVP and Division President, Print Supplies Business Worldwide. German judgment against Ninestar (rebranded Pantum) and four subsidiaries over G&G parallel imports of HP 963XL cartridges, EP3530470; Ninestar and three subsidiaries appealed; 1,700+ Amazon listings removed in Q1 2026; about 120,000 lookalike listings removed with Amazon, eBay and Facebook in H1 2025; three HP-commissioned studies including January 2026 SpencerLab: 60% of remanufactured cartridges defective, 59% fewer pages than advertised."
+    }
+  ],
+  "corrections": [
+    "Removed the duplicated title heading and standfirst from the body.",
+    "Tightened the opening paragraph without changing any fact.",
+    "Corrected 'Joe Pacula' attribution formatting and kept all quotes verbatim."
+  ],
+  "value_to_reader": "Shows a reader how to check whether a printer they own or plan to buy authenticates cartridges, and documents both HP's position and the evidence against it.",
+  "originality": "Brings the support page, two court outcomes, the standards fight and HP's own response into one sourced account.",
+  "voice_notes": "Strong, controlled anger; dry lines land because the facts carry them. Keep the tone and the 'Corporate compost? Yes.' verdict."
+}

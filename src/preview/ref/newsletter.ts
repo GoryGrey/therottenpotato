@@ -107,7 +107,7 @@ function signupPage(
   return c.html(
     refShell(
       c,
-      { title: NEWSLETTER.name, description: NEWSLETTER.tagline, bodyClass: 'rp-page' },
+      { title: NEWSLETTER.name, description: NEWSLETTER.tagline, canonical: '/newsletter', bodyClass: 'rp-page' },
       body,
     ).toString(),
     opts.status ?? 200,
@@ -255,7 +255,7 @@ newsletter.get('/newsletter/issues', async (c) => {
   return c.html(
     refShell(
       c,
-      { title: 'Get the Dirt. archive', description: 'Issues of the Get the Dirt. newsletter that have been sent.', bodyClass: 'rp-page' },
+      { title: 'Get the Dirt. archive', description: 'Issues of the Get the Dirt. newsletter that have been sent.', canonical: '/newsletter/issues', bodyClass: 'rp-page' },
       body,
     ).toString(),
   );
@@ -279,7 +279,7 @@ newsletter.get('/newsletter/issues/:slug', async (c) => {
   return c.html(
     refShell(
       c,
-      { title: issue.title, description: issue.preheader ?? NEWSLETTER.tagline, bodyClass: 'rp-page' },
+      { title: issue.title, description: issue.preheader ?? NEWSLETTER.tagline, canonical: `/newsletter/issues/${issue.slug}`, bodyClass: 'rp-page' },
       body,
     ).toString(),
   );

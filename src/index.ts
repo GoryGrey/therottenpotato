@@ -1,10 +1,11 @@
 import { Hono } from 'hono';
 import type { ExecutionContext } from 'hono';
-import type { AppEnv, Bindings } from './lib/env';
+import { bodyLimit } from 'hono/body-limit';
+import { assertRuntimeConfig, type AppEnv, type Bindings } from './lib/env';
 import { ensureSchema } from './lib/db';
 import { getSettings } from './lib/repo';
 import { BRAND } from './lib/site';
-import { csrfToken, getSessionUser, SESSION_COOKIE } from './lib/auth';
+import { csrfToken, getSessionUser, readCookie, SESSION_COOKIE } from './lib/auth';
 import { layout } from './views/layout';
 import { html } from './lib/html';
 
@@ -18,6 +19,7 @@ import { routes as communityRoutes } from './routes/community';
 import { routes as adminRoutes } from './routes/admin';
 import { routes as studioRoutes } from './routes/admin-newsroom';
 import { routes as adminNewsletterRoutes } from './routes/admin-newsletter';
+import { routes as adminOutreachRoutes } from './routes/admin-outreach';
 import { routes as apiRoutes } from './routes/api';
 import { routes as feedsRoutes } from './routes/feeds';
 import { routes as pagesRoutes } from './routes/pages';
@@ -32,6 +34,9 @@ app.use('*', async (c, next) => {
   if (!c.env.DB) {
     return c.text('Database binding DB is not configured.', 500);
   }
+  // Refuse to serve staging/production with demo mode, a weak session secret
+  // or a missing/non-HTTPS origin. Development stays permissive.
+  assertRuntimeConfig(c.env);
   await ensureSchema(c.env.DB);
   const configuredOrigin = c.env.SITE_ORIGIN?.replace(/\/$/, '');
   c.set('origin', configuredOrigin ?? new URL(c.req.url).origin);
@@ -40,7 +45,7 @@ app.use('*', async (c, next) => {
   c.set('siteName', branding.name);
   c.set('tagline', branding.tagline);
 
-  const token = getCookie(c.req.header('cookie'), SESSION_COOKIE);
+  const token = readCookie(c.req.header('cookie'), SESSION_COOKIE);
   const user = await getSessionUser(c.env.DB, token);
   c.set('user', user);
   c.set('csrf', await csrfToken(c.env, token));
@@ -50,14 +55,31 @@ app.use('*', async (c, next) => {
   c.header('X-Content-Type-Options', 'nosniff');
   c.header('Referrer-Policy', 'strict-origin-when-cross-origin');
   c.header('X-Frame-Options', 'DENY');
+  c.header('Cross-Origin-Opener-Policy', 'same-origin');
+  c.header('Cross-Origin-Resource-Policy', 'same-origin');
   c.header('Permissions-Policy', 'camera=(), microphone=(), geolocation=(), interest-cohort=()');
+  const origin = c.get('origin');
+  if (origin.startsWith('https://')) c.header('Strict-Transport-Security', 'max-age=31536000');
+  // Private and authenticated screens must never be stored by a shared cache.
+  const path = new URL(c.req.url).pathname;
+  const sensitive =
+    path === '/admin' ||
+    path.startsWith('/admin/') ||
+    path === '/account' ||
+    path.startsWith('/account/') ||
+    path === '/login' ||
+    path === '/register' ||
+    path === '/logout' ||
+    path.startsWith('/api/ingest') ||
+    path.startsWith('/newsletter/unsubscribe');
+  if (sensitive && !c.res.headers.has('Cache-Control')) c.header('Cache-Control', 'no-store');
   c.header(
     'Content-Security-Policy',
     [
       "default-src 'self'",
       "script-src 'self' 'unsafe-inline'",
-      "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
-      "font-src 'self' https://fonts.gstatic.com",
+      "style-src 'self' 'unsafe-inline'",
+      "font-src 'self'",
       "img-src 'self' data: https:",
       "connect-src 'self'",
       "form-action 'self'",
@@ -67,6 +89,17 @@ app.use('*', async (c, next) => {
     ].join('; '),
   );
 });
+
+// Refuse oversized request bodies before any route parses a form or JSON.
+// 2 MiB is far above the largest legitimate editorial form and well below a
+// payload that would tie up memory or CPU on a free Worker plan.
+app.use(
+  '*',
+  bodyLimit({
+    maxSize: 2 * 1024 * 1024,
+    onError: (c) => c.text('Request body is too large.', 413),
+  }),
+);
 
 // The approved public design serves the canonical routes. It is mounted first so
 // its page set (home, reviews, product, article, comparison, category, search,
@@ -85,6 +118,7 @@ app.route('/', communityRoutes);
 // main admin router so their /admin/newsroom, /admin/health and /admin/reviews
 // pages win. The existing review moderation POSTs still reach the admin router.
 app.route('/', adminNewsletterRoutes);
+app.route('/', adminOutreachRoutes);
 app.route('/', studioRoutes);
 app.route('/', adminRoutes);
 app.route('/', mediaRoutes);
@@ -134,15 +168,6 @@ async function brandingSettings(db: Bindings['DB']): Promise<{ name: string; tag
   } catch {
     return { name: BRAND.name, tagline: BRAND.tagline };
   }
-}
-
-function getCookie(header: string | undefined, name: string): string | undefined {
-  if (!header) return undefined;
-  for (const part of header.split(';')) {
-    const [key, ...rest] = part.trim().split('=');
-    if (key === name) return decodeURIComponent(rest.join('='));
-  }
-  return undefined;
 }
 
 export default {

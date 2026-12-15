@@ -1,5 +1,6 @@
 import type { D1Database } from './d1';
 import { all, exec, nowIso, one } from './db';
+import { isSafeExternalUrl } from './security';
 
 /**
  * Independent review harvest.
@@ -410,6 +411,9 @@ export async function fetchPage(url: string, fetchImpl: typeof fetch = fetch): P
     return { status: 0, url, body: null, note: 'URL is not valid.' };
   }
   if (parsed.protocol !== 'https:') return { status: 0, url, body: null, note: 'Only https pages are fetched.' };
+  if (!isSafeExternalUrl(parsed.toString(), { httpsOnly: true })) {
+    return { status: 0, url, body: null, note: 'Only public https pages are fetched.' };
+  }
 
   const robots = await robotsFor(parsed.origin, fetchImpl);
   if (robots && !robots.allow) {

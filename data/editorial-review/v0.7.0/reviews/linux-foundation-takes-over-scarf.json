@@ -1,0 +1,42 @@
+{
+  "slug": "linux-foundation-takes-over-scarf",
+  "verdict": "keep",
+  "title": "Linux Foundation takes over Scarf's open-source usage analytics",
+  "dek": "Scarf's founder joins the foundation, and the platform's assets move from a company that plans to wind down.",
+  "angle": "Maintainers want to know who uses their code; Scarf's move to the Linux Foundation decides who owns that measurement layer.",
+  "division": "daily_rot",
+  "series": null,
+  "series_order": null,
+  "summary": "Accurate, useful and properly sceptical. It reports the asset transfer and the two quotes correctly, explains how Scarf's gateway, pixel and SDK collect signals without cookies, and then explains what the numbers can and cannot show. It also flags the open question about the hosted service's future terms.",
+  "strengths": [
+    "Explains the mechanism in plain terms: gateway redirect, no-cookie pixel, optional SDK.",
+    "Quotes Avi Press and Jim Zemlin accurately and attributes both.",
+    "Lists the opt-out controls (DNT, GPC, DO_NOT_TRACK, SCARF_NO_ANALYTICS) so readers know they exist.",
+    "Sceptical section is genuinely useful: mirrors, distro packages and vendored copies are invisible to a gateway.",
+    "Notes what to watch after the transition rather than declaring it a win."
+  ],
+  "issues": [
+    {
+      "severity": "low",
+      "type": "source",
+      "detail": "The Avi Press quote ends with a full stop inside the quotation where the original sentence continues with a comma ('...taboo in open source,' said Avi Press). The words are verbatim, but a quotation ending on a comma would be more faithful; or truncate without closing punctuation."
+    }
+  ],
+  "sources_checked": [
+    {
+      "url": "https://www.linuxfoundation.org/blog/linux-foundation-to-bring-scarf-usage-intelligence-to-the-global-open-source-community",
+      "status": "verified",
+      "note": "Confirms 3 December 2026, transfer of core assets from Scarf Systems, Inc., Avi Press joining the LF, Scarf Systems winding down, IP momentary lookup and discard, DNT/GPC and env var opt-outs, LFX Insights integration, and the Press and Zemlin quotes."
+    },
+    {
+      "url": "https://lfx.linuxfoundation.org/",
+      "status": "verified",
+      "note": "Confirms the LFX platform exists and links to LFX Insights."
+    }
+  ],
+  "corrections": [],
+  "value_to_reader": "Explains who will own a widely used open-source adoption analytics layer, what data it actually keeps, and why its numbers are trend indicators rather than an installation audit.",
+  "originality": "Adds the measurement-limits analysis and the transition watchpoint.",
+  "voice_notes": "Measured, informed, slightly sceptical without sneering. Keep as published.",
+  "unpublish_reason": null
+}

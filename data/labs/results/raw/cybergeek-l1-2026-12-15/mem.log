@@ -1,0 +1,7 @@
+mem array_mb=128 runs=5 threads=1
+mem run=1 copy_gbs=6.940 triad_gbs=15.567 copy_s=0.039 triad_s=0.026
+mem run=2 copy_gbs=13.091 triad_gbs=16.545 copy_s=0.021 triad_s=0.024
+mem run=3 copy_gbs=12.561 triad_gbs=15.952 copy_s=0.021 triad_s=0.025
+mem run=4 copy_gbs=12.762 triad_gbs=15.743 copy_s=0.021 triad_s=0.026
+mem run=5 copy_gbs=12.718 triad_gbs=15.990 copy_s=0.021 triad_s=0.025
+mem median copy_gbs=12.718 triad_gbs=15.952

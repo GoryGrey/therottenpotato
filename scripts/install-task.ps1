@@ -24,7 +24,9 @@
   Interval in minutes. Default: 30.
 
 .PARAMETER BunPath
-  Full path to bun.exe. Default: whatever `Get-Command bun` finds.
+  Full path to bun.exe. Default: whichever `Get-Command bun` finds, then
+  $env:FREEBUFF_BUN, then common per-user install paths (including the
+  desktop app's bundled bun.exe).
 
 .PARAMETER Unregister
   Remove the task instead of creating it.
@@ -57,6 +59,8 @@ if ($Unregister) {
   exit 0
 }
 
+# -Unregister only removes the named task; it does not change anything else.
+
 if (-not $BunPath) {
   $bun = Get-Command bun -ErrorAction SilentlyContinue
   if ($bun) {
@@ -64,13 +68,32 @@ if (-not $BunPath) {
   } elseif ($env:FREEBUFF_BUN -and (Test-Path $env:FREEBUFF_BUN)) {
     $BunPath = $env:FREEBUFF_BUN
   } else {
-    throw 'bun.exe was not found. Pass -BunPath "C:\path\to\bun.exe".'
+    # Common install locations. PowerShell's PATH often does not include the
+    # folder a desktop app uses for its bundled bun.exe.
+    $candidates = @(
+      (Join-Path $env:LOCALAPPDATA 'Programs\@codebufffreebuff-desktop\resources\bun\bun.exe'),
+      (Join-Path $env:USERPROFILE '.bun\bin\bun.exe')
+    )
+    foreach ($candidate in $candidates) {
+      if ($candidate -and (Test-Path $candidate)) {
+        $BunPath = $candidate
+        break
+      }
+    }
   }
+}
+
+if (-not $BunPath -or -not (Test-Path $BunPath)) {
+  throw 'bun.exe was not found. Pass -BunPath "C:\path\to\bun.exe".'
 }
 
 if (-not (Test-Path (Join-Path $repo 'scripts/research-daemon.ts'))) {
   throw "Run this from the project checkout: $repo does not look like The Rotten Potato."
 }
+
+# The task redirects output to .data\logs\task.log; make sure the folder exists
+# before Task Scheduler runs cmd.exe for the first time.
+New-Item -ItemType Directory -Force -Path (Join-Path $repo '.data\logs') | Out-Null
 
 # cmd.exe keeps the working directory and lets bun's own argument parsing work.
 $arguments = '/c ""{0}" run scripts/research-daemon.ts --live --cycles 1 --steps newsroom,discovery,drafts,reviews,scores,catalog,health,summary --log ".data\logs" >> ".data\logs\task.log" 2>&1"' -f $BunPath

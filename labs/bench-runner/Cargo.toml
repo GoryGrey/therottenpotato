@@ -1,0 +1,16 @@
+[package]
+name = "potato-labs-runner"
+version = "1.0.0"
+edition = "2021"
+description = "Portable, dependency-free benchmark runner for Potato Labs. No external crates."
+license = "MIT"
+
+[[bin]]
+name = "potato-labs-runner"
+path = "src/main.rs"
+
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1
+panic = "abort"

@@ -1,14 +1,11 @@
 import { Hono } from 'hono';
 import type { AppEnv } from '../../lib/env';
-import { html, truncate } from '../../lib/html';
+import { html } from '../../lib/html';
 import { all } from '../../lib/db';
-import { refShell, readMinutes } from './layout';
-import { icon } from './parts';
-import { formatDate } from '../../lib/format';
+import { refShell } from './layout';
 import { BRAND } from '../../lib/site';
+import { formatDate } from '../../lib/format';
 import { LANG, pick, DEFAULT_VERDICT_BANDS, bandRange, UNRATED_VERDICT } from '../../lib/brand';
-import { WHAT_THE_SPUD, listSeries, seriesCount } from '../../lib/series';
-import { DIVISIONS } from '../../lib/format';
 
 /**
  * Information pages and the What the Spud?! series, in the public design.
@@ -32,7 +29,7 @@ info.get('/about', (c) => {
   </section>
   <section class="rp-wrap rp-section rp-prose">
     <h2>What this is</h2>
-    <p>A review index, a news desk and a small bench. We collect what independent reviewers found, we read the primary documents, and we publish the method behind every number. We have not run lab tests yet. When we do, they will be labelled as ours; until then, every measurement on the site belongs to somebody else and says so.</p>
+    <p>A review index, a news desk and a small bench. We collect what independent reviewers found, we read the primary documents, and we publish the method behind every number. Measurements from our own bench are labelled <a href="/labs">Potato Labs</a>, with the machine, procedure and raw output on file. Third-party review scores stay labelled as third-party evidence. A page never presents one as the other.</p>
     <p>We are not a shop and not an affiliate directory. There are no sponsored verdicts, no paid placements in the rankings, and no "editor's choice" badge for sale.</p>
 
     <h2>What we mean by a score</h2>
@@ -56,11 +53,17 @@ info.get('/about', (c) => {
     <p>The potato in the headphones is not a person and has not used anything. It is the house attitude: curious about the technology, tired of the sales pitch. It does not write reviews and it does not have a biography.</p>
 
     <h2>The newsletter</h2>
-    <p>${pick(LANG.newsletter.title)} ${pick(LANG.newsletter.lede)} The list is not open yet. When the first issue exists, the signup will exist too. We are not collecting addresses for a product that does not ship.</p>
+    <p>${pick(LANG.newsletter.title)} ${pick(LANG.newsletter.lede)} The Get the Dirt. list records your address and explicit consent, but no issue can be sent while no email provider is connected. The <a href="/newsletter">signup page</a> says so plainly, and a draft is never shown as a sent issue.</p>
 
     <p class="rp-fineprint">Written and reviewed by the editorial desk. Questions and corrections: see <a href="/corrections">corrections</a>.</p>
   </section>`;
-  return c.html(refShell(c, { title: 'About', description: pick(LANG.about.lede), bodyClass: 'rp-page' }, body).toString());
+  return c.html(
+    refShell(
+      c,
+      { title: 'About', description: pick(LANG.about.lede), canonical: '/about', bodyClass: 'rp-page' },
+      body,
+    ).toString(),
+  );
 });
 
 info.get('/advertise', (c) => {
@@ -90,7 +93,9 @@ info.get('/advertise', (c) => {
     <p>If a maker sends hardware, the review says so, and the unit is returned or given away when the work is done. A free sample never guarantees coverage, and it never raises a score. Evidence that a sample came with conditions is published.</p>
     <p class="rp-fineprint">Rates and availability are not published while the site is running locally. No advertising is live.</p>
   </section>`;
-  return c.html(refShell(c, { title: 'Advertise', description: pick(LANG.advertise.lede), bodyClass: 'rp-page' }, body).toString());
+  return c.html(
+    refShell(c, { title: 'Advertise', description: pick(LANG.advertise.lede), canonical: '/advertise', bodyClass: 'rp-page' }, body).toString(),
+  );
 });
 
 info.get('/editorial-policy', (c) => {
@@ -119,7 +124,18 @@ info.get('/editorial-policy', (c) => {
     <p>We criticise products, prices and decisions. We do not run personal attacks on employees, and we do not publish private information to win an argument.</p>
     <p class="rp-fineprint">Questions, complaints and corrections: <a href="/corrections">corrections</a>. See also the <a href="/methodology">SpudScore methodology</a>.</p>
   </section>`;
-  return c.html(refShell(c, { title: 'Editorial policy', description: 'How The Rotten Potato stays independent, and what we do when we get it wrong.', bodyClass: 'rp-page' }, body).toString());
+  return c.html(
+    refShell(
+      c,
+      {
+        title: 'Editorial policy',
+        description: 'How The Rotten Potato stays independent, and what we do when we get it wrong.',
+        canonical: '/editorial-policy',
+        bodyClass: 'rp-page',
+      },
+      body,
+    ).toString(),
+  );
 });
 
 info.get('/methodology', (c) => {
@@ -167,7 +183,18 @@ info.get('/methodology', (c) => {
     <p>Every score can be recomputed from the stored evidence. When a source is added, corrected or found stale, the score is recalculated and the verification record keeps the old value. A change to the method gets a new version number and a note here.</p>
     <p class="rp-fineprint">The engine is <code>src/lib/spudscore.ts</code>. If this page and the code disagree, the code is wrong or the release is. Tell us and we will fix one of them publicly.</p>
   </section>`;
-  return c.html(refShell(c, { title: 'SpudScore methodology', description: 'How independent reviews, reader ratings and verified lab results become a SpudScore, and when they do not.', bodyClass: 'rp-page' }, body).toString());
+  return c.html(
+    refShell(
+      c,
+      {
+        title: 'SpudScore methodology',
+        description: 'How independent reviews, reader ratings and verified lab results become a SpudScore, and when they do not.',
+        canonical: '/methodology',
+        bodyClass: 'rp-page',
+      },
+      body,
+    ).toString(),
+  );
 });
 
 info.get('/corrections', async (c) => {
@@ -195,58 +222,16 @@ info.get('/corrections', async (c) => {
         )}</ul>`
       : html`<p class="rp-empty">No corrections on file. That is a statement about the record, not a promise about the future.</p>`}
   </section>`;
-  return c.html(refShell(c, { title: 'Corrections', bodyClass: 'rp-page' }, body).toString());
-});
-
-info.get('/what-the-spud', async (c) => {
-  const demo = c.get('demoMode');
-  const [rows, count] = await Promise.all([
-    listSeries(c.env.DB, WHAT_THE_SPUD.slug, demo),
-    seriesCount(c.env.DB, WHAT_THE_SPUD.slug, demo),
-  ]);
-  const lead = rows[0] ?? null;
-  const body = html`
-  <section class="rp-masthead">
-    <div class="rp-wrap">
-      ${kicker('Series')}
-      <h1 class="rp-masthead__title">${WHAT_THE_SPUD.name}</h1>
-      <p class="rp-masthead__lede">${WHAT_THE_SPUD.description}</p>
-      <p class="rp-chiprow">
-        <span class="rp-tag rp-tag--blue">${count} ${count === 1 ? 'story' : 'stories'}</span>
-        <span class="rp-tag rp-tag--muted">Every claim sourced</span>
-      </p>
-    </div>
-  </section>
-  <section class="rp-wrap rp-section">
-    ${lead
-      ? html`<div class="rp-latest"><div class="rp-latest__cards">
-          <article class="rp-lead">
-            <a class="rp-lead__media" href="/article/${lead.slug}"><span class="rp-lead__noimg"><span>What the Spud?!</span></span></a>
-            <div class="rp-lead__body">
-              <p class="rp-kicker">What the Spud?! · ${DIVISIONS[lead.division as keyof typeof DIVISIONS]?.name ?? 'News'}</p>
-              <h3><a href="/article/${lead.slug}">${lead.title}</a></h3>
-              <p class="rp-lead__dek">${truncate(lead.dek ?? '', 170)}</p>
-              <p class="rp-lead__meta">${readMinutes(lead.body_md)} min read · ${formatDate(lead.published_at)}</p>
-            </div>
-          </article>
-        </div></div>
-        <div class="rp-divlist">
-          ${rows.slice(1).map(
-            (row) => html`<article class="rp-strow">
-              <p class="rp-kicker">What the Spud?! · ${DIVISIONS[row.division as keyof typeof DIVISIONS]?.name ?? 'News'}</p>
-              <h3><a href="/article/${row.slug}">${row.title}</a></h3>
-              <p class="rp-strow__dek">${truncate(row.dek ?? '', 95)}</p>
-              <p class="rp-strow__meta">${readMinutes(row.body_md)} min read</p>
-            </article>`,
-          )}
-        </div>`
-      : html`<div class="rp-emptyband">
-          <p class="rp-kicker">Series</p>
-          <h3>Nothing deserves the name yet.</h3>
-          <p>What the Spud?! only runs when something genuinely strange happens and we can source it. A running feature does not get to invent its own subjects.</p>
-          <p class="rp-chiprow"><a class="rp-tag rp-tag--blue" href="/daily-rot">The Daily Rot</a><a class="rp-tag rp-tag--blue" href="/deep-fried">Deep Fried</a></p>
-        </div>`}
-    <p class="rp-fineprint">Reported stories, sourced to primary documents. Jokes are labelled as jokes. ${icon('potato')}</p>
-  </section>`;
-  return c.html(refShell(c, { title: WHAT_THE_SPUD.name, description: WHAT_THE_SPUD.description, bodyClass: 'rp-page' }, body).toString());
+  return c.html(
+    refShell(
+      c,
+      {
+        title: 'Corrections',
+        description: 'The public corrections log for articles published by The Rotten Potato.',
+        canonical: '/corrections',
+        bodyClass: 'rp-page',
+      },
+      body,
+    ).toString(),
+  );
 });

@@ -23,6 +23,7 @@ import {
 } from '../lib/review-harvest';
 import { recalculateProductScore } from '../lib/score-runner';
 import { sourceHealth } from '../lib/scheduler';
+import { newsroomAttention, selectEditorialTopics } from '../lib/newsroom-attention';
 import {
   healthPage,
   newsroomPage,
@@ -138,7 +139,7 @@ export async function renderNewsroom(c: Context<AppEnv>, error?: string): Promis
   await ensureFeedRegistry(db);
   await ensurePhase2Schema(db);
 
-  const [status, sources, runRows, draftRows, draftTotal, missing] = await Promise.all([
+  const [status, sources, runRows, draftRows, draftTotal, missing, attention, topics] = await Promise.all([
     newsroomStatus(db),
     listFeedSources(db),
     all<{
@@ -155,6 +156,8 @@ export async function renderNewsroom(c: Context<AppEnv>, error?: string): Promis
     draftQueue(db),
     count(db, "SELECT COUNT(*) AS c FROM articles WHERE status = 'draft'"),
     articlesWithoutHero(db, 20),
+    newsroomAttention(db).catch(() => null),
+    selectEditorialTopics(db, { limit: 5 }).catch(() => []),
   ]);
 
   const drafts = draftRows.map((row) => ({
@@ -183,6 +186,8 @@ export async function renderNewsroom(c: Context<AppEnv>, error?: string): Promis
       missingHeroes: missing,
       sources,
       runs: runRows,
+      attention,
+      topics,
       notice: queryNotice(c),
       error: error ?? queryError(c),
     }).toString(),

@@ -11,6 +11,13 @@ Nothing runs in the cloud. If the owner's machine is off, nothing runs. The
 studio says so, and the health page shows the age of the last real run from the
 database rather than pretending a cron exists.
 
+For the v0.7.0 operational hardening — the attention dashboard, the heartbeat
+saved to the database, failed-cycle recovery, quality-first drafting, research
+packets and the temporary Windows task test — see the section
+[Operational hardening (v0.7.0)](#operational-hardening-v070-15-december-2026)
+at the end of this document. For how automation should work once deployed to
+Cloudflare, see [`docs/CLOUDFLARE_AUTOMATION.md`](CLOUDFLARE_AUTOMATION.md).
+
 ## What the daemon is allowed to do
 
 - Fetch registered feeds and store new items (`newsroom` step).
@@ -235,6 +242,135 @@ email, never approves media and never edits a score by hand.
 Other hosts: the daemon is a normal process. `cron`, `systemd --user`,
 `launchd` or a container scheduler can start the same command. No cloud service
 or paid plan is required.
+
+## Operational hardening (v0.7.0, 15 December 2026)
+
+### What needs a human: attention queues
+
+The newsroom dashboard (`/admin/newsroom`) now opens with a **Needs attention**
+panel built from stored rows only. `src/lib/newsroom-attention.ts` computes it
+and the same function powers the CLI. It checks:
+
+- **drafts** waiting for an editor, with brand-voice state, fact-check state,
+  source-link count and whether an angle is recorded;
+- **news leads**: unused leads, ranked and fresh-ranked leads, and stale leads
+  older than 30 days (automation ignores stale leads when it drafts);
+- **research feeds**: failing feeds with consecutive failures and last error,
+  enabled feeds not checked for 48 hours, never-checked feeds;
+- **failed ingestion jobs** and the latest newsroom cycle when it failed or
+  completed with failures;
+- **score verifications**: scored products whose newest verification is not
+  `ok`, and scored products not re-verified in 72 hours;
+- **review candidates** awaiting a decision and reviews pending moderation;
+- **daemon heartbeat**: last outcome, failed or timed-out steps, staleness over
+  36 hours, and a missing heartbeat when the database has activity.
+
+Each item has a severity (`high`, `medium`, `low`), an area, a one-line detail
+and a link to the page that fixes it. High severity always sorts first. The
+panel never publishes, accepts a candidate or edits a score.
+
+An **Editorial topic selection** table shows the top five unused leads ordered
+by stored relevance, then freshness. Popularity, star counts and page views are
+never inputs. The same ranking now drives draft building: `buildDrafts()` in
+`src/lib/newsroom.ts` ignores leads older than 21 days (`maxAgeDays`, default
+21) and orders ranked discovery leads ahead of unranked mainstream items
+(`qualityFirst`, default true). This is an additive option change; a draft is
+still never published automatically.
+
+### Commands
+
+```bash
+# What needs a human, from stored rows (read-only for editorial content)
+bun run scripts/newsroom-attention.ts
+bun run scripts/newsroom-attention.ts --json
+bun run scripts/newsroom-attention.ts --topics --limit 5
+
+# Research packet for one stored lead, and optionally save it under .data/research-packets/
+bun run scripts/newsroom-attention.ts --packet <news_item_id>
+bun run scripts/newsroom-attention.ts --packet <news_item_id> --write-packet
+
+# Same attention summary from the daemon
+bun run scripts/research-daemon.ts --attention
+```
+
+The daily report written by the `summary` step now ends with a
+`## Needs attention` section (up to eight items) so the Markdown log shows what
+an editor must look at.
+
+### Heartbeat in the database and failed-cycle recovery
+
+- The daemon still writes the JSON heartbeat to `.data/logs/daemon-status.json`,
+  and now also stores the same object under the `settings` key
+  `daemon.heartbeat`. A deployed Worker cannot read `.data/logs/`, so this is
+  how `/admin/newsroom` can show the last outcome, the per-step result and a
+  stale or failed heartbeat from D1.
+- Every step result now records `attempts`. A failed step is still retried once
+  after 1.5 seconds; if both attempts fail the cycle is marked failed.
+- On startup the daemon reads the previous heartbeat. If its last outcome was
+  `failed`, it emits a `recovery` log line and starts a fresh bounded cycle.
+  `consecutiveFailedCycles` is carried across runs and reset to 0 on a clean
+  cycle.
+- The existing bindings remain: lock file (exit 3 when another worker holds
+  it), per-step time budget (`--budget`), cycle budget, hard wall-clock stop
+  (`--max-hours`), bounded cycles (`--cycles`), one request at a time per feed,
+  and no publish, no email, no media approval and no score editing by hand.
+
+### Verification, 15 December 2026
+
+Run against a **copy** of `.data/rottenpotato.db` under `.data/qa-newsroom/`;
+the live database was not modified by this workstream.
+
+| Check | Result |
+| --- | --- |
+| `bun test src/lib/newsroom-attention.test.ts` | 8 pass, 0 fail (84 assertions): empty DB, mixed seeded queues, missing/stale heartbeat, topic ranking, research packet, quality-first draft ordering, heartbeat upsert |
+| Attention CLI on the DB copy | `Open items: 14 (high 2, medium 11, low 1)`; two voice-flagged drafts listed first; 12 drafts waiting; 1,463 unused leads (1,123 fresh ranked, 15 stale); 65/68 feeds enabled; 4 research sources due; top topic `LiberNT/LiberNT` at relevance 87 |
+| Research packet CLI | Packet for the top lead includes source URL, feed summary, ranking notes, related coverage, suggested angle and a 7-item verification checklist |
+| Daemon dry cycle (`--steps health`, copy DB) | exit 0; heartbeat saved under `settings` (`daemon.heartbeat`, 789 bytes) |
+| Recovery path (simulated failed previous heartbeat) | log line `recovery · previous run ended failed (simulated feed timeout); starting a fresh bounded cycle`; next heartbeat `ok`, `consecutiveFailedCycles: 0` |
+| `--report-only` on the copy | Prints the report with the new `## Needs attention` section |
+| `/admin/newsroom` over HTTP (temp owner, spare port 8795, copy DB) | unauth 303 → `/login?next=%2Fadmin%2Fnewsroom`; login 303; dashboard 200 with `id="attention"`, `Needs attention`, `id="topics"`, `Editorial topic selection`, heartbeat, flagged-draft row and `LiberNT/LiberNT`; `/admin/health` 200; `/admin/reviews` 200 |
+| Temp task server stopped, copy DB and temp owner removed | port 8795 not listening; temp DB copy deleted |
+
+### Windows Task Scheduler script verification
+
+- `scripts/install-task.ps1` parses with zero PowerShell parser errors.
+- The script now finds `bun.exe` via `Get-Command bun`, `$env:FREEBUFF_BUN`, or two
+  common user install paths (including the desktop app's bundled `bun.exe`),
+  fails clearly if the path does not exist, and creates `.data\logs` before
+  registering. PowerShell's PATH on the owner's machine did not include `bun`,
+  so this mattered.
+- The permanent `RottenPotatoResearch` task was **not** registered.
+- A temporary bounded task was registered and removed:
+
+| Step | Evidence |
+| --- | --- |
+| Task name | `RottenPotatoQATest-1797330899` |
+| Action | `cmd.exe /c` a one-off `.cmd` file that runs `bun run scripts/research-daemon.ts --attention` against the QA DB copy |
+| Trigger / limits | one-off trigger two hours in the future (started manually), 2-minute execution limit, `MultipleInstances IgnoreNew` |
+| Registration | succeeded (`registered: true`) as the current user, limited rights, no admin prompt |
+| Start | `Start-ScheduledTask` succeeded; state `Ready` after completion |
+| Last result | `0` (success), last run `2026-12-15T05:35:03-05:00` |
+| Output | `.data/qa-newsroom/task-run.log`, 2,773 bytes, began `Open items: 13 (high 2, medium 10, low 1)` — 13 because the DB copy now held a fresh heartbeat |
+| Removal | `Unregister-ScheduledTask` succeeded; `Get-ScheduledTask -TaskName '<name>'` returned nothing (`stillExists: false`) |
+| Post-check | `Get-ScheduledTask -TaskName 'RottenPotato*'` returned no tasks |
+
+Evidence files are in `.data/qa-newsroom/`: `task-test-result.json`,
+`task-run.log`, `temp-task-test.ps1`, `task-attention.cmd`, `newsroom.html`,
+`http-check.ts`, `dev-8795.log` and `logs/`.
+
+### Remaining gaps
+
+- No scheduled task is registered. The owner must run
+  `scripts/install-task.ps1` to enable the 30-minute cycle.
+- `daemon.heartbeat` is only written when the daemon runs with this version; the
+  live local database will show "not stored in this database yet" until the
+  first new cycle.
+- There is no bulk dismiss action for the 15 stale unused leads; they are
+  reported, not deleted.
+- Research packet preparation prints a Markdown packet and can save it under
+  `.data/research-packets/`. There is no admin button for it yet.
+- No language model is used anywhere in the pipeline. Fact-checking and the
+  final quality decision remain human work.
 
 ## Limits
 

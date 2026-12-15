@@ -1,0 +1,46 @@
+{
+  "slug": "jetbrains-price-increase-february-2027",
+  "verdict": "keep",
+  "title": "JetBrains will charge more from February, and will hold your old price",
+  "dek": "Subscription prices rise on 1 February 2027. Renew up to three years early at the current price and the new term starts the day you pay.",
+  "angle": "The renewal mechanics matter more than the announcement, because locking in the old price resets your billing clock.",
+  "division": "daily_rot",
+  "series": null,
+  "series_order": null,
+  "summary": "A genuinely useful consumer-finance read of a price increase. It avoids inventing a percentage (the company did not publish one), explains the unusual early-renewal mechanics precisely, and separates the hedge from the lock-in. Every fact matches the JetBrains posts.",
+  "strengths": [
+    "Declines to give a percentage because the announcement does not give one, and points the reader to the pricing page instead.",
+    "Explains the renewal example correctly: unused time is credited against a new term that starts on the renewal date.",
+    "Frames the trade properly: a hedge for committed users, a longer bet for the unsure.",
+    "Notes the Black Friday discount timing and the 'Discover more' link without claiming it was coordinated with the increase."
+  ],
+  "issues": [
+    {
+      "severity": "low",
+      "type": "fact",
+      "detail": "'JetBrains also ran a 40% Black Friday discount ... on 25 November' could be read as a one-day event. The post says the offer was valid 25 November to 2 December 2026; 'from 25 November' is more accurate."
+    }
+  ],
+  "sources_checked": [
+    {
+      "url": "https://blog.jetbrains.com/blog/2026/11/30/jetbrains-subscription-prices-will-increase-on-february-1-2027",
+      "status": "verified",
+      "note": "Confirms 30 November 2026, prices rise 1 February 2027, covers IDEs, .NET tools, dotUltimate and All Products Pack, no percentage given, reasons, up to three years early renewal, new term starting on renewal day, unused time credited, the four-month example, and the Black Friday link."
+    },
+    {
+      "url": "https://www.jetbrains.com/store/?section=commercial&billing=yearly",
+      "status": "verified",
+      "note": "Pricing page linked from the announcement (current and new prices in local currency)."
+    },
+    {
+      "url": "https://blog.jetbrains.com/blog/2026/11/25/black-friday-2026/",
+      "status": "verified",
+      "note": "Confirms 40% off a new annual individual JetBrains IDE or ReSharper subscription, or an upgrade to annual individual All Products Pack or dotUltimate; offer valid 25 November to 2 December 2026; not available for regular renewals."
+    }
+  ],
+  "corrections": [],
+  "value_to_reader": "Tells a subscriber how to avoid the increase, what the early renewal actually does to their billing date, and how long they are committing for.",
+  "originality": "Reads the mechanics rather than the headline; the hedge-versus-lock-in analysis is the article's own.",
+  "voice_notes": "Direct, practical, no outrage. Fits Daily Rot. Keep as published.",
+  "unpublish_reason": null
+}

@@ -131,6 +131,17 @@ export function productVisual(opts: {
   </span>`;
 }
 
+/** Visible breadcrumb trail; pair it with breadcrumbNode() in JSON-LD. */
+export function breadcrumbNav(items: { name: string; href?: string }[]): RawHtml {
+  return html`<nav class="rp-wrap rp-crumbs" aria-label="Breadcrumb">
+    ${items.map((item, index) =>
+      html`${index > 0 ? html`<span aria-hidden="true">/</span>` : null}${item.href
+        ? html`<a href="${item.href}">${item.name}</a>`
+        : html`<b aria-current="page">${item.name}</b>`}`,
+    )}
+  </nav>`;
+}
+
 export function sectionHead(title: string, opts: { href?: string; link?: string; note?: string } = {}): RawHtml {
   return html`<div class="rp-section-head">
     <h2>${title}</h2>
@@ -245,7 +256,7 @@ export function spudPanel(opts: {
   const state = tone(value);
   const verdict = verdictFor(value, statusOf(opts.product.score_status));
   const mascot = state === 'bad' ? IMG.mascotNo480 : value == null ? IMG.mascotCloseUp480 : null;
-  return html`<aside class="rp-spud ${opts.compact ? 'rp-spud--compact' : ''}">
+  return html`<div class="rp-spud ${opts.compact ? 'rp-spud--compact' : ''}">
     <div class="rp-spud__head">
       <img src="/img/logo-mark.svg" alt="" width="44" height="44" />
       <span class="rp-spud__title">SpudScore<sup>™</sup></span>
@@ -267,5 +278,5 @@ export function spudPanel(opts: {
       )}
     </ul>
     <p class="rp-spud__foot">${opts.reviewsLabel} · <a href="/methodology">How we score</a></p>
-  </aside>`;
+  </div>`;
 }

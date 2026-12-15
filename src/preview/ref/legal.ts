@@ -78,7 +78,7 @@ legal.get('/privacy', (c) => {
     </ul>
 
     <h2>Third-party requests</h2>
-    <p>The site loads web fonts from Google Fonts (Archivo and Inter). That request discloses your IP address and browser information to Google. Self-hosting the fonts is a planned change; until then this is a real third-party request and we would rather say so than hide it. Articles may link to external sources; those sites apply their own policies. When the site is hosted, the hosting provider will process requests on our behalf, and this page must name that provider before launch.</p>
+    <p>Pages load no third-party resources: fonts (Archivo and Inter) are self-hosted from this domain, and there are no analytics, ad networks or embedded widgets. Articles may link to external sources; those sites apply their own policies when you follow a link. When the site is hosted, the hosting provider will process requests on our behalf, and this page must name that provider before launch.</p>
 
     <h2>Retention</h2>
     <ul>
@@ -199,8 +199,8 @@ legal.get('/accessibility', (c) => {
     <ul>
       <li>No formal external accessibility audit has been completed, and no screen-reader testing has been recorded.</li>
       <li>Some dense comparison tables need horizontal scrolling on very small screens.</li>
-      <li>Web fonts are loaded from a third party. If that request fails, the system fallback is used.</li>
-      <li>Verdict colours are chosen for the dark palette but have not been measured against every contrast criterion by an independent tool.</li>
+      <li>Web fonts are self-hosted from this domain. If they fail to load, the system fallback is used.</li>
+      <li>An automated structure and contrast check (axe-core 4.10.2) was run on 15 representative pages at desktop and mobile widths in headless Chrome. It reported no violations; details are in <code>docs/PUBLIC_EXPERIENCE_AND_A11Y.md</code>. Automated checks do not replace testing with a screen reader or by people with disabilities, and no such audit has been completed.</li>
       <li>Social cards are SVG files. Their alt text exists, but some social platforms do not render SVG previews.</li>
     </ul>
 
@@ -242,7 +242,7 @@ legal.get('/data-sources', (c) => {
       <li><b>Package registries:</b> version and release metadata from public APIs such as the npm registry, stated as release metadata, not a quality judgement.</li>
       <li><b>Independent reviews:</b> publisher, author, title, publication date and URL, a short permitted excerpt or factual observation, and a numeric score only where the publisher states one and the scale is clear. Review metadata is discovered from publisher sitemaps and index pages, one request at a time.</li>
       <li><b>Licensed media:</b> photographs and screenshots from Openverse and Wikimedia Commons with creator, licence name, licence URL, source page and a content hash. Only CC0, public domain, CC BY and CC BY-SA are accepted. NC and ND licences are refused.</li>
-      <li><b>Benchmark figures:</b> only with configuration, metric and verification status. Potato Labs has no original benchmark results yet, so no figure on the site is labelled as ours.</li>
+      <li><b>Benchmark figures:</b> only with configuration, metric and verification status. Potato Labs results are our own measurements, with the machine, procedure and raw log on file. A third-party benchmark or a manufacturer figure is never labelled as ours.</li>
       <li><b>Our own summary:</b> original text written for the publication.</li>
     </ul>
 
@@ -329,7 +329,20 @@ legal.get('/media-kit', (c) => {
     <h2>What the publication is</h2>
     <p>The Rotten Potato is an independent technology publication. Official slogan: <b>Your favorite tech company's least favorite website.</b> Supporting statement: <b>We like technology. We're just not particularly interested in kissing anyone's ass.</b></p>
     <p>We review hardware and software from published evidence, we source our reporting, and we publish the method behind every score. We are pro-technology, not pro-corporate. No advertiser, sponsor or manufacturer buys a verdict.</p>
-    <p><b>No audience figures are published yet.</b> The site has not launched publicly and no traffic has been measured. We will not invent numbers. When verified figures exist, they will be published here with their measurement method.</p>
+    <p>We are an emerging independent publication. <b>No audience figures are published yet.</b> The site has not launched publicly and no traffic has been measured. We will not invent numbers, partnerships or endorsements. When verified figures exist, they will be published here with their measurement method.</p>
+
+    <h2>Editorial mission</h2>
+    <p>Help readers make better technology decisions with evidence they can check. That means a published <a href="/methodology">SpudScore method</a> with honest unrated and provisional states, sourced reporting that links its primary documents, and a separate <a href="/labs/how-it-works">Potato Labs</a> bench that only publishes measurements we actually ran.</p>
+
+    <h2>How we score and test</h2>
+    <ul>
+      <li><b>SpudScore™</b> combines independent publisher reviews, reader ratings and verified Potato Labs dimensions in published weights. Thin evidence stays unrated. Read the <a href="/methodology">methodology</a>.</li>
+      <li><b>Potato Labs</b> records the machine, operating system, procedure, run count and raw output for every original benchmark. It is never mixed with aggregated review scores. Read <a href="/labs/how-it-works">how a result is published</a>.</li>
+      <li><b>Independence</b> is written into the <a href="/editorial-policy">editorial policy</a>. Manufacturers cannot buy a score, a ranking, a correction or coverage.</li>
+    </ul>
+
+    <h2>Working with manufacturers</h2>
+    <p>Review units, technical documents and corrections are handled under the rules on the <a href="/manufacturers">for manufacturers</a> page. A supplied unit does not guarantee coverage or a favourable verdict, and loaned or gifted units are disclosed.</p>
 
     <h2>Assets</h2>
     <ul>
@@ -361,7 +374,7 @@ legal.get('/media-kit', (c) => {
       <li><b>Body and interface:</b> Inter (weights 400 to 700).</li>
       <li><b>Small labels:</b> a monospace stack led by JetBrains Mono, falling back to the system monospace face.</li>
     </ul>
-    <p>Archivo and Inter are served from Google Fonts under the SIL Open Font License. Self-hosting is a planned change.</p>
+    <p>Archivo and Inter are self-hosted from this domain under the SIL Open Font License (licence notes in <code>/fonts/LICENSES.txt</code>).</p>
 
     <h2>Usage rules</h2>
     <ul>
@@ -394,6 +407,25 @@ legal.get('/manufacturers', (c) => {
   ${masthead('Working with us', 'For manufacturers', "Send us the product and the primary documents. We'll decide what to say, and we'll show our working.")}
   <section class="rp-wrap rp-section rp-prose">
     <p>We want accurate product data and we want to test real hardware. Both are possible without letting a company influence a verdict. These are the rules, and the ways to request access.</p>
+
+    <h2>What The Rotten Potato is</h2>
+    <p>An independent technology publication: evidence-backed product ratings with a published <a href="/methodology">SpudScore methodology</a>, sourced reporting, and our own <a href="/labs/how-it-works">Potato Labs</a> tests that state the machine, method and raw output. Our mission is to help readers make better decisions without letting manufacturers write the verdict. We are new: we are not claiming a large audience, established partnerships or previous review units, because none of those exist yet.</p>
+
+    <h2>How to submit a review unit</h2>
+    <ol>
+      <li><b>Make contact.</b> Use the <a href="/contact">contact page</a>. Include the product, the exact version, the market, the proposed date and whether the unit would be a loan, a gift or a purchase we make ourselves.</li>
+      <li><b>Send the primary documents.</b> Specification sheet, service or repair manual, firmware notes, pricing and terms. We prefer documents to press releases.</li>
+      <li><b>We decide whether and how to cover it.</b> A submission is a lead, not a promise. We may decline, or publish a short record without a full review, if the evidence or our testing capacity does not support more.</li>
+      <li><b>Test, write, publish.</b> Any unit arrangement is disclosed on the product page and in the article. The verdict is based on stored evidence and never shared for approval before publication.</li>
+    </ol>
+
+    <h2>Loaned, gifted or purchased</h2>
+    <ul>
+      <li><b>Loaned:</b> the unit stays yours and is returned when the work is done, at our cost unless agreed otherwise in writing.</li>
+      <li><b>Gifted:</b> the unit is not returned. We disclose the gift on the product record. A gift does not buy coverage, a score or a positive conclusion, and we may decline a gift with conditions attached.</li>
+      <li><b>Purchased:</b> we bought it at retail. This is the strongest independence statement we can make, and we say so when it applies.</li>
+      <li><b>Supplied before launch or under conditions:</b> disclosed in the same place. If the conditions restrict what we can publish, we decline the unit.</li>
+    </ul>
 
     <h2>What you can offer or request</h2>
     <h3>Hardware review units</h3>
@@ -432,7 +464,7 @@ legal.get('/manufacturers', (c) => {
     <p>If a specification, price or claim on our site is wrong, send the correction with a primary source. Corrections are published in the <a href="/corrections">public log</a>. A company may offer a response and we publish it beside the story it answers. A company may not rewrite a conclusion. Where a correction changes the substance, the score is recalculated from the same stored evidence and the old value stays in the verification record.</p>
 
     <h2>Status today</h2>
-    <p>No manufacturer relationship, review unit or press credential exists yet. No product has been tested in Potato Labs, because the lab has no original benchmark results; the bench methods are being prepared and will be published with the first real result. No audience statistics are claimed: the site has not launched publicly and no traffic has been measured.</p>
+    <p>No manufacturer relationship, review unit or press credential exists yet. Potato Labs tests are run on hardware the owner owns; the <a href="/labs">Potato Labs desk</a> shows what has actually been tested and what is still planned. No audience statistics are claimed: the site has not launched publicly and no traffic has been measured.</p>
 
     <h2>How to get in touch</h2>
     ${contactAddress(c)}

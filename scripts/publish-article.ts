@@ -20,6 +20,7 @@
  */
 
 import { assessArticle, ensureEditorialVoiceSchema, recordVoice } from '../src/lib/editorial-voice';
+import { GATE_VERSION, describeGate, evaluateEditorialGate, normaliseBody } from '../src/lib/editorial-gate';
 import { SERIES, ensureSeriesSchema, seriesBySlug } from '../src/lib/series';
 
 import { mkdir } from 'node:fs/promises';
@@ -46,6 +47,9 @@ const sources = values('--source');
 const products = values('--product');
 const aiAssisted = has('--ai-assisted') ? 1 : 0;
 const angle = (value('--angle') ?? '').trim();
+const reviewedBy = (value('--reviewed-by') ?? '').trim();
+const factCheckedBy = (value('--fact-checked-by') ?? '').trim();
+const reviewNote = (value('--note') ?? '').trim();
 const evidenceFile = value('--evidence');
 const series = (value('--series') ?? '').trim() || null;
 const seriesOrderRaw = value('--series-order');
@@ -76,8 +80,8 @@ if (!sources.every((url) => /^https:\/\//.test(url))) {
   process.exit(2);
 }
 
-const body = await Bun.file(file).text();
-if (body.trim().length < 400) {
+const body = normaliseBody(await Bun.file(file).text());
+if (body.length < 400) {
   console.error('The body is shorter than 400 characters. That is not an article.');
   process.exit(2);
 }
@@ -107,6 +111,34 @@ for (const issue of assessment.issues) {
 }
 if (!assessment.ok) {
   console.error('The brand voice check failed. Fix the errors above; do not weaken the gate.');
+  process.exit(2);
+}
+
+// The editorial quality gate (editorial-gate-1.0.0). Automated or AI-assisted
+// drafts require an explicit named reviewer, a named fact-checker and a review
+// note; a human-written article needs the fact-checker and reviewer flags below.
+const gate = evaluateEditorialGate({
+  slug,
+  title,
+  dek: dek ?? null,
+  body,
+  division: division as 'daily_rot' | 'deep_fried' | 'fresh_spuds' | 'labs',
+  angle,
+  sources,
+  evidence,
+  aiAssisted: aiAssisted === 1,
+  origin: aiAssisted === 1 ? 'automated' : 'human',
+  factCheckedBy: factCheckedBy || (has('--verify') ? author : null),
+  reviewedBy: reviewedBy || (has('--verify') ? author : null),
+  reviewRecord: reviewNote || null,
+});
+console.log(describeGate(gate));
+if (!gate.ok) {
+  console.error('The editorial quality gate failed. Fix the errors above; the rules are in src/lib/editorial-gate.ts.');
+  process.exit(2);
+}
+if (aiAssisted === 1 && !reviewedBy) {
+  console.error('An AI-assisted article needs --reviewed-by "<editor name>" and a --note describing the human review.');
   process.exit(2);
 }
 
@@ -151,7 +183,7 @@ if (exists) {
 await exec(
   db,
   'INSERT INTO article_revisions (id, article_id, title, body_md, editor, note, created_at) VALUES (?, ?, ?, ?, ?, ?, ?)',
-  [crypto.randomUUID(), id, title, body, author, 'Published from an edited research draft', now],
+  [crypto.randomUUID(), id, title, body, reviewedBy || author, reviewNote || `Published through ${GATE_VERSION}`, now],
 );
 
 for (const productSlug of products) {
@@ -171,7 +203,14 @@ await recordVoice(db, id, assessment, {
   factCheck: 'verified',
 });
 
-await audit(db, { id: 'local-editor', label: author }, 'article.publish', 'articles', id, `${slug} · ${sources.length} source(s) · voice ${assessment.version}`);
+await audit(
+  db,
+  { id: 'local-editor', label: reviewedBy || author },
+  'article.publish',
+  'articles',
+  id,
+  `${slug} · ${sources.length} source(s) · voice ${assessment.version} · ${GATE_VERSION} · fact-checked by ${factCheckedBy || author} · reviewed by ${reviewedBy || author}`,
+);
 
 const check = await all<{ c: number }>(db, "SELECT COUNT(*) AS c FROM articles WHERE id = ? AND status = 'published' AND is_demo = 0", [id]);
 console.log(`Published ${slug}: ${Number(check[0]?.c ?? 0) === 1 ? 'confirmed in the database' : 'NOT confirmed'}.`);

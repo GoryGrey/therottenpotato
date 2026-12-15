@@ -1,0 +1,125 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" width="1200" height="675" role="img" aria-label="Original chart of Potato Labs measurements on a CyberGeek Nano L1: memory Copy 12.718 GB/s, Triad 15.952 GB/s, pointer-chase latency 112.4 ns, SHA-256 275.9 MB/s single thread and 1370.1 MB/s on 16 threads, gzip compress 74.7 MB/s and decompress 218.4 MB/s, clean release build 4.14 s, storage sequential read 5353 MB/s cache-warm and write 35.2 MB/s including flush, random 4K read 144,963 IOPS and write 138,577 IOPS. Preliminary, one machine.">
+  <title>Potato Labs first measurements: CyberGeek Nano L1 platform baseline</title>
+  <rect width="1200" height="675" fill="#111214"/>
+  <rect x="0" y="0" width="1200" height="8" fill="#91C9E8"/>
+
+  <text x="64" y="52" font-family="'JetBrains Mono', Consolas, monospace" font-size="17" letter-spacing="4" fill="#91C9E8">ORIGINAL CHART · THE ROTTEN POTATO</text>
+  <text x="64" y="104" font-family="'Archivo', Arial, Helvetica, sans-serif" font-style="italic" font-weight="900" font-size="42" letter-spacing="-0.5" fill="#F2F2EF">FIRST NUMBERS: CYBERGEEK L1, MEASURED</text>
+  <text x="64" y="138" font-family="'Inter', Arial, Helvetica, sans-serif" font-size="18" fill="#A7ADB5">AMD Ryzen 7 5700U · 32 GB DDR4-3200 · Windows 11 Pro build 26300 · medians of 3 or 5 runs · preliminary (one machine)</text>
+
+  <!-- Row 1: y=164, height=196 -->
+  <!-- Panel 1: memory bandwidth -->
+  <g>
+    <rect x="64" y="164" width="250" height="196" rx="10" fill="#1A1D21" stroke="#2C3137" stroke-width="2"/>
+    <text x="82" y="192" font-family="'JetBrains Mono', Consolas, monospace" font-size="12" letter-spacing="1.5" fill="#91C9E8">MEMORY BANDWIDTH · GB/s</text>
+    <text x="82" y="228" font-family="'Inter', Arial, Helvetica, sans-serif" font-size="14" fill="#D7D9D6">Copy</text>
+    <text x="296" y="228" text-anchor="end" font-family="'JetBrains Mono', Consolas, monospace" font-size="16" font-weight="700" fill="#F2F2EF">12.718</text>
+    <rect x="82" y="236" width="212" height="10" rx="5" fill="#24282D"/>
+    <rect x="82" y="236" width="168" height="10" rx="5" fill="#91C9E8"/>
+    <text x="82" y="276" font-family="'Inter', Arial, Helvetica, sans-serif" font-size="14" fill="#D7D9D6">Triad</text>
+    <text x="296" y="276" text-anchor="end" font-family="'JetBrains Mono', Consolas, monospace" font-size="16" font-weight="700" fill="#F2F2EF">15.952</text>
+    <rect x="82" y="284" width="212" height="10" rx="5" fill="#24282D"/>
+    <rect x="82" y="284" width="211" height="10" rx="5" fill="#91C9E8"/>
+    <text x="82" y="322" font-family="'Inter', Arial, Helvetica, sans-serif" font-size="12" fill="#7F8791">128 MiB arrays · single thread</text>
+    <text x="82" y="340" font-family="'Inter', Arial, Helvetica, sans-serif" font-size="12" fill="#7F8791">STREAM-style, runner implementation</text>
+  </g>
+
+  <!-- Panel 2: latency -->
+  <g>
+    <rect x="348" y="164" width="250" height="196" rx="10" fill="#1A1D21" stroke="#2C3137" stroke-width="2"/>
+    <text x="366" y="192" font-family="'JetBrains Mono', Consolas, monospace" font-size="12" letter-spacing="1.5" fill="#91C9E8">POINTER-CHASE LATENCY</text>
+    <text x="366" y="252" font-family="'JetBrains Mono', Consolas, monospace" font-size="38" font-weight="700" fill="#F2F2EF">112.446 <tspan font-size="20" fill="#A7ADB5">ns</tspan></text>
+    <text x="366" y="282" font-family="'Inter', Arial, Helvetica, sans-serif" font-size="12" fill="#7F8791">Median of 5 runs</text>
+    <text x="366" y="306" font-family="'Inter', Arial, Helvetica, sans-serif" font-size="13" fill="#D7D9D6">128 MiB working set · 64-byte stride</text>
+    <text x="366" y="326" font-family="'Inter', Arial, Helvetica, sans-serif" font-size="13" fill="#D7D9D6">Single thread, not pinned</text>
+    <text x="366" y="346" font-family="'Inter', Arial, Helvetica, sans-serif" font-size="12" fill="#7F8791">Random cyclic chase, far above L3</text>
+  </g>
+
+  <!-- Panel 3: sha256 -->
+  <g>
+    <rect x="632" y="164" width="250" height="196" rx="10" fill="#1A1D21" stroke="#2C3137" stroke-width="2"/>
+    <text x="650" y="192" font-family="'JetBrains Mono', Consolas, monospace" font-size="12" letter-spacing="1.5" fill="#91C9E8">SHA-256 THROUGHPUT · MB/s</text>
+    <text x="650" y="228" font-family="'Inter', Arial, Helvetica, sans-serif" font-size="14" fill="#D7D9D6">1 thread</text>
+    <text x="864" y="228" text-anchor="end" font-family="'JetBrains Mono', Consolas, monospace" font-size="16" font-weight="700" fill="#F2F2EF">275.909</text>
+    <rect x="650" y="236" width="214" height="10" rx="5" fill="#24282D"/>
+    <rect x="650" y="236" width="42" height="10" rx="5" fill="#91C9E8"/>
+    <text x="650" y="276" font-family="'Inter', Arial, Helvetica, sans-serif" font-size="14" fill="#D7D9D6">16 threads</text>
+    <text x="864" y="276" text-anchor="end" font-family="'JetBrains Mono', Consolas, monospace" font-size="16" font-weight="700" fill="#F2F2EF">1370.055</text>
+    <rect x="650" y="284" width="214" height="10" rx="5" fill="#24282D"/>
+    <rect x="650" y="284" width="209" height="10" rx="5" fill="#91C9E8"/>
+    <text x="650" y="322" font-family="'Inter', Arial, Helvetica, sans-serif" font-size="12" fill="#7F8791">Runner's own SHA-256 implementation</text>
+    <text x="650" y="340" font-family="'Inter', Arial, Helvetica, sans-serif" font-size="12" fill="#7F8791">128 MiB per thread · 3 runs</text>
+  </g>
+
+  <!-- Panel 4: gzip -->
+  <g>
+    <rect x="916" y="164" width="250" height="196" rx="10" fill="#1A1D21" stroke="#2C3137" stroke-width="2"/>
+    <text x="934" y="192" font-family="'JetBrains Mono', Consolas, monospace" font-size="12" letter-spacing="1.5" fill="#91C9E8">GZIP 1.15 · LEVEL 6 · MB/s</text>
+    <text x="934" y="228" font-family="'Inter', Arial, Helvetica, sans-serif" font-size="14" fill="#D7D9D6">Compress</text>
+    <text x="1148" y="228" text-anchor="end" font-family="'JetBrains Mono', Consolas, monospace" font-size="16" font-weight="700" fill="#F2F2EF">74.680</text>
+    <rect x="934" y="236" width="214" height="10" rx="5" fill="#24282D"/>
+    <rect x="934" y="236" width="72" height="10" rx="5" fill="#91C9E8"/>
+    <text x="934" y="276" font-family="'Inter', Arial, Helvetica, sans-serif" font-size="14" fill="#D7D9D6">Decompress</text>
+    <text x="1148" y="276" text-anchor="end" font-family="'JetBrains Mono', Consolas, monospace" font-size="16" font-weight="700" fill="#F2F2EF">218.404</text>
+    <rect x="934" y="284" width="214" height="10" rx="5" fill="#24282D"/>
+    <rect x="934" y="284" width="212" height="10" rx="5" fill="#91C9E8"/>
+    <text x="934" y="322" font-family="'Inter', Arial, Helvetica, sans-serif" font-size="12" fill="#7F8791">136,949,110-byte input → 13.6 MB archive</text>
+    <text x="934" y="340" font-family="'Inter', Arial, Helvetica, sans-serif" font-size="12" fill="#7F8791">Single-threaded · 3 runs</text>
+  </g>
+
+  <!-- Row 2: y=386, height=196 -->
+  <!-- Panel 5: build -->
+  <g>
+    <rect x="64" y="386" width="250" height="196" rx="10" fill="#1A1D21" stroke="#2C3137" stroke-width="2"/>
+    <text x="82" y="414" font-family="'JetBrains Mono', Consolas, monospace" font-size="12" letter-spacing="1.5" fill="#91C9E8">CLEAN RELEASE BUILD</text>
+    <text x="82" y="474" font-family="'JetBrains Mono', Consolas, monospace" font-size="38" font-weight="700" fill="#F2F2EF">4.139 <tspan font-size="20" fill="#A7ADB5">s</tspan></text>
+    <text x="82" y="504" font-family="'Inter', Arial, Helvetica, sans-serif" font-size="12" fill="#7F8791">Median of 3 clean builds</text>
+    <text x="82" y="528" font-family="'Inter', Arial, Helvetica, sans-serif" font-size="13" fill="#D7D9D6">cargo clean, then cargo build --release</text>
+    <text x="82" y="548" font-family="'Inter', Arial, Helvetica, sans-serif" font-size="13" fill="#D7D9D6">rustc 1.85.1 · no external crates</text>
+    <text x="82" y="568" font-family="'Inter', Arial, Helvetica, sans-serif" font-size="12" fill="#7F8791">Reflects CPU and SSD together</text>
+  </g>
+
+  <!-- Panel 6: storage sequential -->
+  <g>
+    <rect x="348" y="386" width="250" height="196" rx="10" fill="#1A1D21" stroke="#2C3137" stroke-width="2"/>
+    <text x="366" y="414" font-family="'JetBrains Mono', Consolas, monospace" font-size="12" letter-spacing="1.5" fill="#91C9E8">SEQUENTIAL STORAGE · MB/s</text>
+    <text x="366" y="450" font-family="'JetBrains Mono', Consolas, monospace" font-size="22" font-weight="700" fill="#F2F2EF">5353 <tspan font-size="14" fill="#A7ADB5">MB/s read</tspan></text>
+    <text x="366" y="470" font-family="'Inter', Arial, Helvetica, sans-serif" font-size="12" fill="#B99A66">Cache-warm upper bound (page cache not dropped)</text>
+    <text x="366" y="504" font-family="'JetBrains Mono', Consolas, monospace" font-size="22" font-weight="700" fill="#F2F2EF">35.2 <tspan font-size="14" fill="#A7ADB5">MB/s write</tspan></text>
+    <text x="366" y="524" font-family="'Inter', Arial, Helvetica, sans-serif" font-size="12" fill="#B99A66">Fresh 512 MB file, time includes flush</text>
+    <text x="366" y="552" font-family="'Inter', Arial, Helvetica, sans-serif" font-size="12" fill="#7F8791">C: ADATA LEGEND 700 GOLD NVMe</text>
+    <text x="366" y="568" font-family="'Inter', Arial, Helvetica, sans-serif" font-size="12" fill="#7F8791">1 MB blocks · queue depth 1 · 3 runs</text>
+  </g>
+
+  <!-- Panel 7: random 4k -->
+  <g>
+    <rect x="632" y="386" width="250" height="196" rx="10" fill="#1A1D21" stroke="#2C3137" stroke-width="2"/>
+    <text x="650" y="414" font-family="'JetBrains Mono', Consolas, monospace" font-size="12" letter-spacing="1.5" fill="#91C9E8">RANDOM 4K · IOPS</text>
+    <text x="650" y="450" font-family="'Inter', Arial, Helvetica, sans-serif" font-size="14" fill="#D7D9D6">Read</text>
+    <text x="864" y="450" text-anchor="end" font-family="'JetBrains Mono', Consolas, monospace" font-size="16" font-weight="700" fill="#F2F2EF">144,963</text>
+    <rect x="650" y="458" width="214" height="10" rx="5" fill="#24282D"/>
+    <rect x="650" y="458" width="194" height="10" rx="5" fill="#91C9E8"/>
+    <text x="650" y="498" font-family="'Inter', Arial, Helvetica, sans-serif" font-size="14" fill="#D7D9D6">Write</text>
+    <text x="864" y="498" text-anchor="end" font-family="'JetBrains Mono', Consolas, monospace" font-size="16" font-weight="700" fill="#F2F2EF">138,577</text>
+    <rect x="650" y="506" width="214" height="10" rx="5" fill="#24282D"/>
+    <rect x="650" y="506" width="185" height="10" rx="5" fill="#91C9E8"/>
+    <text x="650" y="540" font-family="'Inter', Arial, Helvetica, sans-serif" font-size="12" fill="#7F8791">5 s per run · queue depth 1 · 3 runs</text>
+    <text x="650" y="558" font-family="'Inter', Arial, Helvetica, sans-serif" font-size="12" fill="#B99A66">Reads cache-warm · writes buffered, not sustained</text>
+  </g>
+
+  <!-- Panel 8: what this is not -->
+  <g>
+    <rect x="916" y="386" width="250" height="196" rx="10" fill="#1A1D21" stroke="#B99A66" stroke-width="2"/>
+    <text x="934" y="414" font-family="'JetBrains Mono', Consolas, monospace" font-size="12" letter-spacing="1.5" fill="#B99A66">WHAT THIS IS NOT</text>
+    <text x="934" y="444" font-family="'Inter', Arial, Helvetica, sans-serif" font-size="13" fill="#D7D9D6">One machine. Every row is preliminary</text>
+    <text x="934" y="460" font-family="'Inter', Arial, Helvetica, sans-serif" font-size="13" fill="#D7D9D6">until another machine reproduces it.</text>
+    <text x="934" y="488" font-family="'Inter', Arial, Helvetica, sans-serif" font-size="13" fill="#D7D9D6">No power meter, no ambient temperature,</text>
+    <text x="934" y="504" font-family="'Inter', Arial, Helvetica, sans-serif" font-size="13" fill="#D7D9D6">no sustained-load thermal test.</text>
+    <text x="934" y="532" font-family="'Inter', Arial, Helvetica, sans-serif" font-size="13" fill="#D7D9D6">Not comparable to Cinebench, Geekbench</text>
+    <text x="934" y="548" font-family="'Inter', Arial, Helvetica, sans-serif" font-size="13" fill="#D7D9D6">or vendor SSD figures.</text>
+    <text x="934" y="568" font-family="'Inter', Arial, Helvetica, sans-serif" font-size="12" fill="#7F8791">No SpudScore contribution.</text>
+  </g>
+
+  <text x="64" y="622" font-family="'JetBrains Mono', Consolas, monospace" font-size="13" fill="#7F8791">Original chart · The Rotten Potato · CC BY 4.0 · Data: Potato Labs run on the CyberGeek Nano L1, 15 Dec 2026</text>
+  <text x="64" y="646" font-family="'Inter', Arial, Helvetica, sans-serif" font-size="12" fill="#7F8791">Individual trial values, commands and limitations: data/labs/results/cybergeek-l1-2026-12-15.json and data/labs/results/raw/cybergeek-l1-2026-12-15/</text>
+</svg>

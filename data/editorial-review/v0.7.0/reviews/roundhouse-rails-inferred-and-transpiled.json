@@ -1,0 +1,50 @@
+{
+  "slug": "roundhouse-rails-inferred-and-transpiled",
+  "verdict": "keep",
+  "title": "Roundhouse aims to turn any Rails app into Rust, Go, Swift or Elixir",
+  "dek": "It infers types from unmodified Rails source, transpiles the app to a dozen targets, or compiles it to a native binary with Matz's Spinel.",
+  "angle": "The interesting work is convention-driven inference and machine-checked conformance, not another speed table.",
+  "division": "fresh_spuds",
+  "series": "straight-outta-github",
+  "series_order": null,
+  "summary": "The README confirms inference, emitters, Spinel compilation, the conformance oracle and the benchmark table. The article frames the microbenchmark correctly and points to the conformance work as the real story. Kept as published.",
+  "strengths": [
+    "Accurately describes whole-program inference from Rails conventions",
+    "Benchmark figures match the README and are clearly qualified as a small-fixture microbenchmark",
+    "Identifies the conformance oracle as the editorially interesting part"
+  ],
+  "issues": [
+    {
+      "severity": "low",
+      "type": "fact",
+      "detail": "Star and open-issue counts (572 / 393) were point-in-time and read 573 / 381 on recheck. Volatile, not an error."
+    }
+  ],
+  "sources_checked": [
+    {
+      "url": "https://github.com/roundhouse-rb/roundhouse",
+      "status": "verified",
+      "note": "README confirms Mastodon 1,173 files / 337 controllers / ~1.5 s, emitters, Spinel and Campfire, conformance oracle, 326/1,066/3,292/24,172 benchmark table, dual MIT/Apache-2.0."
+    },
+    {
+      "url": "https://roundhouse-rb.dev/",
+      "status": "verified",
+      "note": "Project site returns HTTP 200."
+    },
+    {
+      "url": "https://github.com/matz/spinel",
+      "status": "verified",
+      "note": "Spinel repository exists, MIT, active December 2026."
+    },
+    {
+      "url": "https://intertwingly.net/blog/2026/06/27/Conformance-vs-Comprehension.html",
+      "status": "verified",
+      "note": "Linked from the project README as the conformance essay."
+    }
+  ],
+  "corrections": [],
+  "value_to_reader": "Gives a reader the three things the project does and the method used to check the output, not just a speed claim.",
+  "originality": "Analysis rather than a rewritten README; explains why conformance matters.",
+  "voice_notes": "Good dry register, no filler or artificial enthusiasm.",
+  "unpublish_reason": null
+}

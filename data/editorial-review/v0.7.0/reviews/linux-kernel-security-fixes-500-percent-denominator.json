@@ -1,0 +1,50 @@
+{
+  "slug": "linux-kernel-security-fixes-500-percent-denominator",
+  "verdict": "keep",
+  "title": "Linux kernel security fixes are up 500%. Read the denominator.",
+  "dek": "A slide from Greg Kroah-Hartman's OSS Japan keynote reports a 500% rise in security fixes for 2026. The number is real; it is also a workload figure.",
+  "angle": "The kernel's bug-fix surge is being quoted as proof that AI is changing security; the primary record shows a maintenance burden and a pile of false positives.",
+  "division": "deep_fried",
+  "series": null,
+  "series_order": null,
+  "summary": "The strongest investigation in the group. It separates the social post (primary), the reader reply that transcribed the slide, LWN's October Kernel Recipes report and Phoronix's coverage; corrects the arithmetic; and uses the Mythos 79-report breakdown to show what the 500% figure does and does not count. Facts checked against both LWN and the Phoronix article hold up.",
+  "strengths": [
+    "States clearly what the primary record is and what it is not (post and slide, not the keynote itself).",
+    "Corrects the percentage arithmetic without being pedantic.",
+    "The Mythos breakdown gives the reader a concrete, sourced example of report quality.",
+    "Ends with a defensible conclusion about workload rather than repeating the intro."
+  ],
+  "issues": [
+    {
+      "severity": "low",
+      "type": "source",
+      "detail": "The post date '8 December 2026' is consistent with Phoronix's 8 December coverage ('shared on social.kernel.org'); the fetched Mastodon page showed only a relative timestamp, so the exact date rests on Phoronix."
+    },
+    {
+      "severity": "low",
+      "type": "writing",
+      "detail": "The phrase 'a raw bug report from an LLM is not the same as a security fix' is accurate, but the following paragraph mixes '20 bugs needed fixes' with '10 real bug fixes'. It handles this correctly, just densely."
+    }
+  ],
+  "sources_checked": [
+    {
+      "url": "https://social.kernel.org/notice/BDDyh3YgtdHtwSqCZs",
+      "status": "verified",
+      "note": "Post from gregkh: 'If you are a kernel maintainer/reviewer, you aren't imagining things, it's been a rough year.' Attached image has empty alt text. Reply from Khrys posts the numbers: changes accepted +40%, bug fixes +200%, security fixes +500%, 'maintainers are being stressed'."
+    },
+    {
+      "url": "https://lwn.net/Articles/1096908/",
+      "status": "verified",
+      "note": "Jonathan Corbet, 1 Oct 2026, Kernel Recipes. CVE fixes steady at ~500 per release then quadrupled; 33 CVEs per day; 'don't panic'; Mythos 79 breakdown (24 no detail, 14 not bugs, 3 fake, 15 already fixed; 6 duplicates; 20 needed fixes; 7 malicious-filesystem only); three bugs outside summary; best models wrong 50% of the time; funding for a full-time security@kernel.org developer; reporters asked to send an initial fix."
+    },
+    {
+      "url": "https://www.phoronix.com/news/Linux-500p-Security-Fixes",
+      "status": "verified",
+      "note": "8 Dec 2026. +40% changes accepted, +200% bug fixes, +500% security fixes, maintainers 'being stressed'. Headline and lede tie the numbers to AI/LLM activity."
+    }
+  ],
+  "corrections": [],
+  "value_to_reader": "Teaches the reader to ask what a headline percentage counts, and gives the sourced breakdown that shows a surge in fixes is not the same as a surge in risk.",
+  "originality": "Genuine analysis of primary and secondary sources, including the arithmetic correction and the report-quality example.",
+  "voice_notes": "Confident, skeptical, specific. No banned phrases. Keep as is."
+}

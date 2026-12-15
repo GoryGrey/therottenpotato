@@ -1,0 +1,69 @@
+{
+  "slug": "swupdate-2026-12-mender-signature-fixes",
+  "verdict": "rewrite",
+  "title": "SWUpdate 2026.12 fixes a critical updater flaw and adds Mender",
+  "dek": "The embedded Linux updater includes fixes from 2026.05.2: a critical GPG certificate check, a High signer-name bypass and a pre-authentication double free. The Mender client is the feature.",
+  "angle": "If your router, camera or industrial box updates itself, the signature path is the part that matters, and 2026.12 fixes one critical flaw and two High ones.",
+  "division": "daily_rot",
+  "series": null,
+  "series_order": null,
+  "summary": "The article has the release facts right, but it understates and mislabels the security fixes. It calls all three 'signature flaws' and never gives a severity; one is a critical certificate-validation failure that allows code execution as root, and another is a pre-authentication double free rather than a signature bypass. The rewrite leads with the advisories and their impact, explains which configurations are affected, and keeps the feature and licence coverage intact.",
+  "strengths": [
+    "Puts the security fixes ahead of the feature list.",
+    "Covers the Mender, ThingsBoard, MCUboot, cpio and hybrid-signature additions accurately.",
+    "Explains why an updater's signature path matters to people who own devices rather than build them."
+  ],
+  "issues": [
+    {
+      "severity": "high",
+      "type": "fact",
+      "detail": "The article says SWUpdate 'fixes three signature flaws' and 'three signature-checking flaws'. The advisories describe one critical GPG certificate-validation bypass (GHSA-p837-xh6v-hmff, CVSS 9.2, arbitrary code execution as root via a self-signed or untrusted certificate), one High forced-signer-name bypass (GHSA-9r86-v62q-p96r, CVSS 8.7), and one High pre-authentication double free in the signer-name check (GHSA-68fx-rv4m-vh4r), which is a denial-of-service bug before signature verification, not a signature bypass. The omissions make the security risk look smaller and less urgent than the advisories state."
+    },
+    {
+      "severity": "medium",
+      "type": "value",
+      "detail": "The article does not say which configurations are affected (CMS signatures with a forced signer name; the GPG backend with gpgme-protocol = cms), nor the severity ratings. A reader maintaining a device needs both to know whether to act now."
+    },
+    {
+      "severity": "low",
+      "type": "fact",
+      "detail": "The announcement also lists Mongoose updated to 7.24; minor omission, not required."
+    }
+  ],
+  "sources_checked": [
+    {
+      "url": "https://swupdate.org/news/2026-12-released/",
+      "status": "verified",
+      "note": "Confirms release date 2 December 2026, 261 commits from 31 contributors, the three fixes carried from 2026.05.2, the hardening list, Mender/ThingsBoard/mcumgr/cpio/libwebsockets/OpenSSL 4/mbedTLS 4.x/hybrid signature items, and the GPLv2 + OpenSSL exception."
+    },
+    {
+      "url": "https://github.com/sbabic/swupdate/security/advisories/GHSA-9r86-v62q-p96r",
+      "status": "verified",
+      "note": "Confirms High severity (CVSS 8.7), the forced-signer-name bypass in the CMS signer-name check, affected versions and required configuration."
+    },
+    {
+      "url": "https://github.com/sbabic/swupdate/security/advisories/GHSA-68fx-rv4m-vh4r",
+      "status": "verified",
+      "note": "Confirms High severity, pre-authentication double free in the CMS signer-name check, no valid signature required, and required configuration (forced-signer-name)."
+    },
+    {
+      "url": "https://github.com/sbabic/swupdate/security/advisories/GHSA-p837-xh6v-hmff",
+      "status": "verified",
+      "note": "Confirms Critical severity (CVSS 9.2), GPG backend in CMS mode accepts any mathematically valid sw-description signature without trust-chain validation, arbitrary code execution as root, patched in 2026.05.2."
+    },
+    {
+      "url": "https://github.com/sbabic/swupdate/tree/2026.12",
+      "status": "verified",
+      "note": "Confirms the 2026.12 tag exists."
+    }
+  ],
+  "corrections": [
+    "Stop calling all three issues 'signature flaws'; describe the GPG trust-check bypass as critical, the forced-signer-name bypass as High, and the double free as a High pre-authentication denial-of-service bug.",
+    "State the affected configurations and the CVSS ratings from the advisories.",
+    "Note that the GPG fix permits code execution as root, which is why this release is urgent for affected deployments."
+  ],
+  "value_to_reader": "After the rewrite: device maintainers know exactly which build configurations are affected, how bad each flaw is, and that the Mender feature can wait until the update is applied.",
+  "originality": "Adds the advisory detail missing from the release announcement.",
+  "voice_notes": "Neutral and direct on the security section, with dry framing around the feature list. No alarmism; the facts carry the urgency.",
+  "unpublish_reason": null
+}

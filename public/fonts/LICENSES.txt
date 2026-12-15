@@ -1,0 +1,18 @@
+Fonts self-hosted by The Rotten Potato (Latin subsets, WOFF2)
+
+Archivo (normal and italic, weights 600-900)
+  Copyright: The Archivo Project Authors (https://github.com/Omnibus-Type/Archivo)
+  Licence: SIL Open Font License, Version 1.1
+  Licence text: https://openfontlicense.org/open-font-license-official-text/
+  Source: Google Fonts (https://fonts.google.com/specimen/Archivo)
+
+Inter (normal, weights 400-700)
+  Copyright: The Inter Project Authors (https://github.com/rsms/inter)
+  Licence: SIL Open Font License, Version 1.1
+  Licence text: https://openfontlicense.org/open-font-license-official-text/
+  Source: Google Fonts (https://fonts.google.com/specimen/Inter)
+
+Files:
+  archivo-latin.woff2
+  archivo-latin-italic.woff2
+  inter-latin.woff2

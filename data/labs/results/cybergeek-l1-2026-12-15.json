@@ -1,0 +1,495 @@
+{
+  "schema": "potato-labs-results-1",
+  "submitted_by": "Potato Labs (owner machine cybergeek-l1-owner-unit)",
+  "runs": [
+    {
+      "product_slug": "cybergeek-nano-l1",
+      "experiment_slug": "cybergeek-l1-platform-baseline-2026-12",
+      "environment": {
+        "machine_id": "cybergeek-l1-owner-unit",
+        "cpu": "AMD Ryzen 7 5700U with Radeon Graphics",
+        "cpu_cores": 8,
+        "cpu_threads": 16,
+        "ram_gb": 28.89,
+        "ram_type": "DDR4",
+        "ram_speed_mt": 3200,
+        "gpu": "AMD Radeon Graphics (integrated, shared memory)",
+        "gpu_vram_gb": 0,
+        "gpu_driver": "31.0.21923.11000",
+        "os": "Microsoft Windows 11 Pro 64-bit (10.0.26300)",
+        "kernel": "10.0.26300",
+        "firmware": "L1 1.03 (BIOS release 2023-11-26)",
+        "storage_device": "ADATA LEGEND 700 GOLD 1 TB NVMe (C: system and benchmark drive)",
+        "software_versions": "potato-labs-runner 1.0.0; rustc 1.85.1; cargo 1.85.1; gzip 1.15; Bun 1.4.2",
+        "thermal_note": "ambient not measured; cooling as shipped; runs sequential on otherwise idle machine"
+      },
+      "test_key": "memory.stream_copy_gbs",
+      "value": 12.718,
+      "unit": "GB/s",
+      "recorded_at": "2026-12-15T10:18:40Z",
+      "run_count": 5,
+      "config": {
+        "tool": "potato-labs-runner",
+        "tool_version": "1.0.0",
+        "array_size_mb": 128,
+        "threads": 1,
+        "compiler_flags": "cargo release: opt-level=3, lto=true, codegen-units=1"
+      },
+      "raw_attachment": {
+        "path": "raw/cybergeek-l1-2026-12-15/mem.log",
+        "media_type": "text/plain",
+        "sha256": "83186b45b4d542d384db2681a14cd215babbdda54460a00231881927f897fd8a"
+      },
+      "notes": "Median of 5 runs; 128 MiB per array, single thread. STREAM-style Copy implemented in the portable runner, not the official STREAM binary. The first (cold) run was 6.940 GB/s and is kept in the raw log; the median is 12.718 GB/s."
+    },
+    {
+      "product_slug": "cybergeek-nano-l1",
+      "experiment_slug": "cybergeek-l1-platform-baseline-2026-12",
+      "environment": {
+        "machine_id": "cybergeek-l1-owner-unit",
+        "cpu": "AMD Ryzen 7 5700U with Radeon Graphics",
+        "cpu_cores": 8,
+        "cpu_threads": 16,
+        "ram_gb": 28.89,
+        "ram_type": "DDR4",
+        "ram_speed_mt": 3200,
+        "gpu": "AMD Radeon Graphics (integrated, shared memory)",
+        "gpu_vram_gb": 0,
+        "gpu_driver": "31.0.21923.11000",
+        "os": "Microsoft Windows 11 Pro 64-bit (10.0.26300)",
+        "kernel": "10.0.26300",
+        "firmware": "L1 1.03 (BIOS release 2023-11-26)",
+        "storage_device": "ADATA LEGEND 700 GOLD 1 TB NVMe (C: system and benchmark drive)",
+        "software_versions": "potato-labs-runner 1.0.0; rustc 1.85.1; cargo 1.85.1; gzip 1.15; Bun 1.4.2",
+        "thermal_note": "ambient not measured; cooling as shipped; runs sequential on otherwise idle machine"
+      },
+      "test_key": "memory.stream_triad_gbs",
+      "value": 15.952,
+      "unit": "GB/s",
+      "recorded_at": "2026-12-15T10:18:42Z",
+      "run_count": 5,
+      "config": {
+        "tool": "potato-labs-runner",
+        "tool_version": "1.0.0",
+        "array_size_mb": 128,
+        "threads": 1,
+        "compiler_flags": "cargo release: opt-level=3, lto=true, codegen-units=1"
+      },
+      "raw_attachment": {
+        "path": "raw/cybergeek-l1-2026-12-15/mem.log",
+        "media_type": "text/plain",
+        "sha256": "83186b45b4d542d384db2681a14cd215babbdda54460a00231881927f897fd8a"
+      },
+      "notes": "Median of 5 runs; 128 MiB per array, single thread. STREAM-style Triad (a = b + 3*c) implemented in the portable runner, not the official STREAM binary."
+    },
+    {
+      "product_slug": "cybergeek-nano-l1",
+      "experiment_slug": "cybergeek-l1-platform-baseline-2026-12",
+      "environment": {
+        "machine_id": "cybergeek-l1-owner-unit",
+        "cpu": "AMD Ryzen 7 5700U with Radeon Graphics",
+        "cpu_cores": 8,
+        "cpu_threads": 16,
+        "ram_gb": 28.89,
+        "ram_type": "DDR4",
+        "ram_speed_mt": 3200,
+        "gpu": "AMD Radeon Graphics (integrated, shared memory)",
+        "gpu_vram_gb": 0,
+        "gpu_driver": "31.0.21923.11000",
+        "os": "Microsoft Windows 11 Pro 64-bit (10.0.26300)",
+        "kernel": "10.0.26300",
+        "firmware": "L1 1.03 (BIOS release 2023-11-26)",
+        "storage_device": "ADATA LEGEND 700 GOLD 1 TB NVMe (C: system and benchmark drive)",
+        "software_versions": "potato-labs-runner 1.0.0; rustc 1.85.1; cargo 1.85.1; gzip 1.15; Bun 1.4.2",
+        "thermal_note": "ambient not measured; cooling as shipped; runs sequential on otherwise idle machine"
+      },
+      "test_key": "memory.latency_ns",
+      "value": 112.446,
+      "unit": "ns",
+      "recorded_at": "2026-12-15T10:18:45Z",
+      "run_count": 5,
+      "config": {
+        "tool": "potato-labs-runner",
+        "tool_version": "1.0.0",
+        "working_set_mb": 128,
+        "stride_bytes": 64
+      },
+      "raw_attachment": {
+        "path": "raw/cybergeek-l1-2026-12-15/latency.log",
+        "media_type": "text/plain",
+        "sha256": "8f1e661b7c52c93d6c6d5e3d6649e9b5778faa3c612f5e5fade52c8fed929ffa"
+      },
+      "notes": "Median of 5 runs; 128 MiB working set, 64-byte stride, random cyclic pointer chase, single thread. Thread pinning was not applied on Windows; CPU frequency scaling and power state were not controlled. Recorded as a limitation."
+    },
+    {
+      "product_slug": "cybergeek-nano-l1",
+      "experiment_slug": "cybergeek-l1-platform-baseline-2026-12",
+      "environment": {
+        "machine_id": "cybergeek-l1-owner-unit",
+        "cpu": "AMD Ryzen 7 5700U with Radeon Graphics",
+        "cpu_cores": 8,
+        "cpu_threads": 16,
+        "ram_gb": 28.89,
+        "ram_type": "DDR4",
+        "ram_speed_mt": 3200,
+        "gpu": "AMD Radeon Graphics (integrated, shared memory)",
+        "gpu_vram_gb": 0,
+        "gpu_driver": "31.0.21923.11000",
+        "os": "Microsoft Windows 11 Pro 64-bit (10.0.26300)",
+        "kernel": "10.0.26300",
+        "firmware": "L1 1.03 (BIOS release 2023-11-26)",
+        "storage_device": "ADATA LEGEND 700 GOLD 1 TB NVMe (C: system and benchmark drive)",
+        "software_versions": "potato-labs-runner 1.0.0; rustc 1.85.1; cargo 1.85.1; gzip 1.15; Bun 1.4.2",
+        "thermal_note": "ambient not measured; cooling as shipped; runs sequential on otherwise idle machine"
+      },
+      "test_key": "cpu.sha256_single_mb_s",
+      "value": 275.909,
+      "unit": "MB/s",
+      "recorded_at": "2026-12-15T10:18:47Z",
+      "run_count": 3,
+      "config": {
+        "tool": "potato-labs-runner",
+        "tool_version": "1.0.0",
+        "input_mb": 128,
+        "block_bytes": 64,
+        "runs": 3
+      },
+      "raw_attachment": {
+        "path": "raw/cybergeek-l1-2026-12-15/sha256-single.log",
+        "media_type": "text/plain",
+        "sha256": "dcc1695925da13c587824e1395c84840ee7172238bd500cdeb0bf7baf94aef56"
+      },
+      "notes": "Median of 3 timed runs hashing 128 MiB on one thread with the runner's own SHA-256 implementation. This measures that implementation's throughput, not a general CPU score."
+    },
+    {
+      "product_slug": "cybergeek-nano-l1",
+      "experiment_slug": "cybergeek-l1-platform-baseline-2026-12",
+      "environment": {
+        "machine_id": "cybergeek-l1-owner-unit",
+        "cpu": "AMD Ryzen 7 5700U with Radeon Graphics",
+        "cpu_cores": 8,
+        "cpu_threads": 16,
+        "ram_gb": 28.89,
+        "ram_type": "DDR4",
+        "ram_speed_mt": 3200,
+        "gpu": "AMD Radeon Graphics (integrated, shared memory)",
+        "gpu_vram_gb": 0,
+        "gpu_driver": "31.0.21923.11000",
+        "os": "Microsoft Windows 11 Pro 64-bit (10.0.26300)",
+        "kernel": "10.0.26300",
+        "firmware": "L1 1.03 (BIOS release 2023-11-26)",
+        "storage_device": "ADATA LEGEND 700 GOLD 1 TB NVMe (C: system and benchmark drive)",
+        "software_versions": "potato-labs-runner 1.0.0; rustc 1.85.1; cargo 1.85.1; gzip 1.15; Bun 1.4.2",
+        "thermal_note": "ambient not measured; cooling as shipped; runs sequential on otherwise idle machine"
+      },
+      "test_key": "cpu.sha256_multi_mb_s",
+      "value": 1370.055,
+      "unit": "MB/s",
+      "recorded_at": "2026-12-15T10:18:52Z",
+      "run_count": 3,
+      "config": {
+        "tool": "potato-labs-runner",
+        "tool_version": "1.0.0",
+        "input_mb": 128,
+        "block_bytes": 64,
+        "threads": 16,
+        "runs": 3
+      },
+      "raw_attachment": {
+        "path": "raw/cybergeek-l1-2026-12-15/sha256-multi.log",
+        "media_type": "text/plain",
+        "sha256": "0c39799b7f077748fc1a845e34ce8900e3ca04867ec4e6f6d3a5c062d5bcbd65"
+      },
+      "notes": "Median of 3 timed runs hashing 128 MiB per worker across 16 threads (2048 MiB total per run) with the runner's own SHA-256 implementation. Includes thread start and join overhead."
+    },
+    {
+      "product_slug": "cybergeek-nano-l1",
+      "experiment_slug": "cybergeek-l1-platform-baseline-2026-12",
+      "environment": {
+        "machine_id": "cybergeek-l1-owner-unit",
+        "cpu": "AMD Ryzen 7 5700U with Radeon Graphics",
+        "cpu_cores": 8,
+        "cpu_threads": 16,
+        "ram_gb": 28.89,
+        "ram_type": "DDR4",
+        "ram_speed_mt": 3200,
+        "gpu": "AMD Radeon Graphics (integrated, shared memory)",
+        "gpu_vram_gb": 0,
+        "gpu_driver": "31.0.21923.11000",
+        "os": "Microsoft Windows 11 Pro 64-bit (10.0.26300)",
+        "kernel": "10.0.26300",
+        "firmware": "L1 1.03 (BIOS release 2023-11-26)",
+        "storage_device": "ADATA LEGEND 700 GOLD 1 TB NVMe (C: system and benchmark drive)",
+        "software_versions": "potato-labs-runner 1.0.0; rustc 1.85.1; cargo 1.85.1; gzip 1.15; Bun 1.4.2",
+        "thermal_note": "ambient not measured; cooling as shipped; runs sequential on otherwise idle machine"
+      },
+      "test_key": "storage.seq_read_mbs",
+      "value": 5353.126,
+      "unit": "MB/s",
+      "recorded_at": "2026-12-15T10:21:10Z",
+      "run_count": 3,
+      "config": {
+        "tool": "potato-labs-runner",
+        "tool_version": "1.0.0",
+        "device": "ADATA LEGEND 700 GOLD (C:, NVMe)",
+        "filesystem": "NTFS",
+        "block_size_kb": 1024,
+        "queue_depth": 1
+      },
+      "raw_attachment": {
+        "path": "raw/cybergeek-l1-2026-12-15/storage.log",
+        "media_type": "text/plain",
+        "sha256": "da4852331a4a95f32ad700dbc5131afe1d7ebecb027bfca4a8eae91e4b565e9d"
+      },
+      "notes": "Median of 3 runs reading the 512 MB test file with 1 MB blocks on the C: NVMe drive. OS page cache was NOT dropped (cache_dropped=no); this is a cache-warm upper bound, not sustained cold-drive speed and not comparable to dedicated disk tools."
+    },
+    {
+      "product_slug": "cybergeek-nano-l1",
+      "experiment_slug": "cybergeek-l1-platform-baseline-2026-12",
+      "environment": {
+        "machine_id": "cybergeek-l1-owner-unit",
+        "cpu": "AMD Ryzen 7 5700U with Radeon Graphics",
+        "cpu_cores": 8,
+        "cpu_threads": 16,
+        "ram_gb": 28.89,
+        "ram_type": "DDR4",
+        "ram_speed_mt": 3200,
+        "gpu": "AMD Radeon Graphics (integrated, shared memory)",
+        "gpu_vram_gb": 0,
+        "gpu_driver": "31.0.21923.11000",
+        "os": "Microsoft Windows 11 Pro 64-bit (10.0.26300)",
+        "kernel": "10.0.26300",
+        "firmware": "L1 1.03 (BIOS release 2023-11-26)",
+        "storage_device": "ADATA LEGEND 700 GOLD 1 TB NVMe (C: system and benchmark drive)",
+        "software_versions": "potato-labs-runner 1.0.0; rustc 1.85.1; cargo 1.85.1; gzip 1.15; Bun 1.4.2",
+        "thermal_note": "ambient not measured; cooling as shipped; runs sequential on otherwise idle machine"
+      },
+      "test_key": "storage.seq_write_mbs",
+      "value": 35.219,
+      "unit": "MB/s",
+      "recorded_at": "2026-12-15T10:21:12Z",
+      "run_count": 3,
+      "config": {
+        "tool": "potato-labs-runner",
+        "tool_version": "1.0.0",
+        "device": "ADATA LEGEND 700 GOLD (C:, NVMe)",
+        "filesystem": "NTFS",
+        "block_size_kb": 1024,
+        "queue_depth": 1,
+        "file_size_gb": 0.5
+      },
+      "raw_attachment": {
+        "path": "raw/cybergeek-l1-2026-12-15/storage.log",
+        "media_type": "text/plain",
+        "sha256": "da4852331a4a95f32ad700dbc5131afe1d7ebecb027bfca4a8eae91e4b565e9d"
+      },
+      "notes": "Median of 3 runs writing a fresh 512 MB file with 1 MB blocks on the C: NVMe drive at queue depth 1. Timing includes sync_all to flush the file. The file is smaller than RAM and the flush behaviour limits comparability with dedicated disk tools; raw per-run values: 35.532, 32.132, 35.219 MB/s."
+    },
+    {
+      "product_slug": "cybergeek-nano-l1",
+      "experiment_slug": "cybergeek-l1-platform-baseline-2026-12",
+      "environment": {
+        "machine_id": "cybergeek-l1-owner-unit",
+        "cpu": "AMD Ryzen 7 5700U with Radeon Graphics",
+        "cpu_cores": 8,
+        "cpu_threads": 16,
+        "ram_gb": 28.89,
+        "ram_type": "DDR4",
+        "ram_speed_mt": 3200,
+        "gpu": "AMD Radeon Graphics (integrated, shared memory)",
+        "gpu_vram_gb": 0,
+        "gpu_driver": "31.0.21923.11000",
+        "os": "Microsoft Windows 11 Pro 64-bit (10.0.26300)",
+        "kernel": "10.0.26300",
+        "firmware": "L1 1.03 (BIOS release 2023-11-26)",
+        "storage_device": "ADATA LEGEND 700 GOLD 1 TB NVMe (C: system and benchmark drive)",
+        "software_versions": "potato-labs-runner 1.0.0; rustc 1.85.1; cargo 1.85.1; gzip 1.15; Bun 1.4.2",
+        "thermal_note": "ambient not measured; cooling as shipped; runs sequential on otherwise idle machine"
+      },
+      "test_key": "storage.rand_4k_read_iops",
+      "value": 144963.174,
+      "unit": "IOPS",
+      "recorded_at": "2026-12-15T10:21:14Z",
+      "run_count": 3,
+      "config": {
+        "tool": "potato-labs-runner",
+        "tool_version": "1.0.0",
+        "device": "ADATA LEGEND 700 GOLD (C:, NVMe)",
+        "filesystem": "NTFS",
+        "block_size_kb": 4,
+        "queue_depth": 1,
+        "runtime_s": 5
+      },
+      "raw_attachment": {
+        "path": "raw/cybergeek-l1-2026-12-15/storage.log",
+        "media_type": "text/plain",
+        "sha256": "da4852331a4a95f32ad700dbc5131afe1d7ebecb027bfca4a8eae91e4b565e9d"
+      },
+      "notes": "Median of 3 runs of 5 s each, 4K random reads at queue depth 1 (one outstanding request) on a 512 MB file on the C: NVMe drive. Buffered I/O; OS page cache was not dropped, so this is a cache-warm upper bound."
+    },
+    {
+      "product_slug": "cybergeek-nano-l1",
+      "experiment_slug": "cybergeek-l1-platform-baseline-2026-12",
+      "environment": {
+        "machine_id": "cybergeek-l1-owner-unit",
+        "cpu": "AMD Ryzen 7 5700U with Radeon Graphics",
+        "cpu_cores": 8,
+        "cpu_threads": 16,
+        "ram_gb": 28.89,
+        "ram_type": "DDR4",
+        "ram_speed_mt": 3200,
+        "gpu": "AMD Radeon Graphics (integrated, shared memory)",
+        "gpu_vram_gb": 0,
+        "gpu_driver": "31.0.21923.11000",
+        "os": "Microsoft Windows 11 Pro 64-bit (10.0.26300)",
+        "kernel": "10.0.26300",
+        "firmware": "L1 1.03 (BIOS release 2023-11-26)",
+        "storage_device": "ADATA LEGEND 700 GOLD 1 TB NVMe (C: system and benchmark drive)",
+        "software_versions": "potato-labs-runner 1.0.0; rustc 1.85.1; cargo 1.85.1; gzip 1.15; Bun 1.4.2",
+        "thermal_note": "ambient not measured; cooling as shipped; runs sequential on otherwise idle machine"
+      },
+      "test_key": "storage.rand_4k_write_iops",
+      "value": 138577.025,
+      "unit": "IOPS",
+      "recorded_at": "2026-12-15T10:21:16Z",
+      "run_count": 3,
+      "config": {
+        "tool": "potato-labs-runner",
+        "tool_version": "1.0.0",
+        "device": "ADATA LEGEND 700 GOLD (C:, NVMe)",
+        "filesystem": "NTFS",
+        "block_size_kb": 4,
+        "queue_depth": 1,
+        "runtime_s": 5
+      },
+      "raw_attachment": {
+        "path": "raw/cybergeek-l1-2026-12-15/storage.log",
+        "media_type": "text/plain",
+        "sha256": "da4852331a4a95f32ad700dbc5131afe1d7ebecb027bfca4a8eae91e4b565e9d"
+      },
+      "notes": "Median of 3 runs of 5 s each, buffered 4K random writes at queue depth 1 on the C: NVMe drive; the final flush is outside the timed loop. Not a sustained SLC-cache-exhausted write measurement."
+    },
+    {
+      "product_slug": "cybergeek-nano-l1",
+      "experiment_slug": "cybergeek-l1-platform-baseline-2026-12",
+      "environment": {
+        "machine_id": "cybergeek-l1-owner-unit",
+        "cpu": "AMD Ryzen 7 5700U with Radeon Graphics",
+        "cpu_cores": 8,
+        "cpu_threads": 16,
+        "ram_gb": 28.89,
+        "ram_type": "DDR4",
+        "ram_speed_mt": 3200,
+        "gpu": "AMD Radeon Graphics (integrated, shared memory)",
+        "gpu_vram_gb": 0,
+        "gpu_driver": "31.0.21923.11000",
+        "os": "Microsoft Windows 11 Pro 64-bit (10.0.26300)",
+        "kernel": "10.0.26300",
+        "firmware": "L1 1.03 (BIOS release 2023-11-26)",
+        "storage_device": "ADATA LEGEND 700 GOLD 1 TB NVMe (C: system and benchmark drive)",
+        "software_versions": "potato-labs-runner 1.0.0; rustc 1.85.1; cargo 1.85.1; gzip 1.15; Bun 1.4.2",
+        "thermal_note": "ambient not measured; cooling as shipped; runs sequential on otherwise idle machine"
+      },
+      "test_key": "software.gzip_compress_mbs",
+      "value": 74.68,
+      "unit": "MB/s",
+      "recorded_at": "2026-12-15T10:21:25Z",
+      "run_count": 3,
+      "config": {
+        "tool": "gzip",
+        "tool_version": "1.15",
+        "level": 6,
+        "input_bytes": 136949110,
+        "input_generator": "deterministic repeated numbered text lines, 128 MiB target"
+      },
+      "raw_attachment": {
+        "path": "raw/cybergeek-l1-2026-12-15/gzip.log",
+        "media_type": "text/plain",
+        "sha256": "6ed399442b01ded3b794c62225e6ee8aa2cc7f1288df972f5c79d5fa97e4e086"
+      },
+      "notes": "Median of 3 runs; gzip 1.15 level 6 single-threaded on a deterministic 136,949,110-byte text-like input. Compressed archive was 13,607,667 bytes. Input generator included in the runner notes; gzip is single-threaded."
+    },
+    {
+      "product_slug": "cybergeek-nano-l1",
+      "experiment_slug": "cybergeek-l1-platform-baseline-2026-12",
+      "environment": {
+        "machine_id": "cybergeek-l1-owner-unit",
+        "cpu": "AMD Ryzen 7 5700U with Radeon Graphics",
+        "cpu_cores": 8,
+        "cpu_threads": 16,
+        "ram_gb": 28.89,
+        "ram_type": "DDR4",
+        "ram_speed_mt": 3200,
+        "gpu": "AMD Radeon Graphics (integrated, shared memory)",
+        "gpu_vram_gb": 0,
+        "gpu_driver": "31.0.21923.11000",
+        "os": "Microsoft Windows 11 Pro 64-bit (10.0.26300)",
+        "kernel": "10.0.26300",
+        "firmware": "L1 1.03 (BIOS release 2023-11-26)",
+        "storage_device": "ADATA LEGEND 700 GOLD 1 TB NVMe (C: system and benchmark drive)",
+        "software_versions": "potato-labs-runner 1.0.0; rustc 1.85.1; cargo 1.85.1; gzip 1.15; Bun 1.4.2",
+        "thermal_note": "ambient not measured; cooling as shipped; runs sequential on otherwise idle machine"
+      },
+      "test_key": "software.gzip_decompress_mbs",
+      "value": 218.404,
+      "unit": "MB/s",
+      "recorded_at": "2026-12-15T10:21:27Z",
+      "run_count": 3,
+      "config": {
+        "tool": "gzip",
+        "tool_version": "1.15",
+        "level": 6,
+        "input_bytes": 136949110,
+        "input_generator": "deterministic repeated numbered text lines, 128 MiB target"
+      },
+      "raw_attachment": {
+        "path": "raw/cybergeek-l1-2026-12-15/gzip.log",
+        "media_type": "text/plain",
+        "sha256": "6ed399442b01ded3b794c62225e6ee8aa2cc7f1288df972f5c79d5fa97e4e086"
+      },
+      "notes": "Median of 3 runs; gzip 1.15 decompressing the 13,607,667-byte level-6 archive to the null device. Throughput uses 136,949,110 uncompressed bytes. Output to null device excludes final storage writes."
+    },
+    {
+      "product_slug": "cybergeek-nano-l1",
+      "experiment_slug": "cybergeek-l1-platform-baseline-2026-12",
+      "environment": {
+        "machine_id": "cybergeek-l1-owner-unit",
+        "cpu": "AMD Ryzen 7 5700U with Radeon Graphics",
+        "cpu_cores": 8,
+        "cpu_threads": 16,
+        "ram_gb": 28.89,
+        "ram_type": "DDR4",
+        "ram_speed_mt": 3200,
+        "gpu": "AMD Radeon Graphics (integrated, shared memory)",
+        "gpu_vram_gb": 0,
+        "gpu_driver": "31.0.21923.11000",
+        "os": "Microsoft Windows 11 Pro 64-bit (10.0.26300)",
+        "kernel": "10.0.26300",
+        "firmware": "L1 1.03 (BIOS release 2023-11-26)",
+        "storage_device": "ADATA LEGEND 700 GOLD 1 TB NVMe (C: system and benchmark drive)",
+        "software_versions": "potato-labs-runner 1.0.0; rustc 1.85.1; cargo 1.85.1; gzip 1.15; Bun 1.4.2",
+        "thermal_note": "ambient not measured; cooling as shipped; runs sequential on otherwise idle machine"
+      },
+      "test_key": "software.build_time_seconds",
+      "value": 4.139,
+      "unit": "s",
+      "recorded_at": "2026-12-15T10:21:50Z",
+      "run_count": 3,
+      "config": {
+        "tool": "cargo",
+        "tool_version": "1.85.1",
+        "project": "potato-labs-runner 1.0.0",
+        "build_command": "cargo build --release",
+        "toolchain": "rustc 1.85.1 (4eb161250 2025-03-15)",
+        "cores_used": "cargo default parallel build (16 logical CPUs available)",
+        "cache_state": "clean, cold cache (cargo clean before each run)"
+      },
+      "raw_attachment": {
+        "path": "raw/cybergeek-l1-2026-12-15/build.log",
+        "media_type": "text/plain",
+        "sha256": "81e5b8212ff5ec04a9a7c9b9d02d2a97059e0878af91aa27c216cad50018507c"
+      },
+      "notes": "Median of 3 clean release builds of the dependency-free runner (4.077, 4.139 and 4.257 s). Wall-clock includes compile and link; both CPU and storage speed affect the result."
+    }
+  ]
+}

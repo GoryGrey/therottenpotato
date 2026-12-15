@@ -1,0 +1,5 @@
+sha256 mb=128 runs=3 threads=1 algo=sha256-std block_bytes=64
+sha256 run=1 mbs=275.909 seconds=0.464 digest_word=000000004414b91b
+sha256 run=2 mbs=275.611 seconds=0.464 digest_word=000000004414b91b
+sha256 run=3 mbs=276.278 seconds=0.463 digest_word=000000004414b91b
+sha256 median mbs=275.909 total_mb=128 threads=1

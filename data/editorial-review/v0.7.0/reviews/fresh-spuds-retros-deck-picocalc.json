@@ -1,0 +1,48 @@
+{
+  "slug": "fresh-spuds-retros-deck-picocalc",
+  "verdict": "rewrite",
+  "title": "Retros Deck turns a PicoCalc into a bare-metal retro workstation",
+  "dek": "A v0.9 beta operating system for the RP2350 handheld with Lua, Lisp, a 6502 assembler and a VIC-20 emulator. The core is freeware, the apps are MIT.",
+  "angle": "A one-developer bare-metal OS with a VIC-20 emulator shows the handheld microcontroller scene still has room for odd, useful projects.",
+  "division": "fresh_spuds",
+  "series": null,
+  "series_order": null,
+  "summary": "Accurate on the forum post and the licence split, but one sentence about revisionpc.com is wrong: the site does not present itself as a broader 'Retros Shell' toolchain. It lists Retros Deck (PicoCalc and web) and a Quarx game. The rewrite replaces that claim with what the site actually says and keeps the honest no-hands-on disclosure.",
+  "strengths": [
+    "Release date, author, features, ROM requirements and licence split all match the primary forum post",
+    "Clearly separates freeware from open source and explains why it matters",
+    "States plainly that nobody here has run it"
+  ],
+  "issues": [
+    {
+      "severity": "high",
+      "type": "fact",
+      "detail": "The claim that revisionpc.com is 'the broader home of the Retros toolchain, including Retros Shell and a BASIC implementation' is not supported by the page. The site lists Retros Deck (PicoCalc & Web) featuring DOS shell, Lua, Lisp, BASIC, graphics/audio tools and VIC-20 emulation, plus a Quarx game. No Retros Shell product is listed."
+    },
+    {
+      "severity": "low",
+      "type": "fact",
+      "detail": "The forum release post itself lists Lua, Lisp and a 6502 assembler/monitor but not BASIC; BASIC appears on the revisionpc.com feature line. The rewrite attributes BASIC to the project site."
+    }
+  ],
+  "sources_checked": [
+    {
+      "url": "https://forum.clockworkpi.com/t/release-retros-deck-v0-9-beta-bare-metal-rp2350-os-retro-workstation-vic-20-emulator-for-picocalc/24017",
+      "status": "verified",
+      "note": "Post dated 29 Nov 2026 by pbeffrey. Confirms features, ROM sizes, WebUSB/WebAssembly route, freeware core with closed Rust source, MIT userland."
+    },
+    {
+      "url": "https://revisionpc.com",
+      "status": "verified",
+      "note": "Lists Retros Deck (PicoCalc & Web), Getting Started PDF for v0.9-beta, and a Quarx game credited to David Murray. Does not list a Retros Shell product."
+    }
+  ],
+  "corrections": [
+    "Removed the unsupported 'Retros Shell' and 'broader home of the Retros toolchain' claim and described what revisionpc.com actually lists.",
+    "Attributed BASIC to the project site's feature list rather than the forum post."
+  ],
+  "value_to_reader": "Introduces a real, unusual RP2350 project and tells the reader the licence trap before they invest an evening in it.",
+  "originality": "Sourced from the release post and project page; no invented testing.",
+  "voice_notes": "Direct and curious; rewrite keeps the tone and removes the one inaccurate paragraph.",
+  "unpublish_reason": null
+}

@@ -1,0 +1,46 @@
+{
+  "slug": "ublock-origin-drops-webassembly",
+  "verdict": "keep",
+  "title": "uBlock Origin drops WebAssembly to make startup less annoying",
+  "dek": "A 40-deletion commit in the 1.77.5 release candidate removes WebAssembly from the extension's compression and domain lookup paths.",
+  "angle": "A small deletion in a widely installed browser extension shows what optional acceleration costs to maintain.",
+  "division": "daily_rot",
+  "series": null,
+  "series_order": null,
+  "summary": "A clean, accurate short read built directly from the commit. The article verifies the commit contents, the three stated reasons and the affected files, and it correctly tells the reader that ad blocking is unaffected. The core insight, that WebAssembly was internal housekeeping rather than the filtering engine, is the thing most readers would get wrong.",
+  "strengths": [
+    "Reads the actual diff rather than a summary: file names, the hidden setting, the LZ4 codec choice, the public suffix list path and the build script line are all correct.",
+    "Quotes the commit's three reasons and notes the benchmark data itself is not in the commit.",
+    "Answers the obvious reader worry immediately: 'the blocker still blocks'.",
+    "Right length for the size of the news."
+  ],
+  "issues": [
+    {
+      "severity": "low",
+      "type": "writing",
+      "detail": "The first body sentence, 'uBlock Origin is removing WebAssembly support', can read as if the extension will no longer handle WebAssembly-dependent pages. The second paragraph and the 'What stays' section clarify it, but 'removes its own WebAssembly code' would be clearer from the first line."
+    },
+    {
+      "severity": "low",
+      "type": "fact",
+      "detail": "The commit is 1 addition and 40 deletions across five files; 'a 40-line deletion' is accurate enough but '40 deletions' is exact."
+    }
+  ],
+  "sources_checked": [
+    {
+      "url": "https://github.com/gorhill/uBlock/commit/c94e50410bb52940d2e6c6951a1a5353b143abdf",
+      "status": "verified",
+      "note": "Confirms title 'Drop WASM support', 5 files changed, +1/-40, the three commit message reasons, the disableWebAssembly setting removal, lz4.js flavor change to 'js', storage.js WASM PSL fetcher removal, start.js commented block removal, and the copy-common-files.sh wasm line removal."
+    },
+    {
+      "url": "https://github.com/gorhill/uBlock/releases",
+      "status": "verified",
+      "note": "Verified via GitHub API: release tag 1.77.5rc1 exists, prerelease, published 14 December 2026, and its changelog lists 'Drop WASM support' linking this commit. The HTML page fetch was stale and did not show rc1, but the API confirms it."
+    }
+  ],
+  "corrections": [],
+  "value_to_reader": "Shows a reader of an extension release note what actually changed, why startup improves, and why ad blocking is unaffected.",
+  "originality": "Close reading of the diff with a clear takeaway.",
+  "voice_notes": "Tight and dry. 'This is the kind of change users never see' is a fair summary. Keep as published.",
+  "unpublish_reason": null
+}

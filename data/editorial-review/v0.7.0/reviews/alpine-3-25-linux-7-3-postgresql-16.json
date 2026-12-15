@@ -1,0 +1,46 @@
+{
+  "slug": "alpine-3-25-linux-7-3-postgresql-16",
+  "verdict": "keep",
+  "title": "Alpine 3.25 moves to Linux 7.3 and drops PostgreSQL 16",
+  "dek": "The small-distribution release ships new toolchains across the board and leaves a database migration on your desk.",
+  "angle": "Alpine runs in containers and edge boxes most people never log into, so a kernel and database jump there reaches further than its download numbers suggest.",
+  "division": "daily_rot",
+  "series": null,
+  "series_order": null,
+  "summary": "A compact, accurate upgrade brief. Every version number, the PostgreSQL 19 default, the PostgreSQL 16 removal, the GRUB step and the /usr-merge warning match the release announcement. It tells the reader the things that can break an unattended `apk upgrade`, which is the useful part of a release story.",
+  "strengths": [
+    "Leads with the date and the three changes that can bite during an upgrade.",
+    "Quotes the release's own migration instruction rather than paraphrasing it into vagueness.",
+    "Mentions the Raspberry Pi kernel exception so the reader does not expect the same jump on every board.",
+    "Closes with a practical warning about out-of-tree modules on a long-term-support branch."
+  ],
+  "issues": [
+    {
+      "severity": "low",
+      "type": "fact",
+      "detail": "'Alpine is the base for a large share of small container images' is a general market claim not supported by the cited release notes. Reword as a plain statement that Alpine is widely used for small containers and appliances, or link a source."
+    },
+    {
+      "severity": "low",
+      "type": "writing",
+      "detail": "The paragraphs read like an ordered release-note summary. That is acceptable for a daily brief and the piece still gives usable advice, but the opening could be sharper about the upgrade risk."
+    }
+  ],
+  "sources_checked": [
+    {
+      "url": "https://alpinelinux.org/posts/alpine-3.25.0-released/",
+      "status": "verified",
+      "note": "Confirms 3 December 2026 release, first in the v3.25 series, linux-lts 6.18 to 7.3 with Pi kernels staying on 6.18, GNOME 51, KDE Plasma 6.8, COSMIC 1.12, Ruby 4.0, Node.js 26.13, Go 1.27, Rust 1.100, LLVM 23, Qt 6.12, Xen 4.22, Docker 29.10, PostgreSQL 19 default, PostgreSQL 16 removed, the exact 'Migrate to a newer version before upgrading' sentence, GRUB 2.16 grub-install instruction, / and /usr warning, and apk upgrade --available."
+    },
+    {
+      "url": "https://release.gnome.org/51/",
+      "status": "verified",
+      "note": "Confirms GNOME 51 'A Coruña' was released 16 September 2026."
+    }
+  ],
+  "corrections": [],
+  "value_to_reader": "Tells an operator exactly what to check before upgrading: the kernel branch, PostgreSQL 16 removal, GRUB reinstall and the separate-/usr edge case.",
+  "originality": "Derives the upgrade checklist from the announcement and adds the practical context for edge and container users.",
+  "voice_notes": "Neutral daily-brief voice, appropriate for a release note story. No filler or hype. Keep as published after the optional unsourced-claim tweak.",
+  "unpublish_reason": null
+}

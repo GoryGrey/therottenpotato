@@ -1,0 +1,55 @@
+{
+  "slug": "fresh-spuds-ladybird-alpha",
+  "verdict": "keep",
+  "title": "Ladybird's alpha is a browser engine with no Google underneath it",
+  "dek": "The independent engine shipped alpha builds for macOS and Linux on 23 November. Some sites will break and it will crash. That is what an alpha is for.",
+  "angle": "A fourth browser engine run by a non-profit is rare enough to matter, and the alpha is honest about being rough.",
+  "division": "fresh_spuds",
+  "series": null,
+  "series_order": null,
+  "summary": "Accurate, well sourced and clear about what an alpha is. Every quotation matches the announcement post, and the November update details are correctly framed as a work log. Kept as published.",
+  "strengths": [
+    "All quotations are verbatim from the 23 Nov alpha post and the 30 Nov monthly update",
+    "Explains why an independent non-profit engine matters without overselling it",
+    "Explicitly states nobody here ran the alpha"
+  ],
+  "issues": [
+    {
+      "severity": "low",
+      "type": "writing",
+      "detail": "The closing sequence ('That it shipped... That it will crash... That it exists') is a three-beat rhythm the style guide warns against. Minor; not worth blocking on."
+    }
+  ],
+  "sources_checked": [
+    {
+      "url": "https://ladybird.org/posts/alpha",
+      "status": "verified",
+      "note": "Andreas Kling, 23 Nov 2026. Quotes, crash-report and broken-site reporting, security quote, WebDriver, Firefox DevTools protocol and automatic updates all match."
+    },
+    {
+      "url": "https://ladybird.org/",
+      "status": "verified",
+      "note": "501(c)(3) non-profit, independent engine, 'Just a browser', no search deals or crypto tokens, macOS and Linux download, Windows planned later."
+    },
+    {
+      "url": "https://ladybird.org/newsletter/2026-11-30",
+      "status": "verified",
+      "note": "November update lists new JavaScript frontend and style engine, multi-threaded layout, tiled compositor, lower memory use, first WebRTC implementation and passkeys."
+    },
+    {
+      "url": "https://github.com/LadybirdBrowser/ladybird",
+      "status": "verified",
+      "note": "Repository exists (BSD-2-Clause, active releases in December 2026)."
+    },
+    {
+      "url": "https://github.com/LadybirdBrowser/ladybird/blob/master/SECURITY.md",
+      "status": "verified",
+      "note": "Security policy file returns HTTP 200."
+    }
+  ],
+  "corrections": [],
+  "value_to_reader": "Tells the reader what shipped, what it means and what is still missing, without pretending the alpha is usable as a daily browser.",
+  "originality": "Straight reporting from primary project posts; no recycled press release.",
+  "voice_notes": "Confident, dry and fair. No banned phrases. Stays within the brand voice.",
+  "unpublish_reason": null
+}

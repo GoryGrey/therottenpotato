@@ -1,0 +1,40 @@
+{
+  // PRODUCTION configuration for The Rotten Potato (Cloudflare Workers + D1).
+  // No secrets live in this file. SESSION_SECRET and INGEST_TOKEN are set with
+  // `wrangler secret put --config wrangler.production.jsonc` and never committed.
+  // Do not deploy or attach a domain until the owner approves:
+  // see docs/PRODUCTION_DEPLOYMENT.md and docs/LAUNCH_CHECKLIST.md.
+  //   npx wrangler deploy --config wrangler.production.jsonc
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "rotten-potato",
+  "main": "src/index.ts",
+  "compatibility_date": "2025-09-01",
+  "compatibility_flags": [],
+  "assets": {
+    "directory": "./public",
+    "binding": "ASSETS"
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "rotten-potato-prod",
+      "database_id": "<REPLACE_WITH_PRODUCTION_D1_DATABASE_ID>",
+      "migrations_dir": "migrations"
+    }
+  ],
+  "vars": {
+    "APP_ENV": "production",
+    "DEMO_MODE": "0",
+    "SITE_ORIGIN": "https://<REPLACE_WITH_PRODUCTION_DOMAIN>"
+  },
+  // Optional R2 bucket for future media uploads. Not enabled by default:
+  // current images are static assets in public/ and cost nothing extra.
+  // "r2_buckets": [{ "binding": "FILES", "bucket_name": "rotten-potato-media-prod" }],
+  // Custom domain route: enable only after the domain is owned and approved.
+  // "routes": [{ "pattern": "therottenpotato.com", "custom_domain": true }],
+  // Cron Triggers are deliberately absent. No cloud schedule is enabled without
+  // an owner decision; see docs/CLOUDFLARE_AUTOMATION.md.
+  "observability": {
+    "enabled": true
+  }
+}

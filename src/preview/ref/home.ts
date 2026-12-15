@@ -6,7 +6,8 @@ import { loadPreview, IMG } from '../shared';
 import { LANG, pick } from '../../lib/brand';
 import { BRAND } from '../../lib/site';
 import { categoryIcon, icon, leadStory, productCard, sectionHead, spudPanel, storyRow, tag } from './parts';
-import { activeSeries } from '../../lib/series';
+import { activeSeries, seriesBySlug } from '../../lib/series';
+import { jsonLdGraph, organizationNode, webSiteNode } from './seo';
 import { getArticleHero, HERO_KIND_LABELS } from '../../lib/article-media';
 import { formatDate, DIVISIONS, type DivisionKey } from '../../lib/format';
 import type { ArticleRow } from '../../lib/repo';
@@ -15,7 +16,7 @@ export const home = new Hono<AppEnv>();
 
 const FEATURES = [
   { icon: 'chip' as const, title: 'Reviews', note: 'What they actually said', href: '/reviews' },
-  { icon: 'flask' as const, title: 'Potato Labs', note: 'Tests, when we run them', href: '/labs' },
+  { icon: 'flask' as const, title: 'Potato Labs', note: 'Our own tests and method', href: '/labs' },
   { icon: 'layers' as const, title: 'Deep Fried', note: 'Longer investigations', href: '/deep-fried' },
   { icon: 'doc' as const, title: 'The Daily Rot', note: 'News with sources', href: '/daily-rot' },
 ];
@@ -98,7 +99,7 @@ home.get('/', async (c) => {
   </section>
 
   <section class="rp-wrap rp-section">
-    ${sectionHead('Fresh out of the fryer', { href: '/series', link: 'All series' })}
+    ${sectionHead('Fresh out of the Fryer', { href: '/series', link: 'All series' })}
     <div class="rp-latest">
       <div class="rp-latest__cards">
         ${lead
@@ -195,18 +196,42 @@ home.get('/', async (c) => {
     </div>
   </section>
 
+  ${data.experiments.length > 0
+    ? html`<section class="rp-wrap rp-section">
+        ${sectionHead('On the bench', {
+          href: '/labs',
+          link: 'Potato Labs',
+          note: 'Our own test records. Planned means not run yet; results carry the machine, method and raw log.',
+        })}
+        <div class="rp-grid rp-grid--3">
+          ${data.experiments.slice(0, 3).map(
+            (experiment) => html`<article class="rp-pcard">
+              <div class="rp-pcard__body">
+                <p class="rp-kicker">Potato Labs ${tag(experiment.status === 'planned' ? 'Planned' : experiment.status.replace(/_/g, ' '), experiment.status === 'planned' ? 'muted' : 'green')}</p>
+                <h3><a href="/labs/${experiment.slug}">${experiment.title}</a></h3>
+                ${experiment.question ? html`<p class="rp-pcard__meta">${truncate(experiment.question, 130)}</p>` : null}
+                <p class="rp-pcard__foot"><a href="/labs/${experiment.slug}">Open the lab record ${icon('arrow')}</a></p>
+              </div>
+            </article>`,
+          )}
+        </div>
+      </section>`
+    : null}
+
   <section class="rp-wrap rp-section">
     <div class="rp-twocol">
       <div>
         ${sectionHead('Recently published', { href: '/series', link: 'Every section' })}
         <ul class="rp-list">
-          ${recentArticles.map(
-            (article) => html`<li>
+          ${recentArticles.map((article) => {
+            const rowSeries = (article as unknown as { series?: string | null }).series ?? null;
+            const seriesName = rowSeries ? seriesBySlug(rowSeries)?.name ?? null : null;
+            return html`<li>
               <a href="/article/${article.slug}">
-                <span class="rp-list__main"><b>${article.title}</b><em>${DIVISIONS[article.division as DivisionKey]?.name ?? 'News'} · ${formatDate(article.published_at ?? article.created_at)}</em></span>
+                <span class="rp-list__main"><b>${article.title}</b><em>${DIVISIONS[article.division as DivisionKey]?.name ?? 'News'}${seriesName ? ` · ${seriesName}` : ''} · ${formatDate(article.published_at ?? article.created_at)}</em></span>
               </a>
-            </li>`,
-          )}
+            </li>`;
+          })}
         </ul>
       </div>
       <div>
@@ -308,14 +333,7 @@ home.get('/', async (c) => {
         description: BRAND.description,
         bodyClass: 'rp-home',
         canonical: '/',
-        jsonLd: {
-          '@context': 'https://schema.org',
-          '@type': 'WebSite',
-          name: BRAND.name,
-          url: origin + '/',
-          description: BRAND.description,
-          publisher: { '@type': 'Organization', name: BRAND.name },
-        },
+        jsonLd: jsonLdGraph(organizationNode(origin), webSiteNode(origin)),
       },
       body,
     ).toString(),

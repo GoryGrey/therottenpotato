@@ -1,0 +1,70 @@
+{
+  "slug": "worth-a-damn-rtx-4060",
+  "verdict": "rewrite",
+  "title": "Worth a Damn? The RTX 4060 is a Half Baked card four reviewers agree on",
+  "dek": "A 69.7 SpudScore from four independent reviews. The card works. The complaint is what it is and what it costs.",
+  "angle": "Four independent reviews land within 17 points of each other, which makes the 4060 the clearest fine-but-badly-positioned verdict in our database.",
+  "division": "daily_rot",
+  "series": "worth-a-damn",
+  "series_order": 2,
+  "summary": "The score, status, confidence, reviews, publisher scores and quotes match the record and the cited pages, apart from one unverified PC Gamer quote. Two real problems: the body opens with a duplicate title and dek, and it presents $299 as a price 'checked on 15 December 2026' when the record holds it as launch MSRP ($299, June 2023) and explicitly says it was not re-verified against current retail. Rewrite fixes both, replaces the PC Gamer quote with verified wording, and adds the mean source reliability.",
+  "strengths": [
+    "Names all four publishers with date, score and version caveat for partner cards.",
+    "Explains the rated-versus-provisional rule and links the methodology.",
+    "Uses the record's actual limits (8GB VRAM, 128-bit bus) and connects them to local AI.",
+    "Clear 'what we are not saying' section."
+  ],
+  "issues": [
+    {
+      "severity": "high",
+      "type": "fact",
+      "detail": "$299 is the launch MSRP recorded as price_kind = msrp_launch. The record note says it was confirmed against NVIDIA's June 2023 announcement on 15 December 2026 and was not re-verified against current retail prices. The article calls it a price checked on 15 December 2026, which implies a current street price."
+    },
+    {
+      "severity": "medium",
+      "type": "source",
+      "detail": "PC Gamer quote 'A good graphics card with the wrong name.' does not appear on the fetched review. PC Gamer's published verdict says the card is 'fundamentally a good video card', would be 'VERY good if it was a bit cheaper and called the RTX 4050', and 'doesn't do enough to excite us at $299'. Use that instead."
+    },
+    {
+      "severity": "medium",
+      "type": "writing",
+      "detail": "Body begins with the title as a level-one heading and repeats the dek (CRLF line endings), duplicating the page heading and standfirst."
+    },
+    {
+      "severity": "low",
+      "type": "fact",
+      "detail": "TechSpot quote stops before the end of the sentence ('...but it's still disappointing, and it's certainly not worth buying at $300.'). Quote the full sentence."
+    }
+  ],
+  "sources_checked": [
+    {
+      "url": "https://www.techspot.com/review/2701-nvidia-geforce-rtx-4060",
+      "status": "verified",
+      "note": "28 June 2023, 70/100. What We Learned: 'The RTX 4060 isn't as egregiously poor as the 4060 Ti, but it's still disappointing, and it's certainly not worth buying at $300.' MSRP table lists $300, release date 29 June 2023."
+    },
+    {
+      "url": "https://www.kitguru.net/components/graphic-cards/dominic-moass/nvidia-rtx-4060-review-ft-msi/all/1",
+      "status": "verified",
+      "note": "28 June 2023, 7/10. 'It's not as awful as the RTX 4060 Ti, but it's not exactly inspiring either.' MSI card tested, 115W TGP, £289/$299 launch price, average draw 119.7W."
+    },
+    {
+      "url": "https://www.pcgamer.com/nvidia-geforce-rtx-4060-review-benchmarks-performance",
+      "status": "partial",
+      "note": "28 June 2023. 77/100 is recorded in the database; the fetched extract shows the Our Verdict text: 'fundamentally a good video card... It would be considered VERY good if it was a bit cheaper and called the RTX 4050... it doesn't do enough to excite us at $299.' The recorded quote 'A good graphics card with the wrong name.' was not found."
+    },
+    {
+      "url": "https://www.pcgamesn.com/nvidia/geforce-rtx-4060-review",
+      "status": "verified",
+      "note": "Published 3 July 2023, updated 5 July 2023, 6/10. Tested MSI Ventus 2X OC; quote matches: 'almost as many shortfalls as it does strengths, its 8GB of VRAM being the most unforgivable.' TGP 115W."
+    }
+  ],
+  "corrections": [
+    "Removed the duplicated title heading and standfirst from the body.",
+    "Reframed $299 as the launch MSRP from June 2023 confirmed on 15 December 2026, not a current retail price.",
+    "Replaced the unverified PC Gamer quote with its published verdict wording.",
+    "Completed the TechSpot sentence and added the four-source mean reliability (73.5)."
+  ],
+  "value_to_reader": "Shows how four independent reviews converge on the same 'fine card, poor positioning' verdict, and warns buyers that $299 is historical MSRP, not today's shelf price.",
+  "originality": "The cross-publisher comparison and the record's limitations list are original to this database.",
+  "voice_notes": "Voice is right; keep the Half Baked framing and the direct closing verdict."
+}

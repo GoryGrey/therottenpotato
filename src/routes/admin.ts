@@ -26,6 +26,9 @@ import {
   type ProductRow,
 } from '../lib/repo';
 import { recalculateProductScore } from '../lib/score-runner';
+import { isSafeExternalUrl } from '../lib/security';
+import { ensureEditorialVoiceSchema } from '../lib/editorial-voice';
+import { evaluateEditorialGate } from '../lib/editorial-gate';
 import {
   articleFormPage,
   articlesPage,
@@ -794,6 +797,7 @@ interface ArticlePayload {
   authorName: string;
   authorRole: string | null;
   body: string;
+  angle: string | null;
   heroNote: string | null;
   seoTitle: string | null;
   seoDescription: string | null;
@@ -810,6 +814,7 @@ function articleValuesFrom(form: Record<string, string | string[]>): ArticleForm
     title: str(form, 'title'),
     slug: str(form, 'slug'),
     dek: str(form, 'dek'),
+    angle: str(form, 'angle'),
     division: str(form, 'division') || 'daily_rot',
     format: str(form, 'format') || 'news',
     author_name: str(form, 'author_name'),
@@ -833,6 +838,7 @@ function articleValuesFromRow(article: ArticleRow, tags: string[], products: str
     title: article.title,
     slug: article.slug,
     dek: article.dek ?? '',
+    angle: article.angle ?? '',
     division: article.division,
     format: article.format,
     author_name: article.author_name,
@@ -856,6 +862,7 @@ async function validateArticle(
   form: Record<string, string | string[]>,
   user: SessionUser,
   existingId?: string,
+  existingAngle: string | null = null,
 ): Promise<{ errors: string[]; payload: ArticlePayload | null }> {
   const parsed = new Form(form);
   const title = parsed.text('title', { label: 'Title', required: true, min: 8, max: 180 });
@@ -863,6 +870,7 @@ async function validateArticle(
   const body = parsed.text('body_md', { label: 'Body', required: true, min: 40, max: 60_000 });
   const authorName = parsed.text('author_name', { label: 'Byline', required: true, min: 2, max: 80 });
   const division = parsed.pick('division', ['daily_rot', 'deep_fried', 'fresh_spuds', 'labs'], 'daily_rot');
+  const angle = parsed.optional('angle', { max: 300 }) || existingAngle || null;
   const format = parsed.pick(
     'format',
     ['news', 'review', 'investigation', 'guide', 'comparison', 'interview', 'tutorial', 'opinion', 'labs', 'correction'],
@@ -880,6 +888,26 @@ async function validateArticle(
   if (action === 'publish' && parsed.value('hero_note') === '' && body.length < 200) {
     // Not blocking, but a very short publish is usually a mistake.
     parsed.fail('An article shorter than 200 characters needs a note explaining why it is publishable.');
+  }
+  if (action === 'publish' && hasRole(user, 'editor')) {
+    // The same editorial gate the publish CLI uses. Automated or AI-assisted
+    // drafts need a human reviewer, fact-checker and review note; the signed-in
+    // editor is recorded as both here because the admin form is a human action.
+    const aiAssisted = str(form, 'ai_assisted') === '1';
+    const gate = evaluateEditorialGate({
+      slug,
+      title,
+      dek: parsed.optional('dek', { max: 400 }),
+      body,
+      division: division as 'daily_rot' | 'deep_fried' | 'fresh_spuds' | 'labs',
+      angle,
+      aiAssisted,
+      origin: aiAssisted ? 'automated' : 'human',
+      factCheckedBy: user.displayName,
+      reviewedBy: user.displayName,
+      reviewRecord: `Admin editor publish by ${user.displayName}`,
+    });
+    for (const issue of gate.errors) parsed.fail(`Editorial gate: ${issue.message}`);
   }
 
   let status = 'draft';
@@ -900,6 +928,7 @@ async function validateArticle(
       authorName,
       authorRole: parsed.optional('author_role', { max: 80 }),
       body,
+      angle,
       heroNote: parsed.optional('hero_note', { max: 200 }),
       seoTitle: parsed.optional('seo_title', { max: 120 }),
       seoDescription: parsed.optional('seo_description', { max: 200 }),
@@ -943,6 +972,7 @@ routes.post('/admin/articles', async (c) => {
   const guardResult = await checkMutation(c, { minRole: 'editor', loginNext: '/admin/articles' });
   if (!guardResult.ok) return guardResult.response;
   const user = guardResult.user;
+  await ensureEditorialVoiceSchema(c.env.DB);
 
   const validation = await validateArticle(c, guardResult.form, user);
   if (!validation.payload) {
@@ -967,16 +997,17 @@ routes.post('/admin/articles', async (c) => {
   await exec(
     c.env.DB,
     `INSERT INTO articles
-      (id, slug, title, dek, body_md, division, format, author_name, author_role, status, hero_note,
+      (id, slug, title, dek, body_md, angle, division, format, author_name, author_role, status, hero_note,
        seo_title, seo_description, featured, sponsored, ai_assisted, correction_note, published_at,
        scheduled_for, created_at, updated_at, is_demo)
-     VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 0)`,
+     VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 0)`,
     [
       id,
       a.slug,
       a.title,
       a.dek,
       a.body,
+      a.angle,
       a.division,
       a.format,
       a.authorName,
@@ -1051,7 +1082,8 @@ routes.post('/admin/articles/:id', async (c) => {
   if (!guardResult.ok) return guardResult.response;
   const user = guardResult.user;
 
-  const validation = await validateArticle(c, guardResult.form, user, id);
+  await ensureEditorialVoiceSchema(c.env.DB);
+  const validation = await validateArticle(c, guardResult.form, user, id, existing.angle ?? null);
   if (!validation.payload) {
     const [data, tags, related, revisions] = await Promise.all([
       articleFormData(c),
@@ -1097,7 +1129,7 @@ routes.post('/admin/articles/:id', async (c) => {
   await exec(
     c.env.DB,
     `UPDATE articles SET
-       slug = ?, title = ?, dek = ?, body_md = ?, division = ?, format = ?, author_name = ?, author_role = ?,
+       slug = ?, title = ?, dek = ?, body_md = ?, angle = ?, division = ?, format = ?, author_name = ?, author_role = ?,
        status = ?, hero_note = ?, seo_title = ?, seo_description = ?, featured = ?, sponsored = ?, ai_assisted = ?,
        correction_note = ?, published_at = ?, scheduled_for = ?, updated_at = ?
      WHERE id = ?`,
@@ -1106,6 +1138,7 @@ routes.post('/admin/articles/:id', async (c) => {
       a.title,
       a.dek,
       a.body,
+      a.angle,
       a.division,
       a.format,
       a.authorName,
@@ -1179,7 +1212,11 @@ routes.post('/admin/sources/:id', async (c) => {
   const guardResult = await checkMutation(c, { minRole: 'editor', loginNext: '/admin/sources' });
   if (!guardResult.ok) return guardResult.response;
 
-  const source = await one<{ id: string; name: string }>(c.env.DB, 'SELECT id, name FROM sources WHERE id = ?', [id]);
+  const source = await one<{ id: string; name: string; kind: string }>(
+    c.env.DB,
+    'SELECT id, name, kind FROM sources WHERE id = ?',
+    [id],
+  );
   if (!source) return c.notFound();
 
   const form = new Form(guardResult.form);
@@ -1190,10 +1227,22 @@ routes.post('/admin/sources/:id', async (c) => {
     'unknown',
   );
   const schedule = form.optional('schedule', { max: 60 });
-  const endpoint = form.optional('endpoint', { max: 500 });
+  let endpoint = form.optional('endpoint', { max: 500 });
   const enabled = str(guardResult.form, 'enabled') === '1' ? 1 : 0;
   if (enabled && (permission === 'unknown' || permission === 'blocked')) {
     form.fail('A source cannot be enabled while its permission is unknown or blocked.');
+  }
+  // Feed and JSON endpoints are fetched by the server. Refuse loopback, private
+  // networks and non-web schemes so an editor cannot turn ingestion into SSRF.
+  if (endpoint) {
+    const needsUrl = source.kind === 'rss' || source.kind === 'http_json';
+    if (needsUrl || endpoint.includes('://')) {
+      const safe = isSafeExternalUrl(endpoint, { httpsOnly: source.kind === 'http_json' });
+      if (!safe) {
+        form.fail('The endpoint must be a public http(s) web address. Local, private-network and non-web addresses are refused.');
+        endpoint = null;
+      }
+    }
   }
   if (!form.ok) return c.text(form.errors.join(' '), 400);
 

@@ -1,0 +1,54 @@
+{
+  "slug": "fresh-spuds-mnt-reform-next",
+  "verdict": "rewrite",
+  "title": "MNT Reform Next is the open laptop that ships slowly and shows its schematics",
+  "dek": "The Berlin company has started delivering a 12.5-inch laptop whose boards, battery packs and port layouts anyone can download and modify.",
+  "angle": "An open-hardware laptop reaching backers is a real alternative to sealed machines, even at a price and a pace that will not suit everyone.",
+  "division": "fresh_spuds",
+  "series": null,
+  "series_order": null,
+  "summary": "Solid, fully sourced discovery piece. The rewrite tightens the prose and adds the one caveat the original left out: the Firefly iCore-3588Q system-on-module on the RCORE board is not open, only the adapter board is. Also names the base configuration's 16GB/256GB spec from the campaign page and removes an inflated line about the update schedule.",
+  "strengths": [
+    "Every hardware detail and campaign figure is supported by the cited sources",
+    "Clear about not having handled the machine",
+    "Explains why an open laptop matters beyond specs"
+  ],
+  "issues": [
+    {
+      "severity": "medium",
+      "type": "fact",
+      "detail": "Omits the caveat reported by Free Linux: the Firefly iCore module on the RCORE is not open; only the adapter board is. For a story whose thesis is open hardware, that limit belongs in the piece."
+    },
+    {
+      "severity": "low",
+      "type": "writing",
+      "detail": "A few lines repeat the same point in two forms (for example the slow delivery paragraph and the verdict paragraph). Tightened in the rewrite."
+    }
+  ],
+  "sources_checked": [
+    {
+      "url": "https://free-linux.com/articles/mnt-reform-next-librem-5-v2-open-hardware",
+      "status": "verified",
+      "note": "Published 14 Dec 2026. Confirms shipping status, specs, delays, 17 design folders, CERN OHL v2 strong reciprocal, 23 Sep ship mode, 2027 shop quote and the closed Firefly SoM caveat."
+    },
+    {
+      "url": "https://www.crowdsupply.com/mnt/mnt-reform-next",
+      "status": "verified",
+      "note": "Confirms $621,410 raised, $100,000 goal, 395 backers, funded 7 Feb 2025, $1,249-$1,749, base 16GB/256GB, AC adapter not included, orders ship 29 Jan 2027, upper tiers no longer available."
+    },
+    {
+      "url": "https://source.mnt.re/reform/reform-next",
+      "status": "verified",
+      "note": "Repository exists with README and commit history; licence and folder details verified through the Free Linux report's API check."
+    }
+  ],
+  "corrections": [
+    "Added the caveat that the Firefly iCore-3588Q module itself is not open, only MNT's RCORE adapter board.",
+    "Named the base configuration (16GB RAM, 256GB eMMC) from the campaign listing.",
+    "Rewrote the update-schedule line so it does not overstate what MNT publishes."
+  ],
+  "value_to_reader": "Tells a reader what the laptop is, what is actually open, what it costs, when it ships and why the wait has been long.",
+  "originality": "Original synthesis of the campaign page, design repository and one dated third-party report; no invented hands-on experience.",
+  "voice_notes": "Dry, specific and skeptical without sneering. Rewrite keeps the voice and removes repetition.",
+  "unpublish_reason": null
+}

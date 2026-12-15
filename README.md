@@ -8,24 +8,24 @@ An independent technology publication: evidence-backed product ratings, sourced 
 
 The review and comparison database is the product. Editorial content supports it. No paid scores, no corporate favoritism, no bullshit.
 
-## What exists today (version 0.6.0)
+## What exists today (version 0.7.0)
 
-The approved design is the site: heavy italic headlines, the mascot, provenanced product photos and original SVG diagrams where they are honest. Product pages, reviews, comparisons, search, the editorial divisions and seven named series all read the live database. Everything below was checked locally on 15 December 2026; nothing is deployed.
+The approved design is the site: heavy italic headlines, the mascot, provenanced product photos and original SVG diagrams/charts where they are honest. Product pages, reviews, comparisons, search, the editorial divisions and seven named series all read the live database. Everything below was checked locally on 15 December 2026; nothing is deployed and nothing is pushed to GitHub.
 
-- A server-rendered platform on Hono + Cloudflare D1 with **62 real product records** (5 rated, 10 provisional, 47 unrated), 45 companies, 22 categories and 68 monitored research sources (65 enabled).
-- **54 accepted independent reviews**, 47 with a comparable score. Rated: Raspberry Pi 5 90.2, RTX 4070 Super 85.3, Mac mini M4 84.6, Arc B580 80.9, RTX 4060 69.7. All 15 scored products have a fresh `ok` verification against their evidence.
-- **Authentic product photography**: 10 products have an approved, licence-checked image with attribution stored. The other 52 show the honest "no verified image" placeholder.
-- **41 published sourced articles** in seven series (What the Spud?!, Straight Outta GitHub, Cheap Shit That Works, Corporate Compost, The Potato Patch, Worth a Damn?, The Weekend Fry-Up), all passed through the `voice-1.0.0` gate. Nine carry a hero: two provenanced product photos and seven original, clearly labelled SVG diagrams/charts.
-- **Homepage** with "Fresh out of the fryer" image cards, a series feature that rotates daily, "Recently published" and "What moved on the scoreboard". Article pages add series navigation, related reading, share links and a newsletter call to action.
-- **Get the Dirt. newsletter foundation**: signup with explicit consent record, unsubscribe tokens, weekly issue composer and studio preview. **Delivery is blocked**: no email provider is connected and no issue can be sent.
-- **Potato Labs framework** (`labs-1.0.0`): 7 categories and 25 defined tests with import validation and provenance rules. Zero measurements exist; `benchmarks` is empty and the pages say so.
-- **Specialized discovery**: 14 beats and 49 discovery sources (39 feeds + 10 GitHub search queries) feeding a relevance-ranked lead queue. 1,485 news items stored; discovery never publishes.
-- **One live automation cycle** ran all eight steps with exit 0 (newsroom, discovery, drafts, reviews, scores, catalog, health, summary); a repeat cycle added zero new rows and wrote zero duplicate items. A Windows task is documented but not registered.
-- **Legacy pages rewritten in the public design**: privacy, terms, accessibility, data sources, contact, media kit and manufacturers.
-- **A published, reproducible methodology** (v1.1.0) with three separate channels and an honest "unrated" state; a role-guarded studio at `/admin/newsroom`, `/admin/reviews`, `/admin/health`, `/admin/media` and `/admin/newsletter`.
-- **180 automated tests**, a clean type check, a Worker bundle, and a content audit that exits 0 with 0 failures and 4 warnings.
+- A server-rendered platform on Hono + Cloudflare D1 with **63 real product records** (5 rated, 10 provisional, 48 unrated), 46 companies, 22 categories and 68 monitored research sources (65 enabled).
+- **54 accepted independent reviews**, 47 with a comparable score. Rated: Raspberry Pi 5 90.2, RTX 4070 Super 85.3, Mac mini M4 84.6, Arc B580 80.9, RTX 4060 69.7. All 15 scored products have a fresh `ok` verification against their evidence; the read-only SpudScore audit reproduced all 63 products from stored evidence (0 failures).
+- **Authentic product photography**: 12 products have an approved, licence-checked image with attribution stored. The other 51 show the honest "no verified image" placeholder (37 are software/service records where no photo is appropriate).
+- **43 published sourced articles**: the 41 existing stories received a full editorial review against their sources (27 kept with copy-desk corrections, 14 rewritten, 0 unpublished) plus two new Potato Labs articles. Seven series (What the Spud?!, Straight Outta GitHub, Cheap Shit That Works, Corporate Compost, The Potato Patch, Worth a Damn?, The Weekend Fry-Up) all have published stories. Every published article passes the new **editorial quality gate** (`editorial-gate-1.0.0`), which blocks unreviewed automated or AI-assisted drafts. Ten articles carry a hero: two provenanced product photos, six original SVG diagrams and two original SVG charts.
+- **Homepage** with "Fresh out of the Fryer" lead and cards, rotating daily series feature, "On the bench" experiments strip, "Recently published", "What moved on the scoreboard" and real connections from articles to products/companies/research. Article pages carry a transparency block, breadcrumbs, related reading, product cards and share links.
+- **Potato Labs is real**: 29 defined tests and **12 original measured results** from the verified CyberGeek L1 (Ryzen 7 5700U, 32 GB DDR4-3200, Windows 11 Pro, 1 TB NVMe) with raw logs, environment, method and limitations published. All results are `preliminary` until reproduced on a second machine. The portable dependency-free Rust runner is in `labs/bench-runner/`.
+- **Get the Dirt. newsletter**: signup with explicit consent record, unsubscribe tokens, weekly issue composer, studio sandboxed email preview and a fail-closed provider boundary with a local sandbox adapter. **Delivery is blocked**: no email provider is connected and no issue can be sent.
+- **Operational newsroom**: 14 beats, 49 discovery sources and 1,485 stored news items; `/admin/newsroom` now shows real "Needs attention" queues and editorial topic selection; the daemon records a heartbeat and prioritises quality over volume. A Windows task script exists but the permanent task is **not registered**.
+- **Security audit** (`docs/SECURITY_AUDIT.md`): 8 issues fixed with 24 regression tests (SSRF guards, body limit, cookie handling, headers, path validation and more); 1 dev-only dependency advisory remains for the owner; 3 low accepted risks documented.
+- **SEO, accessibility and performance** (`docs/PUBLIC_EXPERIENCE_AND_A11Y.md`): unique titles/descriptions/canonicals, structured data, robots.txt, sitemap and RSS verified; axe-core reported 0 violations on 15 pages at two widths after fixes; 60 layout checks at 390/768/1440 px had 0 overflow; Archivo and Inter are self-hosted.
+- **Manufacturer outreach studio** (`/admin/outreach`) with four segment templates and a claim linter; **production deployment and cost guides**; **CI workflow** and a public-safe seed (`data/seed/public-content.json`) that rebuilds the site database from a clean checkout. The site is a local release candidate on branch `release/0.7.0`.
+- **292 automated tests**, a clean type check, a Worker bundle, and a content audit that exits 0 with 0 failures and 4 warnings; a clean-room reconstruction from repo files passes every step.
 
-What deliberately does not exist: licensed imagery for most products, email delivery, a registered scheduler, lab benchmarks, a deployed site, a purchased domain and legal sign-off. Most products stay unrated because the independent evidence is not there yet. That is the honest state, not a broken feature.
+What deliberately does not exist: email delivery, a registered scheduler, a deployed site, a purchased domain, legal sign-off, a GitHub push, independently reproduced lab results and photos for 51 products. Most products stay unrated because the independent evidence is not there yet. That is the honest state, not a broken feature.
 
 ## Quick start
 
@@ -44,8 +44,13 @@ bun run verify                                   # type check + 180 tests
 bun run research:report                          # daily automation report
 bun run discover:rank                            # rank discovery leads
 bun run newsletter:status                        # Get the Dirt. list and issues
-bun run labs:tests                               # Potato Labs test catalogue (zero results today)
+bun run labs:tests                               # Potato Labs test catalogue (29 tests, 12 imported results)
+bun run scripts/init-fresh-db.ts --db .data/fresh.db   # seed + public content seed into a fresh DB
+bun run scores:audit                             # read-only SpudScore integrity audit
+bun run secrets:check                            # scan public files for secrets/private data
+bun run smoke                                    # start a temp server and check public/admin routes
 bun run build                                    # dist/worker.js + dist/manifest.json
+bun run scripts/deploy-check.ts                  # pre-deploy checks (never deploys)
 bun run scripts/backup.ts                        # VACUUM INTO + row-count manifest
 ```
 
@@ -57,7 +62,7 @@ A production-like local run needs a signing secret, or every form fails closed:
 DEMO_MODE=0 SESSION_SECRET='local-only-secret-at-least-32-chars' bun run dev
 ```
 
-`package.json` defines `db:seed`, `db:seed:demo`, `dev`, `build`, `test`, `typecheck`, `verify` and `schema:export`. The evidence import, research worker, draft generator, backup and restore checks are run directly as scripts; they are not aliased yet.
+`package.json` defines the main commands plus `db:init:fresh`, `seed:public:export`, `seed:public:import`, `scores:audit`, `secrets:check`, `smoke`, `launch:check`, `deploy:check`, `backup` and `restore:check`. The evidence import, research worker, draft generator and lab import run as scripts; see `docs/CI_AND_RELEASE.md`.
 
 Create the owner account before using the admin:
 
@@ -81,7 +86,10 @@ docs/                 ingestion, editorial automation, runtime verification,
 public/               css, js, img (brand, icons, editorial art), og
 scripts/              dev server, build, seed, worker, phase2 cycle, evidence
                       import, draft generator, backup, restore check, owner
-migrations/           0001_init.sql, 0002_phase2.sql
+migrations/           0001_init.sql … 0006_outreach.sql
+data/seed/            public-safe content seed (no users, subscribers or private state)
+labs/bench-runner/    portable Rust benchmark runner (std only)
+.github/workflows/    CI: verify + security jobs
 ```
 
 ## Scripts and commands
@@ -98,15 +106,21 @@ migrations/           0001_init.sql, 0002_phase2.sql
 | `bun run scripts/phase2-cycle.ts` | Two-cycle ingest demonstration with dedupe proof |
 | `bun run scripts/generate-drafts.ts --kind releases\|brief\|comparison` | Generate source-cited drafts |
 | `bun run scripts/backup.ts` / `restore-check.ts` | Consistent backup, then a verified restore drill |
-| `bun run test` / `typecheck` / `verify` | 180 tests, `tsc --noEmit`, both |
+| `bun run test` / `typecheck` / `verify` | 292 tests, `tsc --noEmit`, both |
 | `bun run build` | Bundle the Worker and write `dist/manifest.json` |
 | `bun run schema:export` | Regenerate `migrations/0001_init.sql` from `src/lib/schema.ts` |
+| `bun run labs:tests` / `labs:import` | Potato Labs test catalogue (29 tests) and validated result import |
+| `bun run scripts/audit-spudscore.ts` | Read-only SpudScore reproducibility audit |
+| `bun run seed:public:export` / `import` | Maintain and import the public-safe content seed |
+| `bun run scripts/init-fresh-db.ts --db <path>` | Build a fresh database from repo files only |
+| `bun run smoke` / `secrets:check` | Public route smoke test; tracked-file secret scan |
+| `bun run launch:check` / `deploy:check` | Pre-launch and pre-deploy gates (never deploys) |
 
 Environment: `DEMO_MODE=0` hides every fixture row. Production must leave `DEMO_MODE` unset.
 
 ## Status
 
-Version 0.6.0, development environment only. Not deployed. No domain has been bought. No email is sent and no scheduled task is registered. 41 articles are published locally. See `PROJECT_STATE.md` for the status of each subsystem and `docs/OPERATIONAL_READINESS.md` for the 0.6.0 completion report.
+Version 0.7.0 release candidate, local development only on branch `release/0.7.0`. Not pushed to GitHub, not deployed, no domain has been bought. No email is sent and no permanent scheduled task is registered. 43 articles are published locally and 12 original Potato Labs benchmarks are on file. See `PROJECT_STATE.md` for the status of each subsystem, `docs/RELEASE_REPORT_070.md` for the 0.7.0 release report and `docs/OPERATIONAL_READINESS.md` for the readiness log.
 
 ## Documentation
 
@@ -115,8 +129,13 @@ Version 0.6.0, development environment only. Not deployed. No domain has been bo
 - `ROADMAP.md` — directive phases, evidence for each status, next 90 days
 - `DEPLOYMENT.md` — Freebuff Sites path, secrets, domain, rollback, costs
 - `OPERATIONS.md` — research scheduling, evidence refresh, queue triage, backups, incidents
-- `CHANGELOG.md` — every release up to 0.6.0
-- `docs/OPERATIONAL_READINESS.md` — 0.6.0 completion report, counts, blockers and screenshots
+- `CHANGELOG.md` — every release up to 0.7.0
+- `docs/RELEASE_REPORT_070.md` — v0.7.0 release report with evidence, costs, screenshots, blockers and GO/NO-GO
+- `docs/OPERATIONAL_READINESS.md` — readiness reports and counts
+- `docs/EDITORIAL_STANDARDS.md`, `docs/EDITORIAL_REVIEW_070.md` — editorial rules, quality gate and the 41-article review ledger
+- `docs/POTATO_LABS_METHODOLOGY.md`, `docs/SPUDSCORE_AUDIT_070.md`, `docs/MEDIA_IMAGE_COVERAGE_070.md`
+- `docs/SECURITY_AUDIT.md`, `docs/PUBLIC_EXPERIENCE_AND_A11Y.md`
+- `docs/PRODUCTION_DEPLOYMENT.md`, `docs/OPERATING_COSTS.md`, `docs/LAUNCH_CHECKLIST.md`, `docs/CI_AND_RELEASE.md`, `docs/MANUFACTURER_OUTREACH.md`, `docs/CLOUDFLARE_AUTOMATION.md`
 - `docs/NEWSLETTER.md`, `docs/POTATO_LABS.md`, `docs/DISCOVERY.md`, `docs/CATALOG_EXPANSION.md`, `docs/AUTOMATION_SCHEDULING.md`
 - `SCORING_METHODOLOGY.md` — the published method, including the 1.1.0 change log
 - `EDITORIAL_POLICY.md` — independence, sourcing, disclosure, corrections
@@ -126,12 +145,15 @@ Version 0.6.0, development environment only. Not deployed. No domain has been bo
 
 ## Owner actions before launch
 
-1. **Create the owner account** with `scripts/create-owner.ts` and a unique password. There is no default administrator.
-2. **Set `SESSION_SECRET`** (32+ random characters). Admin writes fail closed without it.
-3. **Set `SITE_ORIGIN`** to the canonical origin so canonical URLs, sitemap and feeds are absolute.
-4. **Approve or reject the six generated illustrations**, especially the mascot illustration, which is an interpretation of your kit rather than the kit itself.
-5. **Legal review** of the privacy and terms drafts, the editorial policy, publisher excerpt use and brand/domain clearance.
-6. **Authorise deployment** and domain purchase. Neither has been done.
-7. **Decide on a research trigger**: a local scheduled job or a free external cron calling `POST /api/ingest/sweep` with `INGEST_TOKEN`.
+Full checklist with evidence gates: `docs/LAUNCH_CHECKLIST.md` and `docs/PRODUCTION_DEPLOYMENT.md`.
+
+1. **Review what would become public** and approve the first push to `https://github.com/GoryGrey/therottenpotato` (see `docs/CI_AND_RELEASE.md` section 8). The repository is public; nothing has been pushed.
+2. **Create the owner account** with `scripts/create-owner.ts` and a unique password. Remove the local test owner `owner@example.invalid` from the working database first.
+3. **Set `SESSION_SECRET`** (32+ random characters) and `SITE_ORIGIN` (https origin) in staging/production; the Worker now refuses to run staging/production with demo mode, a weak secret or a placeholder origin.
+4. **Legal review** of the privacy and terms drafts, editorial policy, publisher excerpt use and brand/domain clearance.
+5. **Buy the domain and create Cloudflare resources** (Workers, D1, optional R2) under your own account, fill the placeholder IDs/origins in `wrangler.staging.jsonc` / `wrangler.production.jsonc`, and deploy when ready. Nothing has been deployed or purchased.
+6. **Choose and enable an email provider** for Get the Dirt. (Resend recommended; pricing and boundary settings in `docs/NEWSLETTER.md`). Delivery stays blocked until you do.
+7. **Decide on the research schedule**: register the permanent Windows task with `scripts/install-task.ps1` or use an authenticated external trigger; the permanent task is not registered.
+8. **Optional**: review the two new CC0 product photos and the RTX 5070 retail-display shot; bump the dev-only `esbuild`/`wrangler` dependency to clear the moderate advisory; copy the local operational database to production D1 with the documented export/import path (local SQLite and D1 do not sync automatically).
 
 Nothing in this repository authorises a public launch.

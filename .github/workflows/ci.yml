@@ -1,0 +1,88 @@
+name: CI
+
+on:
+  push:
+    branches:
+      - main
+      - 'release/**'
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verify:
+    name: Verify, fresh database, content audit and smoke
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Bun
+        uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: 1.4.2
+
+      - name: Install dependencies
+        run: bun install --frozen-lockfile
+
+      - name: Typecheck
+        run: bun run typecheck
+
+      - name: Unit and integration tests
+        run: bun test
+
+      - name: Production build
+        run: bun run build
+
+      - name: Validate the public seed file
+        run: bun run scripts/import-public-seed.ts --check
+
+      - name: Build a fresh public database from repository files
+        run: bun run scripts/init-fresh-db.ts --db "$RUNNER_TEMP/rp-ci.db"
+
+      - name: Content integrity audit on the fresh database
+        env:
+          DB_PATH: ${{ runner.temp }}/rp-ci.db
+        run: bun run audit:content
+
+      - name: Route and headless-browser smoke test
+        run: bun run scripts/smoke.ts --db "$RUNNER_TEMP/rp-ci.db" --port 8799 --browser
+
+  security:
+    name: Secret scan and dependency audit
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Bun
+        uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: 1.4.2
+
+      - name: Install dependencies
+        run: bun install --frozen-lockfile
+
+      - name: Secret and private-file scan
+        run: bun run scripts/check-secrets.ts
+
+      - name: Dependency audit (fail on high or critical)
+        run: bun audit --audit-level=high
+
+      - name: Full dependency audit report (informational)
+        run: bun audit || echo "::warning::bun audit reported advisories below the blocking threshold; see docs/SECURITY_AUDIT.md"
+
+      - name: Verify no database or environment files are tracked
+        run: |
+          if git ls-files | grep -E '(^|/)\.env$|\.(db|sqlite|sqlite3|pem|key|p12|pfx|log)$'; then
+            echo "::error::A private database, environment or key file is tracked in the repository."
+            exit 1
+          fi

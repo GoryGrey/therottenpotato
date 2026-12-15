@@ -1,0 +1,50 @@
+{
+  "slug": "forge-rust-compiler-backend-without-llvm",
+  "verdict": "keep",
+  "title": "Forge is a Rust compiler backend that does not touch LLVM",
+  "dek": "It wraps Cargo, emits x86-64, AArch64 and WebAssembly from its own SSA IR, and falls back to LLVM one crate at a time when it has to.",
+  "angle": "Replacing LLVM is a huge job, and per-crate fallback is the pragmatic part.",
+  "division": "fresh_spuds",
+  "series": "straight-outta-github",
+  "series_order": null,
+  "summary": "The repository README and benchmark documentation confirm every technical and numeric claim, including the 0.955x/0.964x single-file results, the rustc build figures and the per-crate fallback. Kept as published.",
+  "strengths": [
+    "Correctly explains MIR-to-SSA lowering, direct emission and the no-libLLVM claim",
+    "Rightly concentrates on per-crate LLVM fallback as the pragmatic design choice",
+    "Clearly labels benchmarks as developer figures with a documented method"
+  ],
+  "issues": [
+    {
+      "severity": "low",
+      "type": "fact",
+      "detail": "The statement that the supported host list is 'macOS on Apple silicon and Linux on x86-64 and arm64' omits that macOS on Intel is supported from source (no prebuilt release)."
+    },
+    {
+      "severity": "low",
+      "type": "fact",
+      "detail": "Open issue count was 34 when written and read 29 via the GitHub API on recheck; counts move. Time-stamped in the text, so not an error."
+    }
+  ],
+  "sources_checked": [
+    {
+      "url": "https://github.com/0xtlt/forge",
+      "status": "verified",
+      "note": "README confirms dual MIT/Apache-2.0, creation 14 Nov 2026, tools, store, 20+2 targets, prebuilt backends 1.100.1/1.99.1/nightly-2026-11-13, Windows experimental flag, fallback rules and rustc build numbers."
+    },
+    {
+      "url": "https://forge.prismsdk.dev/",
+      "status": "verified",
+      "note": "Benchmark site returns HTTP 200."
+    },
+    {
+      "url": "https://github.com/0xtlt/forge/releases/tag/v0.2.1",
+      "status": "verified",
+      "note": "v0.2.1 published 14 Dec 2026."
+    }
+  ],
+  "corrections": [],
+  "value_to_reader": "Explains what Forge replaces, how much of the toolchain it folds into one binary, and exactly where it still falls back to LLVM.",
+  "originality": "Independent technical analysis grounded in README and method docs.",
+  "voice_notes": "Skeptical without being dismissive; good balance of excitement and limits.",
+  "unpublish_reason": null
+}

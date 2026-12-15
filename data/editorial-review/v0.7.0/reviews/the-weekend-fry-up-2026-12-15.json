@@ -1,0 +1,108 @@
+{
+  "slug": "the-weekend-fry-up-2026-12-15",
+  "verdict": "rewrite",
+  "title": "The Weekend Fry-Up: Alpine, Epic's EULA and a kernel full of bugs",
+  "dek": "The week in which Alpine jumped to Linux 7.3, Epic loosened its source rules, and the kernel's bug-fix count became a headline.",
+  "angle": "The week's most useful stories were about the paperwork and maintenance behind software people rely on, not product launches.",
+  "division": "daily_rot",
+  "series": "the-weekend-fry-up",
+  "series_order": 1,
+  "summary": "A useful first roundup that links every item to its full story and has a clear editorial angle. Two summaries need correcting: the kernel item misstates the Mythos sequence (it says the 20 bugs remained after non-security issues were removed, whereas 7 of the 20 were malicious-filesystem issues and the exercise ended in ten real fixes), and the JetBrains item says 'renewing up to three years early' when JetBrains actually allows renewing for up to three years, with the new term starting on the renewal date and unused time credited.",
+  "strengths": [
+    "Every item links to the full article; no filler.",
+    "The unifying angle (paperwork and maintenance, not launches) is accurate and gives the roundup a point of view.",
+    "Quantities in the summaries match the full articles and the primary sources checked here."
+  ],
+  "issues": [
+    {
+      "severity": "medium",
+      "type": "fact",
+      "detail": "Kernel summary: '79 vulnerabilities turned into 20 bugs that needed fixes after duplicates, false positives and issues outside the kernel's threat model were removed.' Per LWN, the 20 bugs needing fixes still include seven only reachable with a malicious filesystem image; the exercise ended in ten real bug fixes. Corrected in the rewrite."
+    },
+    {
+      "severity": "low",
+      "type": "fact",
+      "detail": "JetBrains summary: 'renewing up to three years early at the current price starts the new term the day you pay.' JetBrains says subscriptions can be renewed for up to three years before 1 February 2027; the new term starts on renewal and unused time is credited. Clarified in the rewrite."
+    },
+    {
+      "severity": "low",
+      "type": "writing",
+      "detail": "The Alpine item says 'reinstall GRUB'; Alpine's note is specifically to run grub-install on GRUB systems. Acceptable shorthand, kept but made precise."
+    }
+  ],
+  "sources_checked": [
+    {
+      "url": "https://www.unrealengine.com/news/whats-changing-in-the-unreal-engine-eula-with-5-9",
+      "status": "verified",
+      "note": "10 Dec 2026. Source publication conditions, $10M threshold, linear content, AI agents, 5% royalties, hosted platform Section 18; refund rules."
+    },
+    {
+      "url": "https://social.kernel.org/notice/BDDyh3YgtdHtwSqCZs",
+      "status": "verified",
+      "note": "gregkh post; slide image (no alt text); reply lists +40% changes accepted, +200% bug fixes, +500% security fixes, maintainers stressed."
+    },
+    {
+      "url": "https://lwn.net/Articles/1096908/",
+      "status": "verified",
+      "note": "Mythos breakdown: 79 reports, 14 not bugs, 3 fake, 24 no detail, 15 already fixed, 6 duplicates, 20 needed fixes, 7 malicious-filesystem only, ten real bug fixes."
+    },
+    {
+      "url": "https://alpinelinux.org/posts/alpine-3.25.0-released/",
+      "status": "verified",
+      "note": "3 Dec 2026: Linux 7.3, PostgreSQL 19 default, PostgreSQL 16 removed, migrate before upgrade, grub-install required on GRUB systems."
+    },
+    {
+      "url": "https://lore.kernel.org/lvfs-announce/0SeTU8FlMeXBptEFZ1wmFWsB72r41QXUj001GYv_r4qiaO-SPXC4PZOjb28p2SMh-wPUOWkyiYyfOcqashbkU6hQJhSRIDbtE7lXOhGXlhg=@hughsie.com/",
+      "status": "verified",
+      "note": "9 Dec 2026: 3M+ updates/month, four premier sponsors, RSA-3072 and ML-DSA-87 re-signing, Cloudflare bot screen, billions of requests from thousands of IPs."
+    },
+    {
+      "url": "https://swupdate.org/news/2026-12-released/",
+      "status": "verified",
+      "note": "2 Dec 2026: Mender Server Lua module, Zephyr and MCUboot via mcumgr, includes fixes for three signature advisories."
+    },
+    {
+      "url": "https://blog.jetbrains.com/blog/2026/11/30/jetbrains-subscription-prices-will-increase-on-february-1-2027",
+      "status": "verified",
+      "note": "Increase on 1 Feb 2027; renew for up to three years at current price before then; new term starts on renewal day; unused time credited."
+    },
+    {
+      "url": "https://www.wordfence.com/blog/2026/11/wordfence-price-increase-coming-december-3-2026",
+      "status": "verified",
+      "note": "3 Dec 2026 increase; Premium $199; legacy Premium +40%; open-weight models named as part of the reason."
+    },
+    {
+      "url": "https://huggingface.co/blog/huggingface/state-of-os-hf-fall-2026",
+      "status": "verified",
+      "note": "Fall 2026 report: open models roughly 2-5 months behind on some benchmarks; GLM-5.2 output price $4.40 vs $50 per million tokens; DeepSeek V4.1 Flash/GLM-5.3 score 32 vs Claude Opus 5.5's 58 on AA Intelligence Index v5."
+    },
+    {
+      "url": "https://github.com/gorhill/uBlock/commit/c94e50410bb52940d2e6c6951a1a5353b143abdf",
+      "status": "verified",
+      "note": "Commit 'Drop WASM support': launch delay, publicSuffix API, maintenance burden."
+    },
+    {
+      "url": "https://www.nist.gov/news-events/news/2026/12/nist-updates-5g6g-open-source-testbed-automation-tools",
+      "status": "verified",
+      "note": "8 Dec 2026: version 1.81, interoperability among OCUDU, Duranta and OSC RAN components."
+    },
+    {
+      "url": "https://newsroom.arm.com/blog/arm-openchain-iso-5230-conformance",
+      "status": "verified",
+      "note": "3 Dec 2026: Arm declares conformance to ISO/IEC 5230."
+    },
+    {
+      "url": "https://www.linuxfoundation.org/blog/linux-foundation-to-bring-scarf-usage-intelligence-to-the-global-open-source-community",
+      "status": "verified",
+      "note": "3 Dec 2026: Linux Foundation transfers Scarf platform assets; Avi Press joins."
+    }
+  ],
+  "corrections": [
+    "Kernel item: replaced the sequence with '20 bugs that needed attention, seven of them only reachable with a malicious filesystem image, and ten real bug fixes' after duplicates and false positives were removed.",
+    "JetBrains item: clarified 'renewing for up to three years before the deadline' and that the new term starts on renewal with unused time credited.",
+    "Alpine item: changed 'reinstall GRUB' to 'run grub-install on GRUB systems'."
+  ],
+  "value_to_reader": "Gives a reader the week's technically substantive stories in one place, with links to the full evidence for each.",
+  "originality": "Original roundup with a clear editorial thesis; not a press-release digest.",
+  "voice_notes": "The voice is right: concise, sourced, light without being jokey. Rewrite is a factual correction and tightening, not a tone change."
+}

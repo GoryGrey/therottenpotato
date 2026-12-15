@@ -2,6 +2,7 @@ import type { D1Database } from './d1';
 import { all, exec, one } from './db';
 import { ensurePhase2Schema } from './schema';
 import type { SourceRow } from './repo';
+import { isSafeExternalUrl, stripInvisibleChars } from './security';
 
 /**
  * Research / ingestion pipeline.
@@ -180,7 +181,7 @@ export function stripHtml(input: string | null | undefined): string {
     .replace(/<script[\s\S]*?<\/script>/gi, ' ')
     .replace(/<style[\s\S]*?<\/style>/gi, ' ');
   const withoutTags = withoutScripts.replace(/<[^>]*>/g, ' ');
-  return decodeEntities(withoutTags).replace(/\s+/g, ' ').trim();
+  return stripInvisibleChars(decodeEntities(withoutTags));
 }
 
 export function cleanSummary(input: string | null | undefined, limit = 280): string | null {
@@ -197,6 +198,7 @@ export function safeUrl(input: string | null | undefined): string | null {
   try {
     const url = new URL(input);
     if (url.protocol !== 'https:' && url.protocol !== 'http:') return null;
+    if (!isSafeExternalUrl(url.toString())) return null;
     return url.toString();
   } catch {
     return null;
@@ -244,6 +246,10 @@ async function httpGet(
   };
   if (options.conditional?.etag) headers['if-none-match'] = options.conditional.etag;
   if (options.conditional?.lastModified) headers['if-modified-since'] = options.conditional.lastModified;
+  // Defence in depth: refuse loopback, private-network and non-web URLs even if
+  // a source row was edited directly in the database. Redirect targets are
+  // still followed by the platform fetch; see docs/SECURITY_AUDIT.md.
+  if (!isSafeExternalUrl(url)) throw new Error('Refusing to fetch a non-public or non-web URL.');
   const response = await options.fetchImpl(url, { signal: options.signal, headers });
   return {
     response,
@@ -344,7 +350,9 @@ export const rssFeed: SourceAdapter = {
   label: 'RSS / Atom feed',
   async fetchItems(source, { fetchImpl, signal, conditional }) {
     const endpoint = safeUrl(source.endpoint);
-    if (!endpoint) throw new Error('source endpoint must be an absolute http(s) URL');
+    if (!endpoint || !isSafeExternalUrl(endpoint)) {
+      throw new Error('source endpoint must be an absolute public http(s) URL');
+    }
     const outcome = await httpGet(endpoint, {
       fetchImpl,
       signal,
@@ -448,8 +456,8 @@ export const httpJson: SourceAdapter = {
   label: 'Public JSON endpoint',
   async fetchItems(source, { fetchImpl, signal, conditional }) {
     const endpoint = safeUrl(source.endpoint);
-    if (!endpoint || !endpoint.startsWith('https://')) {
-      throw new Error('http_json endpoint must be an https URL');
+    if (!endpoint || !endpoint.startsWith('https://') || !isSafeExternalUrl(endpoint, { httpsOnly: true })) {
+      throw new Error('http_json endpoint must be a public https URL');
     }
     const outcome = await httpGet(endpoint, { fetchImpl, signal, conditional, accept: 'application/json' });
     if (outcome.notModified) {

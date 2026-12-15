@@ -6,6 +6,7 @@ These files contain **no measurements**. They are starter files for results coll
 | --- | --- |
 | `results.template.json` | Empty results file. Copy it, then add runs. |
 | `environment.template.json` | Blank environment sheet. `bun run scripts/labs-export-env.ts` fills the fields it can detect. |
+| `results/` | Real imported results and raw logs. Currently one file: `cybergeek-l1-2026-12-15.json` plus `raw/cybergeek-l1-2026-12-15/`. |
 
 Commands:
 

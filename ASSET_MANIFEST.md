@@ -26,7 +26,7 @@ for a root `<svg>` element, a `viewBox`, balanced tags and attributes, unescaped
 embedded scripts, external references and filters. This is a structural check, not a full
 XML parse or a visual review.
 
-Last run: 34 files checked, 0 failures.
+Last run: 42 files checked, 0 failures.
 
 ## Approved mascot artwork — `public/img/brand/mascot/`
 
@@ -263,6 +263,18 @@ article and cites that source in the caption.
 | `charts/kernel-fixes-2026.svg` | Chart | `linux-kernel-security-fixes-500-percent-denominator` |
 
 Product-photo heroes reuse approved media from `public/media/products/`; they are not duplicated here.
+
+## v0.7.0 additions
+
+| Path | Type | Purpose | Source / licence | Status |
+| --- | --- | --- | --- | --- |
+| `public/img/editorial/charts/cybergeek-l1-benchmarks-2026.svg` | Original SVG chart | Hero for `potato-labs-cybergeek-l1-first-benchmarks`: 12 measured Potato Labs results on the CyberGeek L1 with caveats printed on the chart | Original chart by The Rotten Potato, CC BY 4.0; data: `data/labs/results/cybergeek-l1-2026-12-15.json` | Ready; XML validated; labelled original on the page |
+| `public/media/products/nvidia-geforce-rtx-5070-7b0e88024da0.webp` | WebP photo 1400×1050 | NVIDIA GeForce RTX 5070 (ASUS T1 OC Edition on display) | Wikimedia Commons `File:20260521 아수스 RTX5070 그래픽카드.jpg`, CC0, own work by Striker9498; provenance row in `product_media` | Approved; retail-display shot with stand and placard visible |
+| `public/media/products/framework-laptop-13-17b73d6dd549.webp` | WebP photo 1400×1360 | Framework Laptop 13 (first-generation 13-inch) | Wikimedia Commons `File:Framework laptop sway community forum small.png`, CC0, own work by Junaruga; provenance row in `product_media` | Approved |
+| `public/fonts/archivo-latin.woff2`, `archivo-latin-italic.woff2`, `inter-latin.woff2`, `LICENSES.txt` | WOFF2 Latin subsets | Self-hosted display and body fonts; removed runtime requests to Google Fonts | SIL Open Font License 1.1 (see `LICENSES.txt`) | Ready; preloaded |
+| `data/labs/results/cybergeek-l1-2026-12-15.json` + `data/labs/results/raw/cybergeek-l1-2026-12-15/*.log` | Result JSON + raw text logs | Original benchmark evidence: raw outputs, environment, method and limitations | Potato Labs run on 15 December 2026, original | Published as `preliminary`; raw attachments copied with SHA-256 |
+
+Product photos added: 2 (total approved product media 12 of 63 products; 51 keep the designed placeholder). Chart files: 2 original charts (was 1). Diagrams unchanged (6). Mascot artwork unchanged. No generated or AI product images were added.
 
 ## Rules that apply to every asset
 

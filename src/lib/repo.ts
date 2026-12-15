@@ -182,6 +182,10 @@ export interface ArticleRow {
   created_at: string;
   updated_at: string;
   is_demo: number;
+  angle?: string | null;
+  voice_status?: string | null;
+  fact_check_status?: string | null;
+  workflow_stage?: string | null;
 }
 
 export interface ExperimentRow {

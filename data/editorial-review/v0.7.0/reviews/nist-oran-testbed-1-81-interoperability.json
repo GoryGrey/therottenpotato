@@ -1,0 +1,51 @@
+{
+  "slug": "nist-oran-testbed-1-81-interoperability",
+  "verdict": "keep",
+  "title": "NIST's testbed tools add cross-project Open RAN interoperability checks",
+  "dek": "Version 1.81 of NIST's 5G/6G testbed automation tools adds interoperability checks across OCUDU, Duranta and OSC components and ARM64 support.",
+  "angle": "Open RAN only matters if parts from different projects work together, and NIST is shipping the test plumbing that checks it.",
+  "division": "daily_rot",
+  "series": null,
+  "series_order": null,
+  "summary": "Accurate and more useful than the NIST announcement it summarises, because it explains why interoperability testing and ARM64 matter. The release facts match NIST's page and the repository tutorial, and the article correctly refuses to claim NIST certifies any vendor. The voice is plain rather than distinctive, but the piece does its job.",
+  "strengths": [
+    "Lists the four release items exactly: disaggregated OCUDU, OCUDU/Duranta/OSC interoperability, ARM64, ZeroMQ channel emulation.",
+    "Explains what Open RAN disaggregation is and why 'interoperable' must be demonstrated.",
+    "Correctly distinguishes testbed automation from certification, and notes NIST does not publish a certified-vendor list.",
+    "Gives a specific reason to care about ARM64 support."
+  ],
+  "issues": [
+    {
+      "severity": "low",
+      "type": "writing",
+      "detail": "The headline 'learns to share across projects' is vague about what actually shipped. 'NIST's testbed tools add cross-project interoperability checks' would be clearer."
+    },
+    {
+      "severity": "low",
+      "type": "value",
+      "detail": "The article mostly restates the NIST release page plus generic Open RAN explainer. It is accurate and readable, but it adds only modest original value. Keep for now; a rewrite could add the tutorial's own results and limitations section, which notes that one of the two CU/DU combinations had no end-to-end ping replies."
+    }
+  ],
+  "sources_checked": [
+    {
+      "url": "https://www.nist.gov/news-events/news/2026/12/nist-updates-5g6g-open-source-testbed-automation-tools",
+      "status": "verified",
+      "note": "Confirms 8 December 2026, version 1.81, disaggregated OCUDU support, OCUDU/Duranta/OSC interoperability, ARM64, and the new ZeroMQ channel emulation tool for multi-cell tests."
+    },
+    {
+      "url": "https://github.com/usnistgov/O-RAN-Testbed-Automation/blob/main/Tutorials/Interoperability_CU_DU.md",
+      "status": "verified",
+      "note": "Confirms the interoperability tutorial exists and lists tested scenarios, CU/DU configurations and a Results and Limitations table."
+    },
+    {
+      "url": "https://github.com/usnistgov/O-RAN-Testbed-Automation/tree/main",
+      "status": "verified",
+      "note": "Confirms the NIST repository and tutorial paths exist."
+    }
+  ],
+  "corrections": [],
+  "value_to_reader": "Explains what changed in NIST's testbed automation and why cross-project interoperability checks matter more than a feature headline.",
+  "originality": "Adds explainer context, though much of the piece follows the release page.",
+  "voice_notes": "Neutral and slightly dry, appropriate for a research-tool brief; no banned phrases or filler. Keep.",
+  "unpublish_reason": null
+}

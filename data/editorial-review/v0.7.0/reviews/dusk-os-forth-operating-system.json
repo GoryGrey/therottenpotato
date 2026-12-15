@@ -1,0 +1,39 @@
+{
+  "slug": "dusk-os-forth-operating-system",
+  "verdict": "keep",
+  "title": "Dusk OS is a Forth operating system built for a world without supply chains",
+  "dek": "A 32-bit Forth system for 30-year-old machines, with its own C compiler, a Gopherhole for releases and a CC0 licence. One developer, big premise.",
+  "angle": "The collapse framing is a design prompt; the engineering is a self-hosting small system that rebuilds itself.",
+  "division": "fresh_spuds",
+  "series": "the-potato-patch",
+  "series_order": null,
+  "summary": "The project site and why page confirm every technical claim: targets, FAT12/16, sub-6,000-line figure, self-hosting, Gopherhole as canonical channel from v34 and the CC0 licence. The https caveat is real: the certificate is for *.user.fm. Kept as published.",
+  "strengths": [
+    "Accurate hardware and footprint details, taken from the project's own status page",
+    "Explains the Gopherhole switch and why the article uses http links",
+    "Separates the collapse premise from a forecast"
+  ],
+  "issues": [],
+  "sources_checked": [
+    {
+      "url": "http://duskos.org/",
+      "status": "verified",
+      "note": "Confirms 32-bit Forth, bare metal ARM/RISC-V/m68k, FAT12/16 without FAT32, under 6,000 lines, POSIX VM, Gopherhole at self.duskos.org port 70, CC0, pre-v34 Sourcehut history, and the 'No SSL' notice asking for http links."
+    },
+    {
+      "url": "http://duskos.org/why.html",
+      "status": "verified",
+      "note": "Confirms the civilizational collapse rationale and the Forth learning curve framing."
+    },
+    {
+      "url": "https://git.sr.ht/~vdupras/duskos",
+      "status": "verified",
+      "note": "Sourcehut repository returns HTTP 200. HTTPS on duskos.org presents a certificate for *.user.fm, matching the article's warning."
+    }
+  ],
+  "corrections": [],
+  "value_to_reader": "Tells a reader what Dusk OS is, why it exists and what it deliberately cannot do, without buying into the doomsday framing.",
+  "originality": "Good skeptical reading of a project with a loud premise.",
+  "voice_notes": "Dry, fair and specific. The 'charming or annoying' line fits the brand.",
+  "unpublish_reason": null
+}

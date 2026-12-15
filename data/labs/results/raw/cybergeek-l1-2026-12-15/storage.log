@@ -1,0 +1,6 @@
+$ D:\TheRottenPotato\labs\bench-runner\target\release\potato-labs-runner.exe storage --dir .data/labs/scratch --size-mb 512 --block-kb 1024 --runtime-s 5 --runs 3
+storage dir=.data/labs/scratch file=.data/labs/scratch\potato-labs-storage.bin size_mb=512 block_kb=1024 runtime_ms=5000 queue_depth=1 runs=3 cache_dropped=no
+storage run=1 seq_write_mbs=35.532 seq_read_mbs=5542.391 rand4k_read_iops=144963.174 rand4k_write_iops=139977.540 rand_read_ops=699889 rand_write_ops=699889
+storage run=2 seq_write_mbs=32.132 seq_read_mbs=4672.237 rand4k_read_iops=119285.531 rand4k_write_iops=107981.464 rand_read_ops=539908 rand_write_ops=539908
+storage run=3 seq_write_mbs=35.219 seq_read_mbs=5353.126 rand4k_read_iops=155058.082 rand4k_write_iops=138577.025 rand_read_ops=692886 rand_write_ops=692886
+storage median seq_write_mbs=35.219 seq_read_mbs=5353.126 rand4k_read_iops=144963.174 rand4k_write_iops=138577.025

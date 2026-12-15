@@ -1,0 +1,80 @@
+{
+  "slug": "cheap-shit-used-office-mini-pc",
+  "verdict": "rewrite",
+  "title": "Cheap Shit That Works: a used office mini PC is the real budget homelab",
+  "dek": "Forget the $15 board for a second. If you want a home server that runs more than one thing, the cheapest useful machine in 2026 is a retired office PC.",
+  "angle": "Retired office mini PCs cost $43 to $240 in the autumn listings and beat thin clients on compute for a few watts more.",
+  "division": "fresh_spuds",
+  "series": "cheap-shit-that-works",
+  "series_order": 2,
+  "summary": "A strong, practical guide whose prices, PassMark figures, idle wattages and adapter warnings all check out against the four cited sources. Three fixes: the body repeats its title and dek; the ServeTheHome and Energy Star claims have no links in the Sources list even though Paul's post links them; and the Frigate warning muddles AVX with AVX2 and says 'camera software' when Frigate's object detection uses TensorFlow Lite and needs AVX (issues report segfaults; Paul reports 'Illegal instruction'). Rewrite fixes those and marks Chiptron's prices as of 7 December 2026.",
+  "strengths": [
+    "Every price is attributed to a named source with the date it was checked.",
+    "Shows the thin-client-versus-mini-PC trade-off with PassMark and idle-power numbers.",
+    "The power-adapter trap (65W will not boot a 90W EliteDesk; barrel tips differ) is genuinely useful.",
+    "Says clearly that nobody here bought or measured the machines."
+  ],
+  "issues": [
+    {
+      "severity": "medium",
+      "type": "source",
+      "detail": "ServeTheHome idle measurements (10-11W ProDesk 400 G4; 11-12W EliteDesk 800 G4) and the Wyse 5070 Energy Star 4.9W figure are stated without links in the Sources list, although Paul's post links to both. Added to the sources in the rewrite."
+    },
+    {
+      "severity": "medium",
+      "type": "fact",
+      "detail": "Frigate sentence says it 'crashes at startup with Illegal instruction on chips that lack AVX2'. Frigate's AVX requirement applies to TensorFlow Lite object detection and is for AVX, not specifically AVX2; the GitHub issue mentions segfaults and the maintainer says the AVX requirement is for tflite. Corrected in the rewrite."
+    },
+    {
+      "severity": "medium",
+      "type": "writing",
+      "detail": "Body begins with the title as a level-one heading and repeats the dek (CRLF line endings)."
+    },
+    {
+      "severity": "low",
+      "type": "fact",
+      "detail": "'Four independent writers spent the autumn pricing it' stretches to 11 December for Chiptron; 'between October and December' is more accurate. 'Chiptron, listing prices from 7 December 2026' should be 'as of 7 December 2026'."
+    }
+  ],
+  "sources_checked": [
+    {
+      "url": "https://www.paulsprogrammingnotes.com/2026/10/best-value-thin-clients-2026.html",
+      "status": "verified",
+      "note": "7 Oct 2026. Prices match exactly: ProDesk 400 G4 $85.49 (16GB, no drive) + $31.73 256GB NVMe + ~$10 65W adapter; EliteDesk 800 G4 $109.99 (8GB, 512GB NVMe) + $15.98 90W adapter; Wyse 5070 $43 (8GB) + $15 adapter. PassMark: J4105 1,060 / 2,807; i5-8500 2,428 / 9,499. Wyse no NVMe, M.2 SATA only. 65W adapter would not boot the EliteDesk; beep code 3.3 graphics init timeout; barrel 7.4mm vs 4.5mm. Celeron/Pentium Silver have no AVX. Idle: ServeTheHome 11-12W EliteDesk 800 G4, 10-11W ProDesk 400 G4; Energy Star Wyse 4.9W long idle. Links: servethehome.com/hp-elitedesk-800-g4-mini-tinyminimicro-guide-review/3/, servethehome.com/hp-prodesk-400-g4-mini-project-tinyminimicro-guide/3/, device.report/energystar/2365384."
+    },
+    {
+      "url": "https://computingforgeeks.com/best-used-tiny-pc-homelab/",
+      "status": "verified",
+      "note": "Published 5 Nov 2026; listings checked 20 Oct 2026. Lenovo ThinkCentre M920q (i5-8500T, 16GB, 256GB NVMe) renewed on Amazon $210-$240 on Oct 20. 8th/9th gen official 32GB, M920q riser slot, BIOS-password warnings, M720q/M920q PCIe riser."
+    },
+    {
+      "url": "https://www.howtogeek.com/self-hosted-stack-replaces-google-one-dropbox-plex-for-a-one-time-cost",
+      "status": "verified",
+      "note": "26 Oct 2026. RAM and SSD prices at least quadrupled; Raspberry Pi no longer cheap; eBay i5 16GB/256GB NVMe $100-$200; thin-client minimum setup about $200. (This URL is the source for the cost claim; it also appears in the companion article.)"
+    },
+    {
+      "url": "https://chiptron.eu/used-mini-pcs-instead-of-raspberry-pi-more-performance-for-less-money/",
+      "status": "verified",
+      "note": "11 Dec 2026, prices as of 7 Dec 2026. Dell OptiPlex 3050-3070 Micro about $65-$220; Wyse 5070 about $95; Futro S740 sometimes under $50. Notes BIOS-locked units, M.2 SATA vs NVMe, missing adapters."
+    },
+    {
+      "url": "https://github.com/blakeblackshear/frigate/issues/14712",
+      "status": "verified",
+      "note": "Issue on AVX requirement: maintainer says AVX requirement is for running tflite (object detection); users report segmentation fault on hardware without AVX; community build without the requirement exists."
+    },
+    {
+      "url": "https://community.intel.com/t5/Mobile-and-Desktop-Processors/AVX-intrinsics-neede-for-GPT4ALL/td-p/1588396",
+      "status": "verified",
+      "note": "Intel support confirms Pentium Silver N6005 does not support AVX extensions."
+    }
+  ],
+  "corrections": [
+    "Removed the duplicated title heading and standfirst from the body.",
+    "Added ServeTheHome (two) and Energy Star (Wyse 5070) source links to the Sources section.",
+    "Corrected the Frigate paragraph: object detection via TensorFlow Lite requires AVX, not specifically AVX2; describes the crash reports accurately.",
+    "Changed 'spent the autumn pricing it' to 'between October and December' and 'listing prices from 7 December 2026' to 'as of 7 December 2026'."
+  ],
+  "value_to_reader": "Gives a budget buyer real, dated price ranges, the compute gap over thin clients, and four specific traps (adapter wattage, barrel tip, BIOS lock, missing AVX) that listings do not mention.",
+  "originality": "Combines four independent pricing reports with the power, adapter and instruction-set details and clearly labels whose experience is whose.",
+  "voice_notes": "Good practical voice; keep. Minor tightening of the opening only."
+}

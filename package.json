@@ -1,6 +1,6 @@
 {
   "name": "the-rotten-potato",
-  "version": "0.6.0",
+  "version": "0.7.0",
   "private": true,
   "type": "module",
   "description": "The Rotten Potato - independent technology intelligence platform",
@@ -45,7 +45,15 @@
     "labs:env": "bun run scripts/labs-export-env.ts",
     "catalog:add": "bun run scripts/add-products.ts",
     "backup": "bun run scripts/backup.ts",
-    "restore:check": "bun run scripts/restore-check.ts"
+    "restore:check": "bun run scripts/restore-check.ts",
+    "db:init:fresh": "bun run scripts/init-fresh-db.ts",
+    "seed:public:export": "bun run scripts/export-public-seed.ts",
+    "seed:public:import": "bun run scripts/import-public-seed.ts",
+    "scores:audit": "bun run scripts/audit-spudscore.ts",
+    "secrets:check": "bun run scripts/check-secrets.ts",
+    "smoke": "bun run scripts/smoke.ts",
+    "launch:check": "bun run scripts/launch-check.ts",
+    "deploy:check": "bun run scripts/deploy-check.ts"
   },
   "dependencies": {
     "hono": "^4.6.14"

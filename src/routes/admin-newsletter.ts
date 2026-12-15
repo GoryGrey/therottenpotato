@@ -18,6 +18,7 @@ import {
   type SubscriberStatus,
 } from '../lib/newsletter';
 import { issuePage, issuesPage, subscribersPage } from '../views/admin-newsletter';
+import { summariseRecipients } from '../lib/newsletter-provider';
 
 /**
  * Studio routes for Get the Dirt.
@@ -73,14 +74,16 @@ routes.get('/admin/newsletter', async (c) => {
   const filter: SubscriberStatus | 'all' =
     statusRaw === 'subscribed' || statusRaw === 'unsubscribed' ? statusRaw : 'all';
   const query = (c.req.query('q') ?? '').trim().slice(0, 100);
-  const [counts, subscribers] = await Promise.all([
+  const [counts, subscribers, allSubscribers] = await Promise.all([
     subscriberCounts(c.env.DB),
     listSubscribers(c.env.DB, { status: filter, query, limit: 200 }),
+    listSubscribers(c.env.DB, { limit: 1000 }),
   ]);
   const error = errorOf(c);
   return c.html(
     subscribersPage(c, {
       counts,
+      recipients: summariseRecipients(allSubscribers),
       subscribers,
       filter,
       query,

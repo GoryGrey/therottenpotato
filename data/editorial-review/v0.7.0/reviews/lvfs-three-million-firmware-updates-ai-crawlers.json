@@ -1,0 +1,45 @@
+{
+  "slug": "lvfs-three-million-firmware-updates-ai-crawlers",
+  "verdict": "keep",
+  "title": "LVFS ships 3 million firmware updates a month. Crawlers are the cost",
+  "dek": "Richard Hughes' year-end post adds sponsors, post-quantum signatures and an audit log, plus Cloudflare screens on some public pages.",
+  "angle": "A free service that updates Linux firmware at scale is getting expensive to run, and the pressure is automated traffic.",
+  "division": "deep_fried",
+  "series": null,
+  "series_order": null,
+  "summary": "Accurate, readable analysis of Richard Hughes' LVFS year-end post. All figures, sponsor counts, signing algorithms, quotes and the Cloudflare bot-screen claims match the mailing list post and Phoronix's coverage. It also marks the limits of what the post says (which pages are screened, whether the fwupd path is affected).",
+  "strengths": [
+    "Distinguishes what the post says from what it does not say about the bot screen.",
+    "Quotes Hughes accurately and sparingly.",
+    "Explains why post-quantum signing of old firmware matters to a client that trusts only the PQ certificate.",
+    "Ends with a sensible framing: a healthy project with a bill."
+  ],
+  "issues": [
+    {
+      "severity": "low",
+      "type": "source",
+      "detail": "The fwupd user documentation link is a background citation; the article does not attribute specific claims to it, which is fine."
+    }
+  ],
+  "sources_checked": [
+    {
+      "url": "https://lore.kernel.org/lvfs-announce/0SeTU8FlMeXBptEFZ1wmFWsB72r41QXUj001GYv_r4qiaO-SPXC4PZOjb28p2SMh-wPUOWkyiYyfOcqashbkU6hQJhSRIDbtE7lXOhGXlhg=@hughsie.com/",
+      "status": "verified",
+      "note": "9 Dec 2026, Richard Hughes. Over 3 million firmwares/month, hundreds of ODMs/OEMs/ISVs, at least one new vendor per week, 4 premier sponsors plus startup/engineering support sponsors, planning to add people in the new year, archive re-signed with RSA-3072 and ML-DSA-87, History tabs, 'perhaps overdue', 'in this age of AI-assisted and agentic hacking', AI-assisted security review commits, some public pages behind Cloudflare bot protection, 'billions of requests from thousands of IPs', RSS remains public but may be deprecated."
+    },
+    {
+      "url": "https://www.phoronix.com/news/LVFS-EOY2026",
+      "status": "verified",
+      "note": "9 Dec 2026. Covers the 3 million/month figure and additional staffing plans; link to post."
+    },
+    {
+      "url": "https://fwupd.org/lvfs/docs/users",
+      "status": "partial",
+      "note": "Used as background documentation link; specific claims in the article come from the mailing-list post."
+    }
+  ],
+  "corrections": [],
+  "value_to_reader": "Explains what LVFS does for Linux users, what changed in 2026, and why a free firmware service is now defending itself against crawlers.",
+  "originality": "Goes beyond the Phoronix brief by reading the full post, picking out the signing and audit-log details and flagging what the post leaves unanswered.",
+  "voice_notes": "Measured, dry, specific. No banned phrases. Keep as is."
+}

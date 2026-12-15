@@ -4,6 +4,7 @@ import { html, raw, type RawHtml } from '../lib/html';
 import { formatDate, formatRelative } from '../lib/format';
 import { adminShell } from './admin';
 import { emptyState } from './components';
+import type { AttentionSeverity, AttentionSummary, EditorialTopic } from '../lib/newsroom-attention';
 
 /**
  * The owner's editorial control centre.
@@ -87,6 +88,107 @@ function optionalTag(value: string | null | undefined, fallback = 'not recorded'
   return statusTag(value);
 }
 
+function severityTag(severity: AttentionSeverity): RawHtml {
+  const label = severity === 'high' ? 'High' : severity === 'medium' ? 'Medium' : 'Low';
+  return html`<span class="tag tag--status">${label}</span>`;
+}
+
+/** What needs a human, read from stored rows. No figure here is invented. */
+function attentionPanel(attention: AttentionSummary): RawHtml {
+  const c = attention.counts;
+  const hb = attention.heartbeat;
+  return html`<section class="admin-panel admin-panel--spaced" id="attention">
+    <h2 class="admin-panel__title">Needs attention</h2>
+    <p class="evidence-note">
+      Built from stored rows: drafts, leads, sources, jobs, score verifications, review candidates and the worker
+      heartbeat. Automation never publishes, accepts a review candidate or edits a score from here.
+    </p>
+    <div class="stat-strip">
+      <div class="stat-strip__item"><span class="stat-strip__value">${c.items.high}</span><span class="stat-strip__label">High priority</span></div>
+      <div class="stat-strip__item"><span class="stat-strip__value">${c.items.medium}</span><span class="stat-strip__label">Medium priority</span></div>
+      <div class="stat-strip__item"><span class="stat-strip__value">${c.items.low}</span><span class="stat-strip__label">Low priority</span></div>
+      <div class="stat-strip__item"><span class="stat-strip__value">${c.drafts.total}</span><span class="stat-strip__label">Drafts awaiting an editor</span></div>
+      <div class="stat-strip__item"><span class="stat-strip__value">${c.leads.freshRanked}</span><span class="stat-strip__label">Fresh ranked leads</span></div>
+      <div class="stat-strip__item"><span class="stat-strip__value">${c.scores.needsCheck}</span><span class="stat-strip__label">Scores needing a check</span></div>
+    </div>
+    <dl class="kv">
+      <dt>Daemon heartbeat</dt>
+      <dd>
+        ${hb.present
+          ? html`${hb.lastOutcome ?? 'unknown'} · updated ${hb.updatedAt ? formatRelative(hb.updatedAt) : 'unknown'}${hb.stale ? html` · <strong>stale</strong>` : null}${hb.nextRunAt ? html` · next ${formatDate(hb.nextRunAt)}` : null}`
+          : html`Not stored in this database yet. Run one daemon cycle; the worker saves its heartbeat under <span class="mono">settings</span>.`}
+      </dd>
+      <dt>Last cycle steps</dt>
+      <dd>
+        ${hb.steps.length === 0
+          ? html`<span class="muted">No step detail recorded.</span>`
+          : hb.steps.map(
+              (step) => html`<span class="mono">${step.step}</span> ${statusTag(step.status)}${step.detail ? html` <span class="muted">· ${step.detail}</span>` : null}<br />`,
+            )}
+      </dd>
+      <dt>Latest newsroom run</dt>
+      <dd>
+        ${attention.latestNewsRun
+          ? html`${statusTag(attention.latestNewsRun.status)} · ${formatDate(attention.latestNewsRun.started_at)} · ${attention.latestNewsRun.items_new} new item(s)`
+          : html`<span class="muted">No newsroom run is on record.</span>`}
+      </dd>
+      <dt>Other queues</dt>
+      <dd>
+        ${c.drafts.flagged} voice-flagged · ${c.drafts.factCheckOpen} fact check open · ${c.leads.totalNew} unused leads (${c.leads.stale} stale) ·
+        ${c.sources.failing} failing feed(s), ${c.sources.stale} stale · ${c.failedJobs} failed job(s) ·
+        ${c.reviews.candidatesPending} review candidate(s), ${c.reviews.reviewsPending} pending review(s) · ${c.sourcesDue} research source(s) due
+      </dd>
+    </dl>
+    ${attention.items.length === 0
+      ? html`<p class="muted">Nothing needs a human right now. The queues above were checked and are clear.</p>`
+      : html`<div class="table-wrap"><table class="data-table">
+          <thead><tr><th>Priority</th><th>Area</th><th>What needs a human</th><th>Detail</th><th>Open</th></tr></thead>
+          <tbody>
+            ${attention.items.map(
+              (item) => html`<tr>
+                <td>${severityTag(item.severity)}</td>
+                <td class="mono">${item.area}</td>
+                <td>${item.title}</td>
+                <td class="muted">${item.detail}</td>
+                <td>${item.href ? html`<a class="btn btn--ghost btn--sm" href="${item.href}">Open</a>` : html`<span class="muted">—</span>`}</td>
+              </tr>`,
+            )}
+          </tbody>
+        </table></div>`}
+  </section>`;
+}
+
+/** Ranked unused leads. The ranking is stored relevance and freshness, not popularity. */
+function topicsPanel(topics: EditorialTopic[]): RawHtml {
+  return html`<section class="admin-panel admin-panel--spaced" id="topics">
+    <h2 class="admin-panel__title">Editorial topic selection</h2>
+    <p class="evidence-note">
+      The highest stored relevance first, then the freshest. Popularity, star counts and page views are never inputs.
+      A lead is a starting point, not a story: open the source, verify it, then draft deliberately.
+    </p>
+    ${topics.length === 0
+      ? html`<p class="muted">No fresh lead is stored within the last 21 days. Run discovery to refresh the queue.</p>`
+      : html`<div class="table-wrap"><table class="data-table">
+          <thead><tr><th>#</th><th>Lead</th><th>Beat</th><th>Relevance</th><th>Source</th><th>Published</th></tr></thead>
+          <tbody>
+            ${topics.map(
+              (topic, index) => html`<tr>
+                <td class="mono">${index + 1}</td>
+                <td>
+                  <a href="${topic.url}" rel="noopener noreferrer nofollow">${topic.title}</a>
+                  ${topic.notes.length > 0 ? html`<br /><span class="muted">${topic.notes.join(' · ')}</span>` : null}
+                </td>
+                <td class="mono">${topic.beat ?? '—'}</td>
+                <td class="mono">${topic.relevance == null ? 'unranked' : topic.relevance}</td>
+                <td>${topic.sourceName}</td>
+                <td class="mono">${topic.publishedAt ? formatDate(topic.publishedAt) : 'undated'}</td>
+              </tr>`,
+            )}
+          </tbody>
+        </table></div>`}
+  </section>`;
+}
+
 export interface HeroMissingRow {
   id: string;
   slug: string;
@@ -131,6 +233,8 @@ export function newsroomPage(
     missingHeroes: HeroMissingRow[];
     sources: SourceRow[];
     runs: RunRow[];
+    attention?: AttentionSummary | null;
+    topics?: EditorialTopic[];
     notice?: string;
     error?: string;
   },
@@ -145,6 +249,9 @@ export function newsroomPage(
       with their sources. No draft is published from this page: open it in the article editor, check the evidence and
       publish it deliberately.
     </p>
+
+    ${data.attention ? attentionPanel(data.attention) : null}
+    ${topicsPanel(data.topics ?? [])}
 
     <div class="stat-strip">
       <div class="stat-strip__item"><span class="stat-strip__value">${data.items.total}</span><span class="stat-strip__label">Stories seen</span></div>

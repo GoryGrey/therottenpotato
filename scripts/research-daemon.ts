@@ -4,6 +4,7 @@ import { ensureSchema, one } from '../src/lib/db';
 import { buildDrafts, runNewsroom, newsroomStatus } from '../src/lib/newsroom';
 import { runDiscovery } from '../src/lib/discovery';
 import { dueSources, sourceHealth } from '../src/lib/scheduler';
+import { newsroomAttention, saveDaemonHeartbeat } from '../src/lib/newsroom-attention';
 import { createLocalD1 } from './d1-shim';
 
 /**
@@ -23,6 +24,7 @@ import { createLocalD1 } from './d1-shim';
  *   bun run scripts/research-daemon.ts --cycles 3 --interval 5 --dry-run
  *   bun run scripts/research-daemon.ts --live --steps newsroom,scores,reviews
  *   bun run scripts/research-daemon.ts --status                           print the heartbeat
+ *   bun run scripts/research-daemon.ts --attention                        print the human-attention queues
  *
  * Flags:
  *   --cycles N        cycles to run. Default 1. 0 means unlimited, which then
@@ -101,7 +103,7 @@ interface CycleResult {
   finishedAt: string;
   durationMs: number;
   mode: 'dry-run' | 'live';
-  steps: { step: StepName; status: 'ok' | 'skipped' | 'failed' | 'timeout'; durationMs: number; detail: string }[];
+  steps: { step: StepName; status: 'ok' | 'skipped' | 'failed' | 'timeout'; durationMs: number; detail: string; attempts?: number }[];
   counts: {
     newsroomFound: number;
     newsroomNew: number;
@@ -127,6 +129,7 @@ interface Heartbeat {
   updatedAt: string;
   cyclesCompleted: number;
   cyclesRequested: number | 'unlimited';
+  consecutiveFailedCycles?: number;
   lastCycle: CycleResult | null;
   nextRunAt: string | null;
   lastOutcome: 'ok' | 'failed' | 'running' | 'stopped';
@@ -134,6 +137,7 @@ interface Heartbeat {
 }
 
 let heartbeat: Heartbeat | null = null;
+let heartbeatDb: ReturnType<typeof createLocalD1> | null = null;
 let stopping = false;
 let heartbeatPath = join(logDir, 'daemon-status.json');
 
@@ -142,6 +146,23 @@ async function writeHeartbeat(patch: Partial<Heartbeat> = {}): Promise<void> {
   if (!merged.pid) return;
   heartbeat = merged;
   await writeFile(heartbeatPath, `${JSON.stringify(heartbeat, null, 2)}\n`, 'utf8');
+  // Also store the heartbeat in the database so /admin/newsroom can show it
+  // from a Worker deployment, which cannot read the local logs directory.
+  if (heartbeatDb) await saveDaemonHeartbeat(heartbeatDb, heartbeat);
+}
+
+if (has('--attention')) {
+  const db = createLocalD1(databasePath);
+  await ensureSchema(db);
+  const summary = await newsroomAttention(db);
+  if (has('--json')) console.log(JSON.stringify(summary, null, 2));
+  else {
+    const items = summary.items;
+    console.log(`Open items: ${summary.counts.items.total} (high ${summary.counts.items.high}, medium ${summary.counts.items.medium}, low ${summary.counts.items.low})`);
+    for (const item of items) console.log(`[${item.severity.toUpperCase()}] (${item.area}) ${item.title} — ${item.detail}`);
+    if (items.length === 0) console.log('Nothing needs a human right now.');
+  }
+  process.exit(0);
 }
 
 if (has('--report-only')) {
@@ -339,6 +360,8 @@ async function dailyReport(db: StepContext['db']): Promise<string> {
     count(db, 'SELECT COUNT(*) FROM newsletter_issues'),
     count(db, 'SELECT COUNT(*) FROM benchmarks WHERE is_demo = 0'),
   ]);
+  const attention = await newsroomAttention(db).catch(() => null);
+  const attentionItems = attention ? attention.items.slice(0, 8) : [];
   const lines = [
     '# The Rotten Potato — daily operational report',
     '',
@@ -353,6 +376,11 @@ async function dailyReport(db: StepContext['db']): Promise<string> {
     `- Sources due: ${due.length} · failed ingestion jobs: ${failedJobs}`,
     `- Newsletter subscribers (subscribed): ${subscribers} · issue drafts: ${issues} · delivery: blocked (no provider)`,
     `- Original benchmark rows: ${benchmarks}`,
+    '',
+    '## Needs attention',
+    ...(attentionItems.length > 0
+      ? attentionItems.map((item) => `- [${item.severity.toUpperCase()}] (${item.area}) ${item.title} — ${item.detail}`)
+      : ['- Nothing in the stored queues needs a human right now.']),
     '',
     '## Notes',
     '- This report is written by the owner-machine daemon. Nothing is published or sent by automation.',
@@ -378,7 +406,8 @@ async function stepSummary(ctx: StepContext): Promise<string> {
   } catch {
     /* a report write must not fail the cycle */
   }
-  return `items ${status.items.total} (unused ${status.items.new}) · drafts ${pending} · published ${published} · due ${due.length} · failed jobs ${failedJobs} · report written`;
+  const attention = await newsroomAttention(ctx.db).catch(() => null);
+  return `items ${status.items.total} (unused ${status.items.new}) · drafts ${pending} · published ${published} · due ${due.length} · failed jobs ${failedJobs} · attention ${attention?.counts.items.high ?? 0} high / ${attention?.counts.items.medium ?? 0} medium · report written`;
 }
 
 /** Two attempts with a short backoff. A failing feed is normal; a crash is not. */
@@ -396,18 +425,20 @@ async function runStepSafely(step: StepName, ctx: StepContext): Promise<CycleRes
     summary: stepSummary,
   };
   let lastError: unknown = null;
+  let attempts = 0;
   for (let attempt = 1; attempt <= 2; attempt += 1) {
+    attempts = attempt;
     try {
       const outcome = await timed(runners[step], ctx);
       if (outcome.timedOut) {
-        return { step, status: 'timeout', durationMs: outcome.durationMs, detail: `budget of ${stepBudgetMs}ms ran out` };
+        return { step, status: 'timeout', durationMs: outcome.durationMs, detail: `budget of ${stepBudgetMs}ms ran out`, attempts };
       }
       if (outcome.value === null) {
-        return { step, status: 'timeout', durationMs: outcome.durationMs, detail: `budget of ${stepBudgetMs}ms ran out` };
+        return { step, status: 'timeout', durationMs: outcome.durationMs, detail: `budget of ${stepBudgetMs}ms ran out`, attempts };
       }
       const detail = String(outcome.value);
-      if (detail.startsWith('skipped')) return { step, status: 'skipped', durationMs: outcome.durationMs, detail };
-      return { step, status: 'ok', durationMs: outcome.durationMs, detail };
+      if (detail.startsWith('skipped')) return { step, status: 'skipped', durationMs: outcome.durationMs, detail, attempts };
+      return { step, status: 'ok', durationMs: outcome.durationMs, detail, attempts };
     } catch (error) {
       lastError = error;
       if (attempt === 1) await sleep(1_500);
@@ -418,6 +449,7 @@ async function runStepSafely(step: StepName, ctx: StepContext): Promise<CycleRes
     status: 'failed',
     durationMs: Date.now() - started,
     detail: `${attemptsLabel()} · ${(lastError instanceof Error ? lastError.message : String(lastError)).slice(0, 200)}`,
+    attempts,
   };
 }
 
@@ -444,6 +476,19 @@ async function main(): Promise<number> {
   if (!(await acquireLock())) return 3;
 
   heartbeatPath = join(logDir, 'daemon-status.json');
+  // Read the previous heartbeat before overwriting it: a failed previous cycle
+  // is recovered by starting a fresh bounded cycle, and the failure streak is
+  // carried forward so the dashboard can show a repeated problem.
+  let previousHeartbeat: Partial<Heartbeat> | null = null;
+  try {
+    previousHeartbeat = JSON.parse(await readFile(heartbeatPath, 'utf8')) as Partial<Heartbeat>;
+  } catch {
+    previousHeartbeat = null;
+  }
+  const db = createLocalD1(databasePath);
+  await ensureSchema(db);
+  heartbeatDb = db;
+
   await writeHeartbeat({
     pid: process.pid,
     mode: dryRun ? 'dry-run' : 'live',
@@ -454,14 +499,12 @@ async function main(): Promise<number> {
     updatedAt: new Date().toISOString(),
     cyclesCompleted: 0,
     cyclesRequested: unlimited ? 'unlimited' : cyclesRequested,
+    consecutiveFailedCycles: previousHeartbeat?.lastOutcome === 'failed' ? (previousHeartbeat.consecutiveFailedCycles ?? 1) : 0,
     lastCycle: null,
     nextRunAt: null,
     lastOutcome: 'running',
     lastError: null,
   });
-
-  const db = createLocalD1(databasePath);
-  await ensureSchema(db);
 
   const wait = (seconds: number) => (stopping ? Promise.resolve() : sleep(seconds * 1000));
 
@@ -479,9 +522,18 @@ async function main(): Promise<number> {
     true,
   );
 
+  if (previousHeartbeat?.lastOutcome === 'failed') {
+    await emit({
+      kind: 'recovery',
+      at: new Date().toISOString(),
+      message: `previous run ended failed (${previousHeartbeat.lastError ?? 'no error recorded'}); starting a fresh bounded cycle`,
+    });
+  }
+
   const hardStop = Date.now() + maxHours * 3_600_000;
   let completed = 0;
   let failures = 0;
+  let consecutiveFailedCycles = previousHeartbeat?.lastOutcome === 'failed' ? (previousHeartbeat.consecutiveFailedCycles ?? 1) : 0;
 
   for (let cycle = 1; unlimited ? !stopping : cycle <= cyclesRequested; cycle += 1) {
     if (Date.now() > hardStop) {
@@ -520,6 +572,7 @@ async function main(): Promise<number> {
     const counts = await readCounts(db);
     const ok = results.every((result) => result.status === 'ok' || result.status === 'skipped');
     if (!ok) failures += 1;
+    consecutiveFailedCycles = ok ? 0 : consecutiveFailedCycles + 1;
     completed += 1;
 
     const record: CycleResult = {
@@ -546,6 +599,7 @@ async function main(): Promise<number> {
     const nextRunAt = cycle === cyclesRequested && !unlimited ? null : new Date(Date.now() + intervalSeconds * 1000).toISOString();
     await writeHeartbeat({
       cyclesCompleted: completed,
+      consecutiveFailedCycles,
       lastCycle: record,
       lastOutcome: ok ? 'ok' : 'failed',
       lastError: record.error,

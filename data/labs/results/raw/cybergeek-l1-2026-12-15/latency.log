@@ -1,0 +1,7 @@
+latency working_set_mb=128 stride_bytes=64 lines=2097152 steps=8388608 runs=5 threads=1
+latency run=1 ns=112.808
+latency run=2 ns=113.014
+latency run=3 ns=112.446
+latency run=4 ns=112.077
+latency run=5 ns=111.948
+latency median ns=112.446

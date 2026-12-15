@@ -1,0 +1,54 @@
+{
+  "slug": "uxn-hundred-rabbits-personal-computer",
+  "verdict": "keep",
+  "title": "Uxn is a personal computer that fits in about 100 lines of C",
+  "dek": "Hundred Rabbits built a 64KB virtual machine, its own language and a stack of tools so one ROM runs on almost any machine with an emulator.",
+  "angle": "Permacomputing with working programs: a tiny spec and durable tools from two developers who live on a sailboat.",
+  "division": "fresh_spuds",
+  "series": "the-potato-patch",
+  "series_order": null,
+  "summary": "The project pages, wiki entry, permacomputing entry and 2022 Verge piece support every claim: 64KB, 32 opcodes, ~100 lines of C89, the tool list, the 2021 origin story and the design limits. The licence caution is accurate: Sourcehut answered the licence-file request with HTTP 418 to an automated client. Kept as published.",
+  "strengths": [
+    "Accurately describes the design philosophy and the actual tool list",
+    "Correctly frames implementation-first as the core decision",
+    "Honest about the licence-file access problem instead of guessing a licence"
+  ],
+  "issues": [],
+  "sources_checked": [
+    {
+      "url": "https://100r.co/site/uxn.html",
+      "status": "verified",
+      "note": "Confirms the personal computing stack, Varvara, Uxntal, emulator links and the tool list (Oquonie, Donsol, Left, Noodle, Orca, Nasu, Turye, Catclock, Dexe, Bicycle)."
+    },
+    {
+      "url": "https://100r.co/site/uxn_design.html",
+      "status": "verified",
+      "note": "Confirms 2016 sailboat origin, Electron then C, 6502/NES inspiration, 2021 start, ~100 lines of C89, 64KB limits and implementation-first method."
+    },
+    {
+      "url": "https://wiki.xxiivv.com/site/uxn.html",
+      "status": "verified",
+      "note": "Reference page exists and carries a 'Uxn Powered' badge; confirms the Uxn reference material."
+    },
+    {
+      "url": "https://permacomputing.net/Uxn",
+      "status": "verified",
+      "note": "Confirms 32 opcodes, no registers, ~100 lines of ANSI C and assembled applications typically 10-15KB."
+    },
+    {
+      "url": "https://www.theverge.com/22935074/hundred-rabbits-uxn-roms-preservation",
+      "status": "verified",
+      "note": "Alexis Ong, published 7 March 2022; matches the article's citation."
+    },
+    {
+      "url": "https://pablomurad.com/hundred-rabbits-software-made-on-a-sailboat/",
+      "status": "verified",
+      "note": "Published 8 Dec 2026, matching the Sources entry; secondary background source."
+    }
+  ],
+  "corrections": [],
+  "value_to_reader": "Explains a small, working computing stack and why its limits are deliberate, with a fair statement of the licence unknown.",
+  "originality": "Strong synthesis of primary project docs and design notes.",
+  "voice_notes": "Curious and specific. Avoids nostalgia framing. Good.",
+  "unpublish_reason": null
+}

@@ -8,6 +8,7 @@ import {
   type Division,
 } from './editorial-voice';
 import { all, exec, one, scalar } from './db';
+import { isSafeExternalUrl, stripInvisibleChars } from './security';
 
 /**
  * The newsroom: automated discovery of current technology stories.
@@ -399,10 +400,7 @@ export function stripHtml(value: string): string {
     .replace(/<script[\s\S]*?<\/script>/gi, ' ')
     .replace(/<style[\s\S]*?<\/style>/gi, ' ')
     .replace(/<[^>]+>/g, ' ');
-  return decodeEntities(withoutBlocks)
-    .replace(/\s+/g, ' ')
-    .replace(/\s+([.,;:!?])/g, '$1')
-    .trim();
+  return stripInvisibleChars(decodeEntities(withoutBlocks)).replace(/\s+([.,;:!?])/g, '$1');
 }
 
 function firstTag(block: string, names: string[]): string | null {
@@ -594,6 +592,9 @@ export async function fetchFeed(
   source: Pick<FeedSource, 'feed_url' | 'slug' | 'name'>,
   fetchImpl: typeof fetch = fetch,
 ): Promise<{ items: FeedItem[]; httpStatus: number }> {
+  if (!isSafeExternalUrl(source.feed_url)) {
+    throw new FeedError('Refusing to fetch a non-public or non-web feed URL.');
+  }
   const response = await fetchImpl(source.feed_url, {
     headers: {
       'user-agent': USER_AGENT,
@@ -1142,6 +1143,17 @@ export interface BuildDraftsOptions {
   limit?: number;
   dryRun?: boolean;
   now?: Date;
+  /**
+   * Ignore leads older than this many days so automation drafts current stories,
+   * not a backlog of stale volume. Default 21 days.
+   */
+  maxAgeDays?: number;
+  /**
+   * Prefer relevance-ranked discovery leads (highest stored relevance first)
+   * and put unranked mainstream leads after them. Default true. Quality comes
+   * before volume; a draft is still never published automatically.
+   */
+  qualityFirst?: boolean;
 }
 
 /** Turn stored news items into draft articles. Nothing is published. */
@@ -1149,13 +1161,43 @@ export async function buildDrafts(db: D1Database, options: BuildDraftsOptions = 
   const now = options.now ?? new Date();
   const dryRun = options.dryRun ?? true;
   const limit = Math.min(Math.max(options.limit ?? 10, 1), 50);
+  const maxAgeDays = Math.min(Math.max(options.maxAgeDays ?? 21, 1), 120);
+  const qualityFirst = options.qualityFirst ?? true;
+  const cutoff = new Date(now.getTime() - maxAgeDays * 86_400_000).toISOString();
   await ensureNewsroomSchema(db);
 
-  const items = await all<NewsItemRow>(
-    db,
-    `SELECT * FROM news_items WHERE status = 'new' ORDER BY COALESCE(published_at, fetched_at) DESC LIMIT ?`,
-    [limit],
-  );
+  let items: NewsItemRow[];
+  if (qualityFirst) {
+    try {
+      items = await all<NewsItemRow>(
+        db,
+        `SELECT * FROM news_items
+          WHERE status = 'new' AND COALESCE(published_at, fetched_at) >= ?
+          ORDER BY CASE WHEN relevance IS NULL THEN 1 ELSE 0 END ASC,
+                   COALESCE(relevance, 0) DESC,
+                   COALESCE(published_at, fetched_at) DESC
+          LIMIT ?`,
+        [cutoff, limit],
+      );
+    } catch {
+      // Older databases may not have the discovery columns yet.
+      items = await all<NewsItemRow>(
+        db,
+        `SELECT * FROM news_items
+          WHERE status = 'new' AND COALESCE(published_at, fetched_at) >= ?
+          ORDER BY COALESCE(published_at, fetched_at) DESC LIMIT ?`,
+        [cutoff, limit],
+      );
+    }
+  } else {
+    items = await all<NewsItemRow>(
+      db,
+      `SELECT * FROM news_items
+        WHERE status = 'new' AND COALESCE(published_at, fetched_at) >= ?
+        ORDER BY COALESCE(published_at, fetched_at) DESC LIMIT ?`,
+      [cutoff, limit],
+    );
+  }
   const products = await all<{ id: string; slug: string; name: string }>(db, 'SELECT id, slug, name FROM products WHERE is_demo = 0');
   const productBySlug = new Map(products.map((row) => [row.slug, row]));
   const created: DraftCreated[] = [];

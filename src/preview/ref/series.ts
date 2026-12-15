@@ -2,7 +2,8 @@ import { Hono, type Context } from 'hono';
 import type { AppEnv } from '../../lib/env';
 import { html, truncate } from '../../lib/html';
 import { refShell, readMinutes } from './layout';
-import { icon, sectionHead } from './parts';
+import { breadcrumbNav, icon, sectionHead } from './parts';
+import { breadcrumbNode, collectionPageNode, jsonLdGraph, organizationNode } from './seo';
 import { formatDate, DIVISIONS } from '../../lib/format';
 import { SERIES, activeSeries, listSeries, seriesBySlug, type SeriesArticle, type SeriesDef } from '../../lib/series';
 import { getArticleHero, HERO_KIND_LABELS } from '../../lib/article-media';
@@ -53,7 +54,14 @@ async function renderSeries(c: Context<AppEnv>, def: SeriesDef): Promise<Respons
       leadKind = HERO_KIND_LABELS[hero.kind];
     }
   }
+  const origin = c.get('origin') ?? '';
+  const crumbs = [
+    { name: 'Home', href: '/' },
+    { name: 'Series', href: '/series' },
+    { name: def.name },
+  ];
   const body = html`
+  ${breadcrumbNav(crumbs)}
   <section class="rp-masthead">
     <div class="rp-wrap">
       ${kicker('Series')}
@@ -70,6 +78,7 @@ async function renderSeries(c: Context<AppEnv>, def: SeriesDef): Promise<Respons
     <div class="rp-notice" role="note">
       <b>The rule for this series:</b> ${def.evidenceRule}
     </div>
+    <h2 class="rp-sr">Stories in ${def.name}</h2>
     ${lead
       ? html`<div class="rp-latest">
           <div class="rp-latest__cards">${leadCard(lead, def, leadHero, leadKind)}</div>
@@ -109,6 +118,17 @@ async function renderSeries(c: Context<AppEnv>, def: SeriesDef): Promise<Respons
         canonical: `/series/${def.slug}`,
         active: 'daily',
         bodyClass: 'rp-page',
+        jsonLd: jsonLdGraph(
+          organizationNode(origin),
+          collectionPageNode({
+            origin,
+            path: `/series/${def.slug}`,
+            name: def.name,
+            description: def.description,
+            items: rows.slice(0, 12).map((row) => ({ name: row.title, slug: row.slug })),
+          }),
+          breadcrumbNode(origin, crumbs),
+        ),
       },
       body,
     ).toString(),
@@ -154,8 +174,22 @@ series.get('/series', async (c) => {
     ${sectionHead('Every story', { href: '/daily-rot', link: 'The Daily Rot' })}
     <p class="rp-fineprint">Series share the same article database, feeds and corrections log as the rest of the publication. There is no separate publishing system to go stale.</p>
   </section>`;
+  const origin = c.get('origin') ?? '';
   return c.html(
-    refShell(c, { title: 'Series', description: 'The recurring editorial series of The Rotten Potato.', canonical: '/series', bodyClass: 'rp-page' }, body).toString(),
+    refShell(
+      c,
+      {
+        title: 'Series',
+        description: 'The recurring editorial series of The Rotten Potato: What the Spud?!, Straight Outta GitHub, Cheap Shit That Works and more.',
+        canonical: '/series',
+        bodyClass: 'rp-page',
+        jsonLd: jsonLdGraph(
+          organizationNode(origin),
+          breadcrumbNode(origin, [{ name: 'Home', href: '/' }, { name: 'Series', href: '/series' }]),
+        ),
+      },
+      body,
+    ).toString(),
   );
 });
 

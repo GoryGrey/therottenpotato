@@ -8,6 +8,7 @@ import { formatDate } from '../lib/format';
 import { audit, all, exec, one, nowIso } from '../lib/db';
 import { getProductBySlug } from '../lib/repo';
 import { Form, checkMutation, clientIp, str } from '../lib/forms';
+import { sameOriginReturnPath } from '../lib/security';
 import { rateLimit } from '../lib/auth';
 import { pagination } from '../views/components';
 
@@ -395,7 +396,9 @@ routes.post('/review/:id/helpful', async (c) => {
     [id],
   );
   if (!review || review.status !== 'approved') return c.notFound();
-  if (review.user_id === user.id) return c.redirect(c.req.header('referer') ?? '/couch-potatoes', 303);
+  if (review.user_id === user.id) {
+    return c.redirect(sameOriginReturnPath(c.req.header('referer'), c.get('origin'), '/couch-potatoes'), 303);
+  }
 
   await exec(
     c.env.DB,
@@ -407,7 +410,7 @@ routes.post('/review/:id/helpful', async (c) => {
     'UPDATE community_reviews SET helpful_yes = (SELECT COUNT(*) FROM community_votes WHERE review_id = ? AND value = 1) WHERE id = ?',
     [id, id],
   );
-  return c.redirect(c.req.header('referer') ?? '/couch-potatoes', 303);
+  return c.redirect(sameOriginReturnPath(c.req.header('referer'), c.get('origin'), '/couch-potatoes'), 303);
 });
 
 routes.post('/review/:id/report', async (c) => {

@@ -1,0 +1,47 @@
+{
+  "slug": "vramshare-cross-vendor-vram-sharing",
+  "verdict": "keep",
+  "title": "One developer made Nvidia and AMD cards share memory. It is a demo, not a feature.",
+  "dek": "A one-person project moves buffers between rival GPUs without going through system RAM. The 20% gain is real, narrow, and one driver update away from breaking.",
+  "angle": "The memory path was in the hardware; the vendor driver was the wall, and a one-person project proved it without either vendor's permission.",
+  "division": "daily_rot",
+  "series": null,
+  "series_order": null,
+  "summary": "Accurate, specific and well argued. The article separates the developer's 20% training demonstration from a product claim, explains why dma-buf matters, and states plainly that VRAMShare has not been independently reproduced. It gives the reader a useful way to judge the project rather than just repeating the headline number.",
+  "strengths": [
+    "Opening two sentences say what happened and what the number means.",
+    "Explains the actual mechanism (dma-buf plus a module on each side) instead of treating it as magic.",
+    "Clear-eyed about the limits: Linux only, out-of-tree modules, no published threat model, one unreproduced training job.",
+    "States 'We have not run VRAMShare' rather than implying hands-on testing.",
+    "Good voice: dry, specific, no filler. 'A company can call that a product tier, and a person with a disassembler can call it a configuration problem' earns its place."
+  ],
+  "issues": [
+    {
+      "severity": "low",
+      "type": "source",
+      "detail": "The Sources list mentions 'Kamil Skowron's project announcement, 10 December 2026, linked from that report' without a URL or link to the repository. The repository (github.com/Cinderella-Man/vramshare) was created on 25 November 2026 and had active commits on 14 December; the 10 December announcement date could not be confirmed from the checked sources. Add the repository link and drop or verify the date."
+    }
+  ],
+  "sources_checked": [
+    {
+      "url": "https://www.tomshardware.com/pc-components/gpus/devs-open-source-program-lets-nvidia-and-amd-gpus-share-vram-directly-in-one-pc-rtx-3080-and-radeon-rx-6800-xt-train-an-ai-model-20-percent-faster-by-skipping-system-ram-using-vramshare",
+      "status": "verified",
+      "note": "Title, developer (Kamil Skowron), RTX 3080 + RX 6800 XT pairing, 20% faster PyTorch training, and the 2023 Nvidia confirmation that the RTX 4090 lacks peer-to-peer are supported by the page and its search snippet."
+    },
+    {
+      "url": "https://chipdispatch.com/articles/vramshare-lets-nvidia-and-amd-gpus-share-memory-in-one-pc",
+      "status": "verified",
+      "note": "Additional check: confirms developer name, dma-buf approach, opt-in nvidia-drm option (branches 580, 595, 615), AMD-side GPL module, V100 + RTX 3090 4-byte copy latency of 17-20 us via RAM vs 2-3 us card to card, and that standard NCCL/vLLM cannot mix vendors."
+    },
+    {
+      "url": "https://github.com/Cinderella-Man/vramshare",
+      "status": "verified",
+      "note": "Additional check via GitHub API: repository exists, created 25 November 2026, description matches the dma-buf/Vulkan/experimental NCCL summary in the article."
+    }
+  ],
+  "corrections": [],
+  "value_to_reader": "Tells the reader what VRAMShare changes for anyone with two mismatched GPUs, and why a 20% training number from one setup should not be read as a general speed-up.",
+  "originality": "Synthesises the report with kernel and driver context; the explanation of why dma-buf is the meaningful choice is the article's own analysis.",
+  "voice_notes": "Reads like a person who read the report and understood it. No filler, no artificial enthusiasm, one strong opinion backed by the facts. Keep as published.",
+  "unpublish_reason": null
+}

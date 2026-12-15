@@ -1,0 +1,55 @@
+{
+  "slug": "brcmax-broadcom-wifi6-linux-driver",
+  "verdict": "rewrite",
+  "title": "A reverse-engineered Broadcom Wi-Fi 6 driver, and the firmware it cannot share",
+  "dek": "BRCMAX runs the MAC on the host for the BCM47622 family's 802.11ax cores. It does 80 MHz on 5 GHz, lacks OFDMA, MU-MIMO and radar detection, and needs a firmware blob the author cannot publish.",
+  "angle": "A closed Broadcom module became an open SoftMAC driver, and the missing features and missing firmware show exactly what the vendor stack was doing for you.",
+  "division": "fresh_spuds",
+  "series": null,
+  "series_order": null,
+  "summary": "The article is valuable and mostly accurate, but it contains one factual error about the test board and omits the biggest practical catch: the driver requires a firmware blob built from vendor firmware that the author cannot share. The author's own throughput measurements are also missing. The rewrite corrects the board chip, adds the firmware problem and the measurements, and keeps the original structure and analysis.",
+  "strengths": [
+    "Clear explanation of what BRCMAX supports and what it does not.",
+    "Correctly spots that missing radar detection reduces usable 5 GHz channels, not increases them.",
+    "Honest that an RFC is not a merged driver and that there is no independent testing.",
+    "Good framing of open drivers as a second life for enterprise hardware."
+  ],
+  "issues": [
+    {
+      "severity": "high",
+      "type": "fact",
+      "detail": "The article says BCM47622 silicon 'sits in small business and enterprise access points and routers, including the ASUS RT-AX56U, which is the board Mueller used'. The RFC says: 'I use the BCM6755 in the ASUS RT-AX56U.' The driver targets the BCM47622 family's 802.11ax D11 cores and was developed on the related BCM6755 in the RT-AX56U. The published sentence misstates which chip is on the board."
+    },
+    {
+      "severity": "high",
+      "type": "value",
+      "detail": "The article omits the firmware requirement: the driver needs brcm/bcm47622-d11.bin, built from the vendor wl.ko and PHY/radio init data; the author wrote scripts to build it from the RT-AX56U firmware and says he cannot share it. He asks Broadcom whether it would put it into linux-firmware. Without this, a reader could think the driver is installable today."
+    },
+    {
+      "severity": "medium",
+      "type": "fact",
+      "detail": "The RFC includes the author's own test results (TCP through the router on 5 GHz HE80 about 375 Mbit/s up and 275 Mbit/s down; 2.4 GHz HT20 about 98 / 85 Mbit/s). The article says no throughput testing has been published, which is true only of independent testing. It should distinguish the author's figures from independent verification."
+    }
+  ],
+  "sources_checked": [
+    {
+      "url": "https://lore.kernel.org/lkml/20261213113411.2139181-1-wafgo01@gmail.com/",
+      "status": "verified",
+      "note": "Primary source. Confirms author Wadim Mueller, two 802.11ax d11 cores (rev 130) in the BCM47622 family, BCM6755 in the ASUS RT-AX56U, ACPHY rev 51 with 20704 radio, no firmware CPU, closed wl.ko, reverse engineering method, supported/unsupported feature lists, own TCP test figures, firmware blob requirement and that he cannot share the file."
+    },
+    {
+      "url": "https://www.phoronix.com/news/Linux-BRCMAX-RFC-Driver",
+      "status": "verified",
+      "note": "Confirms the RFC summary, target market (SMB and enterprise access points/routers), and the OpenWrt/RT-AX56U context."
+    }
+  ],
+  "corrections": [
+    "Replace the claim that BCM47622 silicon is in the ASUS RT-AX56U with: the RT-AX56U uses the related BCM6755, and the RFC targets the BCM47622 family's 802.11ax D11 cores.",
+    "Add that the driver requires a firmware blob (brcm/bcm47622-d11.bin) the author cannot share and has asked Broadcom about upstreaming.",
+    "Add the author's own TCP throughput figures and label them as the author's tests, not independent testing."
+  ],
+  "value_to_reader": "After the rewrite: the reader learns what the driver does, why it matters, what it cannot do yet, and that they cannot simply install it without firmware that is not publicly distributable.",
+  "originality": "Synthesis of the RFC with useful analysis of DFS and enterprise hardware lifespans.",
+  "voice_notes": "Rewrite keeps the plain, slightly dry voice. The firmware problem is the sharpest fact in the RFC and deserves its own section rather than a footnote.",
+  "unpublish_reason": null
+}

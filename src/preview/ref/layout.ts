@@ -7,9 +7,6 @@ import { BRAND_IDENTITY, LANG, pick } from '../../lib/brand';
 
 /** Shell for the public site. This is the canonical design. */
 
-const FONTS =
-  'https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,600;0,700;0,800;0,900;1,600;1,700;1,800;1,900&family=Inter:wght@400;500;600;700&display=swap';
-
 /**
  * The lockup carries a short line in the header, where space is tight, and the
  * official slogan in the footer. The full slogan still appears once per page,
@@ -41,6 +38,12 @@ export interface RefMeta {
   image?: string;
   published?: string | null;
   modified?: string | null;
+  /** Article section, for og:article:section. */
+  section?: string;
+  /** Article tags/series names, for og:article:tag. */
+  tags?: string[];
+  /** Alt text for the share image. */
+  imageAlt?: string;
   /** Structured data block for this page, when one is useful. */
   jsonLd?: unknown;
 }
@@ -68,20 +71,28 @@ export function refShell(c: Context<AppEnv>, meta: RefMeta, body: RawHtml): RawH
   const pageTitle = meta.title + ' · ' + BRAND.name;
   const pageDescription = meta.description ?? BRAND.description;
   const shareImage = meta.image ? (meta.image.startsWith('http') ? meta.image : origin + meta.image) : origin + '/og/default.svg';
+  const shareAlt = meta.imageAlt ?? `${meta.title} · ${BRAND.name}`;
   const headMeta = html`<link rel="canonical" href="${canonicalUrl}" />
 <link rel="alternate" type="application/rss+xml" title="${BRAND.name} articles" href="/rss.xml" />
 <meta property="og:site_name" content="${BRAND.name}" />
+<meta property="og:locale" content="en_GB" />
 <meta property="og:type" content="${meta.type ?? 'website'}" />
 <meta property="og:title" content="${pageTitle}" />
 <meta property="og:description" content="${pageDescription}" />
 <meta property="og:url" content="${canonicalUrl}" />
 <meta property="og:image" content="${shareImage}" />
+<meta property="og:image:alt" content="${shareAlt}" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="${pageTitle}" />
 <meta name="twitter:description" content="${pageDescription}" />
 <meta name="twitter:image" content="${shareImage}" />
+<meta name="twitter:image:alt" content="${shareAlt}" />
 ${meta.type === 'article' && meta.published ? html`<meta property="article:published_time" content="${meta.published}" />` : null}
 ${meta.type === 'article' && meta.modified ? html`<meta property="article:modified_time" content="${meta.modified}" />` : null}
+${meta.type === 'article' && meta.section ? html`<meta property="article:section" content="${meta.section}" />` : null}
+${meta.type === 'article' && meta.tags
+  ? meta.tags.map((tagName) => html`<meta property="article:tag" content="${tagName}" />`)
+  : null}
 ${meta.jsonLd ? html`<script type="application/ld+json">${jsonLd(meta.jsonLd)}</script>` : null}`;
   return html`<!DOCTYPE html>
 <html lang="en-GB">
@@ -94,9 +105,9 @@ ${meta.jsonLd ? html`<script type="application/ld+json">${jsonLd(meta.jsonLd)}</
 <meta name="theme-color" content="#111214" />
 ${headMeta}
 <link rel="icon" href="/img/favicon.svg" type="image/svg+xml" />
-<link rel="preconnect" href="https://fonts.googleapis.com" />
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link rel="stylesheet" href="${FONTS}" />
+<link rel="preload" href="/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="preload" href="/fonts/archivo-latin-italic.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
 <link rel="stylesheet" href="/css/ref.css" />
 </head>
 <body class="rp ${meta.bodyClass ?? ''}">
@@ -107,7 +118,7 @@ ${demo ? html`<p class="rp-demo">Demonstration data is active. Items marked <b>D
     ${brandLockup()}
     <nav class="rp-nav" aria-label="Primary">
       ${NAV.map(
-        (item) => html`<a class="rp-nav__link ${meta.active === item.key ? 'is-active' : ''}" href="${item.href}" title="${item.note}">${item.label}</a>`,
+        (item) => html`<a class="rp-nav__link ${meta.active === item.key ? 'is-active' : ''}" href="${item.href}" title="${item.note}"${meta.active === item.key ? html` aria-current="page"` : null}>${item.label}</a>`,
       )}
     </nav>
     <div class="rp-header__tools">
@@ -119,7 +130,7 @@ ${demo ? html`<p class="rp-demo">Demonstration data is active. Items marked <b>D
           <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke-linecap="round" /></svg>
         </summary>
         <nav class="rp-menu__panel" aria-label="Sections">
-          ${NAV.map((item) => html`<a href="${item.href}" title="${item.note}">${item.label}</a>`)}
+          ${NAV.map((item) => html`<a href="${item.href}" title="${item.note}"${meta.active === item.key ? html` aria-current="page"` : null}>${item.label}</a>`)}
           <a href="/series">All series</a>
           <a href="/what-the-spud">What the Spud?!</a>
           <a href="/newsletter">Get the Dirt. newsletter</a>
@@ -198,6 +209,8 @@ ${body}
         <li><a href="/advertise">Advertising</a></li>
         <li><a href="/corrections">Corrections</a></li>
         <li><a href="/data-sources">Data sources</a></li>
+        <li><a href="/media-kit">Media kit</a></li>
+        <li><a href="/manufacturers">For manufacturers</a></li>
         ${canEdit ? html`<li><a href="/admin">Editorial studio</a></li>` : null}
       </ul>
     </div>

@@ -51,7 +51,7 @@ the current file URL, licence, artist and file page. The file page places it in
 `Category:Radeon RX 7900 XTX` and `Category:Sapphire Technology video cards`; the reviewer then
 viewed the image and confirmed a three-fan Sapphire RX 7900-series card on a plain background.
 
-37 of 43 products still render the placeholder. That is the honest result after a second pass:
+At that time, 37 of 43 products rendered the placeholder. That was the honest result after a second pass:
 
 - Openverse returned no usable file for the RX 7600, RTX 4060, RTX 4070 Super, RTX 5070, Beelink
   SER8, MINISFORUM UM790 Pro or Orange Pi 5. Its query results for those names are video frames,
@@ -67,6 +67,47 @@ viewed the image and confirmed a three-fan Sapphire RX 7900-series card on a pla
 - Software and AI records are not illustrated from random photographs. They need an official
   screenshot or logo the owner is authorised to use. There is no R2 binding, so that upload is a
   local, owner-approved step.
+
+## Approved assets (15 December 2026, v0.7.0 pass)
+
+Two more Wikimedia Commons photographs were acquired with `scripts/acquire-commons.ts`, checked by eye,
+and approved with `scripts/approve-media.ts`. The database now holds **12 approved product media
+records for 12 of 63 real products**; the other 51 keep the designed placeholder. Per-product
+search evidence, rejected candidates and the hardware/software breakdown are in
+`docs/MEDIA_IMAGE_COVERAGE_070.md`.
+
+| Product | File | Licence | Creator | Source |
+| --- | --- | --- | --- | --- |
+| NVIDIA GeForce RTX 5070 | `media/products/nvidia-geforce-rtx-5070-7b0e88024da0.webp` | CC0 1.0 | Striker9498 | Wikimedia Commons (`File:20260521 아수스 RTX5070 그래픽카드.jpg`), `Category:NVIDIA GeForce RTX 5070 second sources` |
+| Framework Laptop 13 | `media/products/framework-laptop-13-17b73d6dd549.webp` | CC0 1.0 | Junaruga | Wikimedia Commons (`File:Framework laptop sway community forum small.png`), `Category:Framework Computer` |
+
+Notes from the visual checks:
+
+- The RTX 5070 photo shows an ASUS T1 GeForce RTX 5070 12GB GDDR7 OC Edition partner card on a
+  display stand; the retail placard in frame names the exact model. It is not a Founders Edition.
+- The Framework photo is dated 9 January 2022 and shows the first-generation 13-inch model running
+  Sway; the 2023 AMD edition and aftermarket-mainboard photos were refused as different products.
+
+The full set of approved assets after this pass:
+
+| Product | File | Licence | Attribution |
+| --- | --- | --- | --- |
+| AMD Radeon RX 7900 XTX | `media/products/amd-radeon-rx-7900-xtx-72e1a1be03b9.webp` | CC BY-SA 4.0 | Geni |
+| AMD Radeon RX 9070 XT | `media/products/amd-radeon-rx-9070-xt-b7825de09696.webp` | CC BY-SA 4.0 | Chaddy |
+| Apple Mac mini (M4) | `media/products/apple-mac-mini-m4-0b0dd95c4ae3.webp` | CC BY-SA 4.0 | Kyu3a |
+| Framework Laptop 13 | `media/products/framework-laptop-13-17b73d6dd549.webp` | CC0 1.0 | Junaruga |
+| Intel Arc B580 | `media/products/intel-arc-b580-364fd6a10dad.webp` | CC0 1.0 | Jiahwang |
+| NVIDIA GeForce RTX 4090 | `media/products/nvidia-geforce-rtx-4090-1732d5d81196.webp` | CC BY-SA 4.0 | Benlisquare |
+| NVIDIA GeForce RTX 5070 | `media/products/nvidia-geforce-rtx-5070-7b0e88024da0.webp` | CC0 1.0 | Striker9498 |
+| NVIDIA GeForce RTX 5090 | `media/products/nvidia-geforce-rtx-5090-56909a3c0399.webp` | CC BY 4.0 | PantheraLeo1359531 |
+| Raspberry Pi 4 Model B | `media/products/raspberry-pi-4-model-b-293403aa6959.webp` | CC BY-SA 4.0 | Laserlicht |
+| Raspberry Pi 5 (8GB) | `media/products/raspberry-pi-5-8gb-77a724485f6b.webp` | CC BY 4.0 | SimonWaldherr |
+| Raspberry Pi Pico 2 | `media/products/raspberry-pi-pico-2-ef0b46331855.webp` | CC0 1.0 | Profpcde |
+| Raspberry Pi Zero 2 W | `media/products/raspberry-pi-zero-2-w-449c4d55e165.webp` | CC BY-SA 4.0 | Laserlicht |
+
+All twelve rows carry `verification_status = 'approved'`, a source page, a licence, a creator or
+attribution line, a local WebP file and a content hash. `bun run audit:content` reports 12 approved
+media records and 0 missing provenance, with 0 hard failures.
 
 ## Review workflow
 

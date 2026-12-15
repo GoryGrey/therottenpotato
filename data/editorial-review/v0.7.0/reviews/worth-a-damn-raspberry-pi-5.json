@@ -1,0 +1,64 @@
+{
+  "slug": "worth-a-damn-raspberry-pi-5",
+  "verdict": "rewrite",
+  "title": "Worth a Damn? The Raspberry Pi 5 is still the board to beat",
+  "dek": "Four independent reviews, a 90.2 SpudScore and a Golden Spud label. Also a power supply and a cooler that are not in the box.",
+  "angle": "The Pi 5 earns its Golden Spud on independent evidence; the total cost of a working setup is the part the score does not cover.",
+  "division": "daily_rot",
+  "series": "worth-a-damn",
+  "series_order": 1,
+  "summary": "The evidence and conclusions are sound: the score, status, confidence, review quotes, publisher scores, limits and price record all match the database and the cited reviews. The body, however, repeats the headline as a level-one heading and repeats the dek as its first line, with Windows line endings, so the article shows its own title twice. Rewrite removes the duplicate heading and dek, uses the exact PCMag Bottom Line wording, and notes the launch price.",
+  "strengths": [
+    "Clear statement that this is a reviewer-led score, not our own test.",
+    "Lists every review with its score, date and a quote, plus outbound links.",
+    "Explains the catches the score does not cover: power supply, cooling, single-lane PCIe.",
+    "Honest about the parts not in the box."
+  ],
+  "issues": [
+    {
+      "severity": "medium",
+      "type": "writing",
+      "detail": "Body begins with '# Worth a Damn? The Raspberry Pi 5 is still the board to beat' followed by the dek again (with CRLF line endings). On the article page this reads as a duplicated title and standfirst."
+    },
+    {
+      "severity": "low",
+      "type": "fact",
+      "detail": "PCMag quote is trimmed differently from the published Bottom Line ('The Raspberry Pi 5 is a major step up from the Pi 4, with significantly better performance all around, more features, and a reliably low price.'). Use the exact wording."
+    },
+    {
+      "severity": "low",
+      "type": "fact",
+      "detail": "The article gives $175 as the price checked on 15 December 2026 but does not mention the $80 launch price for the 8GB model, which makes the increase easier to understand. The record's note attributes $175 to Raspberry Pi's product brief after memory-price increases."
+    }
+  ],
+  "sources_checked": [
+    {
+      "url": "https://www.tomshardware.com/reviews/raspberry-pi-5",
+      "status": "verified",
+      "note": "Published 23 Oct 2023. Subtitle 'The first new flagship Pi in four years was worth the wait.' matches the recorded quote. The numeric 4/5 score is from the review page's verdict widget (not printed in the fetched extract)."
+    },
+    {
+      "url": "https://www.pcmag.com/reviews/raspberry-pi-5",
+      "status": "verified",
+      "note": "8 Nov 2023, 5.0 Exemplary, Editors' Choice. Bottom Line (search cache): 'The Raspberry Pi 5 is a major step up from the Pi 4, with significantly better performance all around, more features, and a reliably low price.'"
+    },
+    {
+      "url": "https://www.xda-developers.com/raspberry-pi-5-review",
+      "status": "verified",
+      "note": "25 Nov 2023, 9/10, self-purchased unit. Body: 'it's easily the best SBC on the market'; review also notes the $80 launch price for 8GB."
+    },
+    {
+      "url": "https://www.pocket-lint.com/raspberry-pi-5-review",
+      "status": "verified",
+      "note": "7 Feb 2024, 4.5/5. Quick verdict: 'great for every SBC project that might require a little extra horsepower.'"
+    }
+  ],
+  "corrections": [
+    "Removed the duplicated title heading and standfirst from the body.",
+    "Quoted PCMag's Bottom Line in full rather than a trimmed fragment.",
+    "Named the $80 October 2023 launch price for the 8GB board alongside the $175 record price checked on 15 December 2026."
+  ],
+  "value_to_reader": "Gives a buyer the evidence behind the 90.2, the price and the hidden extras, and says clearly which parts are other people's testing.",
+  "originality": "Reads the evidence record rather than recycling a single review; the catch list and total-cost framing add value.",
+  "voice_notes": "Voice is good and stays. Rewrite keeps the verdict line and the direct second person."
+}

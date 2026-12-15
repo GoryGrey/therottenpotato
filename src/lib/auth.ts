@@ -40,17 +40,22 @@ export async function hashPassword(password: string): Promise<string> {
 }
 
 export async function verifyPassword(password: string, stored: string): Promise<boolean> {
-  const parts = stored.split('$');
-  if (parts.length !== 4 || parts[0] !== 'pbkdf2') return false;
-  const iterations = Number(parts[1]);
-  if (!Number.isFinite(iterations) || iterations < 1000) return false;
-  const salt = unb64(parts[2] as string);
-  const expected = unb64(parts[3] as string);
-  const actual = await pbkdf2(password, salt, iterations);
-  if (actual.length !== expected.length) return false;
-  let diff = 0;
-  for (let i = 0; i < actual.length; i++) diff |= actual[i]! ^ expected[i]!;
-  return diff === 0;
+  try {
+    const parts = stored.split('$');
+    if (parts.length !== 4 || parts[0] !== 'pbkdf2') return false;
+    const iterations = Number(parts[1]);
+    if (!Number.isInteger(iterations) || iterations < 1000 || iterations > 5_000_000) return false;
+    const salt = unb64(parts[2] as string);
+    const expected = unb64(parts[3] as string);
+    if (salt.length < 8 || expected.length !== KEY_LENGTH) return false;
+    const actual = await pbkdf2(password, salt, iterations);
+    let diff = 0;
+    for (let i = 0; i < actual.length; i++) diff |= actual[i]! ^ expected[i]!;
+    return diff === 0;
+  } catch {
+    // A malformed hash must fail the sign-in, never throw a 500.
+    return false;
+  }
 }
 
 export async function sha256Hex(input: string): Promise<string> {
@@ -69,6 +74,26 @@ export function randomToken(bytes = 32): string {
 
 export const SESSION_COOKIE = 'rp_session';
 const SESSION_DAYS = 30;
+
+/**
+ * Read one cookie value. A malformed percent-escape in any cookie header must
+ * not throw: it is treated as absent so an attacker cannot force a 500.
+ */
+export function readCookie(header: string | undefined, name: string): string | undefined {
+  if (!header) return undefined;
+  for (const part of header.split(';')) {
+    const index = part.indexOf('=');
+    if (index === -1) continue;
+    if (part.slice(0, index).trim() !== name) continue;
+    const raw = part.slice(index + 1).trim();
+    try {
+      return decodeURIComponent(raw);
+    } catch {
+      return undefined;
+    }
+  }
+  return undefined;
+}
 
 interface SessionRow {
   id: string;

@@ -15,6 +15,7 @@
 
 import { Database } from 'bun:sqlite';
 import { SERIES } from '../src/lib/series';
+import { evaluateEditorialGate } from '../src/lib/editorial-gate';
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 
@@ -695,6 +696,68 @@ if (hasTable('articles')) {
 
   const demonstrationByline = rows("SELECT slug FROM articles WHERE author_role LIKE '%demo%' OR author_name LIKE '%demo%'");
   finding('editorial.demo_byline', 'editorial', 'warn', demonstrationByline.length, 'A byline names a demonstration fixture.', demonstrationByline, 'slug');
+
+  // Editorial quality gate on every published article (editorial-gate-1.0.0).
+  if (
+    hasColumn('articles', 'angle') &&
+    hasColumn('articles', 'voice_status') &&
+    hasColumn('articles', 'fact_check_status')
+  ) {
+    const publishedGateRows = rows(
+      `SELECT slug, title, dek, body_md, division, angle, voice_status, fact_check_status, ai_assisted
+         FROM articles WHERE status = 'published' AND is_demo = 0`,
+    );
+    const gateFailed: { id: string; rules: string }[] = [];
+    for (const row of publishedGateRows) {
+      const aiAssisted = Number(row.ai_assisted ?? 0) === 1;
+      const gate = evaluateEditorialGate({
+        slug: text(row.slug),
+        title: text(row.title),
+        dek: text(row.dek),
+        body: text(row.body_md),
+        division: text(row.division) as 'daily_rot' | 'deep_fried' | 'fresh_spuds' | 'labs',
+        angle: text(row.angle),
+        aiAssisted,
+        origin: aiAssisted ? 'automated' : 'human',
+        factCheckedBy: text(row.fact_check_status) === 'verified' ? 'recorded' : null,
+        reviewedBy: text(row.voice_status) === 'passed' ? 'recorded' : null,
+        reviewRecord: 'recorded at publication',
+      });
+      if (!gate.ok) {
+        gateFailed.push({
+          id: text(row.slug),
+          rules: gate.errors.map((issue) => issue.rule).slice(0, 3).join(', '),
+        });
+      }
+    }
+    metric('editorial', 'Published articles passing the editorial quality gate', publishedGateRows.length - gateFailed.length, gateFailed.length === 0 ? 'ok' : 'fail');
+    finding(
+      'editorial.gate_failed',
+      'editorial',
+      'fail',
+      gateFailed.length,
+      'A published article fails the editorial quality gate (structure, sources, voice or human sign-off).',
+      gateFailed,
+      'rules',
+    );
+    const aiUnreviewed = rows(
+      `SELECT slug FROM articles a
+        WHERE a.status = 'published' AND a.is_demo = 0 AND a.ai_assisted = 1
+          AND (COALESCE(a.voice_status, '') <> 'passed' OR COALESCE(a.fact_check_status, '') <> 'verified'
+               OR NOT EXISTS (SELECT 1 FROM article_revisions v WHERE v.article_id = a.id
+                              AND lower(v.editor) NOT LIKE '%newsroom%' AND lower(v.editor) NOT LIKE '%automated%'))`,
+    );
+    metric('editorial', 'AI-assisted published articles with human review evidence', publishedGateRows.filter((row) => Number(row.ai_assisted ?? 0) === 1).length - aiUnreviewed.length);
+    finding(
+      'editorial.ai_published_without_human_review',
+      'editorial',
+      'fail',
+      aiUnreviewed.length,
+      'An AI-assisted published article has no passed voice check, verified fact check and human editor revision.',
+      aiUnreviewed,
+      'slug',
+    );
+  }
 }
 
 // ---------------------------------------------------------------------------

@@ -1,0 +1,85 @@
+{
+  "slug": "corporate-compost-adobe-cancellation-fee",
+  "verdict": "rewrite",
+  "title": "Corporate Compost: Adobe's $150 million lesson in making cancellation hard",
+  "dek": "A federal judge signed the order in April. The complaint, the settlement and Adobe's own FAQ spell out how the subscription machine was built.",
+  "angle": "The US government alleged hidden exit fees and a cancellation maze; the documents, the settlement and Adobe's denial are all public.",
+  "division": "deep_fried",
+  "series": "corporate-compost",
+  "series_order": 2,
+  "summary": "Well sourced and carefully balanced: the FTC allegations, DOJ settlement, court entry date, Adobe's denial, the judges' quotes and the FAQ eligibility terms all match the primary documents checked here. Fixes: the body repeats its title and dek at the top, the closing line overstates the order ('a court order saying so'), a long DOJ quote lacks a source link in its paragraph, and the FAQ benefit for former customers is described loosely.",
+  "strengths": [
+    "Prints Adobe's denial and its defence alongside the government's case.",
+    "Distinguishes allegations from the order and from admissions.",
+    "Explains ROSCA and the practical terms Adobe must meet.",
+    "Useful reader advice about 'annual paid monthly' plans."
+  ],
+  "issues": [
+    {
+      "severity": "medium",
+      "type": "fact",
+      "detail": "Closing paragraph: 'a court order saying so' overstates the order. The stipulated order resolves the case without an admission of wrongdoing; it requires clearer disclosure and an easier exit. Reworded to match the earlier qualification that the settlement does not establish every criticism is true."
+    },
+    {
+      "severity": "medium",
+      "type": "writing",
+      "detail": "Body begins with the title as a level-one heading and repeats the dek (CRLF line endings)."
+    },
+    {
+      "severity": "low",
+      "type": "source",
+      "detail": "The paragraph with the DOJ quote about 'convoluted and inefficient cancellation processes' has no link in the same paragraph. Added a direct link to the DOJ release."
+    },
+    {
+      "severity": "low",
+      "type": "fact",
+      "detail": "The FAQ says active eligible subscribers get two free months credited to each subscription, while eligible former customers get two months of free access to one selected Adobe product, with no card required, redeemable until 31 December 2027. The article mentions only automatic credit and email contact for former customers. Added the former-customer detail."
+    }
+  ],
+  "sources_checked": [
+    {
+      "url": "https://www.ftc.gov/news-events/news/press-releases/2024/06/ftc-takes-action-against-adobe-executives-hiding-fees-preventing-consumers-easily-cancelling",
+      "status": "verified",
+      "note": "17 June 2024. Complaint filed by DOJ on notification and referral from FTC against Adobe and two executives (Maninder Sawhney, David Wadhwani), N.D. Cal. Preselected 'annual paid monthly'; monthly cost prominent; ETF is 50% of remaining monthly payments; disclosures 'buried on the company's website in small print or require consumers to hover over small icons'; ROSCA alleged; FTC vote 3-0."
+    },
+    {
+      "url": "https://www.justice.gov/opa/pr/adobe-agrees-150-million-settlement-and-injunction-resolve-alleged-violations-restore-online",
+      "status": "verified",
+      "note": "13 March 2026. Proposed stipulated order: $75M civil penalties + $75M free services; Shumate and Missakian quotes match; cancellation allegations quote matches; terms: disclose ETF and calculation before enrolling, remind free-trial customers before converting if trial >7 days and carries fee, easy cancellation; ROSCA described."
+    },
+    {
+      "url": "https://www.ftc.gov/system/files/ftc_gov/pdf/litigation-status-report-june-2026.pdf",
+      "status": "verified",
+      "note": "United States v. Adobe, Inc., No. 5:24-cv-3630 (N.D. Cal.): 'Stipulated final order for permanent injunction and judgment against defendants entered 4/10/26.'"
+    },
+    {
+      "url": "https://news.adobe.com/news/2026/03/adobe-statement",
+      "status": "verified",
+      "note": "13 March 2026 statement: flexible plans, subscription model designed to accelerate innovation and make technology accessible, continuous updates, claims transparency and simple cancellation with link, denies wrongdoing and disagreement, $75M services and $75M payment."
+    },
+    {
+      "url": "https://www.reuters.com/world/adobe-pay-75-million-resolve-us-lawsuit-over-fees-subscription-cancellations-2026-03-13",
+      "status": "verified",
+      "note": "13 March 2026. Headline 'Adobe reaches $150 million settlement of US lawsuit over termination fees, subscription cancellations'; quote 'While we disagree with the government's claims and deny any wrongdoing, we are pleased to resolve this matter.'"
+    },
+    {
+      "url": "https://helpx.adobe.com/x-productkb/policy-pricing/adobe-settlement-benefit-faq.html",
+      "status": "verified",
+      "note": "Last updated 30 Apr 2026. $75M in services; eligible if US subscriber to Creative Cloud app Jan 2019-July 2025 who paid an ETF that with monthly fees exceeded a month-to-month plan; active subscribers automatically credited two free months per subscription; former customers get two months free access to one product via email link, no card, redeem by 31 Dec 2027; all eligible customers were emailed."
+    },
+    {
+      "url": "https://www.ftc.gov/legal-library/browse/cases-proceedings/222-3055-adobe-inc-us-v",
+      "status": "partial",
+      "note": "FTC case page cited for the record; underlying documents verified through the FTC release, DOJ release and status report."
+    }
+  ],
+  "corrections": [
+    "Removed the duplicated title heading and standfirst from the body.",
+    "Reworded the closing so it does not claim the court order says Adobe's business model is indefensible; it now says the order forces the exit terms into the open and the settlement is not an admission.",
+    "Added a direct DOJ link in the paragraph quoting the cancellation-process allegation.",
+    "Clarified the settlement benefit: active subscribers get two free months credited; former customers can claim two months of free access to one product until 31 December 2027."
+  ],
+  "value_to_reader": "Shows the actual court record behind the complaints about Adobe subscriptions and gives a reader a practical rule for annual-paid-monthly plans.",
+  "originality": "Synthesises the FTC complaint, DOJ settlement, court entry, Adobe's statement and the benefit FAQ into one narrative.",
+  "voice_notes": "The voice is controlled and dry; the opening line is good. Keep the verdict, fix the ending's precision."
+}

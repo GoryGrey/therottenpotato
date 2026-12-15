@@ -1,0 +1,60 @@
+{
+  "slug": "openkumite-fighting-game-engine-own-discs",
+  "verdict": "rewrite",
+  "title": "OpenKumite is a fighting-game engine that reads your own disc images",
+  "dek": "A Rust engine with native and browser builds, rollback netplay and a 60 Hz simulation. It ships no game assets and expects you to own the discs.",
+  "angle": "Per-game deterministic simulation crates are the right shape for fighting game preservation.",
+  "division": "fresh_spuds",
+  "series": "straight-outta-github",
+  "series_order": null,
+  "summary": "The article accurately describes release v0.9.1, but v0.9.2 shipped at 05:19 UTC on 15 December, about two hours after the article was published, and promoted Tekken Tag Tournament and Tekken 4 from beta to full games. The rewrite updates the status table, adds the v0.9.2 release, replaces volatile star/issue counts with a stable description, and adds two verified online-mode details.",
+  "strengths": [
+    "Accurately explains the simulation/rendering split and per-game crates",
+    "Correctly warns that the user must own the discs and the repo ships no game data",
+    "Honest about not having run it; no invented performance claims"
+  ],
+  "issues": [
+    {
+      "severity": "high",
+      "type": "fact",
+      "detail": "Outdated status: Tekken Tag Tournament and Tekken 4 were beta in v0.9.1 but are listed as full games in v0.9.2 (released 15 Dec 2026 05:19 UTC). The published article says both are beta."
+    },
+    {
+      "severity": "low",
+      "type": "fact",
+      "detail": "Star and issue counts are volatile and already moved (57 stars and 8 open issues on the API read versus 56 and 7 in the article). Replaced with a stable phrase."
+    }
+  ],
+  "sources_checked": [
+    {
+      "url": "https://github.com/openkumite/openkumite",
+      "status": "verified",
+      "note": "README confirms game table, crates, online play via matchbox/WebRTC/ggrs, four-player rooms, Tekken 4 modes, code rules and fuzz targets."
+    },
+    {
+      "url": "https://openkumiteengine.dev",
+      "status": "verified",
+      "note": "Project site returns HTTP 200."
+    },
+    {
+      "url": "https://github.com/openkumite/openkumite/releases/tag/v0.9.1",
+      "status": "verified",
+      "note": "v0.9.1 published 14 Dec 2026; its README listed Tekken Tag Tournament and Tekken 4 as beta, matching the original article."
+    },
+    {
+      "url": "https://github.com/openkumite/openkumite/releases/tag/v0.9.2",
+      "status": "verified",
+      "note": "v0.9.2 published 15 Dec 2026 05:19 UTC. Assets cover Linux, Windows, macOS universal, Android arm64 and web zip."
+    }
+  ],
+  "corrections": [
+    "Updated to v0.9.2 and the promotion of Tekken Tag Tournament and Tekken 4 to full games.",
+    "Removed volatile star/open-issue counts and replaced them with a stable description.",
+    "Added official release asset platform coverage and the Tekken 4/Tekken Tag room details verified in the README.",
+    "Added the v0.9.2 release link to Sources."
+  ],
+  "value_to_reader": "Explains a serious preservation-minded engine and now gives the reader the current game-support status.",
+  "originality": "Original explanation of the architecture; no hands-on claims.",
+  "voice_notes": "Skeptical but fair; rewrite keeps the voice and cuts the 'entertainingly specific' filler time reference risk.",
+  "unpublish_reason": null
+}

@@ -12,6 +12,13 @@ import {
   type SubscriberCounts,
   type SubscriberStatus,
 } from '../lib/newsletter';
+import {
+  newsletterProviderStatus,
+  renderNewsletterEmailPreview,
+  summariseRecipients,
+  type NewsletterRuntimeEnv,
+  type RecipientSummary,
+} from '../lib/newsletter-provider';
 
 /** Studio pages for Get the Dirt. Counts are real or absent; there are no rate metrics. */
 
@@ -22,16 +29,28 @@ function tabBar(active: 'subscribers' | 'issues'): RawHtml {
   </nav>`;
 }
 
-function deliveryNotice(): RawHtml {
+function deliveryNotice(c: Context<AppEnv>): RawHtml {
+  const provider = newsletterProviderStatus(c.env as unknown as NewsletterRuntimeEnv);
   return html`<div class="admin-panel admin-panel--spaced">
     <h2 class="admin-panel__title">Delivery is blocked</h2>
     <p class="admin-lede">${NEWSLETTER.deliveryNote}</p>
+    <p class="muted">
+      Provider boundary (${provider.version}): <b>${provider.provider}</b> · server send flag:
+      <b>${provider.enabled ? 'on' : 'off'}</b> · configuration:
+      <b>${provider.configured ? 'complete' : 'incomplete'}</b>.
+    </p>
+    ${provider.reasons.length > 0
+      ? html`<ul class="muted">
+          ${provider.reasons.map((reason) => html`<li>${reason}</li>`)}
+        </ul>`
+      : html`<p class="muted">The provider boundary is configured, but this studio still has no send route. Sending needs a separate approved release.</p>`}
     <p class="muted">No open, click, bounce or delivery figure is shown because none exists. Nothing in this studio can send an email.</p>
   </div>`;
 }
 
 export interface SubscribersPageData {
   counts: SubscriberCounts;
+  recipients?: RecipientSummary;
   subscribers: NewsletterSubscriber[];
   filter: SubscriberStatus | 'all';
   query: string;
@@ -41,9 +60,10 @@ export interface SubscribersPageData {
 
 export function subscribersPage(c: Context<AppEnv>, data: SubscribersPageData): RawHtml {
   const { counts, subscribers } = data;
+  const recipients = data.recipients ?? summariseRecipients(subscribers);
   const body = html`
     ${tabBar('subscribers')}
-    ${deliveryNotice()}
+    ${deliveryNotice(c)}
     <div class="admin-panel admin-panel--spaced">
       <h2 class="admin-panel__title">The list</h2>
       <p class="admin-lede">
@@ -55,6 +75,7 @@ export function subscribersPage(c: Context<AppEnv>, data: SubscribersPageData): 
         <div class="stat-strip__item"><span class="stat-strip__value">${counts.total}</span><span class="stat-strip__label">Records</span></div>
       </div>
       <p class="muted">These are the stored records. A subscribed address has an explicit consent and a timestamp. We do not show these figures publicly, and there is no subscriber number in any marketing material.</p>
+      <p class="muted">Delivery eligibility: <b>${recipients.confirmed}</b> confirmed opt-in${recipients.confirmed === 1 ? '' : 's'}, <b>${recipients.unconfirmed}</b> unconfirmed, <b>${recipients.unsubscribed}</b> unsubscribed. Only subscribed addresses with a confirmed opt-in can be planned for delivery; double opt-in does not exist yet, so the current number is zero.</p>
       <form class="admin-filter" action="/admin/newsletter" method="get">
         <label class="visually-hidden" for="nl-filter-status">Filter by status</label>
         <select class="select" id="nl-filter-status" name="status">
@@ -131,7 +152,7 @@ export interface IssuesPageData {
 export function issuesPage(c: Context<AppEnv>, data: IssuesPageData): RawHtml {
   const body = html`
     ${tabBar('issues')}
-    ${deliveryNotice()}
+    ${deliveryNotice(c)}
     <div class="admin-panel admin-panel--spaced">
       <h2 class="admin-panel__title">Compose a weekly roundup</h2>
       <p class="admin-lede">Builds a draft from published, non-demo articles, accepted review evidence and score updates inside the date range. It never publishes and never sends. Re-running for the same week updates an existing draft and leaves a ready issue alone.</p>
@@ -195,6 +216,7 @@ export interface IssuePageData {
 
 export function issuePage(c: Context<AppEnv>, data: IssuePageData): RawHtml {
   const { issue } = data;
+  const emailPreview = renderNewsletterEmailPreview(issue);
   const body = html`
     ${tabBar('issues')}
     <p><a class="btn btn--ghost btn--sm" href="/admin/newsletter/issues">← All issues</a></p>
@@ -217,9 +239,23 @@ export function issuePage(c: Context<AppEnv>, data: IssuePageData): RawHtml {
         <span class="muted">Marking ready does not send anything. No provider is connected.</span>
       </div>
     </div>
+    <div class="admin-panel admin-panel--spaced">
+      <h2 class="admin-panel__title">Email preview</h2>
+      <p class="muted">Rendered with the Get the Dirt. email template (subject: <b>${emailPreview.subject}</b>). Preview only: the unsubscribe link is a placeholder and nothing is sent. The frame is sandboxed.</p>
+      <iframe
+        title="Get the Dirt. email HTML preview"
+        sandbox=""
+        srcdoc="${emailPreview.html.value}"
+        style="width:100%;min-height:760px;border:1px solid #cfc9bd;background:#efeae0;"
+      ></iframe>
+      <details style="margin-top:14px;">
+        <summary>Plain-text version</summary>
+        <pre style="white-space:pre-wrap;font-family:Consolas,'Courier New',monospace;font-size:13px;line-height:1.5;background:#f7f4ee;border:1px solid #d5d0c5;padding:12px;overflow-x:auto;">${emailPreview.text.value}</pre>
+      </details>
+    </div>
     <div class="admin-grid">
       <div class="admin-panel">
-        <h2 class="admin-panel__title">Preview</h2>
+        <h2 class="admin-panel__title">Site preview (Markdown)</h2>
         <div class="admin-newsletter__preview">
           ${renderIssueHtml(issue)}
         </div>

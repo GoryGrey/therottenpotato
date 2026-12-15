@@ -1,0 +1,41 @@
+{
+  "slug": "arm-declares-iso-5230-conformance",
+  "verdict": "keep",
+  "title": "Arm declares conformance with the open-source licence standard",
+  "dek": "Arm says it now conforms to ISO/IEC 5230, the international version of OpenChain. It is a process declaration, not a product guarantee.",
+  "angle": "Conformance is dull paperwork, and that is what makes it useful: it tells partners what to expect from Arm's open-source compliance process.",
+  "division": "daily_rot",
+  "series": null,
+  "series_order": null,
+  "summary": "A careful, accurate piece on an unglamorous announcement. It reports the declaration, quotes the author accurately, and then adds the two limits a reader needs: this is self-declared conformance with no linked audit, and it says nothing about how Arm licenses its own proprietary designs. That is the right amount of scepticism for a process story.",
+  "strengths": [
+    "Explains what ISO/IEC 5230 actually covers in plain language.",
+    "Uses the announcement's own quote accurately and attributes it to Matthew Crawford.",
+    "States both limits clearly: no independent audit report, and no change to Arm's proprietary licensing.",
+    "Tells the reader what to do with the information: ask for the bill of materials."
+  ],
+  "issues": [
+    {
+      "severity": "low",
+      "type": "fact",
+      "detail": "'Arm backed the earlier OpenChain specification in 2019' is slightly loose. The Arm blog says Arm announced conformance with the OpenChain Specification in 2019. 'Announced conformance' is the accurate wording."
+    }
+  ],
+  "sources_checked": [
+    {
+      "url": "https://newsroom.arm.com/blog/arm-openchain-iso-5230-conformance",
+      "status": "verified",
+      "note": "Confirms 3 December 2026, Matthew Crawford (Director of IP and AI Compliance), the quote 'Nothing dramatic happens, and that is exactly the point.', 2019 OpenChain Specification conformance, the ISO/IEC 5230 description, the upstream-partner example and the limits."
+    },
+    {
+      "url": "https://www.arm.com/company/policies/open-source",
+      "status": "verified",
+      "note": "Confirms Arm's open source policy page exists, states conformance with OpenChain 2.0, and lists Arm open source projects and the GPL Cooperation Commitment."
+    }
+  ],
+  "corrections": [],
+  "value_to_reader": "Tells a supply-chain reader what the declaration does and does not prove, and what to ask Arm or its partners for instead of assuming a device's firmware is open.",
+  "originality": "Adds the two-limits analysis that the announcement does not spell out.",
+  "voice_notes": "Dry, precise, lightly sceptical. Fits the Daily Rot brief. Keep with the optional wording fix.",
+  "unpublish_reason": null
+}

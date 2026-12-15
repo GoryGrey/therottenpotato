@@ -1,6 +1,30 @@
 /* The Rotten Potato — reference-led public design (preview).
    Black and baby blue, big italic headlines, cinematic hero, editorial cards. */
 
+/* Self-hosted fonts (Latin subsets). No request leaves the reader's browser
+   for type. Files and licence notes live in /fonts/. */
+@font-face {
+  font-family: 'Archivo';
+  font-style: normal;
+  font-weight: 600 900;
+  font-display: swap;
+  src: url('/fonts/archivo-latin.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Archivo';
+  font-style: italic;
+  font-weight: 600 900;
+  font-display: swap;
+  src: url('/fonts/archivo-latin-italic.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url('/fonts/inter-latin.woff2') format('woff2');
+}
+
 :root {
   --rp-ink: #111214;
   --rp-ink-2: #16181b;
@@ -43,6 +67,22 @@ body.rp {
 .rp a:hover { text-decoration: underline; }
 .rp img { max-width: 100%; display: block; }
 .rp h1, .rp h2, .rp h3 { margin: 0; }
+
+/* Visible keyboard focus on every interactive control. Mouse clicks keep the
+   default look; keyboard users get a 2px baby-blue outline. */
+.rp :focus-visible,
+.rp a:focus-visible,
+.rp button:focus-visible,
+.rp summary:focus-visible,
+.rp input:focus-visible,
+.rp select:focus-visible,
+.rp textarea:focus-visible {
+  outline: 2px solid var(--rp-blue);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+.rp [id] { scroll-margin-top: 5rem; }
+.rp [hidden] { display: none !important; }
 
 .rp-wrap { width: 100%; max-width: var(--rp-wrap); margin: 0 auto; padding: 0 clamp(1rem, 4vw, 2.5rem); }
 
@@ -228,6 +268,24 @@ body.rp {
 .rp-kicker { margin: 0 0 0.35rem; font-size: 0.72rem; font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase; color: var(--rp-blue); }
 .rp-fineprint { font-size: 0.78rem; color: var(--rp-muted-2); margin: 1rem 0 0; }
 .rp-fineprint a { color: var(--rp-muted); }
+
+/* Inline links in body copy carry an underline as well as colour, so colour is
+   not the only way to tell a link from the text around it. Card and tag links
+   keep their own component style. */
+.rp-prose a:not(.rp-btn):not(.rp-tag),
+.rp-article__body > p a,
+.rp-article__body > ul a,
+.rp-article__body > ol a,
+.rp-article__body > blockquote a,
+.rp-fineprint a,
+.rp-masthead__lede a,
+.rp-article__note a,
+.rp-spud__foot a,
+.rp-why a,
+.rp-emptyband p a { text-decoration: underline; text-underline-offset: 2px; }
+
+/* Visually hidden text for screen readers (context headings, form hints). */
+.rp-sr { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
 .rp-empty { color: var(--rp-muted); border: 1px dashed var(--rp-line); padding: 1.2rem; border-radius: var(--rp-radius); }
 .rp-h2 { font-family: var(--rp-display); font-style: italic; font-weight: 800; font-size: 1.7rem; letter-spacing: -0.025em; margin: 0 0 1rem; }
 .rp-h2--spaced { margin-top: 3rem; }
@@ -919,3 +977,22 @@ body.rp {
 /* Long source URLs must wrap on small screens instead of widening the layout. */
 .rp-article__body p, .rp-article__body li, .rp-article__body a,
 .rp-prose p, .rp-prose li, .rp-prose a { overflow-wrap: anywhere; }
+
+/* Article transparency note and structured evidence blocks (v0.7.0). */
+.rp-article__note { margin: 0.9rem 0 0; padding: 0.7rem 0.9rem; border: 1px solid var(--rp-line-soft); border-left: 3px solid var(--rp-blue); border-radius: 8px; background: #14171a; color: #c7ccd1; font-size: 0.8rem; line-height: 1.5; }
+.rp-article__note a { color: var(--rp-blue); }
+.rp-article__note span + span::before { content: ' · '; color: var(--rp-muted-2); }
+.rp-why { display: grid; gap: 0.75rem; }
+.rp-why__row { display: flex; flex-wrap: wrap; gap: 0.4rem 1.2rem; align-items: baseline; font-size: 0.9rem; color: #c4c9ce; }
+.rp-why__row b { color: var(--rp-paper); }
+.rp-why__notes { margin: 0; padding-left: 1.1rem; color: #c4c9ce; font-size: 0.88rem; }
+.rp-why__notes li { margin-bottom: 0.3rem; }
+.rp-history { font-variant-numeric: tabular-nums; }
+.rp-history caption { text-align: left; color: var(--rp-muted); font-size: 0.8rem; padding-bottom: 0.5rem; }
+.rp-labs-run { margin-top: 0.6rem; }
+.rp-companylink { color: var(--rp-blue); }
+@media (max-width: 520px) {
+  .rp-article__note span { display: inline-block; }
+  .rp-article__note span + span::before { content: ''; }
+  .rp-article__note span { margin-right: 0.7rem; }
+}

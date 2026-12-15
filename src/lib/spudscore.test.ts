@@ -6,6 +6,7 @@ import {
   scoreReviewerChannel,
   scoreCommunityChannel,
   scoreLabsChannel,
+  ratingConfidence,
   profileFor,
   type ReviewInput,
 } from './spudscore';
@@ -80,6 +81,36 @@ describe('reviewer channel', () => {
     expect(result.included).toHaveLength(3);
     const a = result.included.find((i) => i.sourceId === 'a');
     expect(a?.scorePct).toBe(90);
+  });
+
+  test('two reviews from one publisher cannot rate a product alone', () => {
+    const result = scoreReviewerChannel(
+      [
+        review({ sourceId: 'a', scorePct: 90, publishedAt: '2026-01-01T00:00:00Z' }),
+        review({ sourceId: 'a', scorePct: 70, publishedAt: '2026-09-01T00:00:00Z' }),
+        review({ sourceId: 'b', scorePct: 80 }),
+      ],
+      NOW,
+    );
+    expect(result.sampleSize).toBe(2);
+    expect(result.distinctSources).toBe(2);
+    expect(result.status).toBe('provisional');
+    expect(result.included.find((i) => i.sourceId === 'a')?.scorePct).toBe(70);
+  });
+
+  test('average reliability is measured over the counted deduplicated set', () => {
+    const result = scoreReviewerChannel(
+      [
+        review({ sourceId: 'a', reliability: 90, publishedAt: '2024-01-01T00:00:00Z' }),
+        review({ sourceId: 'a', reliability: 10, publishedAt: '2026-09-01T00:00:00Z' }),
+        review({ sourceId: 'b', reliability: 80 }),
+      ],
+      NOW,
+    );
+    expect(result.sampleSize).toBe(2);
+    // The newer review from source 'a' (reliability 10) replaced the older one,
+    // so the mean is (10 + 80) / 2, not (90 + 10 + 80) / 3 or (90 + 80) / 2.
+    expect(result.averageReliability).toBeCloseTo(45, 1);
   });
 
   test('reviews older than the 48 month window are dropped', () => {
@@ -258,6 +289,65 @@ describe('overall SpudScore', () => {
     expect(result.reviewer.status).toBe('rated');
     expect(result.community.status).toBe('rated');
     expect(result.labs.status).toBe('unrated');
+  });
+
+  test('overall blends channel scores by weight and rounds to one decimal', () => {
+    const result = calculateSpudScore({
+      categoryProfile: 'gpus',
+      reviews: [
+        review({ sourceId: 'a', reliability: 80, scorePct: 80 }),
+        review({ sourceId: 'b', reliability: 80, scorePct: 80 }),
+        review({ sourceId: 'c', reliability: 80, scorePct: 80 }),
+      ],
+      community: [],
+      labs: [
+        { key: 'performance', label: 'Raster performance', weight: 28, score: 80, verification: 'internal_verified' },
+        { key: 'efficiency', label: 'Power efficiency', weight: 16, score: 40, verification: 'reproduced' },
+      ],
+      now: NOW,
+    });
+    // Reviewer channel 80.0 (rated); labs (80*28 + 40*16) / 44 = 65.4545 -> 65.5.
+    // GPU channel weights 0.40 / 0.20 / 0.40; no community evidence.
+    // Overall = (80*0.40 + 65.5*0.40) / 0.80 = 72.75 -> 72.8.
+    expect(result.reviewer.score).toBe(80);
+    expect(result.labs.score).toBe(65.5);
+    expect(result.overall).toBe(72.8);
+    expect(result.overallStatus).toBe('rated');
+  });
+
+  test('confidence follows the published point table and tiers', () => {
+    const high = ratingConfidence({
+      reviewerCount: 5,
+      distinctSources: 5,
+      averageReliability: 80,
+      communityCount: 0,
+      labsVerified: 0,
+    });
+    // 45 (review cap) + 25 (diversity cap) + 10 (reliability) = 80 -> high.
+    expect(high.score).toBe(80);
+    expect(high.tier).toBe('high');
+
+    const low = ratingConfidence({
+      reviewerCount: 1,
+      distinctSources: 1,
+      averageReliability: 50,
+      communityCount: 0,
+      labsVerified: 0,
+    });
+    expect(low.score).toBe(17);
+    expect(low.tier).toBe('low');
+
+    const moderate = ratingConfidence({
+      reviewerCount: 3,
+      distinctSources: 3,
+      averageReliability: 60,
+      communityCount: 1,
+      labsVerified: 0,
+    });
+    // 27 + 24 + 5 + 2 = 58 -> moderate.
+    expect(moderate.score).toBe(58);
+    expect(moderate.tier).toBe('moderate');
+    expect(moderate.reasons.join(' ')).toContain('Community sample is small');
   });
 
   test('an unknown category falls back to the default profile', () => {

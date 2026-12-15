@@ -1,0 +1,64 @@
+{
+  "slug": "cheap-shit-self-hosted-replacements",
+  "verdict": "rewrite",
+  "title": "Cheap Shit That Works: free software that replaces $290 a year of subscriptions",
+  "dek": "Photos, files and a media server are the three subscriptions people actually feel. All three have free, self-hosted replacements that run on the used mini PC from the last article.",
+  "angle": "Three free self-hosted apps replace roughly $290 a year of photo, file and media subscriptions for the price of a used mini PC and some manual setup.",
+  "division": "fresh_spuds",
+  "series": "cheap-shit-that-works",
+  "series_order": 3,
+  "summary": "All figures and product claims check out against How-To Geek and the official project pages (Jellyfin's no-fees/no-tracking wording is on its site; Immich, Nextcloud and Syncthing are correctly described). The only real defect is the body repeating its title and dek at the top; the rewrite also tightens the licensing line for Immich, keeps the honest 'we have not tested' note, and adds the 3-2-1 backup caution.",
+  "strengths": [
+    "Shows the actual arithmetic: $290 a year against a $200-$500 one-time box.",
+    "Explains what each replacement does not solve: backups, remote access, maintenance, client polish.",
+    "Distinguishes Nextcloud from Syncthing by workload.",
+    "Quotes the project and How-To Geek accurately and marks the limits."
+  ],
+  "issues": [
+    {
+      "severity": "medium",
+      "type": "writing",
+      "detail": "Body begins with the title as a level-one heading and repeats the dek (CRLF line endings)."
+    },
+    {
+      "severity": "low",
+      "type": "value",
+      "detail": "Immich's licence is not named; 'free and open source' is accurate and the How-To Geek citation supports the feature claims."
+    }
+  ],
+  "sources_checked": [
+    {
+      "url": "https://www.howtogeek.com/self-hosted-stack-replaces-google-one-dropbox-plex-for-a-one-time-cost",
+      "status": "verified",
+      "note": "26 Oct 2026, Nick Lewis (bio: 10+ years running home servers; uses Proxmox, Jellyfin, NextCloud). Google One Premium 2TB + Dropbox Plus 2TB + Plex Pass = roughly $290/yr paid annually; Plex lifetime pass rose from $250 to $750 in summer 2026; mid-range build $400-$500; bare-minimum thin client + drive about $200; hard drive prices doubled, deals about $30/TB, two 4TB about $300, 18TB about $530; Immich best open-source replacement for Google Photos (auto-backup, timelines, maps, facial recognition; demanding facial recognition); Nextcloud most fully featured, optional office suite, too demanding for a thin client with other services; Syncthing lightweight; Jellyfin open source, no account or subscription, includes remote playback and hardware transcoding Plex charges for, manual remote-access setup, clients less mature; author recommends backups/3-2-1."
+    },
+    {
+      "url": "https://immich.app/",
+      "status": "verified",
+      "note": "Official Immich site links Android, iOS and server downloads; open-source project at github.com/immich-app/immich. Specific feature claims are sourced to How-To Geek in the article."
+    },
+    {
+      "url": "https://jellyfin.org/",
+      "status": "verified",
+      "note": "Page self-description 'The Free Software Media System'; volunteer-built; 'licensed under the GNU GPL'; 'There are no costs, hidden or otherwise'; 'no tracking, phone-home, or central servers collecting your data'."
+    },
+    {
+      "url": "https://nextcloud.com/",
+      "status": "verified",
+      "note": "Official project site; specific claims about office suite and demands are attributed to How-To Geek."
+    },
+    {
+      "url": "https://syncthing.net/",
+      "status": "verified",
+      "note": "Official project site; lightweight file synchronisation claim attributed to How-To Geek."
+    }
+  ],
+  "corrections": [
+    "Removed the duplicated title heading and standfirst from the body.",
+    "Added the 3-2-1 backup caution from How-To Geek so readers know redundancy is part of the deal.",
+    "Added a link back to the used mini PC article for the hardware side."
+  ],
+  "value_to_reader": "Turns a vague 'self-hosting saves money' idea into dated numbers, specific software and an honest list of what the reader must maintain.",
+  "originality": "Combines the cost figures with the limitations of each app and the hardware from the previous article.",
+  "voice_notes": "Good, practical voice; keep. No banned phrases."
+}

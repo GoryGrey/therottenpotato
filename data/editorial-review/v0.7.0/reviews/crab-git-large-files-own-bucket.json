@@ -1,0 +1,44 @@
+{
+  "slug": "crab-git-large-files-own-bucket",
+  "verdict": "keep",
+  "title": "Crab stores big Git files in your own bucket, with no server in between",
+  "dek": "A filter driver, a remote helper and content-defined chunking keep models and datasets out of Git history while normal Git commands keep working.",
+  "angle": "Removing the LFS server shifts storage safety into your own cloud account.",
+  "division": "fresh_spuds",
+  "series": "straight-outta-github",
+  "series_order": null,
+  "summary": "The architecture, commands, safety claims and limitations in the article match the repository and CLI README, including the proof-gated protocol-v2 profile, unsupported receive-pack takeover and the remote garbage-collection caveat. Kept as published.",
+  "strengths": [
+    "Correctly describes the filter driver and git-remote-crab boundaries",
+    "Limitations section is detailed and matches the project's own docs",
+    "Names the real trade-off: identity and retention become the bucket's rules"
+  ],
+  "issues": [],
+  "sources_checked": [
+    {
+      "url": "https://github.com/crabbuild/crab",
+      "status": "verified",
+      "note": "Repo metadata confirms Rust, Apache-2.0, created 16 Aug 2026, v1.2.4 on 14 Sep 2026 and v2.0.0-alpha.1 on 5 Nov 2026."
+    },
+    {
+      "url": "https://crab.build",
+      "status": "verified",
+      "note": "Project site returns HTTP 200."
+    },
+    {
+      "url": "https://crab.build/blog/crab-vs-git-lfs",
+      "status": "verified",
+      "note": "Redirects to https://crab.build/library/crab-vs-git-lfs (HTTP 200)."
+    },
+    {
+      "url": "https://github.com/crabbuild/crab/releases/tag/v2.0.0-alpha.1",
+      "status": "verified",
+      "note": "Release exists, 5 Nov 2026."
+    }
+  ],
+  "corrections": [],
+  "value_to_reader": "Explains how serverless large-file storage works in Git and what the operator gives up by removing the LFS server.",
+  "originality": "Good synthesis of CLI README, architecture and limitations.",
+  "voice_notes": "Plain, technically specific and appropriately skeptical about the alpha line.",
+  "unpublish_reason": null
+}

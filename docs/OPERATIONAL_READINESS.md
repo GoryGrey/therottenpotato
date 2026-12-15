@@ -1,6 +1,33 @@
+# Operational readiness report — 15 December 2026 (v0.7.0)
+
+## v0.7.0 — The Road to Launch (current)
+
+Everything below was run in this workspace on 15 December 2026. Nothing is deployed, pushed to GitHub, bought, sent by email, contacted or registered as a permanent task.
+
+| Measure | v0.6.0 | v0.7.0 |
+| --- | --- | --- |
+| Real products (companies) | 62 (45) | **63 (46)** |
+| Accepted reviews / with score | 54 / 47 | **54 / 47** |
+| Rated / provisional / unrated | 5 / 10 / 47 | **5 / 10 / 48** |
+| Approved product media / placeholders | 10 / 52 | **12 / 51** |
+| Published articles | 41 | **43** (41 reviewed: 27 keep, 14 rewritten, 0 unpublished; +2 Potato Labs) |
+| Potato Labs test definitions / benchmark rows | 25 / 0 | **29 / 12** (all `preliminary`, none in a score) |
+| Automated tests | 180 | **292** pass, 0 fail, 3,898 assertions, 18 files |
+| Content audit | 0 failures, 4 warnings | **0 failures, 4 warnings** |
+| Fresh-DB reconstruction | 1 hard failure (fixed since) | **exit 0, 0 failures, smoke passed** |
+| Accessibility (axe-core 4.10.2) | not measured | **30 runs, 0 violations** after fixes |
+| Layout checks (390/768/1440 px) | not measured | **60 checks, 0 overflow** |
+| Backup + restore drill | passed | **passed** (`rottenpotato-2026-12-15_11-51-55-v070-release.db`) |
+
+Checks: typecheck exit 0; `bun test` 292 pass; build writes `dist/worker.js`; `audit:content` exit 0; `audit-spudscore.ts` PASS (0 failures, 1 warning); `check-secrets.ts` PASS (340 text files, 394 paths); `import-public-seed.ts --check` exit 0; backup manifest + restore check PASS; 24 public routes return 200 and `/admin`, `/admin/outreach`, `/admin/newsroom` return 303 when signed out. Screenshots: `.data/shots/v7-{home,reviews,product,article,labs,experiment,series,newsletter,mediakit,manufacturers}-{d,m}.png`.
+
+Status: **NO-GO for public launch**; ready for owner review. Blockers: GitHub push approval, email provider + double opt-in, domain/Cloudflare resources/legal sign-off, production secrets and D1 data copy, permanent scheduler decision, removal of the local test owner account, one moderate dev-only `esbuild` advisory. Full evidence, per-item status and the 15-section release report: **`docs/RELEASE_REPORT_070.md`**. Subsystem status: `PROJECT_STATE.md` section 0. Changes: `CHANGELOG.md` `[0.7.0]`.
+
+---
+
 # Operational readiness report — 15 December 2026 (v0.6.0)
 
-This is the completion report for **Build a Publication Worth Visiting**. Everything below was run
+This is the completion report for **Build a Publication Worth Visiting** (superseded by v0.7.0 above). Everything below was run
 in this workspace on 15 December 2026 and read back. Nothing is deployed; no domain was bought; no
 email provider was connected; no manufacturer was contacted; no Windows scheduled task was
 registered. Status labels follow `PROJECT_STATE.md`.

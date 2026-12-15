@@ -1,0 +1,40 @@
+{
+  "slug": "linux-7-4-rc6-holiday-merge-window",
+  "verdict": "keep",
+  "title": "Linus Torvalds wants 7.5 pull requests before Christmas",
+  "dek": "Linux 7.4-rc6 is out, 7.4 should land just before the holiday, and Torvalds says the next merge window will be a slow one.",
+  "angle": "The kernel release calendar is now a scheduling constraint for every subsystem maintainer with a holiday.",
+  "division": "daily_rot",
+  "series": null,
+  "series_order": null,
+  "summary": "A precise, well-sourced report of the Linux 7.4-rc6 announcement. Every quote, date, subsystem and scheduling instruction matches Torvalds' mailing-list post; Phoronix's AI-fix framing is attributed, not asserted. It tells the reader what the release date and merge-window rule mean for them.",
+  "strengths": [
+    "Opens with what happened and the date in the first sentence.",
+    "Quotes are verbatim from the lore.kernel.org post and each is attributed in the same paragraph.",
+    "Explains why the holiday merge-window request matters instead of just repeating it.",
+    "Keeps the AI bug-fix mention attributed to Phoronix rather than stating it as fact."
+  ],
+  "issues": [
+    {
+      "severity": "low",
+      "type": "writing",
+      "detail": "The paragraph on Phoronix ends with a general claim about distribution kernels that slightly dilutes the story, but it is accurate and useful for readers running a distro kernel."
+    }
+  ],
+  "sources_checked": [
+    {
+      "url": "https://lore.kernel.org/lkml/gmail-patch-mxcgq4lc.y6dfpf5e8nx5@linux-foundation.org/",
+      "status": "verified",
+      "note": "Announcement dated Sun, 6 Dec 2026 15:18:34 -0800. All quotes and the subsystem list match: rc's shrinking slowly, not a small rc6, 7.4 just before xmas, leisurely merge window with family around, 'There's a whole new year coming up...', nothing looks particularly odd, drivers/networking/selftest dominate, vfs/smb/btrfs/xfs, x86/arm64/parisc, smaller than rc5."
+    },
+    {
+      "url": "https://www.phoronix.com/news/Linux-7.4-rc6",
+      "status": "verified",
+      "note": "Published 6 Dec 2026 by Michael Larabel. Headline and lede say bug/regression fixes, many developed or assisted by AI; article quotes the same announcement."
+    }
+  ],
+  "corrections": [],
+  "value_to_reader": "Tells a Linux user or maintainer when 7.4 arrives, what is in rc6, and that 7.5 pull requests will not be accepted over the holidays.",
+  "originality": "Original summary of a primary mailing-list post, with the schedule consequence spelled out; not a rewrite of the Phoronix story.",
+  "voice_notes": "Dry, direct, no filler, no banned phrases. Matches the Daily Rot voice. No change required."
+}

@@ -1,0 +1,52 @@
+{
+  "slug": "hugging-face-state-of-open-source-fall-2026",
+  "verdict": "keep",
+  "title": "Hugging Face's open-model report: a tenth of the price, months behind",
+  "dek": "The Fall 2026 report puts the open-weight gap at two to five months on some leaderboards and the cost gap at roughly ten times.",
+  "angle": "The useful question is not whether open models are good, but how far they trail the frontier and on whose benchmark.",
+  "division": "daily_rot",
+  "series": null,
+  "series_order": null,
+  "summary": "An excellent, source-faithful reading of the report. Every figure in the article matches the Hugging Face post, its linked leaderboards or the model cards, including the ones that complicate the headline: the same report shows a 26-point gap on Artificial Analysis's index and different harnesses on terminal benchmarks. The article's conclusion, check who ran the benchmark before quoting the score, is earned.",
+  "strengths": [
+    "Reports both the striking numbers and the caveat the report itself supplies: different harnesses and a larger gap on science-heavy benchmarks.",
+    "Names the specific comparisons and prices instead of repeating 'ten times cheaper' unqualified.",
+    "Correctly treats likes as attention, not quality.",
+    "Covers the hub's agent activity figures accurately, including the one-in-seven new repositories and the Spaces growth.",
+    "Strong final paragraph: no false balance, no 'open models have caught up' overclaim."
+  ],
+  "issues": [
+    {
+      "severity": "low",
+      "type": "source",
+      "detail": "The two-to-five-month estimate is attributed in the report to AI World's Composite Leaderboard, not to Hugging Face's own measurement. The article says 'The report puts...' which is accurate, but naming the underlying leaderboard would be more precise."
+    }
+  ],
+  "sources_checked": [
+    {
+      "url": "https://huggingface.co/blog/huggingface/state-of-os-hf-fall-2026",
+      "status": "verified",
+      "note": "Confirms 30 November 2026 publication, AI World Composite Leaderboard two-to-five-month gap, GLM-5.2 vs Claude Fable 5 Design Arena prices ($4.40 vs $50 per million output tokens), Kimi K3 GPQA Diamond 93.5% vs GPT-5.5 and GPT-5.6 Sol 94.1%, Terminal-Bench 2.1 numbers with harness caveat, DeepSWE September leaderboard 69% vs 70% and 74% leaders, $3.99 vs $13.41 per task, DeepSeek V4.1 Flash 1017 and GLM-5.3 at 32 vs Claude Opus 5.5 at 58, Qwen3.8-27B likes, agent-tagged clients one in seven new repositories and Spaces 3,000 to 6,500, and Apertus under Apache 2.0."
+    },
+    {
+      "url": "https://deepswe.datacurve.ai/",
+      "status": "verified",
+      "note": "Confirms leaderboard updated 22 September 2026, mini-swe-agent harness, gpt-6-astra/gemini-3.8-flash/claude-opus-5 at 74%, claude-fable-5 at 70% ($13.41), glm-5.3 at 69% ($3.99), kimi-k3 at 69% ($4.65)."
+    },
+    {
+      "url": "https://huggingface.co/Qwen/Qwen3.8-27B",
+      "status": "verified",
+      "note": "Confirms the model card exists and describes the 27B model."
+    },
+    {
+      "url": "https://huggingface.co/moonshotai/Kimi-K3",
+      "status": "verified",
+      "note": "Confirms the Kimi K3 model card exists (2.8T parameter MoE, 1M context, native multimodal)."
+    }
+  ],
+  "corrections": [],
+  "value_to_reader": "Shows a reader how to read open-model benchmark claims: check the harness, the benchmark's owner and which comparison is being quoted.",
+  "originality": "Selects the inconvenient numbers from the report and builds a clear argument around benchmark provenance.",
+  "voice_notes": "Sceptical, concise and fair. The jab about reading the benchmark table 'with a ruler' is the right register. Keep as published.",
+  "unpublish_reason": null
+}

@@ -50,7 +50,50 @@ bun run scripts/newsroom.ts --drafts --limit 10        # dry run
 bun run scripts/newsroom.ts --drafts --limit 10 --live
 bun run scripts/newsroom.ts --status
 bun run scripts/newsroom.ts --status --json
+
+# v0.7.0: what needs a human, ranked topics and research packets
+bun run scripts/newsroom-attention.ts
+bun run scripts/newsroom-attention.ts --json
+bun run scripts/newsroom-attention.ts --topics --limit 5
+bun run scripts/newsroom-attention.ts --packet <news_item_id>
+bun run scripts/research-daemon.ts --attention
 ```
+
+## Quality first: topic selection, research packets and the attention queue (v0.7.0)
+
+The newsroom now ranks before it drafts and shows what needs a person:
+
+- **Editorial topic selection.** Unused leads are ranked by stored relevance,
+  then freshness, then date. Unranked mainstream leads come after ranked
+  discovery leads. Popularity, star counts and page views are never inputs; stars
+  are stored as context only. `src/lib/newsroom-attention.ts` exposes
+  `selectEditorialTopics()` and the `/admin/newsroom` page shows the top five.
+- **Quality-first drafting.** `buildDrafts()` now ignores leads older than 21
+  days by default (`maxAgeDays`) and orders ranked leads before unranked ones
+  (`qualityFirst`, both options additive). The 15 stale unused leads in the
+  current store are not drafted. Drafts are still never published
+  automatically and every draft keeps its source links.
+- **Research packet preparation.** `buildResearchPacket()` assembles a packet
+  from stored fields only: lead metadata, source URL, the feed's own summary
+  (labelled as attributed, not verified), ranking notes, related coverage,
+  product match and a verification checklist. The CLI prints it as Markdown and
+  `--write-packet` saves it under `.data/research-packets/`. It does not read the
+  article body beyond the feed summary and does not verify a claim.
+- **Attention queue.** `newsroomAttention()` powers the `Needs attention` panel
+  on `/admin/newsroom` and `bun run scripts/newsroom-attention.ts`. It lists
+  drafts awaiting an editor with voice/fact-check/source problems, failing or
+  stale feeds, failed ingestion jobs and failed newsroom cycles, score
+  verifications that are not `ok` or are older than 72 hours, review candidates
+  awaiting a decision, stale lead backlog, and the daemon heartbeat (missing,
+  failed, failed steps, or older than 36 hours).
+
+Nothing in this section adds an automatic publication step. The final quality,
+fact-check and publishing decisions remain human actions in the studio or the
+publishing CLI.
+
+See [`docs/AUTOMATION_SCHEDULING.md`](AUTOMATION_SCHEDULING.md) for the daemon
+heartbeat and recovery behaviour and [`docs/CLOUDFLARE_AUTOMATION.md`](CLOUDFLARE_AUTOMATION.md)
+for how these queues behave after deployment.
 
 ## Feed registry and measured health (14 December 2026)
 
@@ -104,9 +147,12 @@ These are deliberate limits, not hidden features:
 * **No language model writes the copy.** Drafts are extractive: the sentence
   comes from the feed and is attributed. The editor writes the analysis. This is
   why a draft can read thinly: a feed summary is a headline, not a report.
-* **No automated claim-conflict detection.** Related coverage is listed for a
-  human to compare. Detecting that two sources disagree needs reading both
-  articles, which this tool does not fetch.
+* **No automated claim verification.** The fact-check column stays `unchecked`
+  until a person reads the source. The attention panel flags every draft whose
+  fact check is not `verified`.
+* **No automatic topic-to-publication path.** Topic selection and research
+  packets prepare a lead; an editor still decides whether to write it, and the
+  publishing gate still runs on the text.
 * **No HTML scraping.** Publisher pages need a robots.txt check and a parser per
   site; only feeds are read.
 * **No cloud schedule.** `runDue` in `src/lib/scheduler.ts` and this CLI are
