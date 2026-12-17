@@ -62,9 +62,10 @@ function listFiles(): GitFile[] {
 
 /**
  * Published Potato Labs raw benchmark logs are versioned evidence (they match SHA-256 digests in
- * the results JSON). Every other .log file stays forbidden.
+ * the results JSON). Published BEN3 review raw logs are part of the public review media package.
+ * Every other .log file stays forbidden.
  */
-const PUBLISHED_RAW_LOG = /^data\/labs\/results\/raw\/[a-z0-9-]+\/[a-z0-9._-]+\.log$/i;
+const PUBLISHED_RAW_LOG = /^(?:data\/labs\/results\/raw\/[a-z0-9-]+\/[a-z0-9._-]+|public\/media\/reviews\/ben3\/raw\/[a-z0-9._-]+)\.log$/i;
 
 const files = listFiles();
 const findings: { path: string; line?: number; reason: string }[] = [];

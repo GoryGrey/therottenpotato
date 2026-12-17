@@ -82,8 +82,9 @@ jobs:
 
       - name: Verify no database or environment files are tracked
         run: |
-          # Published Potato Labs raw benchmark logs are versioned evidence (same exception as scripts/check-secrets.ts).
-          if git ls-files | grep -vE '^data/labs/results/raw/[a-z0-9-]+/[a-z0-9._-]+\.log$' | grep -E '(^|/)\.env$|\.(db|sqlite|sqlite3|pem|key|p12|pfx|log)$'; then
+          # Published Potato Labs raw benchmark logs and BEN3 review raw logs are versioned evidence
+          # (same exception as scripts/check-secrets.ts).
+          if git ls-files | grep -vE '^(data/labs/results/raw/[a-z0-9-]+/[a-z0-9._-]+|public/media/reviews/ben3/raw/[a-z0-9._-]+)\.log$' | grep -E '(^|/)\.env$|\.(db|sqlite|sqlite3|pem|key|p12|pfx|log)$'; then
             echo "::error::A private database, environment or key file is tracked in the repository."
             exit 1
           fi
