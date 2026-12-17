@@ -11,9 +11,11 @@ The expressive mascot is now the owner-supplied illustrated artwork (five poses,
 Those five images supersede every earlier mascot painting; the withdrawn files are listed in
 "Withdrawn artwork" below and are not served. There is no stock photography.
 
-**Product photography is deliberately absent.** No image in this library shows a real commercial
-product, and none may be used as if it did. Products without verified media render the branded
-placeholder described in `docs/DESIGN_REFERENCE.md`.
+**Product records show an approved photograph only when provenance is on file.** Twelve product
+photos are approved in `product_media` and stored under `public/media/products/` (see
+`docs/MEDIA_PROVENANCE.md`). Products without verified media render the branded placeholder
+described in `docs/DESIGN_REFERENCE.md`; software and service records use labelled CSS record
+illustrations. No stock or generated image is presented as a product photograph.
 
 ## Validation
 
@@ -26,7 +28,7 @@ for a root `<svg>` element, a `viewBox`, balanced tags and attributes, unescaped
 embedded scripts, external references and filters. This is a structural check, not a full
 XML parse or a visual review.
 
-Last run: 42 files checked, 0 failures.
+Last run (17 December 2026): 45 files checked, 0 failures.
 
 ## Approved mascot artwork — `public/img/brand/mascot/`
 
@@ -282,6 +284,16 @@ Product photos added: 2 (total approved product media 12 of 63 products; 51 keep
 - **Software/service record illustrations:** 37 software, service and model records now render category-specific CSS/HTML motifs (terminal lines, service nodes, model layers) in `src/preview/ref/parts.ts` and `public/css/ref.css`. They are labelled as record illustrations, use no `<img>` and are not product photography. Hardware without an approved photo keeps the honest placeholder.
 - **Published-media manifest:** `data/seed/public-media-manifest.json` records the SHA-256 and byte size of the 12 published WebP files. The sync verifier checks these actual bytes; `product_media.content_hash` remains the original source-asset digest.
 - **Withdrawn AI renders:** the nine `.webp` files under `docs/quarantine/ai-product-renders/` were removed from the current tree. The README remains as a historical note; the files are still in Git history.
+
+## 17 December 2026 audit additions
+
+| Path | Kind | Used on | Source / licence |
+| --- | --- | --- | --- |
+| `public/img/editorial/charts/ben3-labs-benchmarks-2026.svg` | Original data-driven SVG chart | BEN3 experiment page, `/labs` card, home "On the bench" | Original chart by The Rotten Potato, CC BY 4.0; data: 5 BEN3 benchmark rows in the database (`data/labs/results/ben3-cybergeek-l1-2026-12-16.json`); preliminary, single machine |
+| `public/img/editorial/diagrams/potato-labs-runner-flow.svg` | Original explainer SVG diagram | Hero of `potato-labs-portable-runner-method-and-limits` | Original diagram by The Rotten Potato, CC BY 4.0; no measurements |
+| `public/media/reviews/ben3/` | Published review evidence (186 files, 55 MB) | BEN3 review article inline figures, experiment artifacts, `testing-interface.html` and media links | Original Potato Labs captures/outputs; third-party inputs and comparisons credited in captions and `inputs/sources.json`; testing interface labelled Rotten Potato tooling. See `docs/MEDIA_PROVENANCE.md` |
+
+Editorial SVG totals after this pass: 4 original charts (`kernel-fixes-2026`, `cybergeek-l1-benchmarks-2026`, `ben3-cpu-benchmarks-2026`, `ben3-labs-benchmarks-2026`) and 7 original diagrams (six existing plus `potato-labs-runner-flow`). Product photos unchanged at 12; local staging folder `reviews/` is git-ignored and is not part of the served site.
 
 ## Rules that apply to every asset
 

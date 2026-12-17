@@ -1,4 +1,5 @@
 import type { D1Database } from './d1';
+import { tablesExist } from './db';
 import { all, audit, exec, nowIso, one } from './db';
 import { markdown, type RawHtml } from './html';
 import { DIVISIONS, formatDate, type DivisionKey } from './format';
@@ -124,6 +125,8 @@ export function ensureNewsletterSchema(db: D1Database): Promise<void> {
   const existing = ready.get(key);
   if (existing) return existing;
   const promise = (async () => {
+    // Fast path: both tables already exist, so skip the DDL statements.
+    if (await tablesExist(db, ['newsletter_subscribers', 'newsletter_issues'])) return;
     for (const statement of SCHEMA_STATEMENTS) {
       await db.prepare(statement).run();
     }

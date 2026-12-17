@@ -1,0 +1,253 @@
+{
+  "date": "2026-12-16",
+  "machine": "CyberGeek Nano L1, Ryzen 7 5700U, 32 GB, Windows 11 Pro, CPU only",
+  "method": "End-to-end model call on 19 images already in memory, same session, fresh process per tool/model; rembg models at default settings; BEN3 at 1024x1024 default. Peak Windows working set from GetProcessMemoryInfo.",
+  "tools": {
+    "ben3-pytorch": {
+      "label": "BEN3 0.1.0, PyTorch 2.15.0+cpu",
+      "median_s": 14.95,
+      "min_s": 12.12,
+      "max_s": 16.63,
+      "n": 19,
+      "peak_ws_gb": 2.464,
+      "load_s": 1.607,
+      "note": "1024x1024 input, default settings",
+      "synthetic": {
+        "synthetic-fur": {
+          "silhouette_iou": 0.7955,
+          "mean_alpha_pred_in_silhouette": 0.847,
+          "mean_alpha_gt_in_silhouette": 1.0
+        },
+        "synthetic-glass": {
+          "silhouette_iou": 0.9927,
+          "mean_alpha_pred_in_silhouette": 0.9931,
+          "mean_alpha_gt_in_silhouette": 0.3987
+        },
+        "synthetic-low-contrast": {
+          "silhouette_iou": 0.9977,
+          "mean_alpha_pred_in_silhouette": 0.9977,
+          "mean_alpha_gt_in_silhouette": 1.0
+        },
+        "synthetic-multi": {
+          "silhouette_iou": 0.9913,
+          "mean_alpha_pred_in_silhouette": 0.9925,
+          "mean_alpha_gt_in_silhouette": 1.0
+        },
+        "synthetic-tiny": {
+          "silhouette_iou": 0.9878,
+          "mean_alpha_pred_in_silhouette": 0.9887,
+          "mean_alpha_gt_in_silhouette": 1.0
+        },
+        "synthetic-white-on-white": {
+          "silhouette_iou": 0.9935,
+          "mean_alpha_pred_in_silhouette": 0.9934,
+          "mean_alpha_gt_in_silhouette": 1.0
+        }
+      }
+    },
+    "ben3-onnx": {
+      "label": "BEN3 0.1.0, ONNX Runtime 1.32.0",
+      "median_s": 12.341,
+      "min_s": 11.267,
+      "max_s": 14.375,
+      "n": 19,
+      "peak_ws_gb": 2.84,
+      "load_s": 12.348,
+      "note": "1024x1024 input, default settings",
+      "synthetic": {
+        "synthetic-fur": {
+          "silhouette_iou": 0.7955,
+          "mean_alpha_pred_in_silhouette": 0.847,
+          "mean_alpha_gt_in_silhouette": 1.0
+        },
+        "synthetic-glass": {
+          "silhouette_iou": 0.9927,
+          "mean_alpha_pred_in_silhouette": 0.9931,
+          "mean_alpha_gt_in_silhouette": 0.3987
+        },
+        "synthetic-low-contrast": {
+          "silhouette_iou": 0.9977,
+          "mean_alpha_pred_in_silhouette": 0.9977,
+          "mean_alpha_gt_in_silhouette": 1.0
+        },
+        "synthetic-multi": {
+          "silhouette_iou": 0.9913,
+          "mean_alpha_pred_in_silhouette": 0.9925,
+          "mean_alpha_gt_in_silhouette": 1.0
+        },
+        "synthetic-tiny": {
+          "silhouette_iou": 0.9878,
+          "mean_alpha_pred_in_silhouette": 0.9887,
+          "mean_alpha_gt_in_silhouette": 1.0
+        },
+        "synthetic-white-on-white": {
+          "silhouette_iou": 0.9935,
+          "mean_alpha_pred_in_silhouette": 0.9934,
+          "mean_alpha_gt_in_silhouette": 1.0
+        }
+      }
+    },
+    "u2net": {
+      "label": "rembg 2.0.93 + u2net",
+      "median_s": 0.473,
+      "min_s": 0.445,
+      "max_s": 0.53,
+      "n": 19,
+      "peak_ws_gb": 0.983,
+      "load_s": 21.645,
+      "note": "default settings, ONNX Runtime 1.32.0",
+      "synthetic": {
+        "synthetic-fur": {
+          "silhouette_iou": 0.7057,
+          "iou_at_0.5": 0.7057,
+          "mae": 0.0717,
+          "mean_alpha_pred_in_silhouette": 0.9522,
+          "mean_alpha_gt_in_silhouette": 1.0
+        },
+        "synthetic-glass": {
+          "silhouette_iou": 0.1815,
+          "iou_at_0.5": 0.0085,
+          "mae": 0.2917,
+          "mean_alpha_pred_in_silhouette": 0.5122,
+          "mean_alpha_gt_in_silhouette": 0.3987
+        },
+        "synthetic-low-contrast": {
+          "silhouette_iou": 0.9885,
+          "iou_at_0.5": 0.9885,
+          "mae": 0.0033,
+          "mean_alpha_pred_in_silhouette": 0.9966,
+          "mean_alpha_gt_in_silhouette": 1.0
+        },
+        "synthetic-multi": {
+          "silhouette_iou": 0.9885,
+          "iou_at_0.5": 0.9885,
+          "mae": 0.0049,
+          "mean_alpha_pred_in_silhouette": 0.9897,
+          "mean_alpha_gt_in_silhouette": 1.0
+        },
+        "synthetic-tiny": {
+          "silhouette_iou": 0.9311,
+          "iou_at_0.5": 0.9311,
+          "mae": 0.0003,
+          "mean_alpha_pred_in_silhouette": 0.9785,
+          "mean_alpha_gt_in_silhouette": 1.0
+        },
+        "synthetic-white-on-white": {
+          "silhouette_iou": 0.9964,
+          "iou_at_0.5": 0.9964,
+          "mae": 0.002,
+          "mean_alpha_pred_in_silhouette": 0.9916,
+          "mean_alpha_gt_in_silhouette": 1.0
+        }
+      }
+    },
+    "isnet-general-use": {
+      "label": "rembg 2.0.93 + isnet-general-use",
+      "median_s": 1.248,
+      "min_s": 1.152,
+      "max_s": 1.4,
+      "n": 19,
+      "peak_ws_gb": 1.558,
+      "load_s": 18.097,
+      "note": "default settings, ONNX Runtime 1.32.0",
+      "synthetic": {
+        "synthetic-fur": {
+          "silhouette_iou": 0.8644,
+          "iou_at_0.5": 0.8644,
+          "mae": 0.0367,
+          "mean_alpha_pred_in_silhouette": 0.9172,
+          "mean_alpha_gt_in_silhouette": 1.0
+        },
+        "synthetic-glass": {
+          "silhouette_iou": 0.0518,
+          "iou_at_0.5": 0.0415,
+          "mae": 0.1334,
+          "mean_alpha_pred_in_silhouette": 0.174,
+          "mean_alpha_gt_in_silhouette": 0.3987
+        },
+        "synthetic-low-contrast": {
+          "silhouette_iou": 0.9999,
+          "iou_at_0.5": 0.9999,
+          "mae": 0.0012,
+          "mean_alpha_pred_in_silhouette": 0.9953,
+          "mean_alpha_gt_in_silhouette": 1.0
+        },
+        "synthetic-multi": {
+          "silhouette_iou": 0.9995,
+          "iou_at_0.5": 0.9995,
+          "mae": 0.0015,
+          "mean_alpha_pred_in_silhouette": 0.9942,
+          "mean_alpha_gt_in_silhouette": 1.0
+        },
+        "synthetic-tiny": {
+          "silhouette_iou": 0.9926,
+          "iou_at_0.5": 0.9926,
+          "mae": 0.0001,
+          "mean_alpha_pred_in_silhouette": 0.991,
+          "mean_alpha_gt_in_silhouette": 1.0
+        },
+        "synthetic-white-on-white": {
+          "silhouette_iou": 0.999,
+          "iou_at_0.5": 0.999,
+          "mae": 0.0011,
+          "mean_alpha_pred_in_silhouette": 0.9952,
+          "mean_alpha_gt_in_silhouette": 1.0
+        }
+      }
+    },
+    "birefnet-general-lite": {
+      "label": "rembg 2.0.93 + birefnet-general-lite",
+      "median_s": 9.842,
+      "min_s": 8.882,
+      "max_s": 10.677,
+      "n": 19,
+      "peak_ws_gb": 11.727,
+      "load_s": 26.692,
+      "note": "default settings, ONNX Runtime 1.32.0",
+      "synthetic": {
+        "synthetic-fur": {
+          "silhouette_iou": 0.7684,
+          "iou_at_0.5": 0.7684,
+          "mae": 0.0494,
+          "mean_alpha_pred_in_silhouette": 0.8512,
+          "mean_alpha_gt_in_silhouette": 1.0
+        },
+        "synthetic-glass": {
+          "silhouette_iou": 0.2904,
+          "iou_at_0.5": 0.1176,
+          "mae": 0.0522,
+          "mean_alpha_pred_in_silhouette": 0.2893,
+          "mean_alpha_gt_in_silhouette": 0.3987
+        },
+        "synthetic-low-contrast": {
+          "silhouette_iou": 0.9998,
+          "iou_at_0.5": 0.9998,
+          "mae": 0.0011,
+          "mean_alpha_pred_in_silhouette": 0.9953,
+          "mean_alpha_gt_in_silhouette": 1.0
+        },
+        "synthetic-multi": {
+          "silhouette_iou": 0.9973,
+          "iou_at_0.5": 0.9973,
+          "mae": 0.0017,
+          "mean_alpha_pred_in_silhouette": 0.9943,
+          "mean_alpha_gt_in_silhouette": 1.0
+        },
+        "synthetic-tiny": {
+          "silhouette_iou": 0.9878,
+          "iou_at_0.5": 0.9878,
+          "mae": 0.0024,
+          "mean_alpha_pred_in_silhouette": 0.9784,
+          "mean_alpha_gt_in_silhouette": 1.0
+        },
+        "synthetic-white-on-white": {
+          "silhouette_iou": 0.9978,
+          "iou_at_0.5": 0.9978,
+          "mae": 0.0011,
+          "mean_alpha_pred_in_silhouette": 0.9932,
+          "mean_alpha_gt_in_silhouette": 1.0
+        }
+      }
+    }
+  }
+}

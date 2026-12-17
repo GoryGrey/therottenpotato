@@ -11,6 +11,7 @@ import { ensureNewsletterSchema } from './newsletter';
 import { ensureEditorialVoiceSchema } from './editorial-voice';
 import { ensureLabsSchema } from './labs';
 import { ensureArticleMediaSchema } from './article-media';
+import { ensureArticleDisclosureSchema } from './article-disclosure';
 import type { AppEnv, Bindings } from './env';
 
 const paths: string[] = [];
@@ -131,6 +132,20 @@ async function seed() {
   await exec(db, "INSERT INTO article_products (article_id, product_id) VALUES ('art_1', 'prd_gpu')");
   await exec(
     db,
+    `INSERT INTO articles (id, slug, title, dek, body_md, division, author_name, status, published_at,
+       created_at, updated_at, ai_assisted, ai_disclosure, fact_check_status)
+     VALUES ('art_ai_override', 'test-agent-written-story', 'An agent-written test story', 'A test standfirst.',
+       'A test body that links https://example.com/agent-source and records an article-level disclosure override.',
+       'deep_fried', 'The Rotten Potato Editorial Desk', 'published',
+       '2026-12-15T08:00:00.000Z', '2026-12-15T08:00:00.000Z', '2026-12-15T08:00:00.000Z', 1,
+       'AI-written, agent fact-checked. This test review was written by the Freebuff agent and has not yet been human-edited.', 'verified')`,
+  );
+  await exec(
+    db,
+    "UPDATE articles SET research_credit_name = 'Larity Labs', research_credit_url = 'https://whatslari.com' WHERE id = 'art_ai_override'",
+  );
+  await exec(
+    db,
     `INSERT INTO articles (id, slug, title, dek, body_md, division, author_name, status, published_at, created_at, updated_at, series, series_order)
      VALUES ('art_series2', 'test-gpu-story-two', 'A second story in the same series', 'Another sourced test story.',
        'A second test story body that references https://example.com/second-source for the series test.',
@@ -160,6 +175,7 @@ beforeAll(async () => {
   await ensureNewsletterSchema(db);
   await ensureEditorialVoiceSchema(db);
   await ensureArticleMediaSchema(db);
+  await ensureArticleDisclosureSchema(db);
   await ensureLabsSchema(db);
   env = { DB: db, SESSION_SECRET: 'test-secret-value-that-is-long-enough', DEMO_MODE: '0' };
   await seed();
@@ -248,7 +264,7 @@ describe('article structured data and connections', () => {
     expect((crumbs?.itemListElement as unknown[]).length).toBe(3);
     // Visible transparency and connections.
     expect(text).toContain('Sources checked against the cited documents');
-    expect(text).toContain('AI-assisted draft, edited and checked by a person');
+    expect(text).toContain('AI-assisted research, drafting and source checks.');
     expect(text).toContain('Updated 15 Dec 2026');
     expect(text).toContain('Products in this story');
     expect(text).toContain('/product/test-gpu-9000');
@@ -256,6 +272,19 @@ describe('article structured data and connections', () => {
     expect(text).toContain('STREAM Copy bandwidth');
     expect(text).toContain('More in What the Spud?!');
     expect(text).toContain('aria-label="Breadcrumb"');
+  });
+
+  test('renders an article-level AI disclosure override and keeps the default wording for other articles', async () => {
+    const res = await app.get('/article/test-agent-written-story');
+    expect(res.status).toBe(200);
+    const text = await res.text();
+    expect(text).toContain(
+      'AI-written, agent fact-checked. This test review was written by the Freebuff agent and has not yet been human-edited.',
+    );
+    expect(text).not.toContain('AI-assisted research, drafting and source checks.');
+    expect(text).toContain('Research &amp; testing by <a href="https://whatslari.com"');
+    expect(text).toContain('>Larity Labs</a>');
+    expect(text).toContain('By The Rotten Potato Editorial Desk');
   });
 });
 

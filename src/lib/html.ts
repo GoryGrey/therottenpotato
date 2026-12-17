@@ -65,9 +65,9 @@ export function jsonLd(value: unknown): RawHtml {
 /**
  * Very small, deliberately conservative Markdown renderer for editorial body
  * copy. Supports headings, paragraphs, bold, italic, inline code, links,
- * unordered lists, blockquotes and horizontal rules. All input is escaped
- * first; only a fixed set of tags is produced. HTML in the source is shown as
- * text, never executed.
+ * unordered lists, blockquotes, horizontal rules and standalone images
+ * (`![alt](/path "Caption")`). All input is escaped first; only a fixed set
+ * of tags is produced. HTML in the source is shown as text, never executed.
  */
 export function markdown(src: string): RawHtml {
   const lines = src.replace(/\r\n/g, '\n').split('\n');
@@ -81,8 +81,11 @@ export function markdown(src: string): RawHtml {
     s = s.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
     s = s.replace(/(^|[\s(])\*([^*\n]+)\*/g, '$1<em>$2</em>');
     s = s.replace(
-      /\[([^\]]+)\]\((https?:[^)\s]+)\)/g,
-      '<a href="$2" rel="noopener noreferrer nofollow">$1</a>',
+      /(?<!!)\[([^\]]+)\]\(((?:https?:\/\/|\/(?!\/))[^)\s]+)\)/g,
+      (_all, label: string, href: string) => {
+        const external = /^https?:\/\//.test(href);
+        return `<a href="${href}"${external ? ' rel="noopener noreferrer nofollow"' : ''}>${label}</a>`;
+      },
     );
     // Autolink bare URLs. Sources are often pasted as plain links, and an
     // unciteable citation is not a citation. Trailing punctuation stays outside.
@@ -115,6 +118,21 @@ export function markdown(src: string): RawHtml {
       closeBlocks();
       out.push('<hr />');
       continue;
+    }
+    // Standalone image, optionally with a quoted caption:
+    // ![Alt text](/media/path.webp "Caption")
+    const image = /^!\[([^\]]*)\]\((\/[^\s)"']+|https:\/\/[^\s)"']+)(?:\s+"([^"]*)")?\)$/.exec(trimmed);
+    if (image) {
+      const alt = image[1] ?? '';
+      const src = image[2] ?? '';
+      const caption = image[3] ?? '';
+      if ((src.startsWith('/') && !src.startsWith('//')) || src.startsWith('https://')) {
+        closeBlocks();
+        out.push(
+          `<figure class="rp-inline-figure"><img src="${esc(src)}" alt="${esc(alt)}" loading="lazy" decoding="async" />${caption ? `<figcaption>${inline(caption)}</figcaption>` : ''}</figure>`,
+        );
+        continue;
+      }
     }
     const heading = /^(#{1,4})\s+(.*)$/.exec(trimmed);
     if (heading) {

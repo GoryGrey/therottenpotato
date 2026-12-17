@@ -28,6 +28,7 @@ import { ensureLabsSchema } from './labs';
 import { ensureSeriesSchema } from './series';
 import { ensureEditorialVoiceSchema } from './editorial-voice';
 import { ensureArticleMediaSchema } from './article-media';
+import { ensureArticleDisclosureSchema } from './article-disclosure';
 import { ensureReviewHarvestSchema } from './review-harvest';
 import { ensureNewsletterSchema } from './newsletter';
 import { ensureNewsroomSchema } from './newsroom';
@@ -248,6 +249,7 @@ export async function prepareAllSchemas(db: D1Database): Promise<void> {
   await ensureSeriesSchema(db);
   await ensureEditorialVoiceSchema(db);
   await ensureArticleMediaSchema(db);
+  await ensureArticleDisclosureSchema(db);
   await ensureReviewHarvestSchema(db);
   await ensureNewsletterSchema(db);
   await ensureNewsroomSchema(db);
@@ -1188,22 +1190,37 @@ export async function getContentSyncStatus(db: D1Database) {
  * from the owner's local network (or for a fresh environment). Idempotent: the
  * last successful un-rolled-back run with the same digest short-circuits.
  */
+let seedDigestCache: { seed: unknown; sha256: string } | null = null;
+
+async function seedDigest(seed: PublicSeed): Promise<string> {
+  if (seedDigestCache && seedDigestCache.seed === seed) return seedDigestCache.sha256;
+  const serialised = JSON.stringify(seed);
+  const sha256 = bytesToHex(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(serialised)));
+  seedDigestCache = { seed, sha256 };
+  return sha256;
+}
+
 export async function applyBundledSeedIfNeeded(
   db: D1Database,
   seed: PublicSeed,
   env?: ContentSyncRuntime,
   mediaManifest?: MediaManifestEntry[],
 ): Promise<SyncApplyResult | null> {
+  const seedSha256 = await seedDigest(seed);
+  // Fast path: one cheap query. When this exact snapshot is already applied,
+  // skip creating the sync tables and reading the whole payload again.
+  try {
+    const latest = await one<{ seed_sha256: string }>(
+      db,
+      `SELECT seed_sha256 FROM content_sync_runs
+        WHERE mode IN ('bundled', 'apply') AND status = 'succeeded' AND rolled_back_at IS NULL
+        ORDER BY finished_at DESC, started_at DESC LIMIT 1`,
+    );
+    if (latest?.seed_sha256 === seedSha256) return null;
+  } catch {
+    // content_sync_runs does not exist yet: first run on this database.
+  }
   await ensureContentSyncSchema(db);
-  const serialised = JSON.stringify(seed);
-  const seedSha256 = bytesToHex(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(serialised)));
-  const latest = await one<{ seed_sha256: string }>(
-    db,
-    `SELECT seed_sha256 FROM content_sync_runs
-      WHERE mode IN ('bundled', 'apply') AND status = 'succeeded' AND rolled_back_at IS NULL
-      ORDER BY finished_at DESC, started_at DESC LIMIT 1`,
-  );
-  if (latest?.seed_sha256 === seedSha256) return null;
   return applyPublicSeed(db, seed, { mode: 'bundled', actor: 'bundled-public-seed', env, mediaManifest });
 }
 

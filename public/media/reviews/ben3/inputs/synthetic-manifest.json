@@ -1,0 +1,26 @@
+{
+  "synthetic-fur": {
+    "width": 1024,
+    "height": 768
+  },
+  "synthetic-glass": {
+    "width": 1024,
+    "height": 768
+  },
+  "synthetic-white-on-white": {
+    "width": 1024,
+    "height": 768
+  },
+  "synthetic-multi": {
+    "width": 1024,
+    "height": 768
+  },
+  "synthetic-tiny": {
+    "width": 1024,
+    "height": 768
+  },
+  "synthetic-low-contrast": {
+    "width": 1024,
+    "height": 768
+  }
+}

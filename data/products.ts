@@ -45,6 +45,8 @@ export interface ProductSeed {
   price_note?: string;
   /** ISO date on which the price value was checked against its source. */
   price_verified_at?: string;
+  /** How far our own testing has gone. Defaults to not_tested. */
+  evaluation_scope?: 'not_tested' | 'editorial_hands_on' | 'labs_tested';
   license?: string;
   platforms?: string[];
   system_requirements?: string;
@@ -1033,6 +1035,7 @@ export const PRODUCTS: ProductSeed[] = [
     price_cents: null,
     price_note: 'Retail price varies by memory, storage and operating-system configuration and by region; we have not verified a current price.',
     license: 'Proprietary hardware',
+    evaluation_scope: 'labs_tested',
     platforms: ['Windows', 'Linux'],
     system_requirements: 'Mains power and peripherals; configuration dependent.',
     limitations: [
@@ -2339,6 +2342,75 @@ export const PRODUCTS: ProductSeed[] = [
       spec('Core', 'sandbox', 'Execution', 'Agents run in a sandboxed runtime'),
       spec('Software', 'license', 'Licence', 'MIT (core); enterprise directory separately licensed'),
     ],
+  },
+  {
+    slug: 'ben3',
+    name: 'BEN3',
+    company: 'prama',
+    category: 'local-ai-models',
+    family: 'BEN3',
+    version: '0.1.0 (open generator)',
+    status: 'released',
+    release_date: '2026-12-01',
+    website: 'https://github.com/PramaLLC/BEN3',
+    docs_url: 'https://huggingface.co/PramaLLC/BEN3',
+    summary:
+      'An open-weight image and video background removal model built on a DINOv3 ViT-B/16 encoder and a DPT-style decoder, with three candidate masks and a learned selection head.',
+    description:
+      'BEN3 (Background Erase Network) is developed by Prama LLC / BackgroundErase. The public release contains the multi-hypothesis generator, inference code and weights under the MIT licence. It outputs a foreground RGBA image and an 8-bit alpha mask, supports single and batched images, and can segment video to transparent WebM or a solid-background MP4. The full commercial model adds a proprietary second-stage fusion network that is not included in the public release.',
+    pricing_model: 'free',
+    price_cents: null,
+    price_note: 'Code and released generator weights are free under the MIT licence. The full commercial model and API are separately licensed and not priced publicly.',
+    license: 'MIT (code and released generator weights; subject to third-party terms)',
+    platforms: ['Windows', 'Linux', 'macOS'],
+    system_requirements:
+      'Python 3.9+; PyTorch 2.1+ or ONNX Runtime; about 465 MB for the safetensors weights or 432 MB for the ONNX graph; 1024x1024 default input; ffmpeg for transparent WebM and audio muxing.',
+    marketing_claims: [
+      {
+        claim: 'BEN3 is designed for high-quality foreground segmentation, fine-detail preservation, and efficient image and video processing.',
+        source: 'https://github.com/PramaLLC/BEN3',
+        measurable: false,
+      },
+      {
+        claim: 'BEN3 supports single-image inference, batched image processing, transparent video generation, and background replacement.',
+        source: 'https://github.com/PramaLLC/BEN3',
+        measurable: true,
+      },
+      {
+        claim: 'MHFNet achieves leading performance on the DIS5K benchmark.',
+        source: 'https://arxiv.org/abs/2611.38399',
+        measurable: true,
+      },
+      {
+        claim: 'The FP32 ONNX graph takes a dynamic batch of 1024x1024 RGB images and returns three foreground masks and their ranking logits.',
+        source: 'https://github.com/PramaLLC/BEN3',
+        measurable: true,
+      },
+    ],
+    limitations: [
+      'The public release is the hypothesis generator only. The proprietary fusion network that refines boundaries is not included.',
+      'No graphical interface. It ships as a Python package and a small CLI.',
+      'The dependency range allows transformers 5.x, but version 0.1.0 crashes on transformers 5.27.1 because DINOv3ViTModel no longer exposes rope_embeddings. Pinning transformers to 4.x fixes it.',
+      'Default inference runs at 1024x1024. CPU-only inference is slow.',
+      'Transparent and reflective objects, fine hair and fur edges are not always preserved.',
+    ],
+    known_issues: [
+      'Fresh install with transformers 5.x fails with AttributeError: DINOv3ViTModel object has no attribute rope_embeddings.',
+      'Video output needs ffmpeg on PATH for transparent WebM and audio muxing.',
+    ],
+    specs: [
+      spec('Model', 'architecture', 'Architecture', 'DINOv3 ViT-B/16 encoder with a DPT-style multi-scale decoder'),
+      spec('Model', 'candidates', 'Candidate masks', '3 hypotheses per image, selected by an auxiliary score head'),
+      spec('Model', 'input', 'Default input size', '1024x1024 RGB'),
+      spec('Model', 'output', 'Output', 'Foreground RGBA image and 8-bit alpha mask'),
+      spec('Model', 'image', 'Image inference', 'Single image or batch (Python API)'),
+      spec('Model', 'video', 'Video inference', 'Batched frame inference; transparent VP9 WebM or composited MP4'),
+      spec('Software', 'backends', 'Inference backends', 'PyTorch (CPU or CUDA) and ONNX Runtime (CPU or CUDA)'),
+      spec('Software', 'weights', 'Weights files', 'ben3.safetensors 464,466,072 bytes; ben3.onnx 431,727,379 bytes; ben3.pth 464,534,494 bytes'),
+      spec('Software', 'license', 'Licence', 'MIT (code and released generator weights; subject to third-party terms)'),
+      spec('Software', 'python', 'Python', '3.9+ (tested on 3.12)'),
+    ],
+    evaluation_scope: 'labs_tested',
   },
 ];
 

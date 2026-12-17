@@ -310,7 +310,7 @@ product.get('/product/:slug', async (c) => {
                   </tbody>
                 </table>
               </div>
-              <p class="rp-fineprint">Our own measurements on our own bench, with the machine, method and raw log on file. Potato Labs is a separate evidence channel from third-party review scores and from community ratings. <a href="/labs">More from the bench</a> · <a href="/labs/how-it-works">How results are checked</a></p>`
+              <p class="rp-fineprint">${p.evaluation_scope === 'labs_tested' ? html`<b>Tested by Potato Labs on the bench.</b> ` : null}Our own measurements on our own bench, with the machine, method and raw log on file. Potato Labs is a separate evidence channel from third-party review scores and from community ratings. <a href="/labs">More from the bench</a> · <a href="/labs/how-it-works">How results are checked</a></p>`
             : html`<p class="rp-fineprint">No original Potato Labs measurement is on file for this product yet. Third-party review scores are aggregated separately and are never presented as our own testing. <a href="/labs">See the lab desk</a> for tests that have been run.</p>`}
         </section>
 
@@ -332,7 +332,7 @@ product.get('/product/:slug', async (c) => {
           bars: [
             { label: 'Independent reviews', value: bundle.snapshot?.reviewer ?? null, note: 'No score' },
             { label: 'Community reviews', value: bundle.snapshot?.community ?? null, note: 'No data' },
-            { label: 'Potato Labs', value: bundle.snapshot?.labs ?? null, note: 'Not tested' },
+            { label: 'Potato Labs', value: bundle.snapshot?.labs ?? null, note: bundle.benchmarks.length > 0 ? 'Preliminary only' : 'Not tested' },
           ],
           reviewsLabel: `${counted.length} counted`,
           compact: true,

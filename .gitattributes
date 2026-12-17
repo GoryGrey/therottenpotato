@@ -1,3 +1,5 @@
 # Raw Potato Labs benchmark logs are evidence: keep exact bytes so their SHA-256 digests match
 # the values recorded in data/labs/results/*.json.
 data/labs/results/raw/**/*.log -text
+# Published BEN3 review raw logs are part of the review media package: keep exact bytes.
+public/media/reviews/ben3/raw/**/*.log -text

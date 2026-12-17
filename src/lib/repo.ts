@@ -176,6 +176,9 @@ export interface ArticleRow {
   featured: number;
   sponsored: number;
   ai_assisted: number;
+  ai_disclosure?: string | null;
+  research_credit_name?: string | null;
+  research_credit_url?: string | null;
   correction_note: string | null;
   published_at: string | null;
   scheduled_for: string | null;

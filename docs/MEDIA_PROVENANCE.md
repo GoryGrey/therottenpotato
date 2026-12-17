@@ -190,3 +190,50 @@ editor's judgement - is spent in the review queue.
 - The public site reads `product_media` through a guarded query. On a database without the table it
   returns no media, so the placeholder renders instead of an error.
 - There is no bulk import or licence-expiry reminder yet. Both are listed in the backlog.
+
+## Review video and multimedia production standards
+
+These rules apply to every Rotten Potato review package, not only product media records.
+
+### Provenance and accuracy
+- Never fabricate screenshots, footage, interfaces, results or demonstrations. If a product has no GUI, a local testing interface is allowed only when it says **Rotten Potato testing interface — not an official <product> interface** on the page and on every video frame that shows its output.
+- Diagrams built from documentation are labelled as explainer diagrams. Document quotes are labelled as source-document excerpts. Measured charts and animated bars are drawn from the saved results JSON, with the machine, run count, units and preliminary label.
+- Credit licensed photographs by creator, licence and source page. Keep the `sources.json` next to the inputs. Do not capture private information, credentials, unrelated desktop content, hostnames or usernames. Sanitise raw logs before publication.
+- Keep raw source clips, original outputs, logs and intermediate renders outside the public deployment bundle. Only optimised, approved publication assets go under `public/`.
+
+### Production directory
+Each review keeps its complete package under `reviews/<slug>/`:
+
+```text
+reviews/<slug>/
+  article/          final Markdown, evidence and review record
+  research/         raw logs, results JSON, environment and method
+  benchmarks/       chart sources and generated chart images
+  raw-footage/      original recordings and extracted frames
+  screenshots/      browser and interface captures
+  comparisons/      before/after and competitor sheets
+  graphics/         original diagrams and title cards
+  video/            review-video.mp4, narration.md, narration.txt, narration.srt, timeline.json
+  shorts/           horizontal/ and vertical/ promotional videos with their own narration packages
+  promotional/      thumbnail, social images and copy
+  manifests/        package manifests and checksums
+```
+
+### Video and narration
+- Full review video: 1920×1080, 16:9, H.264 MP4 in MP4 container, consistent 30 fps, readable on-screen graphics, no editing software watermarks, no unauthorised copyrighted music and no generated voice narration. The owner adds voice narration separately.
+- Never restrict the full review to 30–90 seconds. Use the length the findings need, without filler. Use real screen recordings, screenshots, product outputs and measured data; use zooms, close-ups, wipes, motion graphics and explanatory diagrams to keep it edited rather than a slideshow.
+- Plan the narration and the visual timeline together. Write the narration first, target about 130–150 spoken words per minute, leave lead-in and tail pauses, and adjust the visual timeline instead of forcing fast speech. Never invent timestamps separately from the finished file: verify the rendered duration with `ffprobe` and generate the package from the same timeline data.
+- Required full-review deliverables: `review-video.mp4`, `narration.md` (timestamped intervals with Visual and Narration lines), `narration.txt` (spoken words only), `narration.srt` and `timeline.json` (scene ids, start/end, durations, source footage, visual descriptions, exact narration, timing, pauses, transitions, graphics and measurements).
+- Promotional video: 30–90 seconds horizontal and a vertical 1080×1920 version for Shorts, TikTok and Reels. Each video version gets its own synchronized narration package. No generated voice.
+- Promotional images: branded YouTube thumbnail (1280×720) and social preview images, built from real outputs and measured figures. Promotional copy stays in The Rotten Potato's voice, avoids misleading clickbait and points to the full review.
+- Branding: palette from `public/css/tokens.css` (ink `#111214`, baby blue `#91C9E8`, bright `#B5DCF1`, deep `#4D7F9C`, paper `#F2F2EF`, spud `#B99A66`), existing mascot under `public/img/brand/mascot/`, display/body/mono typography, baby-blue top rule, understated **Potato Labs — powered by Larity Labs** credit.
+- Approval: stage the full package locally for editorial inspection. Do not deploy an updated review to public preview or production, and do not push to GitHub, without explicit owner approval.
+
+## 17 December 2026 visual and authenticity audit
+
+- **Product photos:** unchanged at **12 approved `product_media` rows for 12 of 64 products**; 52 products have no approved photo. Of these, 6 scored hardware records show the branded "No verified image" placeholder (GeForce RTX 4070 Super, Ryzen 7 9800X3D, Beelink SER8, Radeon RX 7600, Arc B570, GeForce RTX 4060); 3 scored software/service records (ChatGPT Plus, Claude Pro, Hetzner Cloud) and the 43 unscored no-photo records use labelled CSS record illustrations or the placeholder, not photography. An Openverse dry run returned only a 4 TB Samsung 990 PRO photo (wrong capacity for the 2 TB record) and was rejected; Wikimedia Commons had no exact-model files for the missing hardware. No candidate was approved and no generated or stock image was substituted.
+- **BEN3 review evidence:** `public/media/reviews/ben3/` (186 files, 55 MB) is tracked as published review media. Six original evidence figures are embedded in the BEN3 review article with caption, credit, licence and source URL: comparison sheets `comparisons/product-deodorant-compare.jpg`, `hair-red-compare.jpg`, `transparent-wineglass-compare.jpg`, `complex-market-compare.jpg`, and charts `charts/ben3-vs-rembg-2026.png`, `charts/ben3-synthetic-quality-2026.png`. Input sources and licences are listed in `inputs/sources.json`. `testing-interface.html` is labelled **Rotten Potato testing interface — not an official BEN3 interface**. Raw inputs, outputs, close-ups and comparisons stay under this folder; no private or unrelated desktop content is published.
+- **Original editorial visuals added:** `public/img/editorial/charts/ben3-labs-benchmarks-2026.svg` (drawn from the 5 BEN3 benchmark rows in the database; medians and single runs labelled preliminary; CC BY 4.0) and `public/img/editorial/diagrams/potato-labs-runner-flow.svg` (explainer of how a lab number gets published; CC BY 4.0; now the runner article hero). Both are labelled original on the page.
+- **Local staging package:** the complete production package `reviews/` (36 MB) stays local and is git-ignored (`/reviews/`); only publication assets under `public/media/reviews/ben3/` are tracked. The earlier `public/media/reviews/ben3/video/` package remains; narration is still recorded by the owner and the public video was not replaced in this pass.
+- **Media manifest:** `data/seed/public-media-manifest.json` is unchanged for product media (12 approved WebP files; hashes and byte sizes verified by the seed sync). Review media are static assets referenced by articles, not `product_media` rows.
+

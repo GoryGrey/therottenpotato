@@ -1,6 +1,6 @@
 # Potato Labs methodology
 
-**Existing results:** procedure `labs-1.0.0` · runner `potato-labs-runner` 1.0.0 · first run 15 December 2026
+**Existing results:** procedure `labs-1.0.0` · 17 benchmark rows (CyberGeek L1 platform baseline, 15 December 2026; BEN3 on CyberGeek L1, 16 December 2026) · 2 completed and 2 planned experiments
 **Current runner:** `potato-labs-runner` 1.1.0 · storage method `labs-1.1.0` (see section 3a; no results imported with it yet)
 
 This document records how Potato Labs measures hardware, how the hardware is verified, what each
@@ -113,8 +113,15 @@ constant and the matching page copy, imported rows are stamped `procedure_versio
 keep `runner_version` and the storage policy keys in `config` so a reader can tell them apart from
 the original 12 rows.
 
-Local AI inference is still an investigation, not a result. The safe CPU-only plan for the KAMRUI
-AM02 and Dell laptop is in `docs/LOCAL_AI_BENCHMARKS.md`; no local AI measurement exists yet.
+Local AI inference now has one original session on file: the BEN3 experiment
+(`ben3-background-erase-network`) imported 5 preliminary rows measured on the CyberGeek Nano L1 on
+16 December 2026 (`data/labs/results/ben3-cybergeek-l1-2026-12-16.json`, raw logs under
+`data/labs/results/raw/ben3-cybergeek-l1-2026-12-16/`). They cover `ai.image_inference.seconds`
+(PyTorch 14.801 s and ONNX Runtime 11.51 s, median of 3 runs), `ai.peak_rss_gb` (PyTorch 2.464
+GB, ONNX Runtime 2.840 GB, single run) and `ai.video_frames_per_s` (0.0956 fps, single run on a
+36-frame 640×360 clip). They are preliminary single-machine evidence and do not enter SpudScore.
+The safe CPU-only plan for the KAMRUI AM02 and Dell laptop is still in
+`docs/LOCAL_AI_BENCHMARKS.md`; neither has run it.
 
 ### Deterministic gzip input
 
@@ -125,7 +132,8 @@ generator is a different test.
 
 ## 4. Conditions and limitations
 
-- Single machine, single operating system, single session on 15 December 2026.
+- Platform baseline: single machine, single operating system, single session on 15 December 2026.
+- BEN3 session: same physical CyberGeek Nano L1 unit on 16 December 2026 (session label `potato-labs-unit-1`). Single-image timings are medians of three timed runs after one warm-up; peak memory and video throughput are single runs. CPU only; GPU inference was not tested.
 - Tests ran sequentially on an otherwise idle machine. Background operating-system activity was not
   disabled.
 - Ambient temperature was not measured; cooling was as shipped; no fan profile was changed.
@@ -152,12 +160,18 @@ generator is a different test.
 4. The first machine's rows are `preliminary`. A matching run from a different `machine_id` with
    the same hardware identity (CPU, cores, threads, RAM, GPU, OS, kernel, firmware, storage device)
    and the same test configuration marks both rows `reproduced`.
-5. Re-importing the same file is a no-op: 12 duplicate rows, 0 new rows (verified on 15 December 2026).
+5. Re-importing the same file is a no-op: 12 duplicate rows, 0 new rows (verified on 15 December 2026). The BEN3 results file dry-runs as 5 duplicate rows, 0 new rows (verified on 17 December 2026).
 
 ## 6. Publication and corrections
 
-Published Potato Labs articles link to the results file, the raw logs and the same numbers in the
-database. A correction follows the normal corrections policy and never silently edits a measurement:
-the raw log stays, and a wrong entry is corrected with a note. The public pages `/labs` and
-`/labs/:slug` show the verification label and run count for each row, and state that a planned
-experiment is not evidence.
+Published Potato Labs articles link to the results file, the raw logs and the same numbers in the database. A correction follows the normal corrections policy and never silently edits a measurement: the raw log stays, and a wrong entry is corrected with a note. The public pages `/labs` and `/labs/:slug` show the verification label and run count for each row, and state that a planned experiment is not evidence.
+
+## 7. Research attribution and public credit
+
+Potato Labs is The Rotten Potato's dedicated testing and benchmarking division. **Larity Labs** (https://whatslari.com) is its research, experimentation, engineering and technical validation partner.
+
+- Reviews that involve experimental work under the Larity Labs partnership carry **Research & testing by Larity Labs**, with Larity Labs linked to https://whatslari.com, below the editorial byline **By The Rotten Potato**.
+- Benchmark graphics, testing methodology pages, experimental reports, original research publications and review video closing credits use the understated credit **Potato Labs — powered by Larity Labs**.
+- The credit must be accurate. Never imply that Larity Labs conducted an experiment it did not run, and never present a vendor claim as a lab result.
+- Never expose private Larity Labs repositories, proprietary implementations, unpublished research, internal credentials or confidential information in any result, chart, article, recording or manifest.
+- The credit is attribution, not advertising. Keep it small and consistent with the brand palette.

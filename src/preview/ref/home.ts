@@ -8,7 +8,8 @@ import { BRAND } from '../../lib/site';
 import { categoryIcon, icon, leadStory, productCard, sectionHead, spudPanel, storyRow, tag } from './parts';
 import { activeSeries, seriesBySlug } from '../../lib/series';
 import { jsonLdGraph, organizationNode, webSiteNode } from './seo';
-import { getArticleHero, HERO_KIND_LABELS } from '../../lib/article-media';
+import { getArticleHeroes, HERO_KIND_LABELS } from '../../lib/article-media';
+import { labChartFor } from '../../lib/lab-visuals';
 import { formatDate, DIVISIONS, type DivisionKey } from '../../lib/format';
 import type { ArticleRow } from '../../lib/repo';
 
@@ -29,8 +30,13 @@ home.get('/', async (c) => {
 
   // One hero per story, from the same provenanced source the article page uses.
   const featured = data.articles.slice(0, 24);
-  const heroEntries = await Promise.all(featured.map(async (article) => [article.slug, await getArticleHero(db, article.id)] as const));
-  const heroFor = new Map(heroEntries);
+  const heroById = await getArticleHeroes(db, featured.map((article) => article.id));
+  const heroFor = new Map(
+    featured.flatMap((article) => {
+      const hero = heroById.get(article.id);
+      return hero ? ([[article.slug, hero]] as const) : [];
+    }),
+  );
   const withHero = featured.filter((article) => heroFor.get(article.slug));
   const lead = withHero[0] ?? data.articles[0] ?? null;
   const leadHero = lead ? heroFor.get(lead.slug) ?? null : null;
@@ -204,16 +210,22 @@ home.get('/', async (c) => {
           note: 'Our own test records. Planned means not run yet; results carry the machine, method and raw log.',
         })}
         <div class="rp-grid rp-grid--3">
-          ${data.experiments.slice(0, 3).map(
-            (experiment) => html`<article class="rp-pcard">
+          ${data.experiments.slice(0, 3).map((experiment) => {
+            const chart = experiment.status !== 'planned' ? labChartFor(experiment.slug) : null;
+            return html`<article class="rp-pcard">
+              ${chart
+                ? html`<a class="rp-pcard__media rp-pcard__media--fit" href="/labs/${experiment.slug}" aria-label="${experiment.title}">
+                    <img src="${chart.url}" alt="${chart.alt}" width="1200" height="675" loading="lazy" decoding="async" />
+                  </a>`
+                : null}
               <div class="rp-pcard__body">
                 <p class="rp-kicker">Potato Labs ${tag(experiment.status === 'planned' ? 'Planned' : experiment.status.replace(/_/g, ' '), experiment.status === 'planned' ? 'muted' : 'green')}</p>
                 <h3><a href="/labs/${experiment.slug}">${experiment.title}</a></h3>
                 ${experiment.question ? html`<p class="rp-pcard__meta">${truncate(experiment.question, 130)}</p>` : null}
                 <p class="rp-pcard__foot"><a href="/labs/${experiment.slug}">Open the lab record ${icon('arrow')}</a></p>
               </div>
-            </article>`,
-          )}
+            </article>`;
+          })}
         </div>
       </section>`
     : null}

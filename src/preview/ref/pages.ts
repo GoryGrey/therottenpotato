@@ -10,6 +10,7 @@ import { formatDate, DIVISIONS, type DivisionKey } from '../../lib/format';
 import { searchAll } from '../../lib/repo';
 import { loadPreview, loadPreviewProduct, IMG, demoTag, money } from '../shared';
 import { getArticleHero, HERO_KIND_LABELS } from '../../lib/article-media';
+import { DEFAULT_AI_DISCLOSURE, aiDisclosureOverride, articleResearchCredit, ensureArticleDisclosureSchema } from '../../lib/article-disclosure';
 import { articleCard, breadcrumbNav, icon, productCard, productVisual, scoreChip, sectionHead, storyRow, tag, tone } from './parts';
 import { breadcrumbNode, collectionPageNode, jsonLdGraph, newsArticleNode, organizationNode } from './seo';
 import { BRAND } from '../../lib/site';
@@ -32,7 +33,7 @@ pages.get('/reviews', async (c) => {
     </div>
   </section>
   <section class="rp-wrap rp-section">
-    ${sectionHead(`${scored.length} products with a score`, { note: `${data.rated.length} rated · ${scored.length - data.rated.length} provisional · demo fixtures are marked` })}
+    ${sectionHead(`${scored.length} products with a score`, { note: `${data.rated.length} rated · ${scored.length - data.rated.length} provisional · every score links to its evidence` })}
     <div class="rp-grid rp-grid--4">${scored.map((p) => productCard(p))}</div>
     <h2 class="rp-h2 rp-h2--spaced">No score yet. That is the point.</h2>
     <p class="rp-fineprint">These records are real. No independent scored review sits inside the current evidence window, so they stay unrated. A blank is more useful than a number we cannot defend.</p>
@@ -181,6 +182,7 @@ pages.get('/compare', async (c) => {
 pages.get('/article/:slug', async (c) => {
   const demo = c.get('demoMode');
   const db = c.env.DB;
+  await ensureArticleDisclosureSchema(db);
   const article = await getArticleBySlug(db, c.req.param('slug'));
   // Published real articles are public. A demonstration fixture is only ever
   // reachable inside the isolated demo dataset, and never leaves draft state.
@@ -217,6 +219,8 @@ pages.get('/article/:slug', async (c) => {
   const minutes = readMinutes(article.body_md);
   const factStatus =
     (article as unknown as { fact_check_status?: string | null }).fact_check_status ?? null;
+  const disclosureOverride = aiDisclosureOverride(article);
+  const researchCredit = articleResearchCredit(article);
   const productIds = relations.products.map((p) => p.id);
   const candidates = await all<ArticleRow>(
     db,
@@ -253,14 +257,18 @@ pages.get('/article/:slug', async (c) => {
       <p class="rp-kicker">${divisionName}${seriesDef ? html` · <a href="/series/${seriesDef.slug}">${seriesDef.name}</a>` : null} ${demoTag(article.is_demo)}</p>
       <h1>${article.title}</h1>
       ${article.dek ? html`<p class="rp-article__dek">${article.dek}</p>` : null}
-      <p class="rp-article__byline">${article.author_name}${article.author_role && !article.author_name.toLowerCase().includes(article.author_role.toLowerCase()) ? ` · ${article.author_role}` : ''} · ${formatDate(publishedDate)}${showUpdated ? ` · Updated ${formatDate(updatedIso)}` : ''} · ${minutes} min read</p>
+      <p class="rp-article__byline">${article.author_name.toLowerCase().startsWith('by ') ? article.author_name : `By ${article.author_name}`}${article.author_role && !article.author_name.toLowerCase().includes(article.author_role.toLowerCase()) ? ` · ${article.author_role}` : ''} · ${formatDate(publishedDate)}${showUpdated ? ` · Updated ${formatDate(updatedIso)}` : ''} · ${minutes} min read</p>
+      ${researchCredit
+        ? html`<p class="rp-article__research">Research &amp; testing by <a href="${researchCredit.url}" rel="noopener noreferrer">${researchCredit.name}</a></p>`
+        : null}
       <p class="rp-article__note">
         <span>Published ${formatDate(publishedDate)}</span>
         ${showUpdated ? html`<span>Updated ${formatDate(updatedIso)}</span>` : null}
         ${factStatus === 'verified'
           ? html`<span>Sources checked against the cited documents</span>`
           : html`<span>Fact-check status: ${factStatus ?? 'not recorded'}</span>`}
-        ${article.ai_assisted === 1 ? html`<span>AI-assisted draft, edited and checked by a person</span>` : null}
+        ${article.ai_assisted === 1 && !disclosureOverride ? html`<span>${DEFAULT_AI_DISCLOSURE}</span>` : null}
+        ${article.ai_assisted === 1 && disclosureOverride ? html`<span>${disclosureOverride}</span>` : null}
         <span><a href="/editorial-policy">Editorial policy</a> · <a href="/corrections">Report a correction</a></span>
       </p>
     </div>

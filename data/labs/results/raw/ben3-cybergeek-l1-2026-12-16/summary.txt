@@ -1,0 +1,18 @@
+BEN3 review raw measurement summary (Potato Labs, 2026-12-16, CyberGeek Nano L1, Ryzen 7 5700U, 32 GB DDR4-3200, Windows 11 Pro build 26300, CPU only)
+
+Storage (du on 2026-12-16): Python virtual environment ben3-venv 1.2 GB; git checkout ben3-src 41 MB; weights directory 855 MB (ben3.safetensors 464 MB, ben3.onnx 432 MB); media-src 2.3 MB; outputs 61 MB.
+Weight files: ben3.safetensors 464,466,072 bytes, SHA-256 07f3d2081eed076edc66ee9fd70531f507f6b9ee6d56e9ebc0627889b6d5dc9e; ben3.onnx 431,727,379 bytes, SHA-256 a8aee342cb7742e95cf1a3251201608e0978701c6ddc39598ca1b6fce7ccd4f3. Checksums use SHA-256.
+Test media: 13 licensed photographs (CC BY, CC BY-SA, CC0), 6 original synthetic images with ground-truth masks, 2 original clips of resolution 640 x 360 (width 640, height 360): 36 frames at 12 fps and 16 frames at 8 fps. Synthetic tiny dot is 48 pixels across.
+PyTorch median single image: 14.801 s, written as 14.80 s in the review and in the headline as 14.8 s (runs 14.403, 14.801, 14.871; rounded 14.40 s, 14.80 s, 14.87 s). ONNX Runtime median: 11.510 s, written as 11.51 s (runs 11.918, 11.253, 11.510). ONNX is 22 percent faster (22.2 percent less time).
+PyTorch load 1.607 s warm; ONNX Runtime load 12.348 s in full run, 12.35 s rounded, and 0.876 s in a fresh process.
+Batch of four: PyTorch 47.209 s total (rounded 47.21 s), 11.802 s per image, 60.742 s individual sum (rounded 60.74 s); ONNX Runtime 46.172 s total (rounded 46.17 s), 11.543 s per image, 54.042 s individual sum (rounded 54.04 s).
+Hypotheses PyTorch: 12.81 s, 12.17 s, 12.013 s (rounded 12.01 s).
+Input sizes PyTorch: 512 -> 2.733 s (photo) and 2.847 s (synthetic fur); 768 -> 6.308 s and 6.061 s; default 1024.
+Backend agreement on 19 images: mean absolute difference 0.0000, minimum IoU 1.0000. Masks identical.
+Peak working set: PyTorch 2.464 GB (pagefile peak 3.912 GB); ONNX Runtime 2.840 GB (pagefile peak 3.439 GB); offline PyTorch run 2.454 GB (pagefile 3.903 GB), load 1.705 s, inference 12.289 s, network blocked.
+Video: segment_video batch 4, width 640 height 360, PyTorch. synthetic.mp4 36 frames: 376.647 s = 0.0956 fps (377 s rounded). Transparent WebM same clip: 372.568 s = 0.0966 fps. photo-pan.mp4 16 frames: 178.243 s = 0.0898 fps (178 s rounded). Peak working set during video runs 5.747 GB (6.985 GB pagefile). A 24 fps 60-second clip at 0.0956 fps would take about 4.2 hours.
+Synthetic silhouette IoU, PyTorch: fine strands 0.7955; semi-transparent cup 0.9927 with mean alpha 0.9931 vs ground truth 0.3987; white-on-white 0.9935; multiple objects 0.9913; tiny dot 0.9878; dark-on-dark 0.9977.
+Failure figures: fur-cat coverage 0.9967 = 99.7 percent, border alpha 1.0; fur-cat close-up coverage 0.0199 = 2.0 percent with 117 components; complex-market coverage 0.1219 = 12.2 percent with 2 components; complex-desk 25 components.
+Competitors: rembg 2.0.93 in a second venv; u2net median 0.473 s, peak 0.983 GB; isnet-general-use median 1.248 s, peak 1.558 GB; birefnet-general-lite median 9.842 s, peak 11.727 GB; BEN3 PyTorch median 14.95 s, peak 2.464 GB; BEN3 ONNX median 12.341 s, peak 2.840 GB. First rembg loads include one-time model download: u2net 21.645 s, isnet-general-use 18.097 s, birefnet-general-lite 26.692 s. rembg 2.0.93 default model bria-rmbg has CC BY-NC 4.0 weights and was not tested.
+Install finding: pip installed transformers 5.27.1; PyTorch backend raised AttributeError: 'DINOv3ViTModel' object has no attribute 'rope_embeddings'. Pin transformers==4.57.6 fixed PyTorch. ONNX Runtime 1.32.0 backend ran on 5.27.1.
+Test bench software: Python 3.12.10, PyTorch 2.15.0+cpu, transformers 4.57.6, ONNX Runtime 1.32.0, OpenCV 5.1.0, Pillow 13.0.0, ben3 0.1.0, ffmpeg 8.0, rembg 2.0.93.

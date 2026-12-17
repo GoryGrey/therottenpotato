@@ -34,37 +34,37 @@
         {
           "key": "editorial.auto_publish_enabled",
           "value": "false",
-          "updated_at": "2026-12-12T16:03:06.909Z"
+          "updated_at": "2026-12-16T14:35:26.458Z"
         },
         {
           "key": "editorial.default_require_review",
           "value": "true",
-          "updated_at": "2026-12-12T16:03:06.909Z"
+          "updated_at": "2026-12-16T14:35:26.458Z"
         },
         {
           "key": "home.popular_comparisons",
           "value": "[{\"a\":\"nvidia-geforce-rtx-4090\",\"b\":\"amd-radeon-rx-7900-xtx\",\"label\":\"RTX 4090 vs RX 7900 XTX\"},{\"a\":\"raspberry-pi-5-8gb\",\"b\":\"orange-pi-5\",\"label\":\"Raspberry Pi 5 vs Orange Pi 5\"},{\"a\":\"chatgpt-plus\",\"b\":\"claude-pro\",\"label\":\"ChatGPT Plus vs Claude Pro\"},{\"a\":\"claude-code\",\"b\":\"github-copilot\",\"label\":\"Claude Code vs GitHub Copilot\"},{\"a\":\"qwen2-5-coder-32b\",\"b\":\"mistral-small-3\",\"label\":\"Qwen2.5-Coder 32B vs Mistral Small 3\"},{\"a\":\"cloudflare-workers\",\"b\":\"vercel\",\"label\":\"Cloudflare Workers vs Vercel\"}]",
-          "updated_at": "2026-12-12T16:03:06.909Z"
+          "updated_at": "2026-12-16T14:35:26.458Z"
         },
         {
           "key": "methodology.version",
           "value": "spudscore-1.0.0",
-          "updated_at": "2026-12-12T16:03:06.909Z"
+          "updated_at": "2026-12-16T14:35:26.458Z"
         },
         {
           "key": "site.domain",
           "value": "therottenpotato.com",
-          "updated_at": "2026-12-12T16:03:06.909Z"
+          "updated_at": "2026-12-16T14:35:26.458Z"
         },
         {
           "key": "site.name",
           "value": "The Rotten Potato",
-          "updated_at": "2026-12-12T16:03:06.909Z"
+          "updated_at": "2026-12-16T14:35:26.458Z"
         },
         {
           "key": "site.tagline",
           "value": "Your favorite tech company's least favorite website.",
-          "updated_at": "2026-12-12T16:03:06.909Z"
+          "updated_at": "2026-12-16T14:35:26.458Z"
         }
       ]
     },
@@ -305,7 +305,7 @@
           "status": "active",
           "is_demo": 0,
           "created_at": "2026-12-15T02:48:09.132Z",
-          "updated_at": "2026-12-15T02:48:09.132Z"
+          "updated_at": "2026-12-16T14:35:26.458Z"
         },
         {
           "id": "co_alibaba",
@@ -318,7 +318,7 @@
           "status": "active",
           "is_demo": 0,
           "created_at": "2026-12-12T15:37:30.075Z",
-          "updated_at": "2026-12-12T16:03:06.909Z"
+          "updated_at": "2026-12-16T14:35:26.458Z"
         },
         {
           "id": "co_all-hands-ai",
@@ -331,7 +331,7 @@
           "status": "active",
           "is_demo": 0,
           "created_at": "2026-12-15T02:48:09.132Z",
-          "updated_at": "2026-12-15T02:48:09.132Z"
+          "updated_at": "2026-12-16T14:35:26.458Z"
         },
         {
           "id": "co_amd",
@@ -344,7 +344,7 @@
           "status": "active",
           "is_demo": 0,
           "created_at": "2026-12-12T15:37:30.075Z",
-          "updated_at": "2026-12-12T16:03:06.909Z"
+          "updated_at": "2026-12-16T14:35:26.458Z"
         },
         {
           "id": "co_anthropic",
@@ -357,7 +357,7 @@
           "status": "active",
           "is_demo": 0,
           "created_at": "2026-12-12T15:37:30.075Z",
-          "updated_at": "2026-12-12T16:03:06.909Z"
+          "updated_at": "2026-12-16T14:35:26.458Z"
         },
         {
           "id": "co_anysphere",
@@ -370,7 +370,7 @@
           "status": "active",
           "is_demo": 0,
           "created_at": "2026-12-12T15:37:30.075Z",
-          "updated_at": "2026-12-12T16:03:06.909Z"
+          "updated_at": "2026-12-16T14:35:26.458Z"
         },
         {
           "id": "co_apple",
@@ -383,7 +383,7 @@
           "status": "active",
           "is_demo": 0,
           "created_at": "2026-12-12T15:37:30.075Z",
-          "updated_at": "2026-12-12T16:03:06.909Z"
+          "updated_at": "2026-12-16T14:35:26.458Z"
         },
         {
           "id": "co_beelink",
@@ -396,7 +396,7 @@
           "status": "active",
           "is_demo": 0,
           "created_at": "2026-12-12T15:37:30.075Z",
-          "updated_at": "2026-12-12T16:03:06.909Z"
+          "updated_at": "2026-12-16T14:35:26.458Z"
         },
         {
           "id": "co_canonical",
@@ -409,7 +409,7 @@
           "status": "active",
           "is_demo": 0,
           "created_at": "2026-12-15T02:48:09.132Z",
-          "updated_at": "2026-12-15T02:48:09.132Z"
+          "updated_at": "2026-12-16T14:35:26.458Z"
         },
         {
           "id": "co_cline",
@@ -422,7 +422,7 @@
           "status": "active",
           "is_demo": 0,
           "created_at": "2026-12-15T02:48:09.132Z",
-          "updated_at": "2026-12-15T02:48:09.132Z"
+          "updated_at": "2026-12-16T14:35:26.458Z"
         },
         {
           "id": "co_cloudflare",
@@ -435,7 +435,7 @@
           "status": "active",
           "is_demo": 0,
           "created_at": "2026-12-12T15:37:30.075Z",
-          "updated_at": "2026-12-12T16:03:06.909Z"
+          "updated_at": "2026-12-16T14:35:26.458Z"
         },
         {
           "id": "co_comfy-org",
@@ -448,7 +448,7 @@
           "status": "active",
           "is_demo": 0,
           "created_at": "2026-12-15T02:48:09.132Z",
-          "updated_at": "2026-12-15T02:48:09.132Z"
+          "updated_at": "2026-12-16T14:35:26.458Z"
         },
         {
           "id": "co_continue-dev",
@@ -461,7 +461,7 @@
           "status": "active",
           "is_demo": 0,
           "created_at": "2026-12-15T02:48:09.132Z",
-          "updated_at": "2026-12-15T02:48:09.132Z"
+          "updated_at": "2026-12-16T14:35:26.458Z"
         },
         {
           "id": "co_cybergeek",
@@ -474,7 +474,7 @@
           "status": "active",
           "is_demo": 0,
           "created_at": "2026-12-15T11:05:40.702Z",
-          "updated_at": "2026-12-15T11:05:40.702Z"
+          "updated_at": "2026-12-16T14:35:26.458Z"
         },
         {
           "id": "co_debian",
@@ -487,7 +487,7 @@
           "status": "active",
           "is_demo": 0,
           "created_at": "2026-12-15T02:48:09.132Z",
-          "updated_at": "2026-12-15T02:48:09.132Z"
+          "updated_at": "2026-12-16T14:35:26.458Z"
         },
         {
           "id": "co_deepseek",
@@ -500,7 +500,7 @@
           "status": "active",
           "is_demo": 0,
           "created_at": "2026-12-12T15:37:30.075Z",
-          "updated_at": "2026-12-12T16:03:06.909Z"
+          "updated_at": "2026-12-16T14:35:26.458Z"
         },
         {
           "id": "co_docker",
@@ -513,7 +513,7 @@
           "status": "active",
           "is_demo": 0,
           "created_at": "2026-12-12T15:37:30.075Z",
-          "updated_at": "2026-12-12T16:03:06.909Z"
+          "updated_at": "2026-12-16T14:35:26.458Z"
         },
         {
           "id": "co_element-labs",
@@ -526,7 +526,7 @@
           "status": "active",
           "is_demo": 0,
           "created_at": "2026-12-12T15:37:30.075Z",
-          "updated_at": "2026-12-12T16:03:06.909Z"
+          "updated_at": "2026-12-16T14:35:26.458Z"
         },
         {
           "id": "co_fly-io",
@@ -539,7 +539,7 @@
           "status": "active",
           "is_demo": 0,
           "created_at": "2026-12-12T15:37:30.075Z",
-          "updated_at": "2026-12-12T16:03:06.909Z"
+          "updated_at": "2026-12-16T14:35:26.458Z"
         },
         {
           "id": "co_framework",
@@ -552,7 +552,7 @@
           "status": "active",
           "is_demo": 0,
           "created_at": "2026-12-15T02:48:09.132Z",
-          "updated_at": "2026-12-15T02:48:09.132Z"
+          "updated_at": "2026-12-16T14:35:26.458Z"
         },
         {
           "id": "co_ggml-org",
@@ -565,7 +565,7 @@
           "status": "active",
           "is_demo": 0,
           "created_at": "2026-12-15T02:48:09.132Z",
-          "updated_at": "2026-12-15T02:48:09.132Z"
+          "updated_at": "2026-12-16T14:35:26.458Z"
         },
         {
           "id": "co_github",
@@ -578,7 +578,7 @@
           "status": "active",
           "is_demo": 0,
           "created_at": "2026-12-12T15:37:30.075Z",
-          "updated_at": "2026-12-12T16:03:06.909Z"
+          "updated_at": "2026-12-16T14:35:26.458Z"
         },
         {
           "id": "co_google",
@@ -591,7 +591,7 @@
           "status": "active",
           "is_demo": 0,
           "created_at": "2026-12-12T15:37:30.075Z",
-          "updated_at": "2026-12-12T16:03:06.909Z"
+          "updated_at": "2026-12-16T14:35:26.458Z"
         },
         {
           "id": "co_hetzner",
@@ -604,7 +604,7 @@
           "status": "active",
           "is_demo": 0,
           "created_at": "2026-12-12T15:37:30.075Z",
-          "updated_at": "2026-12-12T16:03:06.909Z"
+          "updated_at": "2026-12-16T14:35:26.458Z"
         },
         {
           "id": "co_immich",
@@ -617,7 +617,7 @@
           "status": "active",
           "is_demo": 0,
           "created_at": "2026-12-12T15:37:30.075Z",
-          "updated_at": "2026-12-12T16:03:06.909Z"
+          "updated_at": "2026-12-16T14:35:26.458Z"
         },
         {
           "id": "co_intel",
@@ -630,7 +630,7 @@
           "status": "active",
           "is_demo": 0,
           "created_at": "2026-12-12T15:37:30.075Z",
-          "updated_at": "2026-12-12T16:03:06.909Z"
+          "updated_at": "2026-12-16T14:35:26.458Z"
         },
         {
           "id": "co_ix-systems",
@@ -643,7 +643,7 @@
           "status": "active",
           "is_demo": 0,
           "created_at": "2026-12-12T15:37:30.075Z",
-          "updated_at": "2026-12-12T16:03:06.909Z"
+          "updated_at": "2026-12-16T14:35:26.458Z"
         },
         {
           "id": "co_jellyfin",
@@ -656,7 +656,7 @@
           "status": "active",
           "is_demo": 0,
           "created_at": "2026-12-12T15:37:30.075Z",
-          "updated_at": "2026-12-12T16:03:06.909Z"
+          "updated_at": "2026-12-16T14:35:26.458Z"
         },
         {
           "id": "co_meta",
@@ -669,7 +669,7 @@
           "status": "active",
           "is_demo": 0,
           "created_at": "2026-12-12T15:37:30.075Z",
-          "updated_at": "2026-12-12T16:03:06.909Z"
+          "updated_at": "2026-12-16T14:35:26.458Z"
         },
         {
           "id": "co_microsoft",
@@ -682,7 +682,7 @@
           "status": "active",
           "is_demo": 0,
           "created_at": "2026-12-15T02:48:09.132Z",
-          "updated_at": "2026-12-15T02:48:09.132Z"
+          "updated_at": "2026-12-16T14:35:26.458Z"
         },
         {
           "id": "co_minisforum",
@@ -695,7 +695,7 @@
           "status": "active",
           "is_demo": 0,
           "created_at": "2026-12-12T15:37:30.075Z",
-          "updated_at": "2026-12-12T16:03:06.909Z"
+          "updated_at": "2026-12-16T14:35:26.458Z"
         },
         {
           "id": "co_mistral-ai",
@@ -708,7 +708,7 @@
           "status": "active",
           "is_demo": 0,
           "created_at": "2026-12-12T15:37:30.075Z",
-          "updated_at": "2026-12-12T16:03:06.909Z"
+          "updated_at": "2026-12-16T14:35:26.458Z"
         },
         {
           "id": "co_neovim",
@@ -721,7 +721,7 @@
           "status": "active",
           "is_demo": 0,
           "created_at": "2026-12-15T02:48:09.132Z",
-          "updated_at": "2026-12-15T02:48:09.132Z"
+          "updated_at": "2026-12-16T14:35:26.458Z"
         },
         {
           "id": "co_nvidia",
@@ -734,7 +734,7 @@
           "status": "active",
           "is_demo": 0,
           "created_at": "2026-12-12T15:37:30.075Z",
-          "updated_at": "2026-12-12T16:03:06.909Z"
+          "updated_at": "2026-12-16T14:35:26.458Z"
         },
         {
           "id": "co_ollama",
@@ -747,7 +747,7 @@
           "status": "active",
           "is_demo": 0,
           "created_at": "2026-12-12T15:37:30.075Z",
-          "updated_at": "2026-12-12T16:03:06.909Z"
+          "updated_at": "2026-12-16T14:35:26.458Z"
         },
         {
           "id": "co_open-home-foundation",
@@ -760,7 +760,7 @@
           "status": "active",
           "is_demo": 0,
           "created_at": "2026-12-12T15:37:30.075Z",
-          "updated_at": "2026-12-12T16:03:06.909Z"
+          "updated_at": "2026-12-16T14:35:26.458Z"
         },
         {
           "id": "co_openai",
@@ -773,7 +773,7 @@
           "status": "active",
           "is_demo": 0,
           "created_at": "2026-12-12T15:37:30.075Z",
-          "updated_at": "2026-12-12T16:03:06.909Z"
+          "updated_at": "2026-12-16T14:35:26.458Z"
         },
         {
           "id": "co_oracle",
@@ -786,7 +786,7 @@
           "status": "active",
           "is_demo": 0,
           "created_at": "2026-12-12T15:37:30.075Z",
-          "updated_at": "2026-12-12T16:03:06.909Z"
+          "updated_at": "2026-12-16T14:35:26.458Z"
         },
         {
           "id": "co_perplexity",
@@ -799,7 +799,20 @@
           "status": "active",
           "is_demo": 0,
           "created_at": "2026-12-12T15:37:30.075Z",
-          "updated_at": "2026-12-12T16:03:06.909Z"
+          "updated_at": "2026-12-16T14:35:26.458Z"
+        },
+        {
+          "id": "co_prama",
+          "slug": "prama",
+          "name": "Prama LLC",
+          "website": "https://backgrounderase.com/",
+          "hq": null,
+          "founded_year": null,
+          "description": "Develops the BEN3 (Background Erase Network) background removal model and related BackgroundErase tools and API.",
+          "status": "active",
+          "is_demo": 0,
+          "created_at": "2026-12-16T14:35:26.458Z",
+          "updated_at": "2026-12-16T14:35:26.458Z"
         },
         {
           "id": "co_proxmox",
@@ -812,7 +825,7 @@
           "status": "active",
           "is_demo": 0,
           "created_at": "2026-12-12T15:37:30.075Z",
-          "updated_at": "2026-12-12T16:03:06.909Z"
+          "updated_at": "2026-12-16T14:35:26.458Z"
         },
         {
           "id": "co_raspberry-pi",
@@ -825,7 +838,7 @@
           "status": "active",
           "is_demo": 0,
           "created_at": "2026-12-12T15:37:30.075Z",
-          "updated_at": "2026-12-12T16:03:06.909Z"
+          "updated_at": "2026-12-16T14:35:26.458Z"
         },
         {
           "id": "co_samsung",
@@ -838,7 +851,7 @@
           "status": "active",
           "is_demo": 0,
           "created_at": "2026-12-15T02:48:09.132Z",
-          "updated_at": "2026-12-15T02:48:09.132Z"
+          "updated_at": "2026-12-16T14:35:26.458Z"
         },
         {
           "id": "co_synology",
@@ -851,7 +864,7 @@
           "status": "active",
           "is_demo": 0,
           "created_at": "2026-12-15T02:48:09.132Z",
-          "updated_at": "2026-12-15T02:48:09.132Z"
+          "updated_at": "2026-12-16T14:35:26.458Z"
         },
         {
           "id": "co_ubiquiti",
@@ -864,7 +877,7 @@
           "status": "active",
           "is_demo": 0,
           "created_at": "2026-12-15T02:48:09.132Z",
-          "updated_at": "2026-12-15T02:48:09.132Z"
+          "updated_at": "2026-12-16T14:35:26.458Z"
         },
         {
           "id": "co_vercel",
@@ -877,7 +890,7 @@
           "status": "active",
           "is_demo": 0,
           "created_at": "2026-12-12T15:37:30.075Z",
-          "updated_at": "2026-12-12T16:03:06.909Z"
+          "updated_at": "2026-12-16T14:35:26.458Z"
         },
         {
           "id": "co_xunlong",
@@ -890,7 +903,7 @@
           "status": "active",
           "is_demo": 0,
           "created_at": "2026-12-12T15:37:30.075Z",
-          "updated_at": "2026-12-12T16:03:06.909Z"
+          "updated_at": "2026-12-16T14:35:26.458Z"
         }
       ]
     },
@@ -997,6 +1010,26 @@
           "last_item_count": 0
         },
         {
+          "id": "src_arstechnica-rss",
+          "slug": "arstechnica-rss",
+          "name": "Ars Technica (RSS)",
+          "url": "https://arstechnica.com",
+          "kind": "rss",
+          "reliability": 80,
+          "permission_status": "rss_ok",
+          "notes": "Public RSS feed used to discover published stories. We store the headline, link, date and our own short note. We never republish the article body.",
+          "endpoint": "https://feeds.arstechnica.com/arstechnica/index",
+          "schedule": null,
+          "enabled": 1,
+          "last_checked_at": null,
+          "last_status": null,
+          "created_at": "2026-12-16T14:35:26.458Z",
+          "consecutive_failures": 0,
+          "next_run_at": null,
+          "last_error": null,
+          "last_item_count": 0
+        },
+        {
           "id": "src_arxiv",
           "slug": "arxiv",
           "name": "arXiv",
@@ -1017,6 +1050,26 @@
           "last_item_count": 0
         },
         {
+          "id": "src_arxiv-api",
+          "slug": "arxiv-api",
+          "name": "arXiv API (cs.AI, cs.LG)",
+          "url": "https://arxiv.org",
+          "kind": "arxiv",
+          "reliability": 74,
+          "permission_status": "api_terms",
+          "notes": "Public Atom API. Preprints are treated as preliminary evidence: peer-review status is unknown until stated. One request per sweep at most.",
+          "endpoint": "cat:cs.AI OR cat:cs.LG",
+          "schedule": null,
+          "enabled": 1,
+          "last_checked_at": null,
+          "last_status": null,
+          "created_at": "2026-12-16T14:35:26.458Z",
+          "consecutive_failures": 0,
+          "next_run_at": null,
+          "last_error": null,
+          "last_item_count": 0
+        },
+        {
           "id": "src_cgmagazine",
           "slug": "cgmagazine",
           "name": "CGMagazine",
@@ -1031,6 +1084,26 @@
           "last_checked_at": null,
           "last_status": null,
           "created_at": "2026-12-12T16:47:26.151Z",
+          "consecutive_failures": 0,
+          "next_run_at": null,
+          "last_error": null,
+          "last_item_count": 0
+        },
+        {
+          "id": "src_cloudflare-blog-rss",
+          "slug": "cloudflare-blog-rss",
+          "name": "Cloudflare Blog (RSS)",
+          "url": "https://blog.cloudflare.com",
+          "kind": "rss",
+          "reliability": 68,
+          "permission_status": "rss_ok",
+          "notes": "Public RSS feed. Corporate engineering blog, useful for infrastructure news but not independent evidence. Disabled by default.",
+          "endpoint": "https://blog.cloudflare.com/rss/",
+          "schedule": null,
+          "enabled": 0,
+          "last_checked_at": null,
+          "last_status": null,
+          "created_at": "2026-12-16T14:35:26.458Z",
           "consecutive_failures": 0,
           "next_run_at": null,
           "last_error": null,
@@ -1077,6 +1150,66 @@
           "last_item_count": 0
         },
         {
+          "id": "src_github-blog-rss",
+          "slug": "github-blog-rss",
+          "name": "GitHub Blog (RSS)",
+          "url": "https://github.blog",
+          "kind": "rss",
+          "reliability": 66,
+          "permission_status": "rss_ok",
+          "notes": "Public RSS feed for release and platform announcements. Corporate source, so treated as manufacturer information. Disabled until an editor wants it.",
+          "endpoint": "https://blog.github.com/feed/",
+          "schedule": null,
+          "enabled": 0,
+          "last_checked_at": null,
+          "last_status": null,
+          "created_at": "2026-12-16T14:35:26.458Z",
+          "consecutive_failures": 0,
+          "next_run_at": null,
+          "last_error": null,
+          "last_item_count": 0
+        },
+        {
+          "id": "src_github-comfyui-releases",
+          "slug": "github-comfyui-releases",
+          "name": "GitHub Releases — ComfyUI",
+          "url": "https://github.com/comfyanonymous/ComfyUI/releases",
+          "kind": "github_releases",
+          "reliability": 74,
+          "permission_status": "api_terms",
+          "notes": "Public GitHub Releases API for a widely used image-generation front end. Metadata only. Disabled until an editor adds the product record.",
+          "endpoint": "comfyanonymous/ComfyUI",
+          "schedule": null,
+          "enabled": 0,
+          "last_checked_at": null,
+          "last_status": null,
+          "created_at": "2026-12-16T14:35:26.458Z",
+          "consecutive_failures": 0,
+          "next_run_at": null,
+          "last_error": null,
+          "last_item_count": 0
+        },
+        {
+          "id": "src_github-home-assistant-releases",
+          "slug": "github-home-assistant-releases",
+          "name": "GitHub Releases — Home Assistant Core",
+          "url": "https://github.com/home-assistant/core/releases",
+          "kind": "github_releases",
+          "reliability": 78,
+          "permission_status": "api_terms",
+          "notes": "Public GitHub Releases API. Very high release cadence, so it is enabled only when someone is triaging the queue.",
+          "endpoint": "home-assistant/core",
+          "schedule": null,
+          "enabled": 0,
+          "last_checked_at": null,
+          "last_status": null,
+          "created_at": "2026-12-16T14:35:26.458Z",
+          "consecutive_failures": 0,
+          "next_run_at": null,
+          "last_error": null,
+          "last_item_count": 0
+        },
+        {
           "id": "src_github-immich-releases",
           "slug": "github-immich-releases",
           "name": "GitHub Releases — Immich",
@@ -1117,6 +1250,26 @@
           "last_item_count": 0
         },
         {
+          "id": "src_github-llama-cpp-releases",
+          "slug": "github-llama-cpp-releases",
+          "name": "GitHub Releases — llama.cpp",
+          "url": "https://github.com/ggml-org/llama.cpp/releases",
+          "kind": "github_releases",
+          "reliability": 78,
+          "permission_status": "api_terms",
+          "notes": "Public GitHub Releases API. Authoritative for release tags and changelog text, not for quality. Local AI inference engine.",
+          "endpoint": "ggml-org/llama.cpp",
+          "schedule": null,
+          "enabled": 1,
+          "last_checked_at": null,
+          "last_status": null,
+          "created_at": "2026-12-16T14:35:26.458Z",
+          "consecutive_failures": 0,
+          "next_run_at": null,
+          "last_error": null,
+          "last_item_count": 0
+        },
+        {
           "id": "src_github-ollama-releases",
           "slug": "github-ollama-releases",
           "name": "GitHub Releases — Ollama",
@@ -1151,6 +1304,26 @@
           "last_checked_at": null,
           "last_status": null,
           "created_at": "2026-12-12T15:37:30.075Z",
+          "consecutive_failures": 0,
+          "next_run_at": null,
+          "last_error": null,
+          "last_item_count": 0
+        },
+        {
+          "id": "src_github-vllm-releases",
+          "slug": "github-vllm-releases",
+          "name": "GitHub Releases — vLLM",
+          "url": "https://github.com/vllm-project/vllm/releases",
+          "kind": "github_releases",
+          "reliability": 78,
+          "permission_status": "api_terms",
+          "notes": "Public GitHub Releases API for an inference server used widely in AI infrastructure. Metadata only.",
+          "endpoint": "vllm-project/vllm",
+          "schedule": null,
+          "enabled": 1,
+          "last_checked_at": null,
+          "last_status": null,
+          "created_at": "2026-12-16T14:35:26.458Z",
           "consecutive_failures": 0,
           "next_run_at": null,
           "last_error": null,
@@ -1231,6 +1404,26 @@
           "last_checked_at": null,
           "last_status": null,
           "created_at": "2026-12-12T15:37:30.075Z",
+          "consecutive_failures": 0,
+          "next_run_at": null,
+          "last_error": null,
+          "last_item_count": 0
+        },
+        {
+          "id": "src_huggingface-models-api",
+          "slug": "huggingface-models-api",
+          "name": "Hugging Face models API (latest)",
+          "url": "https://huggingface.co/models",
+          "kind": "huggingface_models",
+          "reliability": 66,
+          "permission_status": "api_terms",
+          "notes": "Public model-list API, newest first. Publisher metadata only (pipeline tag, downloads, likes, last modified). Treat every claim on a model card as manufacturer information.",
+          "endpoint": null,
+          "schedule": null,
+          "enabled": 1,
+          "last_checked_at": null,
+          "last_status": null,
+          "created_at": "2026-12-16T14:35:26.458Z",
           "consecutive_failures": 0,
           "next_run_at": null,
           "last_error": null,
@@ -1331,6 +1524,46 @@
           "last_checked_at": null,
           "last_status": null,
           "created_at": "2026-12-12T16:47:26.151Z",
+          "consecutive_failures": 0,
+          "next_run_at": null,
+          "last_error": null,
+          "last_item_count": 0
+        },
+        {
+          "id": "src_npm-cline",
+          "slug": "npm-cline",
+          "name": "npm registry — Cline",
+          "url": "https://www.npmjs.com/package/cline",
+          "kind": "npm_package",
+          "reliability": 68,
+          "permission_status": "api_terms",
+          "notes": "Public npm registry metadata for the Cline coding agent. Versions only.",
+          "endpoint": "cline",
+          "schedule": null,
+          "enabled": 1,
+          "last_checked_at": null,
+          "last_status": null,
+          "created_at": "2026-12-16T14:35:26.458Z",
+          "consecutive_failures": 0,
+          "next_run_at": null,
+          "last_error": null,
+          "last_item_count": 0
+        },
+        {
+          "id": "src_npm-continue",
+          "slug": "npm-continue",
+          "name": "npm registry — Continue CLI",
+          "url": "https://www.npmjs.com/package/@continuedev/cli",
+          "kind": "npm_package",
+          "reliability": 68,
+          "permission_status": "api_terms",
+          "notes": "Public npm registry metadata for the Continue coding assistant CLI. Versions only; not evidence of quality.",
+          "endpoint": "@continuedev/cli",
+          "schedule": null,
+          "enabled": 1,
+          "last_checked_at": null,
+          "last_status": null,
+          "created_at": "2026-12-16T14:35:26.458Z",
           "consecutive_failures": 0,
           "next_run_at": null,
           "last_error": null,
@@ -1497,6 +1730,26 @@
           "last_item_count": 0
         },
         {
+          "id": "src_phoronix-rss",
+          "slug": "phoronix-rss",
+          "name": "Phoronix (RSS)",
+          "url": "https://www.phoronix.com",
+          "kind": "rss",
+          "reliability": 72,
+          "permission_status": "rss_ok",
+          "notes": "Public RSS feed, strong on Linux and hardware performance coverage. Discovery only; review evidence is recorded separately after reading.",
+          "endpoint": "https://www.phoronix.com/rss.php",
+          "schedule": null,
+          "enabled": 1,
+          "last_checked_at": null,
+          "last_status": null,
+          "created_at": "2026-12-16T14:35:26.458Z",
+          "consecutive_failures": 0,
+          "next_run_at": null,
+          "last_error": null,
+          "last_item_count": 0
+        },
+        {
           "id": "src_pluralsight",
           "slug": "pluralsight",
           "name": "Pluralsight",
@@ -1571,6 +1824,26 @@
           "last_checked_at": null,
           "last_status": null,
           "created_at": "2026-12-12T15:37:30.075Z",
+          "consecutive_failures": 0,
+          "next_run_at": null,
+          "last_error": null,
+          "last_item_count": 0
+        },
+        {
+          "id": "src_servethehome-rss",
+          "slug": "servethehome-rss",
+          "name": "ServeTheHome (RSS)",
+          "url": "https://www.servethehome.com",
+          "kind": "rss",
+          "reliability": 84,
+          "permission_status": "rss_ok",
+          "notes": "Public RSS feed for server, mini PC and homelab coverage. We use it to discover reviews and then record the score and a short note ourselves.",
+          "endpoint": "https://www.servethehome.com/feed/",
+          "schedule": null,
+          "enabled": 1,
+          "last_checked_at": null,
+          "last_status": null,
+          "created_at": "2026-12-16T14:35:26.458Z",
           "consecutive_failures": 0,
           "next_run_at": null,
           "last_error": null,
@@ -1691,6 +1964,26 @@
           "last_checked_at": null,
           "last_status": null,
           "created_at": "2026-12-12T15:37:30.075Z",
+          "consecutive_failures": 0,
+          "next_run_at": null,
+          "last_error": null,
+          "last_item_count": 0
+        },
+        {
+          "id": "src_the-verge-rss",
+          "slug": "the-verge-rss",
+          "name": "The Verge (RSS)",
+          "url": "https://www.theverge.com",
+          "kind": "rss",
+          "reliability": 70,
+          "permission_status": "rss_ok",
+          "notes": "Public Atom feed. Consumer technology news discovery only. Review scores are recorded by an editor who has read the review. Disabled by default.",
+          "endpoint": "https://www.theverge.com/rss/index.xml",
+          "schedule": null,
+          "enabled": 0,
+          "last_checked_at": null,
+          "last_status": null,
+          "created_at": "2026-12-16T14:35:26.458Z",
           "consecutive_failures": 0,
           "next_run_at": null,
           "last_error": null,
@@ -1876,7 +2169,7 @@
           "featured": 0,
           "is_demo": 0,
           "created_at": "2026-12-12T15:37:30.075Z",
-          "updated_at": "2026-12-15T02:55:11.856Z"
+          "updated_at": "2026-12-16T14:35:26.458Z"
         },
         {
           "id": "prd_amd-radeon-rx-7600",
@@ -1898,7 +2191,7 @@
           "price_kind": "msrp_launch",
           "price_period": "one_time",
           "price_verified_at": "2026-12-15",
-          "price_note": "Launch price ($269) confirmed against May 2023 launch coverage on 15 December 2026. Not re-verified against current retail prices.",
+          "price_note": "Launch MSRP as published by the maker. Not re-verified against current retail prices.",
           "license": "Proprietary hardware",
           "platforms": "[\"Windows\",\"Linux\"]",
           "system_requirements": "PCIe x16 slot and a single 8-pin power connector.",
@@ -1915,7 +2208,7 @@
           "featured": 0,
           "is_demo": 0,
           "created_at": "2026-12-12T15:37:30.075Z",
-          "updated_at": "2026-12-15T03:51:12.799Z"
+          "updated_at": "2026-12-16T14:35:26.458Z"
         },
         {
           "id": "prd_amd-radeon-rx-7900-xtx",
@@ -1937,7 +2230,7 @@
           "price_kind": "msrp_launch",
           "price_period": "one_time",
           "price_verified_at": "2026-12-15",
-          "price_note": "Launch SEP ($999) confirmed against the November 2022 AMD press release on 15 December 2026. Not re-verified against current retail prices.",
+          "price_note": "Launch MSRP as published by the maker. Not re-verified against current retail prices.",
           "license": "Proprietary hardware",
           "platforms": "[\"Windows\",\"Linux\"]",
           "system_requirements": "PCIe x16 slot and a power supply with two 8-pin connectors.",
@@ -1954,7 +2247,7 @@
           "featured": 0,
           "is_demo": 0,
           "created_at": "2026-12-12T15:37:30.075Z",
-          "updated_at": "2026-12-15T03:01:57.735Z"
+          "updated_at": "2026-12-16T14:35:26.458Z"
         },
         {
           "id": "prd_amd-radeon-rx-9070-xt",
@@ -1993,7 +2286,7 @@
           "featured": 1,
           "is_demo": 0,
           "created_at": "2026-12-15T02:48:09.132Z",
-          "updated_at": "2026-12-15T03:51:12.760Z"
+          "updated_at": "2026-12-16T14:35:26.458Z"
         },
         {
           "id": "prd_amd-ryzen-5-7600",
@@ -2032,7 +2325,7 @@
           "featured": 0,
           "is_demo": 0,
           "created_at": "2026-12-15T02:48:09.132Z",
-          "updated_at": "2026-12-15T02:55:11.837Z"
+          "updated_at": "2026-12-16T14:35:26.458Z"
         },
         {
           "id": "prd_amd-ryzen-7-9800x3d",
@@ -2071,7 +2364,7 @@
           "featured": 0,
           "is_demo": 0,
           "created_at": "2026-12-15T02:48:09.132Z",
-          "updated_at": "2026-12-15T03:51:12.756Z"
+          "updated_at": "2026-12-16T14:35:26.458Z"
         },
         {
           "id": "prd_apple-mac-mini-m4",
@@ -2106,11 +2399,11 @@
           "score_status": "rated",
           "score_confidence": "high",
           "score_updated_at": "2026-12-15T03:51:12.776Z",
-          "last_verified_at": "2026-12-12T16:48:11.033Z",
+          "last_verified_at": null,
           "featured": 0,
           "is_demo": 0,
           "created_at": "2026-12-12T15:37:30.075Z",
-          "updated_at": "2026-12-15T03:51:12.776Z"
+          "updated_at": "2026-12-16T14:35:26.458Z"
         },
         {
           "id": "prd_beelink-ser8",
@@ -2145,11 +2438,50 @@
           "score_status": "provisional",
           "score_confidence": "low",
           "score_updated_at": "2026-12-15T03:51:12.780Z",
-          "last_verified_at": "2026-12-12T16:48:11.033Z",
+          "last_verified_at": null,
           "featured": 0,
           "is_demo": 0,
           "created_at": "2026-12-12T15:37:30.075Z",
-          "updated_at": "2026-12-15T03:51:12.780Z"
+          "updated_at": "2026-12-16T14:35:26.458Z"
+        },
+        {
+          "id": "prd_ben3",
+          "slug": "ben3",
+          "name": "BEN3",
+          "company_id": "co_prama",
+          "category_slug": "local-ai-models",
+          "family": "BEN3",
+          "version": "0.1.0 (open generator)",
+          "status": "released",
+          "release_date": "2026-12-01",
+          "website": "https://github.com/PramaLLC/BEN3",
+          "docs_url": "https://huggingface.co/PramaLLC/BEN3",
+          "summary": "An open-weight image and video background removal model built on a DINOv3 ViT-B/16 encoder and a DPT-style decoder, with three candidate masks and a learned selection head.",
+          "description": "BEN3 (Background Erase Network) is developed by Prama LLC / BackgroundErase. The public release contains the multi-hypothesis generator, inference code and weights under the MIT licence. It outputs a foreground RGBA image and an 8-bit alpha mask, supports single and batched images, and can segment video to transparent WebM or a solid-background MP4. The full commercial model adds a proprietary second-stage fusion network that is not included in the public release.",
+          "pricing_model": "free",
+          "price_cents": null,
+          "price_currency": "USD",
+          "price_kind": null,
+          "price_period": null,
+          "price_verified_at": null,
+          "price_note": "Code and released generator weights are free under the MIT licence. The full commercial model and API are separately licensed and not priced publicly.",
+          "license": "MIT (code and released generator weights; subject to third-party terms)",
+          "platforms": "[\"Windows\",\"Linux\",\"macOS\"]",
+          "system_requirements": "Python 3.9+; PyTorch 2.1+ or ONNX Runtime; about 465 MB for the safetensors weights or 432 MB for the ONNX graph; 1024x1024 default input; ffmpeg for transparent WebM and audio muxing.",
+          "marketing_claims": "[{\"claim\":\"BEN3 is designed for high-quality foreground segmentation, fine-detail preservation, and efficient image and video processing.\",\"source\":\"https://github.com/PramaLLC/BEN3\",\"measurable\":false},{\"claim\":\"BEN3 supports single-image inference, batched image processing, transparent video generation, and background replacement.\",\"source\":\"https://github.com/PramaLLC/BEN3\",\"measurable\":true},{\"claim\":\"MHFNet achieves leading performance on the DIS5K benchmark.\",\"source\":\"https://arxiv.org/abs/2611.38399\",\"measurable\":true},{\"claim\":\"The FP32 ONNX graph takes a dynamic batch of 1024x1024 RGB images and returns three foreground masks and their ranking logits.\",\"source\":\"https://github.com/PramaLLC/BEN3\",\"measurable\":true}]",
+          "limitations": "[\"The public release is the hypothesis generator only. The proprietary fusion network that refines boundaries is not included.\",\"No graphical interface. It ships as a Python package and a small CLI.\",\"The dependency range allows transformers 5.x, but version 0.1.0 crashes on transformers 5.27.1 because DINOv3ViTModel no longer exposes rope_embeddings. Pinning transformers to 4.x fixes it.\",\"Default inference runs at 1024x1024. CPU-only inference is slow.\",\"Transparent and reflective objects, fine hair and fur edges are not always preserved.\"]",
+          "known_issues": "[\"Fresh install with transformers 5.x fails with AttributeError: DINOv3ViTModel object has no attribute rope_embeddings.\",\"Video output needs ffmpeg on PATH for transparent WebM and audio muxing.\"]",
+          "evaluation_scope": "labs_tested",
+          "rating_status": "unrated",
+          "spudscore": null,
+          "score_status": "unrated",
+          "score_confidence": "low",
+          "score_updated_at": null,
+          "last_verified_at": null,
+          "featured": 0,
+          "is_demo": 0,
+          "created_at": "2026-12-16T14:35:26.458Z",
+          "updated_at": "2026-12-17T10:30:56.562Z"
         },
         {
           "id": "prd_chatgpt-plus",
@@ -2184,11 +2516,11 @@
           "score_status": "provisional",
           "score_confidence": "low",
           "score_updated_at": "2026-12-15T03:51:12.765Z",
-          "last_verified_at": "2026-12-12T16:48:11.033Z",
+          "last_verified_at": null,
           "featured": 0,
           "is_demo": 0,
           "created_at": "2026-12-12T15:37:30.075Z",
-          "updated_at": "2026-12-15T03:51:12.765Z"
+          "updated_at": "2026-12-16T14:35:26.458Z"
         },
         {
           "id": "prd_claude-code",
@@ -2223,11 +2555,11 @@
           "score_status": "unrated",
           "score_confidence": "low",
           "score_updated_at": "2026-12-15T02:55:11.952Z",
-          "last_verified_at": "2026-12-12T16:48:11.033Z",
+          "last_verified_at": null,
           "featured": 1,
           "is_demo": 0,
           "created_at": "2026-12-12T15:37:30.075Z",
-          "updated_at": "2026-12-15T02:55:11.952Z"
+          "updated_at": "2026-12-16T14:35:26.458Z"
         },
         {
           "id": "prd_claude-pro",
@@ -2262,11 +2594,11 @@
           "score_status": "provisional",
           "score_confidence": "low",
           "score_updated_at": "2026-12-15T03:51:12.807Z",
-          "last_verified_at": "2026-12-12T16:48:11.033Z",
+          "last_verified_at": null,
           "featured": 0,
           "is_demo": 0,
           "created_at": "2026-12-12T15:37:30.075Z",
-          "updated_at": "2026-12-15T03:51:12.807Z"
+          "updated_at": "2026-12-16T14:35:26.458Z"
         },
         {
           "id": "prd_cline",
@@ -2305,7 +2637,7 @@
           "featured": 0,
           "is_demo": 0,
           "created_at": "2026-12-12T15:37:30.075Z",
-          "updated_at": "2026-12-15T02:55:11.853Z"
+          "updated_at": "2026-12-16T14:35:26.458Z"
         },
         {
           "id": "prd_cloudflare-workers",
@@ -2344,7 +2676,7 @@
           "featured": 0,
           "is_demo": 0,
           "created_at": "2026-12-12T15:37:30.075Z",
-          "updated_at": "2026-12-15T02:55:11.936Z"
+          "updated_at": "2026-12-16T14:35:26.458Z"
         },
         {
           "id": "prd_comfyui",
@@ -2383,7 +2715,7 @@
           "featured": 0,
           "is_demo": 0,
           "created_at": "2026-12-15T02:48:09.132Z",
-          "updated_at": "2026-12-15T02:55:11.798Z"
+          "updated_at": "2026-12-16T14:35:26.458Z"
         },
         {
           "id": "prd_continue",
@@ -2422,7 +2754,7 @@
           "featured": 0,
           "is_demo": 0,
           "created_at": "2026-12-12T15:37:30.075Z",
-          "updated_at": "2026-12-15T02:55:11.850Z"
+          "updated_at": "2026-12-16T14:35:26.458Z"
         },
         {
           "id": "prd_cursor",
@@ -2457,11 +2789,11 @@
           "score_status": "unrated",
           "score_confidence": "low",
           "score_updated_at": "2026-12-15T02:55:11.958Z",
-          "last_verified_at": "2026-12-12T16:48:11.033Z",
+          "last_verified_at": null,
           "featured": 1,
           "is_demo": 0,
           "created_at": "2026-12-12T15:37:30.075Z",
-          "updated_at": "2026-12-15T03:01:57.739Z"
+          "updated_at": "2026-12-16T14:35:26.458Z"
         },
         {
           "id": "prd_cybergeek-nano-l1",
@@ -2490,7 +2822,7 @@
           "marketing_claims": "[]",
           "limitations": "[\"Integrated Radeon graphics share system memory with the CPU and have no dedicated VRAM.\",\"Sold in several memory and storage configurations; a different unit is a different configuration.\"]",
           "known_issues": "[]",
-          "evaluation_scope": "not_tested",
+          "evaluation_scope": "labs_tested",
           "rating_status": "unrated",
           "spudscore": null,
           "score_status": "unrated",
@@ -2500,7 +2832,7 @@
           "featured": 0,
           "is_demo": 0,
           "created_at": "2026-12-15T11:05:40.702Z",
-          "updated_at": "2026-12-15T11:05:40.702Z"
+          "updated_at": "2026-12-17T10:30:56.562Z"
         },
         {
           "id": "prd_debian-12-bookworm",
@@ -2539,7 +2871,7 @@
           "featured": 0,
           "is_demo": 0,
           "created_at": "2026-12-15T02:48:09.132Z",
-          "updated_at": "2026-12-15T02:55:11.810Z"
+          "updated_at": "2026-12-16T14:35:26.458Z"
         },
         {
           "id": "prd_deepseek-r1",
@@ -2578,7 +2910,7 @@
           "featured": 0,
           "is_demo": 0,
           "created_at": "2026-12-12T15:37:30.075Z",
-          "updated_at": "2026-12-15T02:55:11.906Z"
+          "updated_at": "2026-12-16T14:35:26.458Z"
         },
         {
           "id": "prd_docker-engine",
@@ -2617,7 +2949,7 @@
           "featured": 0,
           "is_demo": 0,
           "created_at": "2026-12-12T15:37:30.075Z",
-          "updated_at": "2026-12-15T02:55:11.934Z"
+          "updated_at": "2026-12-16T14:35:26.458Z"
         },
         {
           "id": "prd_fly-io",
@@ -2656,7 +2988,7 @@
           "featured": 0,
           "is_demo": 0,
           "created_at": "2026-12-12T15:37:30.075Z",
-          "updated_at": "2026-12-15T02:55:11.939Z"
+          "updated_at": "2026-12-16T14:35:26.458Z"
         },
         {
           "id": "prd_framework-laptop-13",
@@ -2695,7 +3027,7 @@
           "featured": 0,
           "is_demo": 0,
           "created_at": "2026-12-15T02:48:09.132Z",
-          "updated_at": "2026-12-15T02:55:11.816Z"
+          "updated_at": "2026-12-16T14:35:26.458Z"
         },
         {
           "id": "prd_gemini-cli",
@@ -2734,7 +3066,7 @@
           "featured": 0,
           "is_demo": 0,
           "created_at": "2026-12-12T15:37:30.075Z",
-          "updated_at": "2026-12-15T02:55:11.890Z"
+          "updated_at": "2026-12-16T14:35:26.458Z"
         },
         {
           "id": "prd_gemma-3",
@@ -2773,7 +3105,7 @@
           "featured": 0,
           "is_demo": 0,
           "created_at": "2026-12-12T15:37:30.075Z",
-          "updated_at": "2026-12-15T02:55:11.909Z"
+          "updated_at": "2026-12-16T14:35:26.458Z"
         },
         {
           "id": "prd_github-copilot",
@@ -2808,11 +3140,11 @@
           "score_status": "unrated",
           "score_confidence": "low",
           "score_updated_at": "2026-12-15T02:55:11.955Z",
-          "last_verified_at": "2026-12-12T16:48:11.033Z",
+          "last_verified_at": null,
           "featured": 0,
           "is_demo": 0,
           "created_at": "2026-12-12T15:37:30.075Z",
-          "updated_at": "2026-12-15T03:01:57.725Z"
+          "updated_at": "2026-12-16T14:35:26.458Z"
         },
         {
           "id": "prd_google-ai-pro",
@@ -2851,7 +3183,7 @@
           "featured": 0,
           "is_demo": 0,
           "created_at": "2026-12-12T15:37:30.075Z",
-          "updated_at": "2026-12-15T03:01:57.730Z"
+          "updated_at": "2026-12-16T14:35:26.458Z"
         },
         {
           "id": "prd_hetzner-cloud",
@@ -2890,7 +3222,7 @@
           "featured": 0,
           "is_demo": 0,
           "created_at": "2026-12-12T15:37:30.075Z",
-          "updated_at": "2026-12-15T03:51:12.793Z"
+          "updated_at": "2026-12-16T14:35:26.458Z"
         },
         {
           "id": "prd_home-assistant",
@@ -2929,7 +3261,7 @@
           "featured": 0,
           "is_demo": 0,
           "created_at": "2026-12-12T15:37:30.075Z",
-          "updated_at": "2026-12-15T02:55:11.923Z"
+          "updated_at": "2026-12-16T14:35:26.458Z"
         },
         {
           "id": "prd_immich",
@@ -2968,7 +3300,7 @@
           "featured": 0,
           "is_demo": 0,
           "created_at": "2026-12-12T15:37:30.075Z",
-          "updated_at": "2026-12-15T02:55:11.926Z"
+          "updated_at": "2026-12-16T14:35:26.458Z"
         },
         {
           "id": "prd_intel-arc-b570",
@@ -3007,7 +3339,7 @@
           "featured": 0,
           "is_demo": 0,
           "created_at": "2026-12-15T02:48:09.132Z",
-          "updated_at": "2026-12-15T03:51:12.803Z"
+          "updated_at": "2026-12-16T14:35:26.458Z"
         },
         {
           "id": "prd_intel-arc-b580",
@@ -3029,7 +3361,7 @@
           "price_kind": "msrp_launch",
           "price_period": "one_time",
           "price_verified_at": "2026-12-15",
-          "price_note": "Launch price ($249) confirmed against Intel's 3 December 2024 announcement on 15 December 2026. Not re-verified against current retail prices.",
+          "price_note": "Launch MSRP as published by the maker. Not re-verified against current retail prices.",
           "license": "Proprietary hardware",
           "platforms": "[\"Windows\",\"Linux\"]",
           "system_requirements": "PCIe slot and a power supply with an 8-pin connector.",
@@ -3042,11 +3374,11 @@
           "score_status": "rated",
           "score_confidence": "moderate",
           "score_updated_at": "2026-12-15T03:51:12.785Z",
-          "last_verified_at": "2026-12-12T16:48:11.033Z",
+          "last_verified_at": null,
           "featured": 0,
           "is_demo": 0,
           "created_at": "2026-12-12T15:37:30.075Z",
-          "updated_at": "2026-12-15T03:51:12.785Z"
+          "updated_at": "2026-12-16T14:35:26.458Z"
         },
         {
           "id": "prd_jellyfin",
@@ -3085,7 +3417,7 @@
           "featured": 0,
           "is_demo": 0,
           "created_at": "2026-12-12T15:37:30.075Z",
-          "updated_at": "2026-12-15T02:55:11.928Z"
+          "updated_at": "2026-12-16T14:35:26.458Z"
         },
         {
           "id": "prd_llama-3-3-70b",
@@ -3124,7 +3456,7 @@
           "featured": 0,
           "is_demo": 0,
           "created_at": "2026-12-12T15:37:30.075Z",
-          "updated_at": "2026-12-15T02:55:11.900Z"
+          "updated_at": "2026-12-16T14:35:26.458Z"
         },
         {
           "id": "prd_llama-cpp",
@@ -3163,7 +3495,7 @@
           "featured": 0,
           "is_demo": 0,
           "created_at": "2026-12-15T02:48:09.132Z",
-          "updated_at": "2026-12-15T02:55:11.801Z"
+          "updated_at": "2026-12-16T14:35:26.458Z"
         },
         {
           "id": "prd_lm-studio",
@@ -3202,7 +3534,7 @@
           "featured": 0,
           "is_demo": 0,
           "created_at": "2026-12-12T15:37:30.075Z",
-          "updated_at": "2026-12-15T02:55:11.898Z"
+          "updated_at": "2026-12-16T14:35:26.458Z"
         },
         {
           "id": "prd_minisforum-um790-pro",
@@ -3241,7 +3573,7 @@
           "featured": 0,
           "is_demo": 0,
           "created_at": "2026-12-12T15:37:30.075Z",
-          "updated_at": "2026-12-15T02:55:11.918Z"
+          "updated_at": "2026-12-16T14:35:26.458Z"
         },
         {
           "id": "prd_mistral-small-3",
@@ -3280,7 +3612,7 @@
           "featured": 0,
           "is_demo": 0,
           "created_at": "2026-12-12T15:37:30.075Z",
-          "updated_at": "2026-12-15T02:55:11.911Z"
+          "updated_at": "2026-12-16T14:35:26.458Z"
         },
         {
           "id": "prd_neovim",
@@ -3319,7 +3651,7 @@
           "featured": 0,
           "is_demo": 0,
           "created_at": "2026-12-15T02:48:09.132Z",
-          "updated_at": "2026-12-15T02:55:11.804Z"
+          "updated_at": "2026-12-16T14:35:26.458Z"
         },
         {
           "id": "prd_nvidia-geforce-rtx-4060",
@@ -3341,7 +3673,7 @@
           "price_kind": "msrp_launch",
           "price_period": "one_time",
           "price_verified_at": "2026-12-15",
-          "price_note": "Launch MSRP ($299) confirmed against the June 2023 NVIDIA announcement on 15 December 2026. Not re-verified against current retail prices.",
+          "price_note": "Launch MSRP as published by the maker. Not re-verified against current retail prices.",
           "license": "Proprietary hardware",
           "platforms": "[\"Windows\",\"Linux\"]",
           "system_requirements": "PCIe x16 slot and a power supply with a single 8-pin connector.",
@@ -3354,11 +3686,11 @@
           "score_status": "rated",
           "score_confidence": "high",
           "score_updated_at": "2026-12-15T03:51:12.811Z",
-          "last_verified_at": "2026-12-12T16:48:11.033Z",
+          "last_verified_at": null,
           "featured": 0,
           "is_demo": 0,
           "created_at": "2026-12-12T15:37:30.075Z",
-          "updated_at": "2026-12-15T03:51:12.811Z"
+          "updated_at": "2026-12-16T14:35:26.458Z"
         },
         {
           "id": "prd_nvidia-geforce-rtx-4070-super",
@@ -3380,7 +3712,7 @@
           "price_kind": "msrp_launch",
           "price_period": "one_time",
           "price_verified_at": "2026-12-15",
-          "price_note": "Launch MSRP ($599) confirmed against the January 2024 NVIDIA announcement on 15 December 2026. Not re-verified against current retail prices.",
+          "price_note": "Launch MSRP as published by the maker. Not re-verified against current retail prices.",
           "license": "Proprietary hardware",
           "platforms": "[\"Windows\",\"Linux\"]",
           "system_requirements": "PCIe x16 slot and a power supply sized for a 220W card.",
@@ -3393,11 +3725,11 @@
           "score_status": "rated",
           "score_confidence": "high",
           "score_updated_at": "2026-12-15T03:51:12.771Z",
-          "last_verified_at": "2026-12-12T16:48:11.033Z",
+          "last_verified_at": null,
           "featured": 0,
           "is_demo": 0,
           "created_at": "2026-12-12T15:37:30.075Z",
-          "updated_at": "2026-12-15T03:51:12.771Z"
+          "updated_at": "2026-12-16T14:35:26.458Z"
         },
         {
           "id": "prd_nvidia-geforce-rtx-4090",
@@ -3419,7 +3751,7 @@
           "price_kind": "msrp_launch",
           "price_period": "one_time",
           "price_verified_at": "2026-12-15",
-          "price_note": "Launch MSRP ($1,599) confirmed against the August 2022 NVIDIA announcement on 15 December 2026. Not re-verified against current retail prices.",
+          "price_note": "Launch MSRP as published by the maker. Not re-verified against current retail prices.",
           "license": "Proprietary hardware",
           "platforms": "[\"Windows\",\"Linux\"]",
           "system_requirements": "PCIe x16 slot, 850W or higher power supply recommended by NVIDIA, three 8-pin or 12VHPWR power.",
@@ -3436,7 +3768,7 @@
           "featured": 1,
           "is_demo": 0,
           "created_at": "2026-12-12T15:37:30.075Z",
-          "updated_at": "2026-12-15T03:01:57.731Z"
+          "updated_at": "2026-12-16T14:35:26.458Z"
         },
         {
           "id": "prd_nvidia-geforce-rtx-5070",
@@ -3458,7 +3790,7 @@
           "price_kind": "msrp_launch",
           "price_period": "one_time",
           "price_verified_at": "2026-12-15",
-          "price_note": "Launch MSRP ($549) confirmed against the January 2025 NVIDIA announcement on 15 December 2026. Not re-verified against current retail prices.",
+          "price_note": "Launch MSRP as published by the maker. Not re-verified against current retail prices.",
           "license": "Proprietary hardware",
           "platforms": "[\"Windows\",\"Linux\"]",
           "system_requirements": "PCIe x16 slot and a power supply sized for a 250W card.",
@@ -3475,7 +3807,7 @@
           "featured": 0,
           "is_demo": 0,
           "created_at": "2026-12-12T15:37:30.075Z",
-          "updated_at": "2026-12-15T03:51:12.816Z"
+          "updated_at": "2026-12-16T14:35:26.458Z"
         },
         {
           "id": "prd_nvidia-geforce-rtx-5090",
@@ -3514,7 +3846,7 @@
           "featured": 1,
           "is_demo": 0,
           "created_at": "2026-12-15T02:48:09.132Z",
-          "updated_at": "2026-12-15T03:51:12.789Z"
+          "updated_at": "2026-12-16T14:35:26.458Z"
         },
         {
           "id": "prd_nvidia-jetson-orin-nano-super-developer-kit",
@@ -3553,7 +3885,7 @@
           "featured": 0,
           "is_demo": 0,
           "created_at": "2026-12-15T02:48:09.132Z",
-          "updated_at": "2026-12-15T02:55:11.819Z"
+          "updated_at": "2026-12-16T14:35:26.458Z"
         },
         {
           "id": "prd_ollama",
@@ -3588,11 +3920,11 @@
           "score_status": "unrated",
           "score_confidence": "low",
           "score_updated_at": "2026-12-15T02:55:11.960Z",
-          "last_verified_at": "2026-12-12T16:48:11.033Z",
+          "last_verified_at": null,
           "featured": 0,
           "is_demo": 0,
           "created_at": "2026-12-12T15:37:30.075Z",
-          "updated_at": "2026-12-15T02:55:11.960Z"
+          "updated_at": "2026-12-16T14:35:26.458Z"
         },
         {
           "id": "prd_openai-codex-cli",
@@ -3631,7 +3963,7 @@
           "featured": 0,
           "is_demo": 0,
           "created_at": "2026-12-12T15:37:30.075Z",
-          "updated_at": "2026-12-15T02:55:11.887Z"
+          "updated_at": "2026-12-16T14:35:26.458Z"
         },
         {
           "id": "prd_openhands",
@@ -3670,7 +4002,7 @@
           "featured": 0,
           "is_demo": 0,
           "created_at": "2026-12-15T02:48:09.132Z",
-          "updated_at": "2026-12-15T02:55:11.794Z"
+          "updated_at": "2026-12-16T14:35:26.458Z"
         },
         {
           "id": "prd_oracle-cloud-free-tier",
@@ -3709,7 +4041,7 @@
           "featured": 0,
           "is_demo": 0,
           "created_at": "2026-12-12T15:37:30.075Z",
-          "updated_at": "2026-12-15T02:55:11.941Z"
+          "updated_at": "2026-12-16T14:35:26.458Z"
         },
         {
           "id": "prd_orange-pi-5",
@@ -3744,11 +4076,11 @@
           "score_status": "unrated",
           "score_confidence": "low",
           "score_updated_at": "2026-12-15T02:55:11.950Z",
-          "last_verified_at": "2026-12-12T16:48:11.033Z",
+          "last_verified_at": null,
           "featured": 0,
           "is_demo": 0,
           "created_at": "2026-12-12T15:37:30.075Z",
-          "updated_at": "2026-12-15T02:55:11.950Z"
+          "updated_at": "2026-12-16T14:35:26.458Z"
         },
         {
           "id": "prd_perplexity-pro",
@@ -3765,7 +4097,7 @@
           "summary": "A paid tier of the Perplexity answer engine, with more searches, selectable models and file analysis.",
           "description": "Perplexity answers questions with cited web sources. The Pro tier raises limits and adds access to more models and file analysis. Its usefulness depends on whether the cited sources actually support the answer, which is exactly what our claim checks examine.",
           "pricing_model": "subscription",
-          "price_cents": 1700,
+          "price_cents": 2000,
           "price_currency": "USD",
           "price_kind": "list",
           "price_period": "month",
@@ -3787,7 +4119,7 @@
           "featured": 0,
           "is_demo": 0,
           "created_at": "2026-12-12T15:37:30.075Z",
-          "updated_at": "2026-12-15T03:01:57.740Z"
+          "updated_at": "2026-12-16T14:35:26.458Z"
         },
         {
           "id": "prd_proxmox-ve",
@@ -3826,7 +4158,7 @@
           "featured": 0,
           "is_demo": 0,
           "created_at": "2026-12-12T15:37:30.075Z",
-          "updated_at": "2026-12-15T02:55:11.921Z"
+          "updated_at": "2026-12-16T14:35:26.458Z"
         },
         {
           "id": "prd_qwen2-5-coder-32b",
@@ -3865,7 +4197,7 @@
           "featured": 0,
           "is_demo": 0,
           "created_at": "2026-12-12T15:37:30.075Z",
-          "updated_at": "2026-12-15T02:55:11.903Z"
+          "updated_at": "2026-12-16T14:35:26.458Z"
         },
         {
           "id": "prd_raspberry-pi-4-model-b",
@@ -3904,7 +4236,7 @@
           "featured": 0,
           "is_demo": 0,
           "created_at": "2026-12-15T02:48:09.132Z",
-          "updated_at": "2026-12-15T03:01:57.742Z"
+          "updated_at": "2026-12-16T14:35:26.458Z"
         },
         {
           "id": "prd_raspberry-pi-5-8gb",
@@ -3939,11 +4271,11 @@
           "score_status": "rated",
           "score_confidence": "moderate",
           "score_updated_at": "2026-12-15T03:51:12.751Z",
-          "last_verified_at": "2026-12-12T16:48:11.033Z",
+          "last_verified_at": null,
           "featured": 1,
           "is_demo": 0,
           "created_at": "2026-12-12T15:37:30.075Z",
-          "updated_at": "2026-12-15T03:51:12.751Z"
+          "updated_at": "2026-12-16T14:35:26.458Z"
         },
         {
           "id": "prd_raspberry-pi-pico-2",
@@ -3982,7 +4314,7 @@
           "featured": 0,
           "is_demo": 0,
           "created_at": "2026-12-15T02:48:09.132Z",
-          "updated_at": "2026-12-15T02:55:11.822Z"
+          "updated_at": "2026-12-16T14:35:26.458Z"
         },
         {
           "id": "prd_raspberry-pi-zero-2-w",
@@ -4004,7 +4336,7 @@
           "price_kind": "msrp_launch",
           "price_period": "one_time",
           "price_verified_at": null,
-          "price_note": "Launch MSRP as published by the maker. Not re-verified against current retail prices.",
+          "price_note": "Launch price of $15 in October 2021. Raspberry Pi raised list prices in 2025 and 2026, so this is the launch price and not a current retail quote.",
           "license": "Proprietary hardware",
           "platforms": "[\"Raspberry Pi OS\",\"Linux\"]",
           "system_requirements": "5V micro-USB power supply and microSD card.",
@@ -4017,11 +4349,11 @@
           "score_status": "unrated",
           "score_confidence": "low",
           "score_updated_at": "2026-12-15T02:55:11.946Z",
-          "last_verified_at": "2026-12-12T16:48:11.033Z",
+          "last_verified_at": null,
           "featured": 0,
           "is_demo": 0,
           "created_at": "2026-12-12T15:37:30.075Z",
-          "updated_at": "2026-12-15T02:55:11.946Z"
+          "updated_at": "2026-12-16T14:35:26.458Z"
         },
         {
           "id": "prd_samsung-990-pro-2tb",
@@ -4060,7 +4392,7 @@
           "featured": 0,
           "is_demo": 0,
           "created_at": "2026-12-15T02:48:09.132Z",
-          "updated_at": "2026-12-15T02:55:11.833Z"
+          "updated_at": "2026-12-16T14:35:26.458Z"
         },
         {
           "id": "prd_synology-diskstation-ds923-plus",
@@ -4099,7 +4431,7 @@
           "featured": 0,
           "is_demo": 0,
           "created_at": "2026-12-15T02:48:09.132Z",
-          "updated_at": "2026-12-15T02:55:11.830Z"
+          "updated_at": "2026-12-16T14:35:26.458Z"
         },
         {
           "id": "prd_truenas-scale",
@@ -4138,7 +4470,7 @@
           "featured": 0,
           "is_demo": 0,
           "created_at": "2026-12-12T15:37:30.075Z",
-          "updated_at": "2026-12-15T02:55:11.932Z"
+          "updated_at": "2026-12-16T14:35:26.458Z"
         },
         {
           "id": "prd_ubiquiti-unifi-u6-pro",
@@ -4177,7 +4509,7 @@
           "featured": 0,
           "is_demo": 0,
           "created_at": "2026-12-15T02:48:09.132Z",
-          "updated_at": "2026-12-15T02:55:11.828Z"
+          "updated_at": "2026-12-16T14:35:26.458Z"
         },
         {
           "id": "prd_ubuntu-24-04-lts",
@@ -4216,7 +4548,7 @@
           "featured": 0,
           "is_demo": 0,
           "created_at": "2026-12-15T02:48:09.132Z",
-          "updated_at": "2026-12-15T02:55:11.814Z"
+          "updated_at": "2026-12-16T14:35:26.458Z"
         },
         {
           "id": "prd_vercel",
@@ -4255,7 +4587,7 @@
           "featured": 0,
           "is_demo": 0,
           "created_at": "2026-12-12T15:37:30.075Z",
-          "updated_at": "2026-12-15T02:55:11.944Z"
+          "updated_at": "2026-12-16T14:35:26.458Z"
         },
         {
           "id": "prd_visual-studio-code",
@@ -4294,7 +4626,7 @@
           "featured": 0,
           "is_demo": 0,
           "created_at": "2026-12-15T02:48:09.132Z",
-          "updated_at": "2026-12-15T02:55:11.807Z"
+          "updated_at": "2026-12-16T14:35:26.458Z"
         }
       ]
     },
@@ -4838,6 +5170,116 @@
           "group_name": "Connectivity",
           "source_id": null,
           "sort_order": 5
+        },
+        {
+          "id": "spc_ben3_0",
+          "product_id": "prd_ben3",
+          "spec_key": "architecture",
+          "label": "Architecture",
+          "value": "DINOv3 ViT-B/16 encoder with a DPT-style multi-scale decoder",
+          "unit": null,
+          "group_name": "Model",
+          "source_id": null,
+          "sort_order": 0
+        },
+        {
+          "id": "spc_ben3_1",
+          "product_id": "prd_ben3",
+          "spec_key": "candidates",
+          "label": "Candidate masks",
+          "value": "3 hypotheses per image, selected by an auxiliary score head",
+          "unit": null,
+          "group_name": "Model",
+          "source_id": null,
+          "sort_order": 1
+        },
+        {
+          "id": "spc_ben3_2",
+          "product_id": "prd_ben3",
+          "spec_key": "input",
+          "label": "Default input size",
+          "value": "1024x1024 RGB",
+          "unit": null,
+          "group_name": "Model",
+          "source_id": null,
+          "sort_order": 2
+        },
+        {
+          "id": "spc_ben3_3",
+          "product_id": "prd_ben3",
+          "spec_key": "output",
+          "label": "Output",
+          "value": "Foreground RGBA image and 8-bit alpha mask",
+          "unit": null,
+          "group_name": "Model",
+          "source_id": null,
+          "sort_order": 3
+        },
+        {
+          "id": "spc_ben3_4",
+          "product_id": "prd_ben3",
+          "spec_key": "image",
+          "label": "Image inference",
+          "value": "Single image or batch (Python API)",
+          "unit": null,
+          "group_name": "Model",
+          "source_id": null,
+          "sort_order": 4
+        },
+        {
+          "id": "spc_ben3_5",
+          "product_id": "prd_ben3",
+          "spec_key": "video",
+          "label": "Video inference",
+          "value": "Batched frame inference; transparent VP9 WebM or composited MP4",
+          "unit": null,
+          "group_name": "Model",
+          "source_id": null,
+          "sort_order": 5
+        },
+        {
+          "id": "spc_ben3_6",
+          "product_id": "prd_ben3",
+          "spec_key": "backends",
+          "label": "Inference backends",
+          "value": "PyTorch (CPU or CUDA) and ONNX Runtime (CPU or CUDA)",
+          "unit": null,
+          "group_name": "Software",
+          "source_id": null,
+          "sort_order": 6
+        },
+        {
+          "id": "spc_ben3_7",
+          "product_id": "prd_ben3",
+          "spec_key": "weights",
+          "label": "Weights files",
+          "value": "ben3.safetensors 464,466,072 bytes; ben3.onnx 431,727,379 bytes; ben3.pth 464,534,494 bytes",
+          "unit": null,
+          "group_name": "Software",
+          "source_id": null,
+          "sort_order": 7
+        },
+        {
+          "id": "spc_ben3_8",
+          "product_id": "prd_ben3",
+          "spec_key": "license",
+          "label": "Licence",
+          "value": "MIT (code and released generator weights; subject to third-party terms)",
+          "unit": null,
+          "group_name": "Software",
+          "source_id": null,
+          "sort_order": 8
+        },
+        {
+          "id": "spc_ben3_9",
+          "product_id": "prd_ben3",
+          "spec_key": "python",
+          "label": "Python",
+          "value": "3.9+ (tested on 3.12)",
+          "unit": null,
+          "group_name": "Software",
+          "source_id": null,
+          "sort_order": 9
         },
         {
           "id": "spc_chatgpt-plus_0",
@@ -7866,7 +8308,7 @@
           "kind": "msrp_launch",
           "recorded_at": "2024-11-08T00:00:00Z",
           "source_url": "https://www.apple.com/mac-mini/",
-          "note": "Base configuration launch price. Memory and storage upgrades are priced separately and cannot be added later."
+          "note": "Base configuration launch price ($599), checked 15 December 2026. Memory and storage upgrades are priced separately and cannot be added later."
         },
         {
           "id": "prc_chatgpt-plus_msrp",
@@ -7877,7 +8319,7 @@
           "kind": "msrp_launch",
           "recorded_at": "2023-02-01T00:00:00Z",
           "source_url": "https://chatgpt.com",
-          "note": "List price at the time of writing. Regional pricing and taxes vary."
+          "note": "US list price for Plus, checked against OpenAI's pricing page via price trackers on 15 December 2026. Regional pricing and taxes vary."
         },
         {
           "id": "prc_claude-pro_msrp",
@@ -7888,7 +8330,7 @@
           "kind": "msrp_launch",
           "recorded_at": "2023-09-07T00:00:00Z",
           "source_url": "https://claude.ai",
-          "note": "Monthly list price at the time of writing; annual billing is discounted."
+          "note": "US list price for Pro billed monthly ($17/month when billed annually), checked 15 December 2026."
         },
         {
           "id": "prc_framework-laptop-13_msrp",
@@ -7910,7 +8352,7 @@
           "kind": "msrp_launch",
           "recorded_at": "2021-06-29T00:00:00Z",
           "source_url": "https://github.com/features/copilot",
-          "note": "Individual Pro plan list price at the time of writing. Business and Enterprise plans are priced separately."
+          "note": "Individual Pro plan list price ($10/month), checked against GitHub's Copilot plans page on 15 December 2026. Other tiers exist: Pro+ $39, Max $100, Business $19 per seat."
         },
         {
           "id": "prc_google-ai-pro_msrp",
@@ -7921,7 +8363,7 @@
           "kind": "msrp_launch",
           "recorded_at": "2024-02-08T00:00:00Z",
           "source_url": "https://one.google.com/about/ai-premium/",
-          "note": "Monthly list price at the time of writing. The plan was renamed from Google One AI Premium / Gemini Advanced."
+          "note": "US list price of $19.99 per month, checked 15 December 2026. The plan was renamed from Google One AI Premium / Gemini Advanced."
         },
         {
           "id": "prc_intel-arc-b570_msrp",
@@ -8014,24 +8456,24 @@
         {
           "id": "prc_raspberry-pi-4-model-b_msrp",
           "product_id": "prd_raspberry-pi-4-model-b",
-          "price_cents": 3500,
+          "price_cents": 4500,
           "currency": "USD",
           "period": "one_time",
           "kind": "msrp_launch",
           "recorded_at": "2019-06-24T00:00:00Z",
           "source_url": "https://www.raspberrypi.com/products/raspberry-pi-4-model-b/",
-          "note": "Launch price of the 1GB model ($35) in June 2019. The 2GB, 4GB and 8GB variants cost more; the 8GB model launched at $75 in May 2020. Checked 15 December 2026."
+          "note": "Launch price of the 1GB model was $35 in June 2019. Raspberry Pi's product brief listed the 1GB model at $45 when checked on 15 December 2026; the 8GB model launched at $75 in May 2020."
         },
         {
           "id": "prc_raspberry-pi-5-8gb_msrp",
           "product_id": "prd_raspberry-pi-5-8gb",
-          "price_cents": 8000,
+          "price_cents": 17500,
           "currency": "USD",
           "period": "one_time",
           "kind": "msrp_launch",
           "recorded_at": "2023-10-23T00:00:00Z",
           "source_url": "https://www.raspberrypi.com/products/raspberry-pi-5/",
-          "note": "Launch MSRP as published by the maker. Not re-verified against current retail prices."
+          "note": "Launch price was $80 in October 2023. Raspberry Pi's product brief listed the 8GB model at $175 when checked on 15 December 2026, after memory-price increases during 2025 and 2026."
         },
         {
           "id": "prc_raspberry-pi-pico-2_msrp",
@@ -8053,7 +8495,7 @@
           "kind": "msrp_launch",
           "recorded_at": "2021-10-28T00:00:00Z",
           "source_url": "https://www.raspberrypi.com/products/raspberry-pi-zero-2-w/",
-          "note": "Launch MSRP as published by the maker. Not re-verified against current retail prices."
+          "note": "Launch price of $15 in October 2021. Raspberry Pi raised list prices in 2025 and 2026, so this is the launch price and not a current retail quote."
         },
         {
           "id": "prc_samsung-990-pro-2tb_msrp",
@@ -9282,6 +9724,58 @@
           "product_id": "prd_apple-mac-mini-m4",
           "claim": "Delivers up to 6x the performance of the best-selling Intel Core i7 Mac mini.",
           "claim_source_url": "https://www.apple.com/newsroom/",
+          "status": "insufficient_evidence",
+          "measured": null,
+          "evidence": null,
+          "evidence_source_url": null,
+          "checked_at": null,
+          "reviewer_note": "Recorded from the maker's own material. Not yet checked against independent evidence.",
+          "is_demo": 0
+        },
+        {
+          "id": "clm_ben3_0",
+          "product_id": "prd_ben3",
+          "claim": "BEN3 is designed for high-quality foreground segmentation, fine-detail preservation, and efficient image and video processing.",
+          "claim_source_url": "https://github.com/PramaLLC/BEN3",
+          "status": "insufficient_evidence",
+          "measured": null,
+          "evidence": null,
+          "evidence_source_url": null,
+          "checked_at": null,
+          "reviewer_note": "Recorded from the maker's own material. Not yet checked against independent evidence.",
+          "is_demo": 0
+        },
+        {
+          "id": "clm_ben3_1",
+          "product_id": "prd_ben3",
+          "claim": "BEN3 supports single-image inference, batched image processing, transparent video generation, and background replacement.",
+          "claim_source_url": "https://github.com/PramaLLC/BEN3",
+          "status": "insufficient_evidence",
+          "measured": null,
+          "evidence": null,
+          "evidence_source_url": null,
+          "checked_at": null,
+          "reviewer_note": "Recorded from the maker's own material. Not yet checked against independent evidence.",
+          "is_demo": 0
+        },
+        {
+          "id": "clm_ben3_2",
+          "product_id": "prd_ben3",
+          "claim": "MHFNet achieves leading performance on the DIS5K benchmark.",
+          "claim_source_url": "https://arxiv.org/abs/2611.38399",
+          "status": "insufficient_evidence",
+          "measured": null,
+          "evidence": null,
+          "evidence_source_url": null,
+          "checked_at": null,
+          "reviewer_note": "Recorded from the maker's own material. Not yet checked against independent evidence.",
+          "is_demo": 0
+        },
+        {
+          "id": "clm_ben3_3",
+          "product_id": "prd_ben3",
+          "claim": "The FP32 ONNX graph takes a dynamic batch of 1024x1024 RGB images and returns three foreground masks and their ranking logits.",
+          "claim_source_url": "https://github.com/PramaLLC/BEN3",
           "status": "insufficient_evidence",
           "measured": null,
           "evidence": null,
@@ -13808,6 +14302,26 @@
       ],
       "rows": [
         {
+          "id": "exp_ben3-background-erase-network",
+          "slug": "ben3-background-erase-network",
+          "title": "BEN3 CPU background removal: speed and memory on a laptop",
+          "question": "How fast does BEN3's open generator remove backgrounds on a laptop CPU, and how much memory does each inference backend need?",
+          "status": "completed",
+          "hardware": "{\"machine_id\":\"potato-labs-unit-1\",\"product\":\"CyberGeek Nano L1\",\"cpu\":\"AMD Ryzen 7 5700U with Radeon Graphics\",\"cpu_cores\":8,\"cpu_threads\":16,\"ram\":\"32 GB DDR4-3200 installed (2 x 16 GB A-DATA); 28.89 GB usable\",\"gpu\":\"AMD Radeon Graphics (integrated, shared memory)\",\"gpu_driver\":\"31.0.21923.11000\",\"storage\":\"ADATA LEGEND 700 GOLD 1 TB NVMe (system drive); weights and checkout on external USB drive\",\"firmware\":\"L1 1.03 (BIOS release 2023-11-26)\",\"os\":\"Microsoft Windows 11 Pro 64-bit (10.0.26300)\"}",
+          "software": "{\"runtime\":\"Python 3.12.10\",\"pytorch\":\"PyTorch 2.15.0+cpu\",\"transformers\":\"4.57.6\",\"onnxruntime\":\"ONNX Runtime 1.32.0\",\"opencv\":\"OpenCV 5.1.0\",\"pillow\":\"Pillow 13.0.0\",\"ben3\":\"ben3 0.1.0 (open generator weights, MIT)\",\"harness\":\"Potato Labs BEN3 image benchmark harness 1.0.0\"}",
+          "methodology": "Five original benchmark rows were imported from one session on the CyberGeek Nano L1 (machine potato-labs-unit-1) on 16 December 2026. Single-image inference at 1024x1024 was timed with the Potato Labs BEN3 image benchmark harness: one untimed warm-up, then three timed runs on the same product photo (product-deodorant.jpg, 1023x608 resized to 1024x1024), once with PyTorch 2.15.0+cpu and once with ONNX Runtime 1.32.0. The reported value is the median of the three runs. Peak working set for each backend was measured in a fresh process with one model load, one warm-up and one timed image using Windows GetProcessMemoryInfo (PeakWorkingSetSize). Video throughput was one segment_video run on a 36-frame 640x360 synthetic clip at batch 4 with PyTorch; the wall time covers decode, inference, encode and disk writes. Raw output logs, tool configs and model SHA-256 digests are archived under data/labs/results/raw/ben3-cybergeek-l1-2026-12-16/.",
+          "dataset": "The five imported rows use the five-product photo product-deodorant.jpg for image inference and peak memory, and a 36-frame 640x360 synthetic clip for video. The wider review used 19 test images (ordinary photographs, product photography, human hair, animal fur, complex backgrounds, transparent and reflective objects and a failure case) plus six original synthetic images with ground-truth masks. Input sources and licences are listed in public/media/reviews/ben3/inputs/sources.json; original inputs, outputs and comparisons are in public/media/reviews/ben3/.",
+          "results": "Measured medians and single runs, all preliminary: single 1024x1024 image — PyTorch 14.801 s (median of 3), ONNX Runtime 11.510 s (median of 3); peak working set — PyTorch 2.464 GB, ONNX Runtime 2.840 GB (one fresh process each); video — 0.0956 fps for a 36-frame 640x360 clip at batch 4 with PyTorch (single run). Masks from the two backends matched on all 19 review images (minimum IoU 1.0000). Full 19-image medians and the rembg comparison are in the BEN3 review article.",
+          "limitations": "One machine, one Windows install, one session on 16 December 2026; every row is preliminary until a second independent machine reproduces the same test and configuration. Peak memory rows are single runs, not medians. Video throughput is a single run and includes decode, encode and disk I/O; peak working set during the video runs was 5.747 GB. ONNX model load time varied with disk cache (0.88-12.35 s). CPU-only results at 1024x1024; GPU inference was not tested. These rows do not enter a SpudScore.",
+          "repro": "Raw logs and the results file are in data/labs/results/. Re-import with bun run scripts/import-lab-results.ts --file data/labs/results/ben3-cybergeek-l1-2026-12-16.json (dry run) and then --live. A second independent machine with the same hardware identity and configuration promotes matching rows to reproduced. Review scripts and comparison media are in public/media/reviews/ben3/.",
+          "artifacts": "{\"results_file\":\"data/labs/results/ben3-cybergeek-l1-2026-12-16.json\",\"raw_logs\":\"data/labs/results/raw/ben3-cybergeek-l1-2026-12-16/\",\"chart\":\"/img/editorial/charts/ben3-labs-benchmarks-2026.svg\",\"review_media\":\"public/media/reviews/ben3/\",\"review_article\":\"/article/ben3-background-erase-network-cpu-review\"}",
+          "code_url": null,
+          "experiment_date": "2026-12-16",
+          "verification": "preliminary",
+          "is_demo": 0,
+          "created_at": "2026-12-17T10:30:56.562Z"
+        },
+        {
           "id": "exp_cybergeek-l1-platform-baseline-2026-12",
           "slug": "cybergeek-l1-platform-baseline-2026-12",
           "title": "CyberGeek L1 platform baseline: memory, storage, compression and build speed",
@@ -13899,6 +14413,33 @@
       ],
       "rows": [
         {
+          "id": "03045a2d-d8a4-4b8e-ab51-ac555a6bad1c",
+          "product_id": "prd_ben3",
+          "experiment_id": "exp_ben3-background-erase-network",
+          "source_id": null,
+          "test_key": "ai.image_inference_seconds",
+          "test_label": "Local image model inference time",
+          "metric": "Median wall-clock time to process one image at the recorded input size",
+          "value": 11.51,
+          "unit": "s",
+          "config": "{\"tool\":\"Potato Labs BEN3 image benchmark harness\",\"tool_version\":\"1.0.0\",\"runtime\":\"ONNX Runtime 1.32.0\",\"model\":\"BEN3 0.1.0 open generator, ben3.onnx\",\"model_sha256\":\"a8aee342cb7742e95cf1a3251201608e0978701c6ddc39598ca1b6fce7ccd4f3\",\"backend\":\"onnx\",\"device\":\"cpu\",\"input_size\":\"1024x1024\",\"image\":\"product-deodorant.jpg (1023x608), five-product photo, resized to 1024x1024\",\"warmup_runs\":1,\"runs\":3}",
+          "verification": "preliminary",
+          "is_demo": 0,
+          "recorded_at": "2026-12-16T14:04:31.000Z",
+          "lab_run_id": "lab_d3b8367c823b82327ca6cfa9",
+          "environment_json": "{\"machine_id\":\"potato-labs-unit-1\",\"cpu\":\"AMD Ryzen 7 5700U with Radeon Graphics\",\"cpu_cores\":8,\"cpu_threads\":16,\"ram_gb\":28.89,\"ram_type\":\"DDR4\",\"ram_speed_mt\":3200,\"gpu\":\"AMD Radeon Graphics (integrated, shared memory)\",\"gpu_driver\":\"31.0.21923.11000\",\"os\":\"Microsoft Windows 11 Pro 64-bit (10.0.26300)\",\"kernel\":\"10.0.26300\",\"firmware\":\"L1 1.03 (BIOS release 2023-11-26)\",\"storage_device\":\"ADATA LEGEND 700 GOLD 1 TB NVMe (system drive); weights and checkout on external USB drive\",\"software_versions\":\"Python 3.12.10; PyTorch 2.15.0+cpu; transformers 4.57.6; ONNX Runtime 1.32.0; OpenCV 5.1.0; Pillow 13.0.0; ben3 0.1.0; pip 26.3.1\",\"thermal_note\":\"ambient not measured; cooling as shipped; runs sequential on otherwise idle machine\",\"gpu_vram_gb\":0}",
+          "config_key": "c681cc646ecdae470e64b52f754bbd331a8ffa91efa748d443f4c67296317fff",
+          "hardware_key": "37d18b7f457265cb2368bf038c3deacde38b6d0be8a39af969898843e2d9f3a1",
+          "machine_id": "potato-labs-unit-1",
+          "procedure_version": "labs-1.0.0",
+          "run_count": 3,
+          "submitted_by": "Potato Labs (potato-labs-unit-1)",
+          "attachment_path": "raw/bench-onnx.log",
+          "attachment_sha256": "9865125dc6bbfce595d3c6f425a7a7ce2c07c832126969d185a34371bb24d82b",
+          "attachment_media_type": "text/plain",
+          "notes": "Median of three timed single-image runs (11.918, 11.253, 11.510 s) after one untimed warm-up of 11.152 s. Full 19-image run median 12.34 s (range 11.27-14.38 s). Masks matched the PyTorch backend on all 19 test images (mean absolute difference 0.0000, minimum IoU 1.0000). Load was 12.348 s in this run and 0.876 s in a later fresh process (disk cache on external USB drive)."
+        },
+        {
           "id": "08a0e18e-5601-4e16-acb3-8fefba250955",
           "product_id": "prd_cybergeek-nano-l1",
           "experiment_id": "exp_cybergeek-l1-platform-baseline-2026-12",
@@ -13913,13 +14454,13 @@
           "is_demo": 0,
           "recorded_at": "2026-12-15T10:21:12.000Z",
           "lab_run_id": "lab_6bcf7f07f24c26adaf00b523",
-          "environment_json": "{\"machine_id\":\"potato-labs-unit-1\",\"cpu\":\"AMD Ryzen 7 5700U with Radeon Graphics\",\"cpu_cores\":8,\"cpu_threads\":16,\"ram_gb\":28.89,\"ram_type\":\"DDR4\",\"ram_speed_mt\":3200,\"gpu\":\"AMD Radeon Graphics (integrated, shared memory)\",\"gpu_driver\":\"31.0.21923.11000\",\"os\":\"Microsoft Windows 11 Pro 64-bit (10.0.26300)\",\"kernel\":\"10.0.26300\",\"firmware\":\"L1 1.03 (BIOS release 2023-11-26)\",\"storage_device\":\"ADATA LEGEND 700 GOLD 1 TB NVMe (C: system and benchmark drive)\",\"software_versions\":\"potato-labs-runner 1.0.0; rustc 1.85.1; cargo 1.85.1; gzip 1.15; Bun 1.4.2\",\"thermal_note\":\"ambient not measured; cooling as shipped; runs sequential on otherwise idle machine\",\"gpu_vram_gb\":0}",
+          "environment_json": "{\"machine_id\":\"potato-labs-unit-2\",\"cpu\":\"AMD Ryzen 7 5700U with Radeon Graphics\",\"cpu_cores\":8,\"cpu_threads\":16,\"ram_gb\":28.89,\"ram_type\":\"DDR4\",\"ram_speed_mt\":3200,\"gpu\":\"AMD Radeon Graphics (integrated, shared memory)\",\"gpu_driver\":\"31.0.21923.11000\",\"os\":\"Microsoft Windows 11 Pro 64-bit (10.0.26300)\",\"kernel\":\"10.0.26300\",\"firmware\":\"L1 1.03 (BIOS release 2023-11-26)\",\"storage_device\":\"ADATA LEGEND 700 GOLD 1 TB NVMe (C: system and benchmark drive)\",\"software_versions\":\"potato-labs-runner 1.0.0; rustc 1.85.1; cargo 1.85.1; gzip 1.15; Bun 1.4.2\",\"thermal_note\":\"ambient not measured; cooling as shipped; runs sequential on otherwise idle machine\",\"gpu_vram_gb\":0}",
           "config_key": "876d8e3718169324385ee58ed5cae40af3f5340450d01dffa3e07f0f0994a998",
           "hardware_key": "5fa3ae055f44267ebde293714f2795f6eb2db46409eed09222bd29551ad861f9",
-          "machine_id": "potato-labs-unit-1",
+          "machine_id": "potato-labs-unit-2",
           "procedure_version": "labs-1.0.0",
           "run_count": 3,
-          "submitted_by": "Potato Labs (potato-labs-unit-1)",
+          "submitted_by": "Potato Labs (potato-labs-unit-2)",
           "attachment_path": "raw/storage.log",
           "attachment_sha256": "da4852331a4a95f32ad700dbc5131afe1d7ebecb027bfca4a8eae91e4b565e9d",
           "attachment_media_type": "text/plain",
@@ -13940,13 +14481,13 @@
           "is_demo": 0,
           "recorded_at": "2026-12-15T10:18:42.000Z",
           "lab_run_id": "lab_813ff0fb51371a2ab45b5ff1",
-          "environment_json": "{\"machine_id\":\"potato-labs-unit-1\",\"cpu\":\"AMD Ryzen 7 5700U with Radeon Graphics\",\"cpu_cores\":8,\"cpu_threads\":16,\"ram_gb\":28.89,\"ram_type\":\"DDR4\",\"ram_speed_mt\":3200,\"gpu\":\"AMD Radeon Graphics (integrated, shared memory)\",\"gpu_driver\":\"31.0.21923.11000\",\"os\":\"Microsoft Windows 11 Pro 64-bit (10.0.26300)\",\"kernel\":\"10.0.26300\",\"firmware\":\"L1 1.03 (BIOS release 2023-11-26)\",\"storage_device\":\"ADATA LEGEND 700 GOLD 1 TB NVMe (C: system and benchmark drive)\",\"software_versions\":\"potato-labs-runner 1.0.0; rustc 1.85.1; cargo 1.85.1; gzip 1.15; Bun 1.4.2\",\"thermal_note\":\"ambient not measured; cooling as shipped; runs sequential on otherwise idle machine\",\"gpu_vram_gb\":0}",
+          "environment_json": "{\"machine_id\":\"potato-labs-unit-2\",\"cpu\":\"AMD Ryzen 7 5700U with Radeon Graphics\",\"cpu_cores\":8,\"cpu_threads\":16,\"ram_gb\":28.89,\"ram_type\":\"DDR4\",\"ram_speed_mt\":3200,\"gpu\":\"AMD Radeon Graphics (integrated, shared memory)\",\"gpu_driver\":\"31.0.21923.11000\",\"os\":\"Microsoft Windows 11 Pro 64-bit (10.0.26300)\",\"kernel\":\"10.0.26300\",\"firmware\":\"L1 1.03 (BIOS release 2023-11-26)\",\"storage_device\":\"ADATA LEGEND 700 GOLD 1 TB NVMe (C: system and benchmark drive)\",\"software_versions\":\"potato-labs-runner 1.0.0; rustc 1.85.1; cargo 1.85.1; gzip 1.15; Bun 1.4.2\",\"thermal_note\":\"ambient not measured; cooling as shipped; runs sequential on otherwise idle machine\",\"gpu_vram_gb\":0}",
           "config_key": "01c7e0d79d89a706220db7d5a0d2c5f88fa4b52fe274b9823bf003a5b97a2a62",
           "hardware_key": "5fa3ae055f44267ebde293714f2795f6eb2db46409eed09222bd29551ad861f9",
-          "machine_id": "potato-labs-unit-1",
+          "machine_id": "potato-labs-unit-2",
           "procedure_version": "labs-1.0.0",
           "run_count": 5,
-          "submitted_by": "Potato Labs (potato-labs-unit-1)",
+          "submitted_by": "Potato Labs (potato-labs-unit-2)",
           "attachment_path": "raw/mem.log",
           "attachment_sha256": "83186b45b4d542d384db2681a14cd215babbdda54460a00231881927f897fd8a",
           "attachment_media_type": "text/plain",
@@ -13967,13 +14508,13 @@
           "is_demo": 0,
           "recorded_at": "2026-12-15T10:21:25.000Z",
           "lab_run_id": "lab_8f484350c64302aacdad5efc",
-          "environment_json": "{\"machine_id\":\"potato-labs-unit-1\",\"cpu\":\"AMD Ryzen 7 5700U with Radeon Graphics\",\"cpu_cores\":8,\"cpu_threads\":16,\"ram_gb\":28.89,\"ram_type\":\"DDR4\",\"ram_speed_mt\":3200,\"gpu\":\"AMD Radeon Graphics (integrated, shared memory)\",\"gpu_driver\":\"31.0.21923.11000\",\"os\":\"Microsoft Windows 11 Pro 64-bit (10.0.26300)\",\"kernel\":\"10.0.26300\",\"firmware\":\"L1 1.03 (BIOS release 2023-11-26)\",\"storage_device\":\"ADATA LEGEND 700 GOLD 1 TB NVMe (C: system and benchmark drive)\",\"software_versions\":\"potato-labs-runner 1.0.0; rustc 1.85.1; cargo 1.85.1; gzip 1.15; Bun 1.4.2\",\"thermal_note\":\"ambient not measured; cooling as shipped; runs sequential on otherwise idle machine\",\"gpu_vram_gb\":0}",
+          "environment_json": "{\"machine_id\":\"potato-labs-unit-2\",\"cpu\":\"AMD Ryzen 7 5700U with Radeon Graphics\",\"cpu_cores\":8,\"cpu_threads\":16,\"ram_gb\":28.89,\"ram_type\":\"DDR4\",\"ram_speed_mt\":3200,\"gpu\":\"AMD Radeon Graphics (integrated, shared memory)\",\"gpu_driver\":\"31.0.21923.11000\",\"os\":\"Microsoft Windows 11 Pro 64-bit (10.0.26300)\",\"kernel\":\"10.0.26300\",\"firmware\":\"L1 1.03 (BIOS release 2023-11-26)\",\"storage_device\":\"ADATA LEGEND 700 GOLD 1 TB NVMe (C: system and benchmark drive)\",\"software_versions\":\"potato-labs-runner 1.0.0; rustc 1.85.1; cargo 1.85.1; gzip 1.15; Bun 1.4.2\",\"thermal_note\":\"ambient not measured; cooling as shipped; runs sequential on otherwise idle machine\",\"gpu_vram_gb\":0}",
           "config_key": "0c8efe67f6f5eafcf98fe5ff877a0968d20079a6bb92356be550012cdbee19d6",
           "hardware_key": "5fa3ae055f44267ebde293714f2795f6eb2db46409eed09222bd29551ad861f9",
-          "machine_id": "potato-labs-unit-1",
+          "machine_id": "potato-labs-unit-2",
           "procedure_version": "labs-1.0.0",
           "run_count": 3,
-          "submitted_by": "Potato Labs (potato-labs-unit-1)",
+          "submitted_by": "Potato Labs (potato-labs-unit-2)",
           "attachment_path": "raw/gzip.log",
           "attachment_sha256": "6ed399442b01ded3b794c62225e6ee8aa2cc7f1288df972f5c79d5fa97e4e086",
           "attachment_media_type": "text/plain",
@@ -13994,17 +14535,44 @@
           "is_demo": 0,
           "recorded_at": "2026-12-15T10:21:10.000Z",
           "lab_run_id": "lab_4dd031f20bb3acc2eb2a384d",
-          "environment_json": "{\"machine_id\":\"potato-labs-unit-1\",\"cpu\":\"AMD Ryzen 7 5700U with Radeon Graphics\",\"cpu_cores\":8,\"cpu_threads\":16,\"ram_gb\":28.89,\"ram_type\":\"DDR4\",\"ram_speed_mt\":3200,\"gpu\":\"AMD Radeon Graphics (integrated, shared memory)\",\"gpu_driver\":\"31.0.21923.11000\",\"os\":\"Microsoft Windows 11 Pro 64-bit (10.0.26300)\",\"kernel\":\"10.0.26300\",\"firmware\":\"L1 1.03 (BIOS release 2023-11-26)\",\"storage_device\":\"ADATA LEGEND 700 GOLD 1 TB NVMe (C: system and benchmark drive)\",\"software_versions\":\"potato-labs-runner 1.0.0; rustc 1.85.1; cargo 1.85.1; gzip 1.15; Bun 1.4.2\",\"thermal_note\":\"ambient not measured; cooling as shipped; runs sequential on otherwise idle machine\",\"gpu_vram_gb\":0}",
+          "environment_json": "{\"machine_id\":\"potato-labs-unit-2\",\"cpu\":\"AMD Ryzen 7 5700U with Radeon Graphics\",\"cpu_cores\":8,\"cpu_threads\":16,\"ram_gb\":28.89,\"ram_type\":\"DDR4\",\"ram_speed_mt\":3200,\"gpu\":\"AMD Radeon Graphics (integrated, shared memory)\",\"gpu_driver\":\"31.0.21923.11000\",\"os\":\"Microsoft Windows 11 Pro 64-bit (10.0.26300)\",\"kernel\":\"10.0.26300\",\"firmware\":\"L1 1.03 (BIOS release 2023-11-26)\",\"storage_device\":\"ADATA LEGEND 700 GOLD 1 TB NVMe (C: system and benchmark drive)\",\"software_versions\":\"potato-labs-runner 1.0.0; rustc 1.85.1; cargo 1.85.1; gzip 1.15; Bun 1.4.2\",\"thermal_note\":\"ambient not measured; cooling as shipped; runs sequential on otherwise idle machine\",\"gpu_vram_gb\":0}",
           "config_key": "9d363126b2b3b2fb9530127526879c6cc977d328a8645a677bef7683c14508b7",
           "hardware_key": "5fa3ae055f44267ebde293714f2795f6eb2db46409eed09222bd29551ad861f9",
-          "machine_id": "potato-labs-unit-1",
+          "machine_id": "potato-labs-unit-2",
           "procedure_version": "labs-1.0.0",
           "run_count": 3,
-          "submitted_by": "Potato Labs (potato-labs-unit-1)",
+          "submitted_by": "Potato Labs (potato-labs-unit-2)",
           "attachment_path": "raw/storage.log",
           "attachment_sha256": "da4852331a4a95f32ad700dbc5131afe1d7ebecb027bfca4a8eae91e4b565e9d",
           "attachment_media_type": "text/plain",
           "notes": "Median of 3 runs reading the 512 MB test file with 1 MB blocks on the C: NVMe drive. OS page cache was NOT dropped (cache_dropped=no); this is a cache-warm upper bound, not sustained cold-drive speed and not comparable to dedicated disk tools."
+        },
+        {
+          "id": "1b20f5af-dca5-469d-a894-856760d68954",
+          "product_id": "prd_ben3",
+          "experiment_id": "exp_ben3-background-erase-network",
+          "source_id": null,
+          "test_key": "ai.image_inference_seconds",
+          "test_label": "Local image model inference time",
+          "metric": "Median wall-clock time to process one image at the recorded input size",
+          "value": 14.801,
+          "unit": "s",
+          "config": "{\"tool\":\"Potato Labs BEN3 image benchmark harness\",\"tool_version\":\"1.0.0\",\"runtime\":\"PyTorch 2.15.0+cpu\",\"model\":\"BEN3 0.1.0 open generator, ben3.safetensors\",\"model_sha256\":\"07f3d2081eed076edc66ee9fd70531f507f6b9ee6d56e9ebc0627889b6d5dc9e\",\"backend\":\"pytorch\",\"device\":\"cpu\",\"input_size\":\"1024x1024\",\"image\":\"product-deodorant.jpg (1023x608), five-product photo, resized to 1024x1024\",\"warmup_runs\":1,\"runs\":3}",
+          "verification": "preliminary",
+          "is_demo": 0,
+          "recorded_at": "2026-12-16T13:57:31.000Z",
+          "lab_run_id": "lab_5493820ccf3b452dc98258f8",
+          "environment_json": "{\"machine_id\":\"potato-labs-unit-1\",\"cpu\":\"AMD Ryzen 7 5700U with Radeon Graphics\",\"cpu_cores\":8,\"cpu_threads\":16,\"ram_gb\":28.89,\"ram_type\":\"DDR4\",\"ram_speed_mt\":3200,\"gpu\":\"AMD Radeon Graphics (integrated, shared memory)\",\"gpu_driver\":\"31.0.21923.11000\",\"os\":\"Microsoft Windows 11 Pro 64-bit (10.0.26300)\",\"kernel\":\"10.0.26300\",\"firmware\":\"L1 1.03 (BIOS release 2023-11-26)\",\"storage_device\":\"ADATA LEGEND 700 GOLD 1 TB NVMe (system drive); weights and checkout on external USB drive\",\"software_versions\":\"Python 3.12.10; PyTorch 2.15.0+cpu; transformers 4.57.6; ONNX Runtime 1.32.0; OpenCV 5.1.0; Pillow 13.0.0; ben3 0.1.0; pip 26.3.1\",\"thermal_note\":\"ambient not measured; cooling as shipped; runs sequential on otherwise idle machine\",\"gpu_vram_gb\":0}",
+          "config_key": "e438fa4342175a1f15c48d8f183d6acae15f85cf61f5ff1fb196c73b8bb0fde6",
+          "hardware_key": "37d18b7f457265cb2368bf038c3deacde38b6d0be8a39af969898843e2d9f3a1",
+          "machine_id": "potato-labs-unit-1",
+          "procedure_version": "labs-1.0.0",
+          "run_count": 3,
+          "submitted_by": "Potato Labs (potato-labs-unit-1)",
+          "attachment_path": "raw/bench-pytorch.log",
+          "attachment_sha256": "a0f24431121cb5f9a2b90b82f323579c2b67f82a907a5a2c01f1f07500d832db",
+          "attachment_media_type": "text/plain",
+          "notes": "Median of three timed single-image runs (14.403, 14.801, 14.871 s) after one untimed warm-up of 13.397 s. 8 CPU threads, Windows 11 Pro, CyberGeek Nano L1. Full 19-image run median 14.95 s (range 12.12-16.63 s). The full-run JSON was reconstructed from the saved benchmark log after the results directory was missing when the script tried to write; timings are unchanged from the log."
         },
         {
           "id": "1f8bceb6-a8e0-4191-bf00-e6a0bd6bf526",
@@ -14021,13 +14589,13 @@
           "is_demo": 0,
           "recorded_at": "2026-12-15T10:18:52.000Z",
           "lab_run_id": "lab_b921037bbd415b85c0133a67",
-          "environment_json": "{\"machine_id\":\"potato-labs-unit-1\",\"cpu\":\"AMD Ryzen 7 5700U with Radeon Graphics\",\"cpu_cores\":8,\"cpu_threads\":16,\"ram_gb\":28.89,\"ram_type\":\"DDR4\",\"ram_speed_mt\":3200,\"gpu\":\"AMD Radeon Graphics (integrated, shared memory)\",\"gpu_driver\":\"31.0.21923.11000\",\"os\":\"Microsoft Windows 11 Pro 64-bit (10.0.26300)\",\"kernel\":\"10.0.26300\",\"firmware\":\"L1 1.03 (BIOS release 2023-11-26)\",\"storage_device\":\"ADATA LEGEND 700 GOLD 1 TB NVMe (C: system and benchmark drive)\",\"software_versions\":\"potato-labs-runner 1.0.0; rustc 1.85.1; cargo 1.85.1; gzip 1.15; Bun 1.4.2\",\"thermal_note\":\"ambient not measured; cooling as shipped; runs sequential on otherwise idle machine\",\"gpu_vram_gb\":0}",
+          "environment_json": "{\"machine_id\":\"potato-labs-unit-2\",\"cpu\":\"AMD Ryzen 7 5700U with Radeon Graphics\",\"cpu_cores\":8,\"cpu_threads\":16,\"ram_gb\":28.89,\"ram_type\":\"DDR4\",\"ram_speed_mt\":3200,\"gpu\":\"AMD Radeon Graphics (integrated, shared memory)\",\"gpu_driver\":\"31.0.21923.11000\",\"os\":\"Microsoft Windows 11 Pro 64-bit (10.0.26300)\",\"kernel\":\"10.0.26300\",\"firmware\":\"L1 1.03 (BIOS release 2023-11-26)\",\"storage_device\":\"ADATA LEGEND 700 GOLD 1 TB NVMe (C: system and benchmark drive)\",\"software_versions\":\"potato-labs-runner 1.0.0; rustc 1.85.1; cargo 1.85.1; gzip 1.15; Bun 1.4.2\",\"thermal_note\":\"ambient not measured; cooling as shipped; runs sequential on otherwise idle machine\",\"gpu_vram_gb\":0}",
           "config_key": "a99cd510d0bb635dbbc905026d98d50b97d4674ef8d58d7aa0687cebdc0b2569",
           "hardware_key": "5fa3ae055f44267ebde293714f2795f6eb2db46409eed09222bd29551ad861f9",
-          "machine_id": "potato-labs-unit-1",
+          "machine_id": "potato-labs-unit-2",
           "procedure_version": "labs-1.0.0",
           "run_count": 3,
-          "submitted_by": "Potato Labs (potato-labs-unit-1)",
+          "submitted_by": "Potato Labs (potato-labs-unit-2)",
           "attachment_path": "raw/sha256-multi.log",
           "attachment_sha256": "0c39799b7f077748fc1a845e34ce8900e3ca04867ec4e6f6d3a5c062d5bcbd65",
           "attachment_media_type": "text/plain",
@@ -14048,17 +14616,44 @@
           "is_demo": 0,
           "recorded_at": "2026-12-15T10:18:40.000Z",
           "lab_run_id": "lab_fb57e08e73a439e06a23e7d2",
-          "environment_json": "{\"machine_id\":\"potato-labs-unit-1\",\"cpu\":\"AMD Ryzen 7 5700U with Radeon Graphics\",\"cpu_cores\":8,\"cpu_threads\":16,\"ram_gb\":28.89,\"ram_type\":\"DDR4\",\"ram_speed_mt\":3200,\"gpu\":\"AMD Radeon Graphics (integrated, shared memory)\",\"gpu_driver\":\"31.0.21923.11000\",\"os\":\"Microsoft Windows 11 Pro 64-bit (10.0.26300)\",\"kernel\":\"10.0.26300\",\"firmware\":\"L1 1.03 (BIOS release 2023-11-26)\",\"storage_device\":\"ADATA LEGEND 700 GOLD 1 TB NVMe (C: system and benchmark drive)\",\"software_versions\":\"potato-labs-runner 1.0.0; rustc 1.85.1; cargo 1.85.1; gzip 1.15; Bun 1.4.2\",\"thermal_note\":\"ambient not measured; cooling as shipped; runs sequential on otherwise idle machine\",\"gpu_vram_gb\":0}",
+          "environment_json": "{\"machine_id\":\"potato-labs-unit-2\",\"cpu\":\"AMD Ryzen 7 5700U with Radeon Graphics\",\"cpu_cores\":8,\"cpu_threads\":16,\"ram_gb\":28.89,\"ram_type\":\"DDR4\",\"ram_speed_mt\":3200,\"gpu\":\"AMD Radeon Graphics (integrated, shared memory)\",\"gpu_driver\":\"31.0.21923.11000\",\"os\":\"Microsoft Windows 11 Pro 64-bit (10.0.26300)\",\"kernel\":\"10.0.26300\",\"firmware\":\"L1 1.03 (BIOS release 2023-11-26)\",\"storage_device\":\"ADATA LEGEND 700 GOLD 1 TB NVMe (C: system and benchmark drive)\",\"software_versions\":\"potato-labs-runner 1.0.0; rustc 1.85.1; cargo 1.85.1; gzip 1.15; Bun 1.4.2\",\"thermal_note\":\"ambient not measured; cooling as shipped; runs sequential on otherwise idle machine\",\"gpu_vram_gb\":0}",
           "config_key": "6474f57446b48f95768903b241b441464676e6da3cd28cb3bcc94a78ec99f672",
           "hardware_key": "5fa3ae055f44267ebde293714f2795f6eb2db46409eed09222bd29551ad861f9",
-          "machine_id": "potato-labs-unit-1",
+          "machine_id": "potato-labs-unit-2",
           "procedure_version": "labs-1.0.0",
           "run_count": 5,
-          "submitted_by": "Potato Labs (potato-labs-unit-1)",
+          "submitted_by": "Potato Labs (potato-labs-unit-2)",
           "attachment_path": "raw/mem.log",
           "attachment_sha256": "83186b45b4d542d384db2681a14cd215babbdda54460a00231881927f897fd8a",
           "attachment_media_type": "text/plain",
           "notes": "Median of 5 runs; 128 MiB per array, single thread. STREAM-style Copy implemented in the portable runner, not the official STREAM binary. The first (cold) run was 6.940 GB/s and is kept in the raw log; the median is 12.718 GB/s."
+        },
+        {
+          "id": "7c5cefcd-2701-4cc2-bd88-be3e227ec07e",
+          "product_id": "prd_ben3",
+          "experiment_id": "exp_ben3-background-erase-network",
+          "source_id": null,
+          "test_key": "ai.video_frames_per_s",
+          "test_label": "Local video model processing speed",
+          "metric": "Frames processed per second for video segmentation",
+          "value": 0.0956,
+          "unit": "fps",
+          "config": "{\"tool\":\"Potato Labs BEN3 video harness\",\"tool_version\":\"1.0.0\",\"runtime\":\"PyTorch 2.15.0+cpu\",\"model\":\"BEN3 0.1.0 open generator, ben3.safetensors\",\"backend\":\"pytorch\",\"device\":\"cpu\",\"input_size\":\"1024x1024\",\"resolution\":\"640x360\",\"batch\":4,\"frames\":36,\"runs\":1}",
+          "verification": "preliminary",
+          "is_demo": 0,
+          "recorded_at": "2026-12-16T14:20:45.000Z",
+          "lab_run_id": "lab_548d2b248712f4143bae5268",
+          "environment_json": "{\"machine_id\":\"potato-labs-unit-1\",\"cpu\":\"AMD Ryzen 7 5700U with Radeon Graphics\",\"cpu_cores\":8,\"cpu_threads\":16,\"ram_gb\":28.89,\"ram_type\":\"DDR4\",\"ram_speed_mt\":3200,\"gpu\":\"AMD Radeon Graphics (integrated, shared memory)\",\"gpu_driver\":\"31.0.21923.11000\",\"os\":\"Microsoft Windows 11 Pro 64-bit (10.0.26300)\",\"kernel\":\"10.0.26300\",\"firmware\":\"L1 1.03 (BIOS release 2023-11-26)\",\"storage_device\":\"ADATA LEGEND 700 GOLD 1 TB NVMe (system drive); weights and checkout on external USB drive\",\"software_versions\":\"Python 3.12.10; PyTorch 2.15.0+cpu; transformers 4.57.6; ONNX Runtime 1.32.0; OpenCV 5.1.0; Pillow 13.0.0; ben3 0.1.0; pip 26.3.1\",\"thermal_note\":\"ambient not measured; cooling as shipped; runs sequential on otherwise idle machine\",\"gpu_vram_gb\":0}",
+          "config_key": "c68f19af85340a1345799745c954026ab4d26ae10e7668f5c1fb762fae8cc675",
+          "hardware_key": "37d18b7f457265cb2368bf038c3deacde38b6d0be8a39af969898843e2d9f3a1",
+          "machine_id": "potato-labs-unit-1",
+          "procedure_version": "labs-1.0.0",
+          "run_count": 1,
+          "submitted_by": "Potato Labs (potato-labs-unit-1)",
+          "attachment_path": "raw/bench-video.log",
+          "attachment_sha256": "4dd402176137a7427519e0e5e38cd4ff4e40432b423694d4ab505a24830c7c57",
+          "attachment_media_type": "text/plain",
+          "notes": "Single run, not a median of three. segment_video on a 36-frame 640x360 synthetic clip at batch 4: 376.647 s = 0.0956 fps. A transparent WebM run of the same clip took 372.568 s = 0.0966 fps; a 16-frame 640x360 photo pan took 178.243 s = 0.0898 fps. Peak working set during the video runs was 5.747 GB (6.985 GB pagefile). Wall time includes decoding, inference, encoding and disk writes. Single-run speed value; treat as preliminary."
         },
         {
           "id": "88957013-6a67-40c6-a387-e855ca7839c0",
@@ -14075,17 +14670,44 @@
           "is_demo": 0,
           "recorded_at": "2026-12-15T10:21:16.000Z",
           "lab_run_id": "lab_5a6d08e31e0a083670e2f861",
-          "environment_json": "{\"machine_id\":\"potato-labs-unit-1\",\"cpu\":\"AMD Ryzen 7 5700U with Radeon Graphics\",\"cpu_cores\":8,\"cpu_threads\":16,\"ram_gb\":28.89,\"ram_type\":\"DDR4\",\"ram_speed_mt\":3200,\"gpu\":\"AMD Radeon Graphics (integrated, shared memory)\",\"gpu_driver\":\"31.0.21923.11000\",\"os\":\"Microsoft Windows 11 Pro 64-bit (10.0.26300)\",\"kernel\":\"10.0.26300\",\"firmware\":\"L1 1.03 (BIOS release 2023-11-26)\",\"storage_device\":\"ADATA LEGEND 700 GOLD 1 TB NVMe (C: system and benchmark drive)\",\"software_versions\":\"potato-labs-runner 1.0.0; rustc 1.85.1; cargo 1.85.1; gzip 1.15; Bun 1.4.2\",\"thermal_note\":\"ambient not measured; cooling as shipped; runs sequential on otherwise idle machine\",\"gpu_vram_gb\":0}",
+          "environment_json": "{\"machine_id\":\"potato-labs-unit-2\",\"cpu\":\"AMD Ryzen 7 5700U with Radeon Graphics\",\"cpu_cores\":8,\"cpu_threads\":16,\"ram_gb\":28.89,\"ram_type\":\"DDR4\",\"ram_speed_mt\":3200,\"gpu\":\"AMD Radeon Graphics (integrated, shared memory)\",\"gpu_driver\":\"31.0.21923.11000\",\"os\":\"Microsoft Windows 11 Pro 64-bit (10.0.26300)\",\"kernel\":\"10.0.26300\",\"firmware\":\"L1 1.03 (BIOS release 2023-11-26)\",\"storage_device\":\"ADATA LEGEND 700 GOLD 1 TB NVMe (C: system and benchmark drive)\",\"software_versions\":\"potato-labs-runner 1.0.0; rustc 1.85.1; cargo 1.85.1; gzip 1.15; Bun 1.4.2\",\"thermal_note\":\"ambient not measured; cooling as shipped; runs sequential on otherwise idle machine\",\"gpu_vram_gb\":0}",
           "config_key": "eafbdc736455e1b2d3d68907935421579a25c5b3d29bf6bf248076dafede3164",
           "hardware_key": "5fa3ae055f44267ebde293714f2795f6eb2db46409eed09222bd29551ad861f9",
-          "machine_id": "potato-labs-unit-1",
+          "machine_id": "potato-labs-unit-2",
           "procedure_version": "labs-1.0.0",
           "run_count": 3,
-          "submitted_by": "Potato Labs (potato-labs-unit-1)",
+          "submitted_by": "Potato Labs (potato-labs-unit-2)",
           "attachment_path": "raw/storage.log",
           "attachment_sha256": "da4852331a4a95f32ad700dbc5131afe1d7ebecb027bfca4a8eae91e4b565e9d",
           "attachment_media_type": "text/plain",
           "notes": "Median of 3 runs of 5 s each, buffered 4K random writes at queue depth 1 on the C: NVMe drive; the final flush is outside the timed loop. Not a sustained SLC-cache-exhausted write measurement."
+        },
+        {
+          "id": "93dfd73a-ef60-45f9-9000-617ea67a3a0f",
+          "product_id": "prd_ben3",
+          "experiment_id": "exp_ben3-background-erase-network",
+          "source_id": null,
+          "test_key": "ai.peak_rss_gb",
+          "test_label": "Local model peak process memory",
+          "metric": "Peak resident or working-set memory of the inference process",
+          "value": 2.464,
+          "unit": "GB",
+          "config": "{\"tool\":\"Potato Labs BEN3 image benchmark harness\",\"tool_version\":\"1.0.0\",\"runtime\":\"PyTorch 2.15.0+cpu\",\"model\":\"BEN3 0.1.0 open generator, ben3.safetensors\",\"backend\":\"pytorch\",\"device\":\"cpu\",\"input_size\":\"1024x1024\",\"measurement_tool\":\"Windows GetProcessMemoryInfo PeakWorkingSetSize\"}",
+          "verification": "preliminary",
+          "is_demo": 0,
+          "recorded_at": "2026-12-16T14:21:10.000Z",
+          "lab_run_id": "lab_8263fb9302bd6fb5ca52f577",
+          "environment_json": "{\"machine_id\":\"potato-labs-unit-1\",\"cpu\":\"AMD Ryzen 7 5700U with Radeon Graphics\",\"cpu_cores\":8,\"cpu_threads\":16,\"ram_gb\":28.89,\"ram_type\":\"DDR4\",\"ram_speed_mt\":3200,\"gpu\":\"AMD Radeon Graphics (integrated, shared memory)\",\"gpu_driver\":\"31.0.21923.11000\",\"os\":\"Microsoft Windows 11 Pro 64-bit (10.0.26300)\",\"kernel\":\"10.0.26300\",\"firmware\":\"L1 1.03 (BIOS release 2023-11-26)\",\"storage_device\":\"ADATA LEGEND 700 GOLD 1 TB NVMe (system drive); weights and checkout on external USB drive\",\"software_versions\":\"Python 3.12.10; PyTorch 2.15.0+cpu; transformers 4.57.6; ONNX Runtime 1.32.0; OpenCV 5.1.0; Pillow 13.0.0; ben3 0.1.0; pip 26.3.1\",\"thermal_note\":\"ambient not measured; cooling as shipped; runs sequential on otherwise idle machine\",\"gpu_vram_gb\":0}",
+          "config_key": "e58a69490d81bd26d190b2356738e43522199a6edeeeca821269649e4725058d",
+          "hardware_key": "37d18b7f457265cb2368bf038c3deacde38b6d0be8a39af969898843e2d9f3a1",
+          "machine_id": "potato-labs-unit-1",
+          "procedure_version": "labs-1.0.0",
+          "run_count": 1,
+          "submitted_by": "Potato Labs (potato-labs-unit-1)",
+          "attachment_path": "raw/bench-single-pytorch.log",
+          "attachment_sha256": "2b143af00232b847e370680eaf815db4218ee9419b17b43042ff6cd3098b896f",
+          "attachment_media_type": "text/plain",
+          "notes": "Fresh process: one model load, one warm-up and one timed image. Peak working set 2.464 GB, peak pagefile 3.912 GB. An offline run in another fresh process peaked at 2.454 GB working set (3.903 GB pagefile)."
         },
         {
           "id": "9af3d73d-26d6-4b11-9f2a-9819bc9fbaf5",
@@ -14102,13 +14724,13 @@
           "is_demo": 0,
           "recorded_at": "2026-12-15T10:21:14.000Z",
           "lab_run_id": "lab_81b8eadb56e3da62f772eb9a",
-          "environment_json": "{\"machine_id\":\"potato-labs-unit-1\",\"cpu\":\"AMD Ryzen 7 5700U with Radeon Graphics\",\"cpu_cores\":8,\"cpu_threads\":16,\"ram_gb\":28.89,\"ram_type\":\"DDR4\",\"ram_speed_mt\":3200,\"gpu\":\"AMD Radeon Graphics (integrated, shared memory)\",\"gpu_driver\":\"31.0.21923.11000\",\"os\":\"Microsoft Windows 11 Pro 64-bit (10.0.26300)\",\"kernel\":\"10.0.26300\",\"firmware\":\"L1 1.03 (BIOS release 2023-11-26)\",\"storage_device\":\"ADATA LEGEND 700 GOLD 1 TB NVMe (C: system and benchmark drive)\",\"software_versions\":\"potato-labs-runner 1.0.0; rustc 1.85.1; cargo 1.85.1; gzip 1.15; Bun 1.4.2\",\"thermal_note\":\"ambient not measured; cooling as shipped; runs sequential on otherwise idle machine\",\"gpu_vram_gb\":0}",
+          "environment_json": "{\"machine_id\":\"potato-labs-unit-2\",\"cpu\":\"AMD Ryzen 7 5700U with Radeon Graphics\",\"cpu_cores\":8,\"cpu_threads\":16,\"ram_gb\":28.89,\"ram_type\":\"DDR4\",\"ram_speed_mt\":3200,\"gpu\":\"AMD Radeon Graphics (integrated, shared memory)\",\"gpu_driver\":\"31.0.21923.11000\",\"os\":\"Microsoft Windows 11 Pro 64-bit (10.0.26300)\",\"kernel\":\"10.0.26300\",\"firmware\":\"L1 1.03 (BIOS release 2023-11-26)\",\"storage_device\":\"ADATA LEGEND 700 GOLD 1 TB NVMe (C: system and benchmark drive)\",\"software_versions\":\"potato-labs-runner 1.0.0; rustc 1.85.1; cargo 1.85.1; gzip 1.15; Bun 1.4.2\",\"thermal_note\":\"ambient not measured; cooling as shipped; runs sequential on otherwise idle machine\",\"gpu_vram_gb\":0}",
           "config_key": "dc1ba847f3460701be475c7bac25c621278d8f1ded495e848eb07bb885c27c73",
           "hardware_key": "5fa3ae055f44267ebde293714f2795f6eb2db46409eed09222bd29551ad861f9",
-          "machine_id": "potato-labs-unit-1",
+          "machine_id": "potato-labs-unit-2",
           "procedure_version": "labs-1.0.0",
           "run_count": 3,
-          "submitted_by": "Potato Labs (potato-labs-unit-1)",
+          "submitted_by": "Potato Labs (potato-labs-unit-2)",
           "attachment_path": "raw/storage.log",
           "attachment_sha256": "da4852331a4a95f32ad700dbc5131afe1d7ebecb027bfca4a8eae91e4b565e9d",
           "attachment_media_type": "text/plain",
@@ -14129,13 +14751,13 @@
           "is_demo": 0,
           "recorded_at": "2026-12-15T10:21:27.000Z",
           "lab_run_id": "lab_fa8aea6ca6028361af3b39ef",
-          "environment_json": "{\"machine_id\":\"potato-labs-unit-1\",\"cpu\":\"AMD Ryzen 7 5700U with Radeon Graphics\",\"cpu_cores\":8,\"cpu_threads\":16,\"ram_gb\":28.89,\"ram_type\":\"DDR4\",\"ram_speed_mt\":3200,\"gpu\":\"AMD Radeon Graphics (integrated, shared memory)\",\"gpu_driver\":\"31.0.21923.11000\",\"os\":\"Microsoft Windows 11 Pro 64-bit (10.0.26300)\",\"kernel\":\"10.0.26300\",\"firmware\":\"L1 1.03 (BIOS release 2023-11-26)\",\"storage_device\":\"ADATA LEGEND 700 GOLD 1 TB NVMe (C: system and benchmark drive)\",\"software_versions\":\"potato-labs-runner 1.0.0; rustc 1.85.1; cargo 1.85.1; gzip 1.15; Bun 1.4.2\",\"thermal_note\":\"ambient not measured; cooling as shipped; runs sequential on otherwise idle machine\",\"gpu_vram_gb\":0}",
+          "environment_json": "{\"machine_id\":\"potato-labs-unit-2\",\"cpu\":\"AMD Ryzen 7 5700U with Radeon Graphics\",\"cpu_cores\":8,\"cpu_threads\":16,\"ram_gb\":28.89,\"ram_type\":\"DDR4\",\"ram_speed_mt\":3200,\"gpu\":\"AMD Radeon Graphics (integrated, shared memory)\",\"gpu_driver\":\"31.0.21923.11000\",\"os\":\"Microsoft Windows 11 Pro 64-bit (10.0.26300)\",\"kernel\":\"10.0.26300\",\"firmware\":\"L1 1.03 (BIOS release 2023-11-26)\",\"storage_device\":\"ADATA LEGEND 700 GOLD 1 TB NVMe (C: system and benchmark drive)\",\"software_versions\":\"potato-labs-runner 1.0.0; rustc 1.85.1; cargo 1.85.1; gzip 1.15; Bun 1.4.2\",\"thermal_note\":\"ambient not measured; cooling as shipped; runs sequential on otherwise idle machine\",\"gpu_vram_gb\":0}",
           "config_key": "b3f0430bba9490bf034c1a4764cfc926fc60b4f1abb69fd8fc54ef8dba2555ce",
           "hardware_key": "5fa3ae055f44267ebde293714f2795f6eb2db46409eed09222bd29551ad861f9",
-          "machine_id": "potato-labs-unit-1",
+          "machine_id": "potato-labs-unit-2",
           "procedure_version": "labs-1.0.0",
           "run_count": 3,
-          "submitted_by": "Potato Labs (potato-labs-unit-1)",
+          "submitted_by": "Potato Labs (potato-labs-unit-2)",
           "attachment_path": "raw/gzip.log",
           "attachment_sha256": "6ed399442b01ded3b794c62225e6ee8aa2cc7f1288df972f5c79d5fa97e4e086",
           "attachment_media_type": "text/plain",
@@ -14156,13 +14778,13 @@
           "is_demo": 0,
           "recorded_at": "2026-12-15T10:18:47.000Z",
           "lab_run_id": "lab_b13309e04ad5982b18f43ce8",
-          "environment_json": "{\"machine_id\":\"potato-labs-unit-1\",\"cpu\":\"AMD Ryzen 7 5700U with Radeon Graphics\",\"cpu_cores\":8,\"cpu_threads\":16,\"ram_gb\":28.89,\"ram_type\":\"DDR4\",\"ram_speed_mt\":3200,\"gpu\":\"AMD Radeon Graphics (integrated, shared memory)\",\"gpu_driver\":\"31.0.21923.11000\",\"os\":\"Microsoft Windows 11 Pro 64-bit (10.0.26300)\",\"kernel\":\"10.0.26300\",\"firmware\":\"L1 1.03 (BIOS release 2023-11-26)\",\"storage_device\":\"ADATA LEGEND 700 GOLD 1 TB NVMe (C: system and benchmark drive)\",\"software_versions\":\"potato-labs-runner 1.0.0; rustc 1.85.1; cargo 1.85.1; gzip 1.15; Bun 1.4.2\",\"thermal_note\":\"ambient not measured; cooling as shipped; runs sequential on otherwise idle machine\",\"gpu_vram_gb\":0}",
+          "environment_json": "{\"machine_id\":\"potato-labs-unit-2\",\"cpu\":\"AMD Ryzen 7 5700U with Radeon Graphics\",\"cpu_cores\":8,\"cpu_threads\":16,\"ram_gb\":28.89,\"ram_type\":\"DDR4\",\"ram_speed_mt\":3200,\"gpu\":\"AMD Radeon Graphics (integrated, shared memory)\",\"gpu_driver\":\"31.0.21923.11000\",\"os\":\"Microsoft Windows 11 Pro 64-bit (10.0.26300)\",\"kernel\":\"10.0.26300\",\"firmware\":\"L1 1.03 (BIOS release 2023-11-26)\",\"storage_device\":\"ADATA LEGEND 700 GOLD 1 TB NVMe (C: system and benchmark drive)\",\"software_versions\":\"potato-labs-runner 1.0.0; rustc 1.85.1; cargo 1.85.1; gzip 1.15; Bun 1.4.2\",\"thermal_note\":\"ambient not measured; cooling as shipped; runs sequential on otherwise idle machine\",\"gpu_vram_gb\":0}",
           "config_key": "70c58ddd4b8629fc38dab476238e5296cce27245392383e203535d5f5a2fb866",
           "hardware_key": "5fa3ae055f44267ebde293714f2795f6eb2db46409eed09222bd29551ad861f9",
-          "machine_id": "potato-labs-unit-1",
+          "machine_id": "potato-labs-unit-2",
           "procedure_version": "labs-1.0.0",
           "run_count": 3,
-          "submitted_by": "Potato Labs (potato-labs-unit-1)",
+          "submitted_by": "Potato Labs (potato-labs-unit-2)",
           "attachment_path": "raw/sha256-single.log",
           "attachment_sha256": "dcc1695925da13c587824e1395c84840ee7172238bd500cdeb0bf7baf94aef56",
           "attachment_media_type": "text/plain",
@@ -14183,13 +14805,13 @@
           "is_demo": 0,
           "recorded_at": "2026-12-15T10:18:45.000Z",
           "lab_run_id": "lab_aca5383137bcb4d6c8f03c37",
-          "environment_json": "{\"machine_id\":\"potato-labs-unit-1\",\"cpu\":\"AMD Ryzen 7 5700U with Radeon Graphics\",\"cpu_cores\":8,\"cpu_threads\":16,\"ram_gb\":28.89,\"ram_type\":\"DDR4\",\"ram_speed_mt\":3200,\"gpu\":\"AMD Radeon Graphics (integrated, shared memory)\",\"gpu_driver\":\"31.0.21923.11000\",\"os\":\"Microsoft Windows 11 Pro 64-bit (10.0.26300)\",\"kernel\":\"10.0.26300\",\"firmware\":\"L1 1.03 (BIOS release 2023-11-26)\",\"storage_device\":\"ADATA LEGEND 700 GOLD 1 TB NVMe (C: system and benchmark drive)\",\"software_versions\":\"potato-labs-runner 1.0.0; rustc 1.85.1; cargo 1.85.1; gzip 1.15; Bun 1.4.2\",\"thermal_note\":\"ambient not measured; cooling as shipped; runs sequential on otherwise idle machine\",\"gpu_vram_gb\":0}",
+          "environment_json": "{\"machine_id\":\"potato-labs-unit-2\",\"cpu\":\"AMD Ryzen 7 5700U with Radeon Graphics\",\"cpu_cores\":8,\"cpu_threads\":16,\"ram_gb\":28.89,\"ram_type\":\"DDR4\",\"ram_speed_mt\":3200,\"gpu\":\"AMD Radeon Graphics (integrated, shared memory)\",\"gpu_driver\":\"31.0.21923.11000\",\"os\":\"Microsoft Windows 11 Pro 64-bit (10.0.26300)\",\"kernel\":\"10.0.26300\",\"firmware\":\"L1 1.03 (BIOS release 2023-11-26)\",\"storage_device\":\"ADATA LEGEND 700 GOLD 1 TB NVMe (C: system and benchmark drive)\",\"software_versions\":\"potato-labs-runner 1.0.0; rustc 1.85.1; cargo 1.85.1; gzip 1.15; Bun 1.4.2\",\"thermal_note\":\"ambient not measured; cooling as shipped; runs sequential on otherwise idle machine\",\"gpu_vram_gb\":0}",
           "config_key": "d520bcaaca0e67f2886a777bd445bda10f4e8c1040807a7bfc3eeca7dd85d3ac",
           "hardware_key": "5fa3ae055f44267ebde293714f2795f6eb2db46409eed09222bd29551ad861f9",
-          "machine_id": "potato-labs-unit-1",
+          "machine_id": "potato-labs-unit-2",
           "procedure_version": "labs-1.0.0",
           "run_count": 5,
-          "submitted_by": "Potato Labs (potato-labs-unit-1)",
+          "submitted_by": "Potato Labs (potato-labs-unit-2)",
           "attachment_path": "raw/latency.log",
           "attachment_sha256": "8f1e661b7c52c93d6c6d5e3d6649e9b5778faa3c612f5e5fade52c8fed929ffa",
           "attachment_media_type": "text/plain",
@@ -14210,17 +14832,44 @@
           "is_demo": 0,
           "recorded_at": "2026-12-15T10:21:50.000Z",
           "lab_run_id": "lab_0dc752ef148bee47c44d8742",
-          "environment_json": "{\"machine_id\":\"potato-labs-unit-1\",\"cpu\":\"AMD Ryzen 7 5700U with Radeon Graphics\",\"cpu_cores\":8,\"cpu_threads\":16,\"ram_gb\":28.89,\"ram_type\":\"DDR4\",\"ram_speed_mt\":3200,\"gpu\":\"AMD Radeon Graphics (integrated, shared memory)\",\"gpu_driver\":\"31.0.21923.11000\",\"os\":\"Microsoft Windows 11 Pro 64-bit (10.0.26300)\",\"kernel\":\"10.0.26300\",\"firmware\":\"L1 1.03 (BIOS release 2023-11-26)\",\"storage_device\":\"ADATA LEGEND 700 GOLD 1 TB NVMe (C: system and benchmark drive)\",\"software_versions\":\"potato-labs-runner 1.0.0; rustc 1.85.1; cargo 1.85.1; gzip 1.15; Bun 1.4.2\",\"thermal_note\":\"ambient not measured; cooling as shipped; runs sequential on otherwise idle machine\",\"gpu_vram_gb\":0}",
+          "environment_json": "{\"machine_id\":\"potato-labs-unit-2\",\"cpu\":\"AMD Ryzen 7 5700U with Radeon Graphics\",\"cpu_cores\":8,\"cpu_threads\":16,\"ram_gb\":28.89,\"ram_type\":\"DDR4\",\"ram_speed_mt\":3200,\"gpu\":\"AMD Radeon Graphics (integrated, shared memory)\",\"gpu_driver\":\"31.0.21923.11000\",\"os\":\"Microsoft Windows 11 Pro 64-bit (10.0.26300)\",\"kernel\":\"10.0.26300\",\"firmware\":\"L1 1.03 (BIOS release 2023-11-26)\",\"storage_device\":\"ADATA LEGEND 700 GOLD 1 TB NVMe (C: system and benchmark drive)\",\"software_versions\":\"potato-labs-runner 1.0.0; rustc 1.85.1; cargo 1.85.1; gzip 1.15; Bun 1.4.2\",\"thermal_note\":\"ambient not measured; cooling as shipped; runs sequential on otherwise idle machine\",\"gpu_vram_gb\":0}",
           "config_key": "75f651a96a289bcb39ff210a59ac60e3855904fdb2b78e5fd4cb3b326b4777e0",
           "hardware_key": "5fa3ae055f44267ebde293714f2795f6eb2db46409eed09222bd29551ad861f9",
-          "machine_id": "potato-labs-unit-1",
+          "machine_id": "potato-labs-unit-2",
           "procedure_version": "labs-1.0.0",
           "run_count": 3,
-          "submitted_by": "Potato Labs (potato-labs-unit-1)",
+          "submitted_by": "Potato Labs (potato-labs-unit-2)",
           "attachment_path": "raw/build.log",
           "attachment_sha256": "81e5b8212ff5ec04a9a7c9b9d02d2a97059e0878af91aa27c216cad50018507c",
           "attachment_media_type": "text/plain",
           "notes": "Median of 3 clean release builds of the dependency-free runner (4.077, 4.139 and 4.257 s). Wall-clock includes compile and link; both CPU and storage speed affect the result."
+        },
+        {
+          "id": "fdbf170e-5d1a-4581-b401-07b7ed10a73b",
+          "product_id": "prd_ben3",
+          "experiment_id": "exp_ben3-background-erase-network",
+          "source_id": null,
+          "test_key": "ai.peak_rss_gb",
+          "test_label": "Local model peak process memory",
+          "metric": "Peak resident or working-set memory of the inference process",
+          "value": 2.84,
+          "unit": "GB",
+          "config": "{\"tool\":\"Potato Labs BEN3 image benchmark harness\",\"tool_version\":\"1.0.0\",\"runtime\":\"ONNX Runtime 1.32.0\",\"model\":\"BEN3 0.1.0 open generator, ben3.onnx\",\"backend\":\"onnx\",\"device\":\"cpu\",\"input_size\":\"1024x1024\",\"measurement_tool\":\"Windows GetProcessMemoryInfo PeakWorkingSetSize\"}",
+          "verification": "preliminary",
+          "is_demo": 0,
+          "recorded_at": "2026-12-16T14:21:45.000Z",
+          "lab_run_id": "lab_a4edca843b2c6993b2385021",
+          "environment_json": "{\"machine_id\":\"potato-labs-unit-1\",\"cpu\":\"AMD Ryzen 7 5700U with Radeon Graphics\",\"cpu_cores\":8,\"cpu_threads\":16,\"ram_gb\":28.89,\"ram_type\":\"DDR4\",\"ram_speed_mt\":3200,\"gpu\":\"AMD Radeon Graphics (integrated, shared memory)\",\"gpu_driver\":\"31.0.21923.11000\",\"os\":\"Microsoft Windows 11 Pro 64-bit (10.0.26300)\",\"kernel\":\"10.0.26300\",\"firmware\":\"L1 1.03 (BIOS release 2023-11-26)\",\"storage_device\":\"ADATA LEGEND 700 GOLD 1 TB NVMe (system drive); weights and checkout on external USB drive\",\"software_versions\":\"Python 3.12.10; PyTorch 2.15.0+cpu; transformers 4.57.6; ONNX Runtime 1.32.0; OpenCV 5.1.0; Pillow 13.0.0; ben3 0.1.0; pip 26.3.1\",\"thermal_note\":\"ambient not measured; cooling as shipped; runs sequential on otherwise idle machine\",\"gpu_vram_gb\":0}",
+          "config_key": "a1ddc837edc8cc2e6c755b804710338c6b6e18d05d5e38f6f2dd6a3d04a4d9ba",
+          "hardware_key": "37d18b7f457265cb2368bf038c3deacde38b6d0be8a39af969898843e2d9f3a1",
+          "machine_id": "potato-labs-unit-1",
+          "procedure_version": "labs-1.0.0",
+          "run_count": 1,
+          "submitted_by": "Potato Labs (potato-labs-unit-1)",
+          "attachment_path": "raw/bench-single-onnx.log",
+          "attachment_sha256": "7bff9f29769cd6af8bf2dfefa5f3f38d72b6e304aa0b4b2371fe3605136f1c4b",
+          "attachment_media_type": "text/plain",
+          "notes": "Fresh process: one model load, one warm-up and one timed image. Peak working set 2.840 GB, peak pagefile 3.439 GB. Inference 11.267 s, load 0.876 s."
         }
       ]
     },
@@ -14260,7 +14909,10 @@
         "voice_status",
         "voice_version",
         "fact_check_status",
-        "workflow_stage"
+        "workflow_stage",
+        "ai_disclosure",
+        "research_credit_name",
+        "research_credit_url"
       ],
       "rows": [
         {
@@ -14298,7 +14950,10 @@
           "voice_status": "passed",
           "voice_version": "voice-1.0.0",
           "fact_check_status": "verified",
-          "workflow_stage": "publication"
+          "workflow_stage": "publication",
+          "ai_disclosure": null,
+          "research_credit_name": null,
+          "research_credit_url": null
         },
         {
           "id": "07f3c8de-8a8d-423c-873b-ba3ad174f468",
@@ -14335,7 +14990,50 @@
           "voice_status": "passed",
           "voice_version": "voice-1.0.0",
           "fact_check_status": "verified",
-          "workflow_stage": "publication"
+          "workflow_stage": "publication",
+          "ai_disclosure": null,
+          "research_credit_name": null,
+          "research_credit_url": null
+        },
+        {
+          "id": "ebd61716-0682-40b3-a230-ca9eaac0863d",
+          "slug": "ben3-background-erase-network-cpu-review",
+          "title": "BEN3 puts background removal on your CPU. The bill is 14.8 seconds a photo.",
+          "dek": "Prama's open generator runs fully offline and cuts clean silhouettes. It also turns transparent glass solid and mistakes a full-frame cat for the whole world.",
+          "body_md": "Prama LLC released BEN3, the Background Erase Network, in December 2026, and the [README](https://github.com/PramaLLC/BEN3) starts with the kind of promise that makes a marketing department sit up straighter. The pitch is direct: \"BEN3 is designed for high-quality foreground segmentation, fine-detail preservation, and efficient image and video processing.\" In the next paragraph it \"supports single-image inference, batched image processing, transparent video generation, and background replacement.\"\n\nOn paper that is a full local cutout studio. In the box it is a hypothesis generator. The model uses a DINOv3 ViT-B/16 encoder and a DPT-style decoder, proposes three candidate masks for each image and lets a small quality head pick one. The [Hugging Face release](https://huggingface.co/PramaLLC/BEN3) ships two checkpoints: a 464 MB safetensors file and a 432 MB ONNX graph. There is a Python package and a small command-line wrapper. There is no graphical interface.\n\nThe nuance is sitting in the README, where someone at Prama appears to have remembered that lawyers read GitHub. The [MHFNet paper](https://arxiv.org/abs/2611.38399) reports stronger DIS5K numbers for the research framework. The README gives the standalone single-hypothesis generator 0.8915 weighted F against the research framework's 0.905. The public download is the generator. The full commercial model adds a proprietary fusion stage, and the README says the training dataset \"is not included in this release.\" What you get for free is a sharp silhouette generator, not the company's complete product. Remember that the next time a benchmark number is used to sell the free file.\n\nA quality claim and an efficiency claim need receipts. So Potato Labs installed version 0.1.0 on a single desktop, ran it with the network blocked, timed both included backends and checked the masks against ground truth on synthetic tests plus thirteen licensed photographs. The full logs, raw results JSON, close-ups, charts and a short demonstration video live in the [review media package](/media/reviews/ben3/testing-interface.html). Every number below comes from those logs. It is one machine, one session, 16 December 2026, and the lab results are preliminary by the site's own rules.\n\n## The bench and the bill\n\nCyberGeek Nano L1: AMD Ryzen 7 5700U with eight cores and 16 threads, 32 GB DDR4-3200, AMD Radeon integrated graphics with no dedicated VRAM and no CUDA, Windows 11 Pro build 26300, NVMe system drive. Software: Python 3.12.10 in an isolated virtual environment, PyTorch 2.15.0+cpu, transformers 4.57.6, ONNX Runtime 1.32.0, OpenCV 5.1.0, Pillow 13.0.0, BEN3 0.1.0 from a git checkout. Weights came from PramaLLC/BEN3 on Hugging Face: ben3.safetensors at 464,466,072 bytes with SHA-256 `07f3d2081eed…dc9e`, and ben3.onnx at 431,727,379 bytes with SHA-256 `a8aee342cb77…d4f3`. Test media: thirteen photographs under CC BY, CC BY-SA or CC0 licences, six original procedural images with known ground-truth masks, and two original 640×360 clips. Credits for every photograph are in the package.\n\n## Installation is one pin away from working\n\nClone, create a virtual environment, install it editable with pip. The package asks for `torch>=2.1`, `transformers>=4.56.0`, `onnxruntime`, `onnx`, `opencv-python`, `pillow`, `safetensors` and `huggingface-hub`. pip resolved every floor to the newest release, including transformers 5.27.1. The first PyTorch inference died on arrival with `AttributeError: 'DINOv3ViTModel' object has no attribute 'rope_embeddings'`. The unpinned floor lets pip install a transformers major version where DINOv3 internals moved. Pinning `transformers==4.57.6` fixed the PyTorch path. The ONNX backend ran with 5.27.1 without complaint. There is no lockfile and the README does not mention the pin. One line in the install instructions would have saved somebody an evening.\n\nThe environment weighs 1.2 GB before any weights. Both weight files together take 855 MB. The checkout is 41 MB. All of that sits on disk before the first cutout, which is fine on a desktop and mildly annoying on a laptop with a small drive.\n\n## Speed: 14.8 seconds, or 11.5 through the other door\n\nOn a 1023×608 product photo, resized by the model to 1024×1024, after one untimed warm-up, the PyTorch backend took a median of **14.80 s** across three runs (14.40, 14.80, 14.87). ONNX Runtime took a median of **11.51 s** (11.92, 11.25, 11.51), about 22% faster. Model load was 1.61 s for PyTorch. ONNX Runtime load varied with the disk cache: 12.35 s in the full run and 0.88 s in a fresh process, because the 432 MB graph was sitting on an external USB drive in this setup.\n\nBatching softens the blow. Four images took 47.21 s in total on PyTorch, or 11.80 s per image, against 60.74 s for the same four images run one at a time. On ONNX Runtime the batch took 46.17 s, or 11.54 s per image, against 54.04 s. Batching saves roughly a fifth on PyTorch and almost nothing on ONNX.\n\nInput size moves the bill faster than anything else. At 512×512 the same photo took 2.73 s and a synthetic fur test took 2.85 s. At 768×768 they took 6.31 s and 6.06 s. At 1024 the photo sits at about 14.8 s. The three candidate hypotheses cost 12.81 s, 12.17 s and 12.01 s to produce individually on PyTorch. The two free backends do not disagree about pixels either: across all nineteen test images the PyTorch and ONNX masks had a mean absolute difference of 0.0000 and a minimum IoU of 1.0000. ONNX is the same model, faster. Use it.\n\n## Video is a different budget\n\nBEN3 can segment a clip through `segment_video`, writing either an MP4 with a solid background colour or a transparent WebM. With batch size 4 on the same CPU, the 36-frame 640×360 synthetic clip took 377 seconds, or 0.10 frames per second. The 16-frame 640×360 photo pan took 178 seconds. A 24-frame-per-second minute of 640×360 footage would take roughly 4.2 hours. Transparent WebM output uses RGBA; audio muxing needs ffmpeg on the PATH. Peak working set during the video runs reached 5.75 GB, well above image inference, because frames and batches are held while the writer works. The video figures are a single run per clip, not a median of three, and the lab result says so. Video support exists. Calling it efficient would require a different definition of efficiency.\n\n## Memory and storage\n\nIn fresh single-image processes, peak working set was 2.464 GB for PyTorch and 2.840 GB for ONNX Runtime, measured with the Windows process memory API. The offline PyTorch run peaked at 2.454 GB with a pagefile peak of 3.903 GB. Either way it fits a laptop with 8 GB of RAM for still images, as long as something else is not using the machine. Add 1.2 GB for the environment and 855 MB for both weight files. A spare desktop with a Ryzen 7 5700U and 32 GB is comfortable. A four-year-old thin laptop will be patient with it, and so will you, eventually.\n\n## What the masks get right\n\nOn product photography the silhouette is usually clean. Five deodorant cans were all found. Three perfume bottles were cut out neatly. The metal teapot, reflections included, was clean. The kettle and coffee maker came out with their shiny surfaces intact.\n\n![Side-by-side comparison: original deodorant photo, BEN3 alpha mask, and output on baby blue](/media/reviews/ben3/comparisons/product-deodorant-compare.jpg \"Original comparison from the test run: input photograph by SAM Nasim (CC BY 2.0, https://www.flickr.com/photos/65732636@N06/6498240819), BEN3 alpha mask and output on baby blue. BEN3 0.1.0 open generator, CPU; PyTorch and ONNX Runtime masks matched on all 19 images.\")\n\nThe synthetic suite, where ground truth exists, is strong on shapes: silhouette IoU 0.994 on white-on-white, 0.991 on multiple objects, 0.988 on a 48-pixel dot, 0.998 on dark-on-dark. A white cat sleeping on a pale floor was found, though the edge is soft and the tail tip is rough.\n\nHuman hair is mostly kept. The curls and tiara in the portrait survived, with some curls on the right clipped and jagged mask edges. Fine fur was the hardest real test: synthetic strands scored 0.796 silhouette IoU, and the mask keeps most radiating hairs while losing tips. That is a respectable result for a free single-checkpoint model and a warning for anybody who needs fur that survives a zoom.\n\n![Side-by-side comparison: original red-hair portrait, BEN3 alpha mask, and output on baby blue](/media/reviews/ben3/comparisons/hair-red-compare.jpg \"Original comparison: input photograph Red hair by kevin dooley (CC BY 2.0, https://www.flickr.com/photos/12836528@N00/7580251034), BEN3 alpha mask and output on baby blue. BEN3 0.1.0 open generator, CPU.\")\n\n## What the masks get wrong\n\nThree failures stand out, and all three are the same failure wearing different hats. BEN3 assumes there is a salient subject on a background, and returns a silhouette.\n\nTransparent objects are rendered solid. On the synthetic semi-transparent cup, the outline is nearly perfect at 0.993 silhouette IoU and the interior comes out fully opaque: mean alpha 0.993 against a ground-truth mean of 0.399. The wine glasses on magenta cloth were kept as one opaque blob, cloth included. The glass coffee carafe came out opaque while the metal kettle stayed correct. If the background shows through glass, BEN3 bakes it in.\n\n![Side-by-side comparison: original tall wine glass photo, BEN3 alpha mask, and output on baby blue](/media/reviews/ben3/comparisons/transparent-wineglass-compare.jpg \"Original comparison: input photograph tall wine glass by Vladimir Morozov (CC BY 2.0, https://www.flickr.com/photos/27429206@N02/2874023771), BEN3 alpha mask and output on baby blue. The mask keeps the glass and cloth as one opaque silhouette.\")\n\nFull-frame subjects get the whole frame. The cat portrait, which fills the photograph, returned a mask with 99.7% coverage and alpha 1.0 along the entire image border: the model kept the background because it could not see a background. A close-up of fur texture produced 117 disconnected fragments and 2% coverage, a scatter of strands. A busy market scene came back with two people selected and the rest of the market gone; a desk scene kept monitors and some objects while the wall and most of the desk vanished. Edge tidiness also depends on the object: the gaps between deodorant cans were filled into one solid block, and the rounded caps were shaved.\n\n![Side-by-side comparison: original market crowd photo, BEN3 alpha mask, and output on baby blue](/media/reviews/ben3/comparisons/complex-market-compare.jpg \"Original comparison: input photograph Pike Street Market crowd by LittleRoamingChief (CC BY 2.0, https://www.flickr.com/photos/91873856@N00/25468841762), BEN3 alpha mask and output on baby blue. Two people were selected; the rest of the market is dropped.\")\n\nResolution buys detail where it matters. Reducing input to 512 lowered the fur test to 0.707 silhouette IoU and 0.765 recall, against 0.796 IoU at 1024. For hard-won hair edges, 1024 is not optional.\n\n## Offline and private by construction\n\nWith Python sockets blocked so any network call would raise, the PyTorch path loaded in 1.705 s and segmented an image in 12.289 s. Weights are read from local disk; no download or account is involved at inference. This is not a packet-capture audit, and Prama's separate hosted API is a different story, but the local package does not need the network to do its job. For a company that would rather not upload product photos to a cutout service, that is the main selling point, and it holds.\n\n## The licence is MIT with an asterisk the size of Meta\n\nThe repository does not ship a LICENSE file in the checkout. The README says the implementation and the released generator are MIT \"subject to applicable third-party licensing terms.\" Those terms are not small print. The README also states that both weight files \"include the full DINOv3 encoder state.\" Meta's [DINOv3 License](https://ai.meta.com/resources/models-and-libraries/dinov3-license/) is a custom licence, not MIT: the grant is non-transferable, redistribution of covered weights or derivatives requires including the DINOv3 licence and notice, and it excludes uses restricted by trade controls, including military or warfare applications. Meta's own maintainers say commercial use is allowed and that a hosted API does not need to ship the licence copy; redistributing the weights does. A business that embeds ben3.safetensors in a product should read both documents before assuming \"MIT\" covers everything.\n\nThe training data raises a second question. Prama says BEN3 was trained on a proprietary set of roughly 38,000 images, and that the dataset is not released. There is no way to audit class balance, licence provenance or duplicate images. The fusion network that refines boundaries is proprietary and also not included. This is an open-weight generator, not an open model.\n\n## How it compares\n\nTo see whether those numbers are good, the same nineteen images went through [rembg 2.0.93](https://github.com/danielgatis/rembg), an MIT-licensed Python front end for several ONNX cutout models, in a second isolated environment. Three permissively licensed models were tested: `u2net` (Apache-2.0 weights), `isnet-general-use` (Apache-2.0) and `birefnet-general-lite` (MIT), as listed in rembg's README. rembg's current default model is `bria-rmbg`, whose weights are CC BY-NC 4.0, so it was left out of this comparison.\n\nEach tool ran at its default settings in a fresh process on the same machine, timed end to end with the image already in memory. Input sizes differ between models, so this is not a controlled architecture benchmark. It is the experience a user gets.\n\n![Chart comparing BEN3 and three rembg models on 19 test images: median seconds per image and peak working set](/media/reviews/ben3/charts/ben3-vs-rembg-2026.png \"Original chart · The Rotten Potato · Potato Labs — powered by Larity Labs. Medians and peaks from the 19-image run in a fresh process per tool; raw results reported in public/media/reviews/ben3/benchmarks/ (https://github.com/GoryGrey/therottenpotato).\")\n\n- **BEN3 0.1.0, PyTorch:** median 14.95 s per image (range 12.12 to 16.63), peak working set 2.46 GB.\n- **BEN3 0.1.0, ONNX Runtime:** median 12.34 s (11.27 to 14.38), peak working set 2.84 GB.\n- **rembg + birefnet-general-lite:** median 9.84 s (8.88 to 10.68), peak working set 11.73 GB.\n- **rembg + isnet-general-use:** median 1.25 s (1.15 to 1.40), peak working set 1.56 GB.\n- **rembg + u2net:** median 0.47 s (0.45 to 0.53), peak working set 0.98 GB.\n\nThat is not a rounding error. ISNet-general-use was roughly ten times faster than BEN3's faster backend, used about half the memory, and beat BEN3 on five of the six synthetic silhouette tests: fine strands 0.864 against 0.796, tiny object 0.993 against 0.988, white-on-white 0.999 against 0.994, multiple objects 0.9995 against 0.991 and dark-on-dark 0.9999 against 0.998. u2net was faster still but clumsier on fine strands (0.706) and the tiny dot (0.931). BiRefNet-lite sat between them on quality and needed 11.7 GB of working set, which rules out an 8 GB laptop.\n\nThe one synthetic test where BEN3 has the highest outline score is the semi-transparent cup, and that score needs a caveat: silhouette IoU is 0.993 because it fills the whole cup solid, with mean alpha 0.993 against a ground-truth 0.399. BiRefNet-lite predicts partial alpha (0.289) but a poor shape (silhouette IoU 0.290). ISNet and u2net fail in both directions. On the real wine-glass photograph, ISNet and BiRefNet-lite kept some see-through glass and folded the background out; BEN3 and u2net returned opaque magenta blobs.\n\n![Chart of BEN3 silhouette IoU on six original synthetic images against ground truth, PyTorch and ONNX Runtime](/media/reviews/ben3/charts/ben3-synthetic-quality-2026.png \"Original chart: silhouette IoU on six original synthetic images at alpha 0.5, PyTorch and ONNX Runtime against the ground-truth shape. Higher is better; synthetic tests measure masks, not aesthetic quality. Raw results reported in public/media/reviews/ben3/benchmarks/ (https://github.com/GoryGrey/therottenpotato).\")\n\nThe real photographs are more flattering to BEN3. All four tools cut out the deodorant cans, the sleeping white cat, the portrait and the kettle acceptably. BEN3 missed the white mug at the left of the kettle scene and rendered the glass carafe opaque; u2net and ISNet kept both, and kept the mug. On the full-frame cat, BEN3 and BiRefNet-lite kept the entire photograph, u2net kept only the eyes and ISNet produced a faint ghost of the face. In the market scene, BEN3 kept two people, BiRefNet-lite four or five, and u2net and ISNet more of the crowd with visible artefacts. BEN3 is the most conservative of the four: it chooses a small, clean subject and drops the rest. Whether that is a feature depends on whether the rest of the picture matters. Side-by-side sheets for eleven test images are in the [media package](/media/reviews/ben3/testing-interface.html).\n\nThe honest summary: on this machine, for still images, BEN3 is neither the fastest nor the most accurate of the free local tools. Its case rests on being a single self-contained checkpoint with an ONNX twin, a usable video helper and MIT-labelled code, not on beating rembg's best CPU model. That is not a reason to bin it. It is a reason to point it at the right job.\n\n## The limits of this test\n\nOne machine, one session, no GPU, no Linux or macOS run. Thirteen photographs are a sample, not a benchmark, and they were chosen to cover hard cases rather than to flatter the model. The synthetic tests measure masks, not whether a cutout looks good. The video figures are single runs. Both image backends were tested at default settings except where input size and batch were varied. Under the site's [scoring methodology](/methodology), a first result from one machine is `preliminary` and is excluded from a SpudScore, so BEN3 has no SpudScore, rated or provisional, from this review. The Potato Labs rows and raw logs are published so somebody with a second machine can reproduce them and upgrade the status.\n\n## The verdict, for now\n\nBEN3 0.1.0 is a real local cutout tool. It runs offline, returns clean silhouettes for obvious subjects and asks 11.5 to 14.8 seconds per photo on an eight-core laptop CPU. For batch catalogue work on a spare machine, that is usable; the ONNX backend is the free speedup and produces identical masks. For transparent objects, glasses, full-frame subjects, crowds and anything that needs partial alpha, it will make a confident wrong mask. The release's headline quality rests on a fusion stage that is not in the download, and its open licence rests on a third-party licence that is doing more work than the word \"MIT\" suggests. The claims are not all bullshit. They are just not all in the box. Sharp silhouette, blunt edges, honest local processing. No SpudScore, rated or provisional, until a second machine reproduces the numbers, but the receipts are on the table.\n\n## Sources\n\n- [PramaLLC/BEN3 on GitHub](https://github.com/PramaLLC/BEN3): README, licence statement, DINOv3 encoder note, DIS5K table and the 38,000-image training note.\n- [PramaLLC/BEN3 on Hugging Face](https://huggingface.co/PramaLLC/BEN3): weights and model card.\n- [MHFNet: Multi-Hypothesis Fusion Network for Dichotomous Image Segmentation](https://arxiv.org/abs/2611.38399): the research framework and DIS5K evaluation.\n- [DINOv3 License](https://ai.meta.com/resources/models-and-libraries/dinov3-license/) and [facebookresearch/dinov3](https://github.com/facebookresearch/dinov3): licence terms for the encoder state inside BEN3's weights.\n- [Potato Labs BEN3 testing interface and media](/media/reviews/ben3/testing-interface.html): every comparison, close-up, chart, raw log link and the demo video.\n- [rembg](https://github.com/danielgatis/rembg): open-source comparison tool.",
+          "division": "deep_fried",
+          "format": "news",
+          "author_name": "The Rotten Potato",
+          "author_role": "",
+          "status": "published",
+          "hero_note": null,
+          "seo_title": null,
+          "seo_description": null,
+          "featured": 0,
+          "sponsored": 0,
+          "ai_assisted": 1,
+          "correction_note": null,
+          "published_at": "2026-12-16T14:37:13.857Z",
+          "scheduled_for": null,
+          "created_at": "2026-12-16T14:37:13.857Z",
+          "updated_at": "2026-12-17T10:34:10.344Z",
+          "is_demo": 0,
+          "hero_url": "/img/editorial/charts/ben3-cpu-benchmarks-2026.svg",
+          "hero_kind": "chart",
+          "hero_credit": "Original chart by The Rotten Potato · Potato Labs — powered by Larity Labs · measurements 16 December 2026",
+          "hero_source_url": null,
+          "hero_license": "CC BY 4.0",
+          "series": null,
+          "series_order": null,
+          "angle": "Prama's free BEN3 generator runs offline on CPU, but measured speed, memory and masks show where it stops.",
+          "angle_note": null,
+          "voice_status": "passed",
+          "voice_version": "voice-1.0.0",
+          "fact_check_status": "verified",
+          "workflow_stage": "publication",
+          "ai_disclosure": "AI-assisted research, testing and draft.",
+          "research_credit_name": "Larity Labs",
+          "research_credit_url": "https://whatslari.com"
         },
         {
           "id": "da63c603-3d6a-4fbe-904b-567eabe04747",
@@ -14372,7 +15070,10 @@
           "voice_status": "passed",
           "voice_version": "voice-1.0.0",
           "fact_check_status": "verified",
-          "workflow_stage": "publication"
+          "workflow_stage": "publication",
+          "ai_disclosure": null,
+          "research_credit_name": null,
+          "research_credit_url": null
         },
         {
           "id": "34dbf850-e994-4244-a4c7-41e71656b574",
@@ -14409,7 +15110,10 @@
           "voice_status": "passed",
           "voice_version": "voice-1.0.0",
           "fact_check_status": "verified",
-          "workflow_stage": "publication"
+          "workflow_stage": "publication",
+          "ai_disclosure": null,
+          "research_credit_name": null,
+          "research_credit_url": null
         },
         {
           "id": "002ff2ed-8735-4677-890b-1e3bbf19db50",
@@ -14446,7 +15150,10 @@
           "voice_status": "passed",
           "voice_version": "voice-1.0.0",
           "fact_check_status": "verified",
-          "workflow_stage": "publication"
+          "workflow_stage": "publication",
+          "ai_disclosure": null,
+          "research_credit_name": null,
+          "research_credit_url": null
         },
         {
           "id": "2756a7f5-8094-4082-b56b-b00cb4a85595",
@@ -14483,7 +15190,10 @@
           "voice_status": "passed",
           "voice_version": "voice-1.0.0",
           "fact_check_status": "verified",
-          "workflow_stage": "publication"
+          "workflow_stage": "publication",
+          "ai_disclosure": null,
+          "research_credit_name": null,
+          "research_credit_url": null
         },
         {
           "id": "0556fd4c-aa22-4a80-8f68-d278adfe33dc",
@@ -14520,7 +15230,10 @@
           "voice_status": "passed",
           "voice_version": "voice-1.0.0",
           "fact_check_status": "verified",
-          "workflow_stage": "publication"
+          "workflow_stage": "publication",
+          "ai_disclosure": null,
+          "research_credit_name": null,
+          "research_credit_url": null
         },
         {
           "id": "9d90cece-91a1-49de-be05-2433e8f193a2",
@@ -14557,7 +15270,10 @@
           "voice_status": "passed",
           "voice_version": "voice-1.0.0",
           "fact_check_status": "verified",
-          "workflow_stage": "publication"
+          "workflow_stage": "publication",
+          "ai_disclosure": null,
+          "research_credit_name": null,
+          "research_credit_url": null
         },
         {
           "id": "541d5cf4-0689-4600-b91e-e351de1eb246",
@@ -14594,7 +15310,10 @@
           "voice_status": "passed",
           "voice_version": "voice-1.0.0",
           "fact_check_status": "verified",
-          "workflow_stage": "publication"
+          "workflow_stage": "publication",
+          "ai_disclosure": null,
+          "research_credit_name": null,
+          "research_credit_url": null
         },
         {
           "id": "16641534-5fcb-49a9-85cf-4ffbbfc3ed97",
@@ -14631,7 +15350,10 @@
           "voice_status": "passed",
           "voice_version": "voice-1.0.0",
           "fact_check_status": "verified",
-          "workflow_stage": "publication"
+          "workflow_stage": "publication",
+          "ai_disclosure": null,
+          "research_credit_name": null,
+          "research_credit_url": null
         },
         {
           "id": "5e172d1c-700e-435a-847f-66f13b2c5495",
@@ -14668,7 +15390,10 @@
           "voice_status": "passed",
           "voice_version": "voice-1.0.0",
           "fact_check_status": "verified",
-          "workflow_stage": "publication"
+          "workflow_stage": "publication",
+          "ai_disclosure": null,
+          "research_credit_name": null,
+          "research_credit_url": null
         },
         {
           "id": "8c0da3ae-f406-4477-b88e-efce7a7c236b",
@@ -14705,7 +15430,10 @@
           "voice_status": "passed",
           "voice_version": "voice-1.0.0",
           "fact_check_status": "verified",
-          "workflow_stage": "publication"
+          "workflow_stage": "publication",
+          "ai_disclosure": null,
+          "research_credit_name": null,
+          "research_credit_url": null
         },
         {
           "id": "d5a49fe8-365c-4ec6-b44e-f99349639e8e",
@@ -14742,7 +15470,10 @@
           "voice_status": "passed",
           "voice_version": "voice-1.0.0",
           "fact_check_status": "verified",
-          "workflow_stage": "publication"
+          "workflow_stage": "publication",
+          "ai_disclosure": null,
+          "research_credit_name": null,
+          "research_credit_url": null
         },
         {
           "id": "aa15328a-8546-497c-ae3a-9ebfa1621f98",
@@ -14779,7 +15510,10 @@
           "voice_status": "passed",
           "voice_version": "voice-1.0.0",
           "fact_check_status": "verified",
-          "workflow_stage": "publication"
+          "workflow_stage": "publication",
+          "ai_disclosure": null,
+          "research_credit_name": null,
+          "research_credit_url": null
         },
         {
           "id": "904b52cb-0ec2-45e8-80b4-e16def5c6995",
@@ -14816,7 +15550,10 @@
           "voice_status": "passed",
           "voice_version": "voice-1.0.0",
           "fact_check_status": "verified",
-          "workflow_stage": "publication"
+          "workflow_stage": "publication",
+          "ai_disclosure": null,
+          "research_credit_name": null,
+          "research_credit_url": null
         },
         {
           "id": "02a5ccf4-aa09-43af-b7a4-4c9bc9746eae",
@@ -14853,7 +15590,10 @@
           "voice_status": "passed",
           "voice_version": "voice-1.0.0",
           "fact_check_status": "verified",
-          "workflow_stage": "publication"
+          "workflow_stage": "publication",
+          "ai_disclosure": null,
+          "research_credit_name": null,
+          "research_credit_url": null
         },
         {
           "id": "1d9f43c2-a9b8-4520-84a9-eec2c6f578ff",
@@ -14890,7 +15630,10 @@
           "voice_status": "passed",
           "voice_version": "voice-1.0.0",
           "fact_check_status": "verified",
-          "workflow_stage": "publication"
+          "workflow_stage": "publication",
+          "ai_disclosure": null,
+          "research_credit_name": null,
+          "research_credit_url": null
         },
         {
           "id": "e174f75e-ee37-47d7-9957-92c907728c2c",
@@ -14927,7 +15670,10 @@
           "voice_status": "passed",
           "voice_version": "voice-1.0.0",
           "fact_check_status": "verified",
-          "workflow_stage": "publication"
+          "workflow_stage": "publication",
+          "ai_disclosure": null,
+          "research_credit_name": null,
+          "research_credit_url": null
         },
         {
           "id": "a3a11fe5-2c38-43e1-9053-dcf8b06fc280",
@@ -14964,7 +15710,10 @@
           "voice_status": "passed",
           "voice_version": "voice-1.0.0",
           "fact_check_status": "verified",
-          "workflow_stage": "publication"
+          "workflow_stage": "publication",
+          "ai_disclosure": null,
+          "research_credit_name": null,
+          "research_credit_url": null
         },
         {
           "id": "4d8aefd5-eaaa-4a85-9ab3-b9a9c8ca85fc",
@@ -15001,7 +15750,10 @@
           "voice_status": "passed",
           "voice_version": "voice-1.0.0",
           "fact_check_status": "verified",
-          "workflow_stage": "publication"
+          "workflow_stage": "publication",
+          "ai_disclosure": null,
+          "research_credit_name": null,
+          "research_credit_url": null
         },
         {
           "id": "19481b0b-b7f5-4825-acf2-132babec900c",
@@ -15038,7 +15790,10 @@
           "voice_status": "passed",
           "voice_version": "voice-1.0.0",
           "fact_check_status": "verified",
-          "workflow_stage": "publication"
+          "workflow_stage": "publication",
+          "ai_disclosure": null,
+          "research_credit_name": null,
+          "research_credit_url": null
         },
         {
           "id": "6bb4ce87-57d8-44ea-a46f-4a4760b671f4",
@@ -15075,7 +15830,10 @@
           "voice_status": "passed",
           "voice_version": "voice-1.0.0",
           "fact_check_status": "verified",
-          "workflow_stage": "publication"
+          "workflow_stage": "publication",
+          "ai_disclosure": null,
+          "research_credit_name": null,
+          "research_credit_url": null
         },
         {
           "id": "83887c46-3aa7-46fc-a0b7-8764b6c441f5",
@@ -15112,7 +15870,10 @@
           "voice_status": "passed",
           "voice_version": "voice-1.0.0",
           "fact_check_status": "verified",
-          "workflow_stage": "publication"
+          "workflow_stage": "publication",
+          "ai_disclosure": null,
+          "research_credit_name": null,
+          "research_credit_url": null
         },
         {
           "id": "0eef5c11-097a-40cb-b068-a7f73234f041",
@@ -15149,7 +15910,10 @@
           "voice_status": "passed",
           "voice_version": "voice-1.0.0",
           "fact_check_status": "verified",
-          "workflow_stage": "publication"
+          "workflow_stage": "publication",
+          "ai_disclosure": null,
+          "research_credit_name": null,
+          "research_credit_url": null
         },
         {
           "id": "4df2ce64-1a9b-41f7-8361-d09c03616845",
@@ -15186,7 +15950,10 @@
           "voice_status": "passed",
           "voice_version": "voice-1.0.0",
           "fact_check_status": "verified",
-          "workflow_stage": "publication"
+          "workflow_stage": "publication",
+          "ai_disclosure": null,
+          "research_credit_name": null,
+          "research_credit_url": null
         },
         {
           "id": "eab908b3-f405-4ddc-9278-8f60a67df083",
@@ -15223,7 +15990,10 @@
           "voice_status": "passed",
           "voice_version": "voice-1.0.0",
           "fact_check_status": "verified",
-          "workflow_stage": "publication"
+          "workflow_stage": "publication",
+          "ai_disclosure": null,
+          "research_credit_name": null,
+          "research_credit_url": null
         },
         {
           "id": "f881ccbb-3c82-4f0e-8847-37ac6d5ec527",
@@ -15260,7 +16030,10 @@
           "voice_status": "passed",
           "voice_version": "voice-1.0.0",
           "fact_check_status": "verified",
-          "workflow_stage": "publication"
+          "workflow_stage": "publication",
+          "ai_disclosure": null,
+          "research_credit_name": null,
+          "research_credit_url": null
         },
         {
           "id": "a208f402-54f6-432c-ab45-cad86cfdefd6",
@@ -15297,7 +16070,10 @@
           "voice_status": "passed",
           "voice_version": "voice-1.0.0",
           "fact_check_status": "verified",
-          "workflow_stage": "publication"
+          "workflow_stage": "publication",
+          "ai_disclosure": null,
+          "research_credit_name": null,
+          "research_credit_url": null
         },
         {
           "id": "729ddfee-0f47-4d80-95f4-690f990a426f",
@@ -15310,7 +16086,7 @@
           "author_name": "The Rotten Potato Editorial Desk",
           "author_role": "Potato Labs · method-published",
           "status": "published",
-          "hero_note": null,
+          "hero_note": "Original diagram of the Potato Labs import path; no measurements shown.",
           "seo_title": null,
           "seo_description": null,
           "featured": 0,
@@ -15320,13 +16096,13 @@
           "published_at": "2026-12-15T11:13:23.925Z",
           "scheduled_for": null,
           "created_at": "2026-12-15T11:13:23.925Z",
-          "updated_at": "2026-12-15T11:13:23.925Z",
+          "updated_at": "2026-12-17T10:34:10.344Z",
           "is_demo": 0,
-          "hero_url": null,
-          "hero_kind": null,
-          "hero_credit": null,
+          "hero_url": "/img/editorial/diagrams/potato-labs-runner-flow.svg",
+          "hero_kind": "diagram",
+          "hero_credit": "Original diagram by The Rotten Potato · Potato Labs",
           "hero_source_url": null,
-          "hero_license": null,
+          "hero_license": "CC BY 4.0",
           "series": null,
           "series_order": null,
           "angle": "The method and the limits are the product: without them the first benchmark numbers would be just another list of figures.",
@@ -15334,7 +16110,10 @@
           "voice_status": "passed",
           "voice_version": "voice-1.0.0",
           "fact_check_status": "verified",
-          "workflow_stage": "publication"
+          "workflow_stage": "publication",
+          "ai_disclosure": null,
+          "research_credit_name": null,
+          "research_credit_url": null
         },
         {
           "id": "c5239e51-5d0c-43dd-a043-463d6e4fb8a0",
@@ -15371,7 +16150,10 @@
           "voice_status": "passed",
           "voice_version": "voice-1.0.0",
           "fact_check_status": "verified",
-          "workflow_stage": "publication"
+          "workflow_stage": "publication",
+          "ai_disclosure": null,
+          "research_credit_name": null,
+          "research_credit_url": null
         },
         {
           "id": "546174a5-7153-4dd4-8e47-c71e5638952a",
@@ -15408,7 +16190,10 @@
           "voice_status": "passed",
           "voice_version": "voice-1.0.0",
           "fact_check_status": "verified",
-          "workflow_stage": "publication"
+          "workflow_stage": "publication",
+          "ai_disclosure": null,
+          "research_credit_name": null,
+          "research_credit_url": null
         },
         {
           "id": "ea0fa581-e209-44dd-a7f6-b7f2490ef27e",
@@ -15445,7 +16230,10 @@
           "voice_status": "passed",
           "voice_version": "voice-1.0.0",
           "fact_check_status": "verified",
-          "workflow_stage": "publication"
+          "workflow_stage": "publication",
+          "ai_disclosure": null,
+          "research_credit_name": null,
+          "research_credit_url": null
         },
         {
           "id": "617cc4dc-87a9-474f-bce3-067fc4438788",
@@ -15482,7 +16270,10 @@
           "voice_status": "passed",
           "voice_version": "voice-1.0.0",
           "fact_check_status": "verified",
-          "workflow_stage": "publication"
+          "workflow_stage": "publication",
+          "ai_disclosure": null,
+          "research_credit_name": null,
+          "research_credit_url": null
         },
         {
           "id": "3b40e686-4c84-4b44-a567-49eb7f385e6e",
@@ -15519,7 +16310,10 @@
           "voice_status": "passed",
           "voice_version": "voice-1.0.0",
           "fact_check_status": "verified",
-          "workflow_stage": "publication"
+          "workflow_stage": "publication",
+          "ai_disclosure": null,
+          "research_credit_name": null,
+          "research_credit_url": null
         },
         {
           "id": "4e693f7e-bcaf-4478-a28d-8ce96dfa90cb",
@@ -15556,7 +16350,10 @@
           "voice_status": "passed",
           "voice_version": "voice-1.0.0",
           "fact_check_status": "verified",
-          "workflow_stage": "publication"
+          "workflow_stage": "publication",
+          "ai_disclosure": null,
+          "research_credit_name": null,
+          "research_credit_url": null
         },
         {
           "id": "c320cff4-31cc-46e9-88b7-5c985a49318a",
@@ -15593,7 +16390,10 @@
           "voice_status": "passed",
           "voice_version": "voice-1.0.0",
           "fact_check_status": "verified",
-          "workflow_stage": "publication"
+          "workflow_stage": "publication",
+          "ai_disclosure": null,
+          "research_credit_name": null,
+          "research_credit_url": null
         },
         {
           "id": "8fcb2b39-07ad-4030-b191-cabe8a7a6f74",
@@ -15630,7 +16430,10 @@
           "voice_status": "passed",
           "voice_version": "voice-1.0.0",
           "fact_check_status": "verified",
-          "workflow_stage": "publication"
+          "workflow_stage": "publication",
+          "ai_disclosure": null,
+          "research_credit_name": null,
+          "research_credit_url": null
         },
         {
           "id": "5a4c5671-c587-45fe-b28e-3a41f59d0b26",
@@ -15667,7 +16470,10 @@
           "voice_status": "passed",
           "voice_version": "voice-1.0.0",
           "fact_check_status": "verified",
-          "workflow_stage": "publication"
+          "workflow_stage": "publication",
+          "ai_disclosure": null,
+          "research_credit_name": null,
+          "research_credit_url": null
         },
         {
           "id": "91c481bf-7c15-475b-89ee-60c6a8357a4d",
@@ -15704,7 +16510,10 @@
           "voice_status": "passed",
           "voice_version": "voice-1.0.0",
           "fact_check_status": "verified",
-          "workflow_stage": "publication"
+          "workflow_stage": "publication",
+          "ai_disclosure": null,
+          "research_credit_name": null,
+          "research_credit_url": null
         },
         {
           "id": "f44a6aa2-b0e1-4f69-ad10-26752c0ab82d",
@@ -15741,7 +16550,10 @@
           "voice_status": "passed",
           "voice_version": "voice-1.0.0",
           "fact_check_status": "verified",
-          "workflow_stage": "publication"
+          "workflow_stage": "publication",
+          "ai_disclosure": null,
+          "research_credit_name": null,
+          "research_credit_url": null
         },
         {
           "id": "b5525695-495a-4c4f-99e9-6cf75a302dc4",
@@ -15778,7 +16590,10 @@
           "voice_status": "passed",
           "voice_version": "voice-1.0.0",
           "fact_check_status": "verified",
-          "workflow_stage": "publication"
+          "workflow_stage": "publication",
+          "ai_disclosure": null,
+          "research_credit_name": null,
+          "research_credit_url": null
         },
         {
           "id": "c7727c3e-e236-4693-83d4-4dde0db0d5c1",
@@ -15815,7 +16630,10 @@
           "voice_status": "passed",
           "voice_version": "voice-1.0.0",
           "fact_check_status": "verified",
-          "workflow_stage": "publication"
+          "workflow_stage": "publication",
+          "ai_disclosure": null,
+          "research_credit_name": null,
+          "research_credit_url": null
         },
         {
           "id": "23bf61ca-ff61-496e-a97f-2fce592607d2",
@@ -15852,7 +16670,10 @@
           "voice_status": "passed",
           "voice_version": "voice-1.0.0",
           "fact_check_status": "verified",
-          "workflow_stage": "publication"
+          "workflow_stage": "publication",
+          "ai_disclosure": null,
+          "research_credit_name": null,
+          "research_credit_url": null
         }
       ]
     },
@@ -15889,6 +16710,10 @@
         {
           "article_id": "c7727c3e-e236-4693-83d4-4dde0db0d5c1",
           "product_id": "prd_raspberry-pi-5-8gb"
+        },
+        {
+          "article_id": "ebd61716-0682-40b3-a230-ca9eaac0863d",
+          "product_id": "prd_ben3"
         }
       ]
     },
@@ -16278,6 +17103,15 @@
           "editor": "The Rotten Potato Editorial Desk",
           "note": "v0.7.0 editorial review: keep — A strong investigation that reads the primary sources properly. Every performance number matches the developer's published comparison and th",
           "created_at": "2026-12-15T11:26:12.875Z"
+        },
+        {
+          "id": "a8c87cd0-0fbf-4851-b98a-edac7c2a070c",
+          "article_id": "ebd61716-0682-40b3-a230-ca9eaac0863d",
+          "title": "BEN3 puts background removal on your CPU. The bill is 14.8 seconds a photo.",
+          "body_md": "Prama LLC released BEN3, the Background Erase Network, in December 2026, and the [README](https://github.com/PramaLLC/BEN3) starts with the kind of promise that makes a marketing department sit up straighter. The pitch is direct: \"BEN3 is designed for high-quality foreground segmentation, fine-detail preservation, and efficient image and video processing.\" In the next paragraph it \"supports single-image inference, batched image processing, transparent video generation, and background replacement.\"\n\nOn paper that is a full local cutout studio. In the box it is a hypothesis generator. The model uses a DINOv3 ViT-B/16 encoder and a DPT-style decoder, proposes three candidate masks for each image and lets a small quality head pick one. The [Hugging Face release](https://huggingface.co/PramaLLC/BEN3) ships two checkpoints: a 464 MB safetensors file and a 432 MB ONNX graph. There is a Python package and a small command-line wrapper. There is no graphical interface.\n\nThe nuance is sitting in the README, where someone at Prama appears to have remembered that lawyers read GitHub. The [MHFNet paper](https://arxiv.org/abs/2611.38399) reports stronger DIS5K numbers for the research framework. The README gives the standalone single-hypothesis generator 0.8915 weighted F against the research framework's 0.905. The public download is the generator. The full commercial model adds a proprietary fusion stage, and the README says the training dataset \"is not included in this release.\" What you get for free is a sharp silhouette generator, not the company's complete product. Remember that the next time a benchmark number is used to sell the free file.\n\nA quality claim and an efficiency claim need receipts. So Potato Labs installed version 0.1.0 on a single desktop, ran it with the network blocked, timed both included backends and checked the masks against ground truth on synthetic tests plus thirteen licensed photographs. The full logs, raw results JSON, close-ups, charts and a short demonstration video live in the [review media package](/media/reviews/ben3/testing-interface.html). Every number below comes from those logs. It is one machine, one session, 16 December 2026, and the lab results are preliminary by the site's own rules.\n\n## The bench and the bill\n\nCyberGeek Nano L1: AMD Ryzen 7 5700U with eight cores and 16 threads, 32 GB DDR4-3200, AMD Radeon integrated graphics with no dedicated VRAM and no CUDA, Windows 11 Pro build 26300, NVMe system drive. Software: Python 3.12.10 in an isolated virtual environment, PyTorch 2.15.0+cpu, transformers 4.57.6, ONNX Runtime 1.32.0, OpenCV 5.1.0, Pillow 13.0.0, BEN3 0.1.0 from a git checkout. Weights came from PramaLLC/BEN3 on Hugging Face: ben3.safetensors at 464,466,072 bytes with SHA-256 `07f3d2081eed…dc9e`, and ben3.onnx at 431,727,379 bytes with SHA-256 `a8aee342cb77…d4f3`. Test media: thirteen photographs under CC BY, CC BY-SA or CC0 licences, six original procedural images with known ground-truth masks, and two original 640×360 clips. Credits for every photograph are in the package.\n\n## Installation is one pin away from working\n\nClone, create a virtual environment, install it editable with pip. The package asks for `torch>=2.1`, `transformers>=4.56.0`, `onnxruntime`, `onnx`, `opencv-python`, `pillow`, `safetensors` and `huggingface-hub`. pip resolved every floor to the newest release, including transformers 5.27.1. The first PyTorch inference died on arrival with `AttributeError: 'DINOv3ViTModel' object has no attribute 'rope_embeddings'`. The unpinned floor lets pip install a transformers major version where DINOv3 internals moved. Pinning `transformers==4.57.6` fixed the PyTorch path. The ONNX backend ran with 5.27.1 without complaint. There is no lockfile and the README does not mention the pin. One line in the install instructions would have saved somebody an evening.\n\nThe environment weighs 1.2 GB before any weights. Both weight files together take 855 MB. The checkout is 41 MB. All of that sits on disk before the first cutout, which is fine on a desktop and mildly annoying on a laptop with a small drive.\n\n## Speed: 14.8 seconds, or 11.5 through the other door\n\nOn a 1023×608 product photo, resized by the model to 1024×1024, after one untimed warm-up, the PyTorch backend took a median of **14.80 s** across three runs (14.40, 14.80, 14.87). ONNX Runtime took a median of **11.51 s** (11.92, 11.25, 11.51), about 22% faster. Model load was 1.61 s for PyTorch. ONNX Runtime load varied with the disk cache: 12.35 s in the full run and 0.88 s in a fresh process, because the 432 MB graph was sitting on an external USB drive in this setup.\n\nBatching softens the blow. Four images took 47.21 s in total on PyTorch, or 11.80 s per image, against 60.74 s for the same four images run one at a time. On ONNX Runtime the batch took 46.17 s, or 11.54 s per image, against 54.04 s. Batching saves roughly a fifth on PyTorch and almost nothing on ONNX.\n\nInput size moves the bill faster than anything else. At 512×512 the same photo took 2.73 s and a synthetic fur test took 2.85 s. At 768×768 they took 6.31 s and 6.06 s. At 1024 the photo sits at about 14.8 s. The three candidate hypotheses cost 12.81 s, 12.17 s and 12.01 s to produce individually on PyTorch. The two free backends do not disagree about pixels either: across all nineteen test images the PyTorch and ONNX masks had a mean absolute difference of 0.0000 and a minimum IoU of 1.0000. ONNX is the same model, faster. Use it.\n\n## Video is a different budget\n\nBEN3 can segment a clip through `segment_video`, writing either an MP4 with a solid background colour or a transparent WebM. With batch size 4 on the same CPU, the 36-frame 640×360 synthetic clip took 377 seconds, or 0.10 frames per second. The 16-frame 640×360 photo pan took 178 seconds. A 24-frame-per-second minute of 640×360 footage would take roughly 4.2 hours. Transparent WebM output uses RGBA; audio muxing needs ffmpeg on the PATH. Peak working set during the video runs reached 5.75 GB, well above image inference, because frames and batches are held while the writer works. The video figures are a single run per clip, not a median of three, and the lab result says so. Video support exists. Calling it efficient would require a different definition of efficiency.\n\n## Memory and storage\n\nIn fresh single-image processes, peak working set was 2.464 GB for PyTorch and 2.840 GB for ONNX Runtime, measured with the Windows process memory API. The offline PyTorch run peaked at 2.454 GB with a pagefile peak of 3.903 GB. Either way it fits a laptop with 8 GB of RAM for still images, as long as something else is not using the machine. Add 1.2 GB for the environment and 855 MB for both weight files. A spare desktop with a Ryzen 7 5700U and 32 GB is comfortable. A four-year-old thin laptop will be patient with it, and so will you, eventually.\n\n## What the masks get right\n\nOn product photography the silhouette is usually clean. Five deodorant cans were all found. Three perfume bottles were cut out neatly. The metal teapot, reflections included, was clean. The kettle and coffee maker came out with their shiny surfaces intact.\n\n![Side-by-side comparison: original deodorant photo, BEN3 alpha mask, and output on baby blue](/media/reviews/ben3/comparisons/product-deodorant-compare.jpg \"Original comparison from the test run: input photograph by SAM Nasim (CC BY 2.0, https://www.flickr.com/photos/65732636@N06/6498240819), BEN3 alpha mask and output on baby blue. BEN3 0.1.0 open generator, CPU; PyTorch and ONNX Runtime masks matched on all 19 images.\")\n\nThe synthetic suite, where ground truth exists, is strong on shapes: silhouette IoU 0.994 on white-on-white, 0.991 on multiple objects, 0.988 on a 48-pixel dot, 0.998 on dark-on-dark. A white cat sleeping on a pale floor was found, though the edge is soft and the tail tip is rough.\n\nHuman hair is mostly kept. The curls and tiara in the portrait survived, with some curls on the right clipped and jagged mask edges. Fine fur was the hardest real test: synthetic strands scored 0.796 silhouette IoU, and the mask keeps most radiating hairs while losing tips. That is a respectable result for a free single-checkpoint model and a warning for anybody who needs fur that survives a zoom.\n\n![Side-by-side comparison: original red-hair portrait, BEN3 alpha mask, and output on baby blue](/media/reviews/ben3/comparisons/hair-red-compare.jpg \"Original comparison: input photograph Red hair by kevin dooley (CC BY 2.0, https://www.flickr.com/photos/12836528@N00/7580251034), BEN3 alpha mask and output on baby blue. BEN3 0.1.0 open generator, CPU.\")\n\n## What the masks get wrong\n\nThree failures stand out, and all three are the same failure wearing different hats. BEN3 assumes there is a salient subject on a background, and returns a silhouette.\n\nTransparent objects are rendered solid. On the synthetic semi-transparent cup, the outline is nearly perfect at 0.993 silhouette IoU and the interior comes out fully opaque: mean alpha 0.993 against a ground-truth mean of 0.399. The wine glasses on magenta cloth were kept as one opaque blob, cloth included. The glass coffee carafe came out opaque while the metal kettle stayed correct. If the background shows through glass, BEN3 bakes it in.\n\n![Side-by-side comparison: original tall wine glass photo, BEN3 alpha mask, and output on baby blue](/media/reviews/ben3/comparisons/transparent-wineglass-compare.jpg \"Original comparison: input photograph tall wine glass by Vladimir Morozov (CC BY 2.0, https://www.flickr.com/photos/27429206@N02/2874023771), BEN3 alpha mask and output on baby blue. The mask keeps the glass and cloth as one opaque silhouette.\")\n\nFull-frame subjects get the whole frame. The cat portrait, which fills the photograph, returned a mask with 99.7% coverage and alpha 1.0 along the entire image border: the model kept the background because it could not see a background. A close-up of fur texture produced 117 disconnected fragments and 2% coverage, a scatter of strands. A busy market scene came back with two people selected and the rest of the market gone; a desk scene kept monitors and some objects while the wall and most of the desk vanished. Edge tidiness also depends on the object: the gaps between deodorant cans were filled into one solid block, and the rounded caps were shaved.\n\n![Side-by-side comparison: original market crowd photo, BEN3 alpha mask, and output on baby blue](/media/reviews/ben3/comparisons/complex-market-compare.jpg \"Original comparison: input photograph Pike Street Market crowd by LittleRoamingChief (CC BY 2.0, https://www.flickr.com/photos/91873856@N00/25468841762), BEN3 alpha mask and output on baby blue. Two people were selected; the rest of the market is dropped.\")\n\nResolution buys detail where it matters. Reducing input to 512 lowered the fur test to 0.707 silhouette IoU and 0.765 recall, against 0.796 IoU at 1024. For hard-won hair edges, 1024 is not optional.\n\n## Offline and private by construction\n\nWith Python sockets blocked so any network call would raise, the PyTorch path loaded in 1.705 s and segmented an image in 12.289 s. Weights are read from local disk; no download or account is involved at inference. This is not a packet-capture audit, and Prama's separate hosted API is a different story, but the local package does not need the network to do its job. For a company that would rather not upload product photos to a cutout service, that is the main selling point, and it holds.\n\n## The licence is MIT with an asterisk the size of Meta\n\nThe repository does not ship a LICENSE file in the checkout. The README says the implementation and the released generator are MIT \"subject to applicable third-party licensing terms.\" Those terms are not small print. The README also states that both weight files \"include the full DINOv3 encoder state.\" Meta's [DINOv3 License](https://ai.meta.com/resources/models-and-libraries/dinov3-license/) is a custom licence, not MIT: the grant is non-transferable, redistribution of covered weights or derivatives requires including the DINOv3 licence and notice, and it excludes uses restricted by trade controls, including military or warfare applications. Meta's own maintainers say commercial use is allowed and that a hosted API does not need to ship the licence copy; redistributing the weights does. A business that embeds ben3.safetensors in a product should read both documents before assuming \"MIT\" covers everything.\n\nThe training data raises a second question. Prama says BEN3 was trained on a proprietary set of roughly 38,000 images, and that the dataset is not released. There is no way to audit class balance, licence provenance or duplicate images. The fusion network that refines boundaries is proprietary and also not included. This is an open-weight generator, not an open model.\n\n## How it compares\n\nTo see whether those numbers are good, the same nineteen images went through [rembg 2.0.93](https://github.com/danielgatis/rembg), an MIT-licensed Python front end for several ONNX cutout models, in a second isolated environment. Three permissively licensed models were tested: `u2net` (Apache-2.0 weights), `isnet-general-use` (Apache-2.0) and `birefnet-general-lite` (MIT), as listed in rembg's README. rembg's current default model is `bria-rmbg`, whose weights are CC BY-NC 4.0, so it was left out of this comparison.\n\nEach tool ran at its default settings in a fresh process on the same machine, timed end to end with the image already in memory. Input sizes differ between models, so this is not a controlled architecture benchmark. It is the experience a user gets.\n\n![Chart comparing BEN3 and three rembg models on 19 test images: median seconds per image and peak working set](/media/reviews/ben3/charts/ben3-vs-rembg-2026.png \"Original chart · The Rotten Potato · Potato Labs — powered by Larity Labs. Medians and peaks from the 19-image run in a fresh process per tool; raw results reported in public/media/reviews/ben3/benchmarks/ (https://github.com/GoryGrey/therottenpotato).\")\n\n- **BEN3 0.1.0, PyTorch:** median 14.95 s per image (range 12.12 to 16.63), peak working set 2.46 GB.\n- **BEN3 0.1.0, ONNX Runtime:** median 12.34 s (11.27 to 14.38), peak working set 2.84 GB.\n- **rembg + birefnet-general-lite:** median 9.84 s (8.88 to 10.68), peak working set 11.73 GB.\n- **rembg + isnet-general-use:** median 1.25 s (1.15 to 1.40), peak working set 1.56 GB.\n- **rembg + u2net:** median 0.47 s (0.45 to 0.53), peak working set 0.98 GB.\n\nThat is not a rounding error. ISNet-general-use was roughly ten times faster than BEN3's faster backend, used about half the memory, and beat BEN3 on five of the six synthetic silhouette tests: fine strands 0.864 against 0.796, tiny object 0.993 against 0.988, white-on-white 0.999 against 0.994, multiple objects 0.9995 against 0.991 and dark-on-dark 0.9999 against 0.998. u2net was faster still but clumsier on fine strands (0.706) and the tiny dot (0.931). BiRefNet-lite sat between them on quality and needed 11.7 GB of working set, which rules out an 8 GB laptop.\n\nThe one synthetic test where BEN3 has the highest outline score is the semi-transparent cup, and that score needs a caveat: silhouette IoU is 0.993 because it fills the whole cup solid, with mean alpha 0.993 against a ground-truth 0.399. BiRefNet-lite predicts partial alpha (0.289) but a poor shape (silhouette IoU 0.290). ISNet and u2net fail in both directions. On the real wine-glass photograph, ISNet and BiRefNet-lite kept some see-through glass and folded the background out; BEN3 and u2net returned opaque magenta blobs.\n\n![Chart of BEN3 silhouette IoU on six original synthetic images against ground truth, PyTorch and ONNX Runtime](/media/reviews/ben3/charts/ben3-synthetic-quality-2026.png \"Original chart: silhouette IoU on six original synthetic images at alpha 0.5, PyTorch and ONNX Runtime against the ground-truth shape. Higher is better; synthetic tests measure masks, not aesthetic quality. Raw results reported in public/media/reviews/ben3/benchmarks/ (https://github.com/GoryGrey/therottenpotato).\")\n\nThe real photographs are more flattering to BEN3. All four tools cut out the deodorant cans, the sleeping white cat, the portrait and the kettle acceptably. BEN3 missed the white mug at the left of the kettle scene and rendered the glass carafe opaque; u2net and ISNet kept both, and kept the mug. On the full-frame cat, BEN3 and BiRefNet-lite kept the entire photograph, u2net kept only the eyes and ISNet produced a faint ghost of the face. In the market scene, BEN3 kept two people, BiRefNet-lite four or five, and u2net and ISNet more of the crowd with visible artefacts. BEN3 is the most conservative of the four: it chooses a small, clean subject and drops the rest. Whether that is a feature depends on whether the rest of the picture matters. Side-by-side sheets for eleven test images are in the [media package](/media/reviews/ben3/testing-interface.html).\n\nThe honest summary: on this machine, for still images, BEN3 is neither the fastest nor the most accurate of the free local tools. Its case rests on being a single self-contained checkpoint with an ONNX twin, a usable video helper and MIT-labelled code, not on beating rembg's best CPU model. That is not a reason to bin it. It is a reason to point it at the right job.\n\n## The limits of this test\n\nOne machine, one session, no GPU, no Linux or macOS run. Thirteen photographs are a sample, not a benchmark, and they were chosen to cover hard cases rather than to flatter the model. The synthetic tests measure masks, not whether a cutout looks good. The video figures are single runs. Both image backends were tested at default settings except where input size and batch were varied. Under the site's [scoring methodology](/methodology), a first result from one machine is `preliminary` and is excluded from a SpudScore, so BEN3 has no SpudScore, rated or provisional, from this review. The Potato Labs rows and raw logs are published so somebody with a second machine can reproduce them and upgrade the status.\n\n## The verdict, for now\n\nBEN3 0.1.0 is a real local cutout tool. It runs offline, returns clean silhouettes for obvious subjects and asks 11.5 to 14.8 seconds per photo on an eight-core laptop CPU. For batch catalogue work on a spare machine, that is usable; the ONNX backend is the free speedup and produces identical masks. For transparent objects, glasses, full-frame subjects, crowds and anything that needs partial alpha, it will make a confident wrong mask. The release's headline quality rests on a fusion stage that is not in the download, and its open licence rests on a third-party licence that is doing more work than the word \"MIT\" suggests. The claims are not all bullshit. They are just not all in the box. Sharp silhouette, blunt edges, honest local processing. No SpudScore, rated or provisional, until a second machine reproduces the numbers, but the receipts are on the table.\n\n## Sources\n\n- [PramaLLC/BEN3 on GitHub](https://github.com/PramaLLC/BEN3): README, licence statement, DINOv3 encoder note, DIS5K table and the 38,000-image training note.\n- [PramaLLC/BEN3 on Hugging Face](https://huggingface.co/PramaLLC/BEN3): weights and model card.\n- [MHFNet: Multi-Hypothesis Fusion Network for Dichotomous Image Segmentation](https://arxiv.org/abs/2611.38399): the research framework and DIS5K evaluation.\n- [DINOv3 License](https://ai.meta.com/resources/models-and-libraries/dinov3-license/) and [facebookresearch/dinov3](https://github.com/facebookresearch/dinov3): licence terms for the encoder state inside BEN3's weights.\n- [Potato Labs BEN3 testing interface and media](/media/reviews/ben3/testing-interface.html): every comparison, close-up, chart, raw log link and the demo video.\n- [rembg](https://github.com/danielgatis/rembg): open-source comparison tool.",
+          "editor": "Buffy (Freebuff agent, for The Rotten Potato)",
+          "note": "Agent-run review; figures verified against saved Potato Labs logs; no human line edit.",
+          "created_at": "2026-12-16T15:21:07.350Z"
         },
         {
           "id": "d3a951a1-2f0b-4f2c-8a8d-3573ffd0b953",

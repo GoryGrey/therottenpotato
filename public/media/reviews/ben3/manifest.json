@@ -1,0 +1,258 @@
+{
+  "review": "BEN3 \u2014 Background Erase Network",
+  "date": "2026-12-16",
+  "publisher": "The Rotten Potato",
+  "testing_interface": "public/media/reviews/ben3/testing-interface.html",
+  "note": "Rotten Potato testing interface. Not an official BEN3 interface.",
+  "inputs": [
+    {
+      "id": "ordinary-viaduct",
+      "file": "inputs/ordinary-viaduct.jpg",
+      "title": "The girl by the viaduct",
+      "creator": "Gael Varoquaux",
+      "license": "CC BY 2.0",
+      "license_url": "https://creativecommons.org/licenses/by/2.0/",
+      "source_page": "https://www.flickr.com/photos/66885349@N03/32843742772",
+      "category": "ordinary photograph",
+      "sha256": "edbd04d88560036d402d210b859c7a90b370a7c86c968951c12ff9fd5d171334"
+    },
+    {
+      "id": "hair-red",
+      "file": "inputs/hair-red.jpg",
+      "title": "Red hair",
+      "creator": "kevin dooley",
+      "license": "CC BY 2.0",
+      "license_url": "https://creativecommons.org/licenses/by/2.0/",
+      "source_page": "https://www.flickr.com/photos/12836528@N00/7580251034",
+      "category": "human hair",
+      "sha256": "87915053bc7ce5d0404c1c6cc7602a416ad38933f6d99349621e0c37d51cb7b5"
+    },
+    {
+      "id": "fur-cat",
+      "file": "inputs/fur-cat.jpg",
+      "title": "Angry Blue Eyed Grey Cat",
+      "creator": "Felinest",
+      "license": "CC BY 2.0",
+      "license_url": "https://creativecommons.org/licenses/by/2.0/",
+      "source_page": "https://www.flickr.com/photos/47963414@N06/4394881615",
+      "category": "animal fur",
+      "sha256": "b89d9bccf04722e58495d9757ba1bc18692eabc63da377f20bb7d24694c96b48"
+    },
+    {
+      "id": "fur-cat-closeup",
+      "file": "inputs/fur-cat-closeup.jpg",
+      "title": "Cat's fur close up",
+      "creator": "webriprob",
+      "license": "CC0 1.0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "source_page": "https://www.flickr.com/photos/198848633@N06/53715171423",
+      "category": "animal fur texture",
+      "sha256": "501dd941a6b98ef738e5cca5397177deab3426951302b8c0e6b5750e1ffe91e9"
+    },
+    {
+      "id": "product-deodorant",
+      "file": "inputs/product-deodorant.jpg",
+      "title": "Product Photography (DEODORANT BODY SPRAY)",
+      "creator": "SAM Nasim",
+      "license": "CC BY 2.0",
+      "license_url": "https://creativecommons.org/licenses/by/2.0/",
+      "source_page": "https://www.flickr.com/photos/65732636@N06/6498240819",
+      "category": "product photography",
+      "sha256": "cac0f697e7ef4f7870e809fa65fe49f64ea8b6f3aee64d77f5eb8d19d919e6c8"
+    },
+    {
+      "id": "product-perfume",
+      "file": "inputs/product-perfume.jpg",
+      "title": "Pure Jasmine and Rose Oil Absolute Perfume",
+      "creator": "Naomi King",
+      "license": "CC BY 2.0",
+      "license_url": "https://creativecommons.org/licenses/by/2.0/",
+      "source_page": "https://www.flickr.com/photos/22141297@N06/7796400432",
+      "category": "product photography",
+      "sha256": "96f6e886f7e85835e6bb6ea5510777bf750dbacef9924abc1a916c4fcd86f434"
+    },
+    {
+      "id": "transparent-wineglass",
+      "file": "inputs/transparent-wineglass.jpg",
+      "title": "tall wine glass",
+      "creator": "Vladimir Morozov",
+      "license": "CC BY 2.0",
+      "license_url": "https://creativecommons.org/licenses/by/2.0/",
+      "source_page": "https://www.flickr.com/photos/27429206@N02/2874023771",
+      "category": "transparent object",
+      "sha256": "22f4b822a725e62c0272993ba9cd05704318aa50103379236e5fa2ecd60506b6"
+    },
+    {
+      "id": "reflective-kettle",
+      "file": "inputs/reflective-kettle.jpg",
+      "title": "stainless steel kettle near glass pitcher with coffee",
+      "creator": "John Beans",
+      "license": "CC BY 2.0",
+      "license_url": "https://creativecommons.org/licenses/by/2.0/",
+      "source_page": "https://www.flickr.com/photos/147592390@N06/46856131114",
+      "category": "reflective and transparent objects",
+      "sha256": "d946729a18db4d32d7e6d8584024e8f59b188639e9b384afa7d5f9c1fe2002a7"
+    },
+    {
+      "id": "reflective-teapot",
+      "file": "inputs/reflective-teapot.jpg",
+      "title": "metal teapot",
+      "creator": "Cookieater2009",
+      "license": "CC BY 2.0",
+      "license_url": "https://creativecommons.org/licenses/by/2.0/",
+      "source_page": "https://www.flickr.com/photos/42054904@N04/4454074448",
+      "category": "reflective object",
+      "sha256": "29615c29c1934289f4e19265cca3922df354f568f209aa5b755d2aebf026f84c"
+    },
+    {
+      "id": "failure-white-cat",
+      "file": "inputs/failure-white-cat.jpg",
+      "title": "A sleeping white cat",
+      "creator": "wheany",
+      "license": "CC BY 2.0",
+      "license_url": "https://creativecommons.org/licenses/by/2.0/",
+      "source_page": "https://www.flickr.com/photos/17424735@N00/2159631424",
+      "category": "failure case: white on light",
+      "sha256": "ec309740acb206b35bcbccbe3e72e046f524b8c79cf8d140c6fa030644edfa11"
+    },
+    {
+      "id": "product-headphones",
+      "file": "inputs/product-headphones.jpg",
+      "title": "IMG_0371",
+      "creator": "Nicola since 1972",
+      "license": "CC BY 2.0",
+      "license_url": "https://creativecommons.org/licenses/by/2.0/",
+      "source_page": "https://www.flickr.com/photos/15216811@N06/14507001794",
+      "category": "product photography",
+      "sha256": "59ee524a5200aa2125759d4f090745fd8af9c45fae4d9872ee5c53663190ef67"
+    },
+    {
+      "id": "complex-market",
+      "file": "inputs/complex-market.jpg",
+      "title": "2016--Pike Street Market crowd",
+      "creator": "LittleRoamingChief",
+      "license": "CC BY 2.0",
+      "license_url": "https://creativecommons.org/licenses/by/2.0/",
+      "source_page": "https://www.flickr.com/photos/91873856@N00/25468841762",
+      "category": "complex background",
+      "sha256": "9782fcda001dcbab2f9f746bef4ba5d2b449e6bb32fd5e8f9f564e7190367601"
+    },
+    {
+      "id": "complex-desk",
+      "file": "inputs/complex-desk.jpg",
+      "title": "Whole Desk",
+      "creator": "Hexidecimal",
+      "license": "CC BY-SA 2.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/2.0/",
+      "source_page": "https://www.flickr.com/photos/7655955@N07/7181920458",
+      "category": "complex background",
+      "sha256": "28a17f463b10a3f87b1b98dfa51600944e7c394dfba3f19e731461a7455e809d"
+    },
+    {
+      "id": "synthetic-fur",
+      "file": "inputs/synthetic-fur.png",
+      "title": "Original synthetic test: synthetic-fur",
+      "creator": "The Rotten Potato",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "source_page": null,
+      "category": "original synthetic test with ground-truth mask",
+      "ground_truth": "inputs/synthetic-fur-gt-mask.png"
+    },
+    {
+      "id": "synthetic-glass",
+      "file": "inputs/synthetic-glass.png",
+      "title": "Original synthetic test: synthetic-glass",
+      "creator": "The Rotten Potato",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "source_page": null,
+      "category": "original synthetic test with ground-truth mask",
+      "ground_truth": "inputs/synthetic-glass-gt-mask.png"
+    },
+    {
+      "id": "synthetic-white-on-white",
+      "file": "inputs/synthetic-white-on-white.png",
+      "title": "Original synthetic test: synthetic-white-on-white",
+      "creator": "The Rotten Potato",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "source_page": null,
+      "category": "original synthetic test with ground-truth mask",
+      "ground_truth": "inputs/synthetic-white-on-white-gt-mask.png"
+    },
+    {
+      "id": "synthetic-multi",
+      "file": "inputs/synthetic-multi.png",
+      "title": "Original synthetic test: synthetic-multi",
+      "creator": "The Rotten Potato",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "source_page": null,
+      "category": "original synthetic test with ground-truth mask",
+      "ground_truth": "inputs/synthetic-multi-gt-mask.png"
+    },
+    {
+      "id": "synthetic-tiny",
+      "file": "inputs/synthetic-tiny.png",
+      "title": "Original synthetic test: synthetic-tiny",
+      "creator": "The Rotten Potato",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "source_page": null,
+      "category": "original synthetic test with ground-truth mask",
+      "ground_truth": "inputs/synthetic-tiny-gt-mask.png"
+    },
+    {
+      "id": "synthetic-low-contrast",
+      "file": "inputs/synthetic-low-contrast.png",
+      "title": "Original synthetic test: synthetic-low-contrast",
+      "creator": "The Rotten Potato",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "source_page": null,
+      "category": "original synthetic test with ground-truth mask",
+      "ground_truth": "inputs/synthetic-low-contrast-gt-mask.png"
+    }
+  ],
+  "outputs": {
+    "pytorch": "outputs/pytorch/*-fg.png and *-mask.png",
+    "onnx": "outputs/onnx/*-fg.png and *-mask.png"
+  },
+  "comparisons": "comparisons/*-compare.jpg",
+  "closeups": "closeups/*-closeup.jpg",
+  "charts": [
+    "charts/ben3-cpu-benchmarks-2026.svg",
+    "charts/ben3-cpu-benchmarks-2026.png",
+    "charts/ben3-synthetic-quality-2026.png",
+    "charts/ben3-vs-rembg-2026.png"
+  ],
+  "competitors": {
+    "summary": "raw/competitors.json",
+    "sheets": "comparisons/rembg-*.jpg"
+  },
+  "video": [
+    "video/ben3-demo.mp4",
+    "video/ben3-demo-poster.jpg",
+    "video/synthetic-solid.mp4",
+    "video/photo-solid.mp4",
+    "video/synthetic-transparent.webm",
+    "video/interface-tour.mp4"
+  ],
+  "screenshots": [
+    "screenshots/interface-hero.png",
+    "screenshots/interface-tests.png",
+    "screenshots/interface-closeups.png",
+    "screenshots/interface-benchmarks.png",
+    "screenshots/interface-video.png",
+    "screenshots/interface-competitors.png"
+  ],
+  "video_package": [
+    "video/review-video-narration-script.md",
+    "video/review-video-editing-instructions.md"
+  ],
+  "raw_results_public": "raw/*.json",
+  "raw_logs_public": "raw/*.log (paths sanitised)",
+  "lab_results_file": "data/labs/results/ben3-cybergeek-l1-2026-12-16.json",
+  "lab_raw_attachments": "data/labs/results/raw/ben3-cybergeek-l1-2026-12-16/"
+}

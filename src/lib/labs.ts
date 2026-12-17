@@ -16,7 +16,7 @@ export const LABS_SCHEMA = 'potato-labs-results-1';
 export const PROCEDURE_VERSION = 'labs-1.0.0';
 
 import type { D1Database } from './d1';
-import { exec } from './db';
+import { exec, tableColumns } from './db';
 
 export type TestCategory = 'cpu' | 'memory' | 'storage' | 'ai_inference' | 'software' | 'power' | 'system';
 
@@ -372,6 +372,99 @@ export const LAB_TESTS: readonly LabTestDef[] = [
     procedure: ['Load the recorded model and context size.', 'Run the recorded generation workload while sampling memory use.', 'Record the peak and keep the sampler output.'],
     validRun: 'The model, quantisation, context length and measurement tool are recorded; sampler output attached.',
     caveats: ['Peak memory differs between runtimes for the same model.', 'This is a measured value, not a recommendation.'],
+  },
+  {
+    key: 'ai.image_inference_seconds',
+    label: 'Local image model inference time',
+    category: 'ai_inference',
+    metric: 'Median wall-clock time to process one image at the recorded input size',
+    unit: 's',
+    direction: 'lower',
+    extraEnv: ['gpu_vram_gb'],
+    config: [
+      TOOL,
+      TOOL_VERSION,
+      { key: 'runtime', hint: 'Runtime name, e.g. "PyTorch" or "ONNX Runtime".' },
+      { key: 'model', hint: 'Exact model name and weights file.' },
+      { key: 'model_sha256', hint: 'SHA-256 of the weights file used.' },
+      { key: 'backend', hint: 'Inference backend, e.g. "pytorch" or "onnx".' },
+      { key: 'device', hint: 'Device used, e.g. "cpu" or "cuda".' },
+      { key: 'input_size', hint: 'Model input resolution, e.g. "1024x1024".' },
+      { key: 'image', hint: 'Test image identifier and pixel dimensions.' },
+      { key: 'warmup_runs', hint: 'Untimed warm-up runs before measurement.' },
+      { key: 'runs', hint: 'Timed runs included in the median.' },
+    ],
+    procedure: [
+      'Load the recorded model and weights on the recorded device and backend.',
+      'Run one or more untimed warm-up inferences on the recorded test image.',
+      'Time at least three single-image inferences, record the median in seconds and keep the full log.',
+    ],
+    validRun: 'Model checksum, backend, device, input size, test image, warm-up count and run count are recorded; raw log attached.',
+    caveats: [
+      'Time depends on the input resolution, CPU threads and background load. A different image or size is a different test.',
+      'Single-image wall time includes preprocessing and postprocessing. It is not a pure model FLOPs measurement.',
+    ],
+  },
+  {
+    key: 'ai.peak_rss_gb',
+    label: 'Local model peak process memory',
+    category: 'ai_inference',
+    metric: 'Peak resident or working-set memory of the inference process',
+    unit: 'GB',
+    direction: 'neutral',
+    extraEnv: ['gpu_vram_gb'],
+    config: [
+      TOOL,
+      TOOL_VERSION,
+      { key: 'runtime', hint: 'Runtime name.' },
+      { key: 'model', hint: 'Exact model name and weights file.' },
+      { key: 'backend', hint: 'Inference backend.' },
+      { key: 'device', hint: 'Device used.' },
+      { key: 'input_size', hint: 'Model input resolution.' },
+      { key: 'measurement_tool', hint: 'What reported the peak, e.g. "Windows GetProcessMemoryInfo PeakWorkingSetSize" or "/usr/bin/time -v".' },
+    ],
+    procedure: [
+      'Start a fresh inference process and load the recorded model.',
+      'Run the recorded inference workload while the named tool records the process peak memory.',
+      'Record the peak in GB and keep the tool output.',
+    ],
+    validRun: 'Model, backend, device, input size and measurement tool are recorded; the peak is taken from a fresh process and the raw output is attached.',
+    caveats: [
+      'Peak process memory includes the runtime, libraries and model weights. It is not the model file size.',
+      'Operating-system accounting differs between Windows working set and Linux resident set size. Record the tool.',
+    ],
+  },
+  {
+    key: 'ai.video_frames_per_s',
+    label: 'Local video model processing speed',
+    category: 'ai_inference',
+    metric: 'Frames processed per second for video segmentation',
+    unit: 'fps',
+    direction: 'higher',
+    extraEnv: ['gpu_vram_gb'],
+    config: [
+      TOOL,
+      TOOL_VERSION,
+      { key: 'runtime', hint: 'Runtime name.' },
+      { key: 'model', hint: 'Exact model name and weights file.' },
+      { key: 'backend', hint: 'Inference backend.' },
+      { key: 'device', hint: 'Device used.' },
+      { key: 'input_size', hint: 'Model input resolution.' },
+      { key: 'resolution', hint: 'Source video resolution, e.g. "640x360".' },
+      { key: 'batch', hint: 'Frames per inference batch.' },
+      { key: 'frames', hint: 'Total source frames processed.' },
+      { key: 'runs', hint: 'Timed runs included in the median.' },
+    ],
+    procedure: [
+      'Use the recorded source video, resolution and frame count.',
+      'Run the recorded video segmentation command with the recorded batch size three times.',
+      'Record the median frames per second and keep the full log and output file.',
+    ],
+    validRun: 'Source video, resolution, frame count, batch size, backend and device are recorded; median of three runs reported and raw log attached.',
+    caveats: [
+      'Video speed depends on resolution, batch size and frame count. A different clip is a different test.',
+      'Encoding and disk writes are included in wall time. A faster encoder or drive changes the result.',
+    ],
   },
   {
     key: 'software.build_time_seconds',
@@ -1053,20 +1146,22 @@ export const VERIFICATION_LABELS: Record<string, string> = {
 // Schema extensions (additive, idempotent)
 // ---------------------------------------------------------------------------
 
-const ALTERS = [
-  'ALTER TABLE benchmarks ADD COLUMN lab_run_id TEXT',
-  'ALTER TABLE benchmarks ADD COLUMN environment_json TEXT',
-  'ALTER TABLE benchmarks ADD COLUMN config_key TEXT',
-  'ALTER TABLE benchmarks ADD COLUMN hardware_key TEXT',
-  'ALTER TABLE benchmarks ADD COLUMN machine_id TEXT',
-  'ALTER TABLE benchmarks ADD COLUMN procedure_version TEXT',
-  'ALTER TABLE benchmarks ADD COLUMN run_count INTEGER',
-  'ALTER TABLE benchmarks ADD COLUMN submitted_by TEXT',
-  'ALTER TABLE benchmarks ADD COLUMN attachment_path TEXT',
-  'ALTER TABLE benchmarks ADD COLUMN attachment_sha256 TEXT',
-  'ALTER TABLE benchmarks ADD COLUMN attachment_media_type TEXT',
-  'ALTER TABLE benchmarks ADD COLUMN notes TEXT',
+const ADDED_COLUMNS: [string, string][] = [
+  ['lab_run_id', 'TEXT'],
+  ['environment_json', 'TEXT'],
+  ['config_key', 'TEXT'],
+  ['hardware_key', 'TEXT'],
+  ['machine_id', 'TEXT'],
+  ['procedure_version', 'TEXT'],
+  ['run_count', 'INTEGER'],
+  ['submitted_by', 'TEXT'],
+  ['attachment_path', 'TEXT'],
+  ['attachment_sha256', 'TEXT'],
+  ['attachment_media_type', 'TEXT'],
+  ['notes', 'TEXT'],
 ];
+
+const ALTERS = ADDED_COLUMNS.map(([name, type]) => `ALTER TABLE benchmarks ADD COLUMN ${name} ${type}`);
 
 const ready = new WeakMap<object, Promise<void>>();
 
@@ -1076,13 +1171,24 @@ export function ensureLabsSchema(db: D1Database): Promise<void> {
   const existing = ready.get(key);
   if (existing) return existing;
   const promise = (async () => {
-    for (const statement of ALTERS) {
-      try {
-        await exec(db, statement);
-      } catch (error) {
-        const message = String((error as Error)?.message ?? error).toLowerCase();
-        if (message.includes('duplicate column')) continue;
-        throw error;
+    // Cheap path: when the benchmarks table already has every added column,
+    // the index exists too, so one PRAGMA ends the check.
+    const columns = await tableColumns(db, 'benchmarks');
+    if (columns.size > 0 && ADDED_COLUMNS.every(([name]) => columns.has(name))) return;
+    if (columns.size > 0) {
+      for (const [name, type] of ADDED_COLUMNS) {
+        if (columns.has(name)) continue;
+        await exec(db, `ALTER TABLE benchmarks ADD COLUMN ${name} ${type}`);
+      }
+    } else {
+      for (const statement of ALTERS) {
+        try {
+          await exec(db, statement);
+        } catch (error) {
+          const message = String((error as Error)?.message ?? error).toLowerCase();
+          if (message.includes('duplicate column')) continue;
+          throw error;
+        }
       }
     }
     try {

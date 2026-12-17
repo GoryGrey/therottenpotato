@@ -5,6 +5,7 @@ import { layout } from './layout';
 import { articleItem, emptyState, pagination, scoreBadge, statusTag } from './components';
 import { formatDate, pluralize, type DivisionKey } from '../lib/format';
 import type { ArticleRow, BenchmarkRow, CompanyRow, ExperimentRow, ProductRow } from '../lib/repo';
+import { aiDisclosureOverride, articleResearchCredit } from '../lib/article-disclosure';
 
 /* ------------------------------------------------------------------ */
 /* Division configuration                                              */
@@ -288,9 +289,12 @@ export function renderArticle(c: Context<AppEnv>, data: ArticlePageData): string
         <h1 class="article-title">${article.title}</h1>
         ${article.dek ? html`<p class="article-dek">${article.dek}</p>` : null}
         <p class="article-byline">
-          <span>By <strong>${article.author_name}</strong>${article.author_role ? `, ${article.author_role}` : ''}</span>
+          <span>By <strong>${article.author_name.replace(/^by\s+/i, '')}</strong>${article.author_role ? `, ${article.author_role}` : ''}</span>
           ${dateLine(article)}
         </p>
+        ${articleResearchCredit(article)
+          ? html`<p class="article-research">Research &amp; testing by <a href="${articleResearchCredit(article)!.url}" rel="noopener noreferrer">${articleResearchCredit(article)!.name}</a></p>`
+          : null}
         ${data.tags.length > 0
           ? html`<ul class="article-tags" aria-label="Tags">
               ${data.tags.map((tag) => html`<li><a href="/search?q=${encodeURIComponent(tag)}">${tag}</a></li>`)}
@@ -302,7 +306,9 @@ export function renderArticle(c: Context<AppEnv>, data: ArticlePageData): string
             </p>`
           : null}
         ${article.ai_assisted
-          ? html`<p class="article-disclosure article-disclosure--ai">
+          ? aiDisclosureOverride(article)
+            ? html`<p class="article-disclosure article-disclosure--ai">${aiDisclosureOverride(article)}</p>`
+            : html`<p class="article-disclosure article-disclosure--ai">
               <strong>AI-assisted.</strong> A large language model helped draft or structure this article. A human editor checked the factual claims against the linked sources before publication. See the <a href="/editorial-policy">editorial policy</a>.
             </p>`
           : null}

@@ -8,14 +8,16 @@ import { formatDate } from '../../lib/format';
 import type { ArticleRow, ExperimentRow } from '../../lib/repo';
 import { LABS_SCHEMA, PROCEDURE_VERSION, VERIFICATION_LABELS, ensureLabsSchema, testsByCategory } from '../../lib/labs';
 import { breadcrumbNode, jsonLdGraph, organizationNode } from './seo';
+import { labChartFor } from '../../lib/lab-visuals';
 
 /**
  * Potato Labs, canonical pages.
  *
  * /labs and /labs/:slug show what the bench is for, what it would take to
- * publish a number and what has actually been run. Today that is nothing: no
- * original benchmark row exists. The pages say so before they say anything
- * else, and they keep aggregated publisher evidence separate from our own.
+ * publish a number and what has actually been run. Completed experiments carry
+ * an original chart drawn from their benchmark rows; planned experiments say
+ * plainly that nothing has been measured. Aggregated publisher evidence stays
+ * separate from our own results.
  *
  * Mounted before the division pages so /labs is the lab desk, not an empty
  * article listing.
@@ -110,6 +112,10 @@ labs.get('/labs', async (c) => {
 
   const groups = testsByCategory();
   const testedProducts = new Set(benchmarks.map((row) => row.product_id)).size;
+  const benchmarkCount = new Map<string, number>();
+  for (const row of benchmarks) {
+    if (row.experiment_id) benchmarkCount.set(row.experiment_id, (benchmarkCount.get(row.experiment_id) ?? 0) + 1);
+  }
   const labsDescription =
     benchmarks.length > 0
       ? `Potato Labs: ${benchmarks.length} original benchmark result${benchmarks.length === 1 ? '' : 's'} on file with the machine, method and raw logs, plus the tests we define and how a run is checked.`
@@ -155,7 +161,7 @@ labs.get('/labs', async (c) => {
         </div>
       </section>`
     : html`<section class="rp-wrap rp-section">
-        ${sectionHead('Results on file', { note: 'Filtered to original Potato Labs rows. Demo fixtures are hidden unless demo mode is on.' })}
+        ${sectionHead('Results on file', { note: 'Only original Potato Labs rows are shown. Every row links to a product, a verification label and its recorded date.' })}
         <div class="rp-table-wrap" role="region" aria-label="Potato Labs results table" tabindex="0">
           <table class="rp-table">
             <thead><tr><th scope="col">Test</th><th scope="col">Product</th><th scope="col">Result</th><th scope="col">Verification</th><th scope="col">Recorded</th></tr></thead>
@@ -179,19 +185,32 @@ labs.get('/labs', async (c) => {
     ${sectionHead('Experiment records', { note: 'Planned means not run yet. A result appears only when benchmark rows exist.' })}
     ${experiments.length === 0
       ? html`<p class="rp-empty">No experiment record exists yet.</p>`
-      : html`<ul class="rp-list rp-list--two">
-          ${experiments.map(
-            (experiment) => html`<li>
-              <a href="/labs/${experiment.slug}">
-                <span class="rp-list__main">
-                  <b>${experiment.title}</b>
-                  <em>${experiment.status === 'planned' ? 'Planned · no results' : experiment.status}${experiment.question ? ` · ${truncate(experiment.question, 90)}` : ''}</em>
-                </span>
-                <span class="rp-tag rp-tag--${experiment.status === 'planned' ? 'muted' : 'green'}">${experiment.status}</span>
-              </a>
-            </li>`,
-          )}
-        </ul>`}
+      : html`<div class="rp-grid rp-grid--3">
+          ${experiments.map((experiment) => {
+            const chart = experiment.status !== 'planned' ? labChartFor(experiment.slug) : null;
+            const count = benchmarkCount.get(experiment.id) ?? 0;
+            const statusLabel = experiment.status === 'planned' ? 'Planned' : experiment.status.replace(/_/g, ' ');
+            return html`<article class="rp-ecard">
+              ${chart
+                ? html`<a class="rp-ecard__media rp-ecard__media--fit" href="/labs/${experiment.slug}">
+                    <img src="${chart.url}" alt="${chart.alt}" width="1200" height="675" loading="lazy" decoding="async" />
+                    <span class="rp-ecard__kind">Original chart</span>
+                  </a>`
+                : null}
+              <div class="rp-ecard__body">
+                <p class="rp-kicker">Potato Labs <span class="rp-tag rp-tag--${experiment.status === 'planned' ? 'muted' : 'green'}">${statusLabel}</span></p>
+                <h3><a href="/labs/${experiment.slug}">${experiment.title}</a></h3>
+                ${experiment.question ? html`<p>${truncate(experiment.question, 140)}</p>` : null}
+                <p class="rp-ecard__meta">
+                  ${experiment.status === 'planned'
+                    ? 'Planned · no measurements yet'
+                    : `${count} original result${count === 1 ? '' : 's'} · ${formatDate(experiment.experiment_date ?? experiment.created_at)}`}
+                  · <a href="/labs/${experiment.slug}">Open the lab record</a>
+                </p>
+              </div>
+            </article>`;
+          })}
+        </div>`}
   </section>
 
   <section class="rp-wrap rp-section">
@@ -284,12 +303,24 @@ labs.get('/labs/how-it-works', async (c) => {
   const demo = c.get('demoMode');
   const [benchmarks, experimentRows] = await Promise.all([loadBenchmarks(c.env.DB, demo), loadExperiments(c.env.DB, demo)]);
   const testedProducts = new Set(benchmarks.map((row) => row.product_id)).size;
+  const completedExperiments = experimentRows.filter((row) => row.status !== 'planned').length;
+  const plannedExperiments = experimentRows.length - completedExperiments;
   const testedMachines = new Set(
     benchmarks
       .map((row) => {
         if (!row.environment_json) return null;
         try {
-          const env = JSON.parse(row.environment_json) as { machine_id?: unknown };
+          const env = JSON.parse(row.environment_json) as {
+            machine_id?: unknown;
+            cpu?: unknown;
+            os?: unknown;
+            kernel?: unknown;
+            firmware?: unknown;
+          };
+          const hardware = [env.cpu, env.os, env.kernel, env.firmware]
+            .filter((value): value is string => typeof value === 'string' && value.trim() !== '')
+            .join('|');
+          if (hardware) return hardware;
           return typeof env.machine_id === 'string' ? env.machine_id : null;
         } catch {
           return null;
@@ -300,7 +331,7 @@ labs.get('/labs/how-it-works', async (c) => {
   const todayText =
     benchmarks.length === 0
       ? 'No hardware or software has been tested by Potato Labs yet. The benchmarks table holds zero original rows. The lab desk says so at the top of the page. The framework below exists so the first real run has a place to go.'
-      : `Potato Labs holds ${benchmarks.length} original benchmark result${benchmarks.length === 1 ? '' : 's'} on file, covering ${testedProducts} product${testedProducts === 1 ? '' : 's'} on ${testedMachines || 1} machine${testedMachines === 1 ? '' : 's'}, across ${experimentRows.length} experiment record${experimentRows.length === 1 ? '' : 's'}. Every row records its environment, configuration, run count and raw attachment; the lab desk lists them. Results start as Preliminary until a second independent machine reproduces the test.`;
+      : `Potato Labs holds ${benchmarks.length} original benchmark result${benchmarks.length === 1 ? '' : 's'} on file, covering ${testedProducts} product${testedProducts === 1 ? '' : 's'} on ${testedMachines || 1} machine${testedMachines === 1 ? '' : 's'}, across ${completedExperiments} completed and ${plannedExperiments} planned experiment records. Every row records its environment, configuration, run count and raw attachment; the lab desk lists them. Results start as Preliminary until a second independent machine reproduces the test.`;
   const origin = c.get('origin') ?? '';
   const body = html`
   <section class="rp-masthead">
@@ -422,6 +453,8 @@ labs.get('/labs/:slug', async (c) => {
   };
   const hardware = parseBlock(experiment.hardware);
   const software = parseBlock(experiment.software);
+  const artifacts = parseBlock(experiment.artifacts);
+  const chart = !isPlanned && benchmarks.length > 0 ? labChartFor(experiment.slug) : null;
 
   const body = html`
   <section class="rp-masthead">
@@ -436,6 +469,19 @@ labs.get('/labs/:slug', async (c) => {
       </p>
     </div>
   </section>
+
+  ${chart
+    ? html`<section class="rp-wrap rp-lab-visual">
+        <figure class="rp-chart">
+          <img src="${chart.url}" alt="${chart.alt}" width="1200" height="675" loading="eager" decoding="async" />
+          <figcaption>
+            ${chart.chartLabel}. ${experiment.verification === 'preliminary'
+              ? 'Preliminary: one machine, not counted in a SpudScore.'
+              : (VERIFICATION_LABELS[experiment.verification] ?? experiment.verification)} Raw logs and digests are listed with the results below.
+          </figcaption>
+        </figure>
+      </section>`
+    : null}
 
   <section class="rp-wrap rp-section">
     ${isPlanned || benchmarks.length === 0
@@ -477,6 +523,19 @@ labs.get('/labs/:slug', async (c) => {
         ${experiment.repro ? html`<h2>Reproduction</h2><p>${experiment.repro}</p>` : null}
         ${experiment.dataset ? html`<h2>Dataset</h2><p>${experiment.dataset}</p>` : null}
         ${experiment.results ? html`<h2>Recorded result notes</h2><p>${experiment.results}</p>` : null}
+        ${artifacts && Object.keys(artifacts).length > 0
+          ? html`<h2>Artifacts</h2>
+              <ul class="rp-list">
+                ${Object.entries(artifacts).map(([key, value]) => html`<li>
+                  <span class="rp-list__main">
+                    <b>${key.replace(/_/g, ' ')}</b>
+                    <em>${typeof value === 'string' && value.startsWith('/')
+                      ? html`<a href="${value}">${value}</a>`
+                      : html`<code>${typeof value === 'string' ? value : JSON.stringify(value)}</code>`}</em>
+                  </span>
+                </li>`)}
+              </ul>`
+          : null}
       </div>
       <div>
         <h2 class="rp-h2">Conditions</h2>

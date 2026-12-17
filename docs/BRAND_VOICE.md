@@ -141,8 +141,16 @@ faster than any single bad line.
 - Automated drafting does not write prose in the runtime: composition is
   templates plus an owner rewrite. See `docs/EDITORIAL_AUTOMATION.md`.
 
-## 8. Governance
+## 8. Byline, authorship and research credit
 
-Change the version in `src/lib/brand.ts` when a rule changes, note the change in
-`CHANGELOG.md`, and update this file in the same commit. If a rule and the
-article disagree, the rule wins until someone changes both.
+- The Rotten Potato is a human technology journalist and reviewer writing under a pseudonym. The potato mascot is the visual mark of the brand, not a fictional AI journalist or autonomous character.
+- Reviews and reported features carry the byline **By The Rotten Potato**. The article template renders the byline; the article row stores the author name `The Rotten Potato`.
+- Freebuff is an internal tool for research, experimentation, editorial assistance and multimedia production. It is not the public-facing identity of the publication. Do not publish article-level explanations of the internal workflow, and never claim human editing or human fact-checking that did not happen. A short, accurate AI-assistance note stays when the editorial policy requires one.
+- **Larity Labs** (https://whatslari.com) is the research, experimentation, engineering and technical validation partner. Where a review involves experimental work under that partnership, show **Research & testing by Larity Labs** with a clickable link to https://whatslari.com.
+- **Potato Labs — powered by Larity Labs** is the understated shared credit for benchmark graphics, testing methodology pages, experimental reports, original research publications and review video closing credits.
+- Accurately represent who ran the work. Never imply Larity Labs conducted experiments it did not run. Never expose private Larity Labs repositories, proprietary implementations, unpublished research, internal credentials or confidential information.
+- Do not turn the partnership into advertising. The credit is a line, not a campaign.
+
+## 9. Governance
+
+Change the version in `src/lib/brand.ts` when a rule changes, note the change in `CHANGELOG.md`, and update this file in the same commit. If a rule and the article disagree, the rule wins until someone changes both.

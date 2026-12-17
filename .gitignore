@@ -13,8 +13,9 @@ coverage/
 *.sqlite
 *.sqlite3
 *.log
-# published raw benchmark logs are versioned evidence, not scratch logs
+# published raw benchmark logs and review media logs are versioned evidence, not scratch logs
 !data/labs/results/raw/**/*.log
+!public/media/reviews/**/*.log
 
 # secrets and local environment
 .env
@@ -30,6 +31,8 @@ coverage/
 # workspace tooling
 .freebuff/
 .cloud-attachments/
+# local multimedia staging package at repository root; published review assets under public/media/reviews/ are tracked
+/reviews/
 
 # OS cruft
 .DS_Store

@@ -65,6 +65,12 @@ Successful preview deployments in this release:
 | `preview-deploy-v080-03` | `e86cddec-7a0b-42dd-a297-faf059795d4b` | multi-statement schema fix |
 | `preview-deploy-v080-04` | `2c880e7f-1aca-4142-bb52-486a515b1212` | asset-origin fix; seed succeeded |
 | `preview-deploy-v080-05` | `a9445de7-9225-49a2-808b-744bd63b658b` | final v0.8.0 build (software visuals, score-verification seed) |
+| `ben3-review-preview-20261216a` | `5bf1338c-a82a-4cf4-b387-ff7e14a4d208` | BEN3 review and public review media |
+| `ben3-review-preview-20261216b` | `41e6d6a1-6f8c-4ae9-97c7-9957af09505a` | BEN3 review media fix |
+| `ben3-disclosure-preview-20261216a` | `193ec692-f64e-4016-923d-04af0ba8db9d` | BEN3 byline, research credit and concise AI disclosure |
+| `bootstrap-fastpath-preview-20261217a` | `4c35035a-cae4-4f9a-ac59-9fc0e41b2ab2` | bootstrap fast path; no repeated seed import per request |
+| `audit-visuals-preview-20261217a` | `ea76cb55-919a-413a-860f-dda8e5821d9b` | audit content/data fixes, charts, figures and diagrams |
+| `audit-visuals-preview-20261217b` | `0a95012f-c896-4aad-9dab-1094c507453a` | final audit deploy: hardware-identity machine count |
 
 Sites exposes deploy, inspect and `set_published`. It does **not** expose a one-click code rollback. The supported rollback path is:
 
@@ -77,14 +83,14 @@ Unpublishing keeps code, data, secrets and URL. Do not delete the site to take i
 
 ## 5. Preview content bootstrap
 
-Freebuff Sites has no SQL console and the owner's network cannot reach the preview endpoint. The Worker therefore bundles `data/seed/public-content.json` and `data/seed/public-media-manifest.json`. With `AUTO_APPLY_PUBLIC_SEED=1`, the first request to a non-sync route:
+Freebuff Sites has no SQL console, so the Worker bundles `data/seed/public-content.json` and `data/seed/public-media-manifest.json`. With `AUTO_APPLY_PUBLIC_SEED=1`, the first request to a non-sync route (when the bundled seed digest changes):
 
 1. creates the schema idempotently;
 2. verifies scores and the published media digests;
 3. applies the public seed with the same diff/upsert engine as the authenticated sync endpoint;
 4. records a `bundled` run and short-circuits later isolates when the latest successful run has the same seed digest.
 
-This path only writes public tables. It never creates users, sessions, subscribers, community records or admin accounts. The preview currently holds 63 products, 43 published articles, 54 accepted reviews, 171 score snapshots, 88 score-verification rows, 12 benchmarks and 12 approved media records.
+This path only writes public tables. It never creates users, sessions, subscribers, community records or admin accounts. After the 17 December 2026 audit the preview holds 64 products, 44 published articles, 54 accepted reviews, 171 score snapshots, 88 score-verification rows, 4 experiments (2 completed, 2 planned), 17 benchmark rows and 12 approved media records, with 0 demo rows.
 
 ## 6. Production gate
 
@@ -117,4 +123,6 @@ Checked 2026-12-15 at 13:54–13:57 UTC.
 
 **Platform action.** Report the false positive to Freebuff support (`support@freebuff.com` or the Discord help forum) and ask for recategorisation with Spectrum/CUJO. The block affects every Freebuff Sites user on Spectrum.
 
-**Local verification limitation.** Local `curl`, Node, Bun and Chrome still cannot reach the preview: HTTP redirects to the block page and HTTPS fails with `SEC_E_INVALID_TOKEN` / `wrong version number`. External `read_url` is the only verified route to the preview from this machine. The local workerd server (`bun x wrangler dev` under Node, `127.0.0.1:8789`) uses the same Worker, D1 schema, assets and seed for sync, rollback, browser smoke and screenshots. Report this limitation honestly; do not claim a local CLI login or sync against the preview succeeded.
+**Local verification limitation (15 December 2026).** Local `curl`, Node, Bun and Chrome could not reach the preview at that time: HTTP redirected to the block page and HTTPS failed with `SEC_E_INVALID_TOKEN` / `wrong version number`. External `read_url` was then the only verified route to the preview from this machine. The local workerd server (`bun x wrangler dev` under Node) uses the same Worker, D1 schema, assets and seed for sync, rollback, browser smoke and screenshots. Never claim a local CLI login or sync against the preview succeeded.
+
+**Update 17 December 2026.** Local `curl` and headless Chrome reached `https://therottenpotato-dg702w-preview.freebuff.site` directly during the audit: 220/220 pages and 51/51 assets returned HTTP 200, and 44 desktop/mobile browser renders completed with 0 failed requests. The earlier Spectrum block was not observed in this session. The section above is kept as the historical record of the 15 December diagnosis.

@@ -312,7 +312,7 @@ for (const product of PRODUCTS) {
       JSON.stringify(product.marketing_claims ?? []),
       JSON.stringify(product.limitations ?? []),
       JSON.stringify(product.known_issues ?? []),
-      'not_tested',
+      product.evaluation_scope ?? 'not_tested',
       'unrated',
       null,
       'unrated',

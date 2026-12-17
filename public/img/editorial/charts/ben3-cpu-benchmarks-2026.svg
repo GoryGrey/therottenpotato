@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" width="1200" height="675" role="img" aria-label="Original chart of BEN3 CPU measurements on a CyberGeek Nano L1: PyTorch median 14.80 seconds per 1024-pixel image, ONNX median 11.51 seconds, batch of four 11.80 seconds per image, model load 1.61 seconds, peak working set 2.46 GB.">
+<title>BEN3 on CPU: measured on the CyberGeek Nano L1</title>
+<rect width="1200" height="675" fill="#111214"/>
+<rect x="0" y="0" width="1200" height="8" fill="#91C9E8"/>
+<text x="56" y="50" font-family="'JetBrains Mono', Consolas, monospace" font-size="15" letter-spacing="4" fill="#91C9E8">ORIGINAL CHART · THE ROTTEN POTATO · POTATO LABS — POWERED BY LARITY LABS</text>
+<text x="56" y="102" font-family="'Archivo', Arial, Helvetica, sans-serif" font-style="italic" font-weight="900" font-size="40" fill="#F2F2EF">BEN3 ON CPU: MEASURED, NOT PROMISED</text>
+<text x="56" y="134" font-family="'Inter', Arial, Helvetica, sans-serif" font-size="16" fill="#A7ADB5">AMD Ryzen 7 5700U · 32 GB DDR4-3200 · Windows 11 Pro build 26300 · Python 3.12 · PyTorch 2.15.0+cpu · ONNX Runtime 1.32.0 · one machine, preliminary</text>
+<rect x="56" y="160" width="350" height="300" rx="10" fill="#1C2024" stroke="#2B3137" stroke-width="2"/>
+<text x="72" y="188" font-family="'JetBrains Mono', Consolas, monospace" font-size="12" letter-spacing="1.5" fill="#91C9E8">TIME PER 1024PX IMAGE · s</text>
+<text x="72" y="218" font-family="'Inter', Arial, sans-serif" font-size="14" fill="#D7D9D6">PyTorch, median of 3</text>
+<text x="390" y="218" text-anchor="end" font-family="'JetBrains Mono', Consolas, monospace" font-size="15" font-weight="700" fill="#F2F2EF">14.80 s</text>
+<rect x="72" y="228" width="318" height="10" rx="5" fill="#24282D"/>
+<rect x="72" y="228" width="302" height="10" rx="5" fill="#91C9E8"/>
+<text x="72" y="276" font-family="'Inter', Arial, sans-serif" font-size="14" fill="#D7D9D6">ONNX Runtime, median of 3</text>
+<text x="390" y="276" text-anchor="end" font-family="'JetBrains Mono', Consolas, monospace" font-size="15" font-weight="700" fill="#F2F2EF">11.51 s</text>
+<rect x="72" y="286" width="318" height="10" rx="5" fill="#24282D"/>
+<rect x="72" y="286" width="235" height="10" rx="5" fill="#B99A66"/>
+<text x="72" y="334" font-family="'Inter', Arial, sans-serif" font-size="14" fill="#D7D9D6">PyTorch, batch of 4 / image</text>
+<text x="390" y="334" text-anchor="end" font-family="'JetBrains Mono', Consolas, monospace" font-size="15" font-weight="700" fill="#F2F2EF">11.80 s</text>
+<rect x="72" y="344" width="318" height="10" rx="5" fill="#24282D"/>
+<rect x="72" y="344" width="241" height="10" rx="5" fill="#4D7F9C"/>
+<rect x="426" y="160" width="350" height="300" rx="10" fill="#1C2024" stroke="#2B3137" stroke-width="2"/>
+<text x="442" y="188" font-family="'JetBrains Mono', Consolas, monospace" font-size="12" letter-spacing="1.5" fill="#91C9E8">MODEL LOAD · s</text>
+<text x="442" y="218" font-family="'Inter', Arial, sans-serif" font-size="14" fill="#D7D9D6">PyTorch safetensors</text>
+<text x="760" y="218" text-anchor="end" font-family="'JetBrains Mono', Consolas, monospace" font-size="15" font-weight="700" fill="#F2F2EF">1.61 s</text>
+<rect x="442" y="228" width="318" height="10" rx="5" fill="#24282D"/>
+<rect x="442" y="228" width="37" height="10" rx="5" fill="#91C9E8"/>
+<text x="442" y="276" font-family="'Inter', Arial, sans-serif" font-size="14" fill="#D7D9D6">ONNX Runtime graph</text>
+<text x="760" y="276" text-anchor="end" font-family="'JetBrains Mono', Consolas, monospace" font-size="15" font-weight="700" fill="#F2F2EF">12.35 s</text>
+<rect x="442" y="286" width="318" height="10" rx="5" fill="#24282D"/>
+<rect x="442" y="286" width="289" height="10" rx="5" fill="#B99A66"/>
+<rect x="796" y="160" width="348" height="300" rx="10" fill="#1C2024" stroke="#2B3137" stroke-width="2"/>
+<text x="812" y="188" font-family="'JetBrains Mono', Consolas, monospace" font-size="12" letter-spacing="1.5" fill="#91C9E8">PEAK WORKING SET · GB</text>
+<text x="812" y="218" font-family="'Inter', Arial, sans-serif" font-size="14" fill="#D7D9D6">PyTorch, one image</text>
+<text x="1128" y="218" text-anchor="end" font-family="'JetBrains Mono', Consolas, monospace" font-size="15" font-weight="700" fill="#F2F2EF">2.46 GB</text>
+<rect x="812" y="228" width="316" height="10" rx="5" fill="#24282D"/>
+<rect x="812" y="228" width="249" height="10" rx="5" fill="#91C9E8"/>
+<text x="812" y="276" font-family="'Inter', Arial, sans-serif" font-size="14" fill="#D7D9D6">ONNX Runtime, one image</text>
+<text x="1128" y="276" text-anchor="end" font-family="'JetBrains Mono', Consolas, monospace" font-size="15" font-weight="700" fill="#F2F2EF">2.84 GB</text>
+<rect x="812" y="286" width="316" height="10" rx="5" fill="#24282D"/>
+<rect x="812" y="286" width="287" height="10" rx="5" fill="#B99A66"/>
+<rect x="56" y="480" width="350" height="140" rx="10" fill="#1C2024" stroke="#2B3137" stroke-width="2"/>
+<text x="72" y="508" font-family="'JetBrains Mono', Consolas, monospace" font-size="12" letter-spacing="1.5" fill="#91C9E8">INPUT SIZE · PYTORCH · s</text>
+<text x="72" y="548" font-family="'JetBrains Mono', Consolas, monospace" font-size="26" font-weight="700" fill="#F2F2EF">512: 2.73 s</text>
+<text x="72" y="582" font-family="'JetBrains Mono', Consolas, monospace" font-size="26" font-weight="700" fill="#F2F2EF">768: 6.31 s</text>
+<text x="72" y="610" font-family="'Inter', Arial, sans-serif" font-size="12" fill="#7F8791">1024: 14.80 s · default size</text>
+<rect x="426" y="480" width="350" height="140" rx="10" fill="#1C2024" stroke="#2B3137" stroke-width="2"/>
+<text x="442" y="508" font-family="'JetBrains Mono', Consolas, monospace" font-size="12" letter-spacing="1.5" fill="#91C9E8">VIDEO · PYTORCH · BATCH 4</text>
+<text x="442" y="552" font-family="'JetBrains Mono', Consolas, monospace" font-size="30" font-weight="700" fill="#F2F2EF">0.10 fps</text>
+<text x="442" y="580" font-family="'Inter', Arial, sans-serif" font-size="13" fill="#D7D9D6">synthetic 640x360 clip, 36 frames</text>
+<text x="442" y="604" font-family="'Inter', Arial, sans-serif" font-size="13" fill="#D7D9D6">photo pan 640x360: 0.09 fps</text>
+<rect x="796" y="480" width="348" height="140" rx="10" fill="#1C2024" stroke="#2B3137" stroke-width="2"/>
+<text x="812" y="508" font-family="'JetBrains Mono', Consolas, monospace" font-size="12" letter-spacing="1.5" fill="#91C9E8">WHAT IT COSTS TO INSTALL</text>
+<text x="812" y="546" font-family="'Inter', Arial, sans-serif" font-size="14" fill="#D7D9D6">Weights: 464 MB safetensors / 432 MB ONNX</text>
+<text x="812" y="574" font-family="'Inter', Arial, sans-serif" font-size="14" fill="#D7D9D6">Python environment: see manifest</text>
+<text x="812" y="602" font-family="'Inter', Arial, sans-serif" font-size="14" fill="#D7D9D6">Licence: MIT + DINOv3 terms</text>
+<text x="56" y="652" font-family="'Inter', Arial, sans-serif" font-size="12" fill="#7F8791">Preliminary: one machine, one session, 16 December 2026. ONNX load varied 0.88–12.35 s with disk cache. Raw logs and results JSON in the review package. Not a SpudScore.</text>
+</svg>

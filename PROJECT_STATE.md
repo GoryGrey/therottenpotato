@@ -1,8 +1,8 @@
 # Project state
 
-**Date:** 2026-12-15
+**Date:** 2026-12-17
 **Version:** 0.8.0 (The First Harvest)
-**Environment:** Freebuff Sites preview published; production not deployed. No domain. No legal sign-off. Not pushed to GitHub.
+**Environment:** Freebuff Sites preview published and audited; production not deployed. No domain. No legal sign-off. Pushed to GitHub branch `release/0.8.0` on 17 December 2026.
 
 This file is the persistent record of what is done, how it was checked, and what remains. Status labels are strict:
 
@@ -11,6 +11,22 @@ This file is the persistent record of what is done, how it was checked, and what
 - **Unverified** — implemented but not executed end to end.
 - **Demo only** — exists only as isolated fixture data.
 - **Deferred** — not built.
+
+## 0. Visual, content-authenticity and production-readiness audit (17 December 2026)
+
+Full report: `docs/CONTENT_AUTHENTICITY_AUDIT_2026-12-17.md`. Preview deploy `audit-visuals-preview-20261217b` (deployment `0a95012f-c896-4aad-9dab-1094c507453a`, 10:46:02Z). Production untouched.
+
+| Item | Status | Evidence |
+| --- | --- | --- |
+| Live preview content and database | **Verified** | Hosted preview seeded from the re-exported public seed: 64 products, 54 accepted reviews, 171 snapshots, 88 score verifications, 4 experiments (2 completed, 2 planned), 17 benchmark rows, 44 published articles, 12 approved product media, 0 demo rows, 0 mock records. |
+| Missing visuals fixed | **Verified** | Added BEN3 experiment record and linked 5 orphaned benchmark rows (page was 404, now 200 with chart, table, conditions, artifacts); chart thumbnails on `/labs` and home; charts on both completed experiment pages; new data-driven chart `ben3-labs-benchmarks-2026.svg`; 6 evidence figures embedded in the BEN3 review article with credit/licence/source; new original explainer diagram hero `potato-labs-runner-flow.svg`; relative links replace preview-origin links. |
+| Authenticity corrections | **Verified** | 43 articles' default AI disclosure changed from a human-edit claim to "AI-assisted research, drafting and source checks."; `evaluation_scope = 'labs_tested'` set for BEN3 and CyberGeek Nano L1 with "Preliminary only" and "Tested by Potato Labs on the bench." on product pages; 17 benchmark attachment paths repo-relative; stale demo-fixture wording removed from `/reviews`, `/labs` and `/labs/how-it-works`; machine count now groups by hardware identity ("2 products on 1 machine"). |
+| Live browser and asset verification | **Verified** | Static crawl 220/220 pages 200, 51/51 assets 200, 823 image tags, 0 missing alt. Headless Chrome 22 routes × desktop 1440 px and mobile 390 px (44 renders): 0 broken images, 0 HTTP errors, 0 console errors, 0 page overflow. Charts, figures, photos, placeholders and product record illustrations viewed in screenshots (`.data/audit/shots/`). |
+| Media provenance | **Verified** | 12 approved product photos for 12 of 64 products; 52 products without photos (6 scored hardware show the placeholder; software/services use labelled record illustrations). Openverse/Wikimedia search found no exact-model photos and nothing was approved. `docs/MEDIA_PROVENANCE.md`, `ASSET_MANIFEST.md`. |
+| Bootstrap, queries and free tier | **Verified** | Bootstrap fast path preserved; first request applies bundle once when seed digest changes; warm query counts 2–18 per page; hosted quota inspected (1,490 monthly requests used, 15,053.83 ms monthly CPU used, 2.26 MB D1). No paid service or second host. |
+| Checks | **Verified** | `bun run verify` **315 pass / 0 fail / 4,110 assertions / 22 files**; `audit:content` exit 0, 0 failures, 4 warnings; `scores:audit` PASS, 0 failures, 1 warning (unrated BEN3/CyberGeek have no snapshot by design); `sync:check` exit 0; `secrets:check` PASS; asset SVG check 45 files, 0 failures; `bun run build` writes `dist/worker.js` (SHA-256 `5f90a588866de5233c39cf453443f9630adb2cfd6e263aa4acd0a653e5207c0e`). |
+| Git and deployment sync | **Verified** | All website changes, docs, public review media and lab results committed on `release/0.8.0` and pushed to https://github.com/GoryGrey/therottenpotato; rebuild from the committed tree matches the deployed worker hash; local staging folder `reviews/` stays git-ignored. |
+| Remaining gaps | **Open** | 52 products lack photos; 32 of 44 articles use typographic covers; 4 review source URLs return bot-block 403; 2 planned experiments unrun; 17 benchmark rows preliminary on one machine; newsletter paused; character voice narration and review-video replacement are owner actions; no screen-reader/non-Chromium pass. |
 
 ## 0. The First Harvest (15 December 2026, v0.8.0)
 

@@ -748,7 +748,9 @@ body.rp {
 .rp-article__head { padding-top: 2.6rem; max-width: 60rem; }
 .rp-article h1 { font-family: var(--rp-display); font-style: italic; font-weight: 900; font-size: clamp(2.1rem, 4.2vw, 3.5rem); line-height: 0.98; letter-spacing: -0.035em; }
 .rp-article__dek { font-size: 1.15rem; color: #c8ccd1; margin: 1rem 0 0; max-width: 46rem; }
-.rp-article__byline { font-size: 0.82rem; color: var(--rp-muted-2); margin: 1rem 0 1.6rem; }
+.rp-article__byline { font-size: 0.82rem; color: var(--rp-muted-2); margin: 1rem 0 0.35rem; }
+.rp-article__research { font-size: 0.82rem; color: var(--rp-muted); margin: 0 0 1.4rem; }
+.rp-article__research a { color: var(--rp-blue); }
 .rp-article__coverwrap {
   position: relative; display: flex; justify-content: center; align-items: flex-end;
   height: clamp(220px, 30vw, 380px); overflow: hidden;
@@ -1036,6 +1038,17 @@ body.rp {
 .rp-lead__media--fit img { aspect-ratio: 16 / 9; object-fit: contain; object-position: center; background: #0e1013; }
 .rp-ecard__media--fit { aspect-ratio: 16 / 9; }
 .rp-ecard__media--fit img { object-fit: contain; background: #0e1013; }
+.rp-pcard__media--fit { aspect-ratio: 16 / 9; }
+.rp-pcard__media--fit > img { object-fit: contain; background: #0e1013; }
+
+/* Original evidence figures inside articles and Potato Labs experiment charts. */
+.rp-inline-figure { margin: 1.5rem 0; }
+.rp-inline-figure img { display: block; width: 100%; height: auto; border-radius: 12px; border: 1px solid var(--rp-line-soft); background: #0e1013; }
+.rp-inline-figure figcaption { margin-top: 0.5rem; color: var(--rp-muted); font-size: 0.8rem; line-height: 1.45; }
+.rp-lab-visual { padding-top: 1.5rem; }
+.rp-chart { margin: 0 auto; max-width: 980px; }
+.rp-chart img { display: block; width: 100%; height: auto; border-radius: 14px; border: 1px solid var(--rp-line); background: #111214; }
+.rp-chart figcaption { margin-top: 0.55rem; color: var(--rp-muted); font-size: 0.8rem; line-height: 1.45; }
 
 /* Long source URLs must wrap on small screens instead of widening the layout. */
 .rp-article__body p, .rp-article__body li, .rp-article__body a,

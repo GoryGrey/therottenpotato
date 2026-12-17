@@ -1,0 +1,298 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rotten Potato testing interface — BEN3 (not an official BEN3 interface)</title>
+<style>
+  :root { --ink:#111214; --raised:#17191c; --panel:#1c2024; --line:#2b3137; --paper:#f2f2ef; --dim:#d7d9d6; --muted:#9aa5ad; --accent:#91c9e8; --accent-bright:#b5dcf1; --spud:#b99a66; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--ink); color:var(--paper); font-family:Inter,system-ui,Segoe UI,sans-serif; line-height:1.55; }
+  a { color:var(--accent); }
+  .top { background:var(--raised); border-bottom:1px solid var(--line); padding:14px 24px; display:flex; gap:16px; align-items:center; flex-wrap:wrap; }
+  .top img { width:44px; height:44px; }
+  .top .name { font-weight:800; letter-spacing:.06em; text-transform:uppercase; }
+  .top .warn { margin-left:auto; background:var(--spud); color:#111214; font-weight:800; padding:6px 12px; border-radius:3px; font-size:13px; letter-spacing:.04em; }
+  .wrap { max-width:1240px; margin:0 auto; padding:28px 24px 80px; }
+  .kicker { font-family:'JetBrains Mono',Consolas,monospace; color:var(--accent); letter-spacing:.18em; font-size:13px; }
+  h1 { font-size:clamp(34px,5vw,64px); line-height:.98; margin:10px 0 12px; font-style:italic; font-weight:900; text-transform:uppercase; letter-spacing:-.01em; }
+  h2 { font-size:clamp(24px,3vw,36px); margin:48px 0 8px; text-transform:uppercase; font-style:italic; font-weight:900; border-top:2px solid var(--line); padding-top:18px; }
+  h3 { margin:0; font-size:16px; }
+  .dek { color:var(--dim); font-size:19px; max-width:860px; }
+  .notice { margin:18px 0; padding:12px 16px; border-left:4px solid var(--spud); background:var(--panel); color:var(--dim); font-size:14px; }
+  .stats { display:grid; grid-template-columns:repeat(auto-fit,minmax(170px,1fr)); gap:12px; margin:24px 0; }
+  .stat { background:var(--panel); border:1px solid var(--line); border-radius:3px; padding:14px 16px; }
+  .stat b { display:block; font-family:'JetBrains Mono',Consolas,monospace; font-size:28px; color:var(--accent); }
+  .stat span { color:var(--muted); font-size:13px; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(360px,1fr)); gap:18px; }
+  .card { background:var(--panel); border:1px solid var(--line); border-radius:3px; padding:14px; }
+  .card-head { display:flex; align-items:center; gap:10px; margin-bottom:10px; flex-wrap:wrap; }
+  .tag { font-family:'JetBrains Mono',Consolas,monospace; font-size:11px; letter-spacing:.08em; text-transform:uppercase; color:var(--ink); background:var(--accent); padding:2px 7px; border-radius:2px; }
+  .compare img { width:100%; display:block; border:1px solid var(--line); }
+  figcaption { color:var(--muted); font-size:12px; margin-top:4px; font-family:'JetBrains Mono',Consolas,monospace; }
+  .obs { color:var(--dim); font-size:14px; margin:10px 0 6px; }
+  .credit { color:var(--muted); font-size:12px; margin:0; }
+  table { width:100%; border-collapse:collapse; margin:12px 0 20px; font-size:14px; }
+  th,td { border-bottom:1px solid var(--line); padding:8px 10px; text-align:left; }
+  th { color:var(--accent); font-family:'JetBrains Mono',Consolas,monospace; font-size:12px; letter-spacing:.06em; text-transform:uppercase; }
+  td { color:var(--dim); font-family:'JetBrains Mono',Consolas,monospace; }
+  .chart { width:100%; border:1px solid var(--line); margin:12px 0; }
+  .two { display:grid; grid-template-columns:repeat(auto-fit,minmax(340px,1fr)); gap:18px; }
+  video { width:100%; border:1px solid var(--line); background:#000; }
+  .foot { margin-top:48px; border-top:2px solid var(--line); padding-top:16px; color:var(--muted); font-size:13px; }
+  .closeups { display:grid; grid-template-columns:repeat(auto-fit,minmax(420px,1fr)); gap:14px; }
+  .closeups img { width:100%; border:1px solid var(--line); }
+</style>
+</head>
+<body>
+<header class="top">
+  <img src="/img/logo-mark.svg" alt="The Rotten Potato mascot">
+  <div><div class="name">The Rotten Potato · Potato Labs — powered by Larity Labs</div><div style="color:var(--muted);font-size:13px">BEN3 hands-on review · 16 December 2026 · Research &amp; testing by <a href="https://whatslari.com" target="_blank" rel="noopener">Larity Labs</a></div></div>
+  <div class="warn">ROTTEN POTATO TESTING INTERFACE — NOT AN OFFICIAL BEN3 INTERFACE</div>
+</header>
+<main class="wrap">
+  <div class="kicker">OPERATION FIRST REVIEW · BEN3 (BACKGROUND ERASE NETWORK) · OPEN GENERATOR 0.1.0</div>
+  <h1>BEN3 on CPU: measured, not promised</h1>
+  <p class="dek">This page is our own local testing interface. It displays the real inputs and outputs from our BEN3 experiments on one machine: an AMD Ryzen 7 5700U with 32 GB RAM, Windows 11 Pro, no NVIDIA GPU. BEN3 ships no graphical interface, so we built this page to look at the results side by side. It is not part of BEN3 and it was not made by Prama LLC.</p>
+  <div class="notice"><strong>What this is:</strong> a static viewer for captured experiment outputs. Every image below was produced by running BEN3 0.1.0 locally on 2026-12-16T13:49:41Z. No result is simulated. The full method, raw logs and results JSON are linked at the bottom.</div>
+
+  <div class="stats">
+    <div class="stat"><b>14.80 s</b><span>median per 1024px image, PyTorch CPU (3 runs)</span></div>
+    <div class="stat"><b>11.51 s</b><span>median per 1024px image, ONNX Runtime CPU (3 runs)</span></div>
+    <div class="stat"><b>2.46 GB</b><span>peak working set, PyTorch single image</span></div>
+    <div class="stat"><b>2.84 GB</b><span>peak working set, ONNX single image</span></div>
+    <div class="stat"><b>11.80 s</b><span>per image in a batch of four, PyTorch</span></div>
+    <div class="stat"><b>yes</b><span>offline inference with sockets blocked</span></div>
+  </div>
+
+  <h2>1 · Image tests</h2>
+  <p class="dek">Thirteen licensed photographs and six original synthetic tests. Each panel shows the original, the 8-bit alpha mask and the foreground composited on baby blue.</p>
+  <div class="grid">
+        <article class="card">
+          <div class="card-head"><span class="tag">Complex background</span><h3>complex-desk</h3></div>
+          <div class="compare">
+            <figure><img src="comparisons/complex-desk-compare.jpg" alt="Original, BEN3 mask and output on baby blue for complex-desk" loading="lazy"><figcaption>Original · mask · output on baby blue</figcaption></figure>
+          </div>
+          <p class="obs">Monitors and some desk objects are kept. The wall, shelf and most of the desk disappear.</p>
+          <p class="credit">Whole Desk by Hexidecimal · CC BY-SA 2.0 · <a href="https://www.flickr.com/photos/7655955@N07/7181920458" target="_blank" rel="noopener">source</a></p>
+        </article>
+        <article class="card">
+          <div class="card-head"><span class="tag">Complex background</span><h3>complex-market</h3></div>
+          <div class="compare">
+            <figure><img src="comparisons/complex-market-compare.jpg" alt="Original, BEN3 mask and output on baby blue for complex-market" loading="lazy"><figcaption>Original · mask · output on baby blue</figcaption></figure>
+          </div>
+          <p class="obs">Only two people are selected from the crowd. The rest of the market is treated as background.</p>
+          <p class="credit">2016--Pike Street Market crowd by LittleRoamingChief · CC BY 2.0 · <a href="https://www.flickr.com/photos/91873856@N00/25468841762" target="_blank" rel="noopener">source</a></p>
+        </article>
+        <article class="card">
+          <div class="card-head"><span class="tag">Failure case: white on light</span><h3>failure-white-cat</h3></div>
+          <div class="compare">
+            <figure><img src="comparisons/failure-white-cat-compare.jpg" alt="Original, BEN3 mask and output on baby blue for failure-white-cat" loading="lazy"><figcaption>Original · mask · output on baby blue</figcaption></figure>
+          </div>
+          <p class="obs">Better than expected. The white cat on a pale floor is found, though the edge is soft and the tail tip is rough.</p>
+          <p class="credit">A sleeping white cat by wheany · CC BY 2.0 · <a href="https://www.flickr.com/photos/17424735@N00/2159631424" target="_blank" rel="noopener">source</a></p>
+        </article>
+        <article class="card">
+          <div class="card-head"><span class="tag">Animal fur</span><h3>fur-cat</h3></div>
+          <div class="compare">
+            <figure><img src="comparisons/fur-cat-compare.jpg" alt="Original, BEN3 mask and output on baby blue for fur-cat" loading="lazy"><figcaption>Original · mask · output on baby blue</figcaption></figure>
+          </div>
+          <p class="obs">Total failure. The cat fills the frame, so the model returns an all-white mask and keeps the whole photograph.</p>
+          <p class="credit">Angry Blue Eyed Grey Cat by Felinest · CC BY 2.0 · <a href="https://www.flickr.com/photos/47963414@N06/4394881615" target="_blank" rel="noopener">source</a></p>
+        </article>
+        <article class="card">
+          <div class="card-head"><span class="tag">Animal fur texture</span><h3>fur-cat-closeup</h3></div>
+          <div class="compare">
+            <figure><img src="comparisons/fur-cat-closeup-compare.jpg" alt="Original, BEN3 mask and output on baby blue for fur-cat-closeup" loading="lazy"><figcaption>Original · mask · output on baby blue</figcaption></figure>
+          </div>
+          <p class="obs">No subject to find. The model selects a scatter of individual fur strands and throws the rest away.</p>
+          <p class="credit">Cat's fur close up by webriprob · CC0 1.0 · <a href="https://www.flickr.com/photos/198848633@N06/53715171423" target="_blank" rel="noopener">source</a></p>
+        </article>
+        <article class="card">
+          <div class="card-head"><span class="tag">Human hair</span><h3>hair-red</h3></div>
+          <div class="compare">
+            <figure><img src="comparisons/hair-red-compare.jpg" alt="Original, BEN3 mask and output on baby blue for hair-red" loading="lazy"><figcaption>Original · mask · output on baby blue</figcaption></figure>
+          </div>
+          <p class="obs">Most of the curls survive, including the tiara. Some curls on the right are clipped and the mask edge is jagged. Stray islands appear beside the head.</p>
+          <p class="credit">Red hair by kevin dooley · CC BY 2.0 · <a href="https://www.flickr.com/photos/12836528@N00/7580251034" target="_blank" rel="noopener">source</a></p>
+        </article>
+        <article class="card">
+          <div class="card-head"><span class="tag">Ordinary photograph</span><h3>ordinary-viaduct</h3></div>
+          <div class="compare">
+            <figure><img src="comparisons/ordinary-viaduct-compare.jpg" alt="Original, BEN3 mask and output on baby blue for ordinary-viaduct" loading="lazy"><figcaption>Original · mask · output on baby blue</figcaption></figure>
+          </div>
+          <p class="obs">Good subject cutout. The left side of the hair loses a chunk and the edge is ragged. The stone viaduct is removed cleanly.</p>
+          <p class="credit">The girl by the viaduct by Gael Varoquaux · CC BY 2.0 · <a href="https://www.flickr.com/photos/66885349@N03/32843742772" target="_blank" rel="noopener">source</a></p>
+        </article>
+        <article class="card">
+          <div class="card-head"><span class="tag">Product photography</span><h3>product-deodorant</h3></div>
+          <div class="compare">
+            <figure><img src="comparisons/product-deodorant-compare.jpg" alt="Original, BEN3 mask and output on baby blue for product-deodorant" loading="lazy"><figcaption>Original · mask · output on baby blue</figcaption></figure>
+          </div>
+          <p class="obs">All five cans are found. The mask merges the gaps between them into one solid block and shaves the rounded caps.</p>
+          <p class="credit">Product Photography (DEODORANT BODY SPRAY) by SAM Nasim · CC BY 2.0 · <a href="https://www.flickr.com/photos/65732636@N06/6498240819" target="_blank" rel="noopener">source</a></p>
+        </article>
+        <article class="card">
+          <div class="card-head"><span class="tag">Product scene</span><h3>product-headphones</h3></div>
+          <div class="compare">
+            <figure><img src="comparisons/product-headphones-compare.jpg" alt="Original, BEN3 mask and output on baby blue for product-headphones" loading="lazy"><figcaption>Original · mask · output on baby blue</figcaption></figure>
+          </div>
+          <p class="obs">Three phones and the magazine are selected. The top phone is clipped and the desk is removed.</p>
+          <p class="credit">IMG_0371 by Nicola since 1972 · CC BY 2.0 · <a href="https://www.flickr.com/photos/15216811@N06/14507001794" target="_blank" rel="noopener">source</a></p>
+        </article>
+        <article class="card">
+          <div class="card-head"><span class="tag">Product photography</span><h3>product-perfume</h3></div>
+          <div class="compare">
+            <figure><img src="comparisons/product-perfume-compare.jpg" alt="Original, BEN3 mask and output on baby blue for product-perfume" loading="lazy"><figcaption>Original · mask · output on baby blue</figcaption></figure>
+          </div>
+          <p class="obs">The three bottles are cut out cleanly. The gaps between bottles are filled and the flowers are removed.</p>
+          <p class="credit">Pure Jasmine and Rose Oil Absolute Perfume by Naomi King · CC BY 2.0 · <a href="https://www.flickr.com/photos/22141297@N06/7796400432" target="_blank" rel="noopener">source</a></p>
+        </article>
+        <article class="card">
+          <div class="card-head"><span class="tag">Reflective + transparent</span><h3>reflective-kettle</h3></div>
+          <div class="compare">
+            <figure><img src="comparisons/reflective-kettle-compare.jpg" alt="Original, BEN3 mask and output on baby blue for reflective-kettle" loading="lazy"><figcaption>Original · mask · output on baby blue</figcaption></figure>
+          </div>
+          <p class="obs">Kettle and coffee maker are kept, including the metal reflections. The glass carafe is opaque and the white mug on the left is missed.</p>
+          <p class="credit">stainless steel kettle near glass pitcher with coffee by John Beans · CC BY 2.0 · <a href="https://www.flickr.com/photos/147592390@N06/46856131114" target="_blank" rel="noopener">source</a></p>
+        </article>
+        <article class="card">
+          <div class="card-head"><span class="tag">Reflective object</span><h3>reflective-teapot</h3></div>
+          <div class="compare">
+            <figure><img src="comparisons/reflective-teapot-compare.jpg" alt="Original, BEN3 mask and output on baby blue for reflective-teapot" loading="lazy"><figcaption>Original · mask · output on baby blue</figcaption></figure>
+          </div>
+          <p class="obs">Clean cutout of the metal teapot. Reflections stay on the object where they belong.</p>
+          <p class="credit">metal teapot by Cookieater2009 · CC BY 2.0 · <a href="https://www.flickr.com/photos/42054904@N04/4454074448" target="_blank" rel="noopener">source</a></p>
+        </article>
+        <article class="card">
+          <div class="card-head"><span class="tag">Synthetic: fine strands</span><h3>synthetic-fur</h3></div>
+          <div class="compare">
+            <figure><img src="comparisons/synthetic-fur-compare.jpg" alt="Original, BEN3 mask and output on baby blue for synthetic-fur" loading="lazy"><figcaption>Original · mask · output on baby blue</figcaption></figure>
+          </div>
+          <p class="obs">Fine strands are largely preserved. The mask keeps most of the radiating hairs, with some loss at the tips.</p>
+          <p class="credit">Original procedural test image generated for this review</p>
+        </article>
+        <article class="card">
+          <div class="card-head"><span class="tag">Synthetic: semi-transparent</span><h3>synthetic-glass</h3></div>
+          <div class="compare">
+            <figure><img src="comparisons/synthetic-glass-compare.jpg" alt="Original, BEN3 mask and output on baby blue for synthetic-glass" loading="lazy"><figcaption>Original · mask · output on baby blue</figcaption></figure>
+          </div>
+          <p class="obs">The semi-transparent cup becomes an opaque silhouette. The checkerboard behind it is baked into the cutout.</p>
+          <p class="credit">Original procedural test image generated for this review</p>
+        </article>
+        <article class="card">
+          <div class="card-head"><span class="tag">Synthetic: dark on dark</span><h3>synthetic-low-contrast</h3></div>
+          <div class="compare">
+            <figure><img src="comparisons/synthetic-low-contrast-compare.jpg" alt="Original, BEN3 mask and output on baby blue for synthetic-low-contrast" loading="lazy"><figcaption>Original · mask · output on baby blue</figcaption></figure>
+          </div>
+          <p class="obs">The dark object on a dark background is found cleanly.</p>
+          <p class="credit">Original procedural test image generated for this review</p>
+        </article>
+        <article class="card">
+          <div class="card-head"><span class="tag">Synthetic: multiple objects</span><h3>synthetic-multi</h3></div>
+          <div class="compare">
+            <figure><img src="comparisons/synthetic-multi-compare.jpg" alt="Original, BEN3 mask and output on baby blue for synthetic-multi" loading="lazy"><figcaption>Original · mask · output on baby blue</figcaption></figure>
+          </div>
+          <p class="obs">All four objects are found. The square and triangle touch and merge into one region.</p>
+          <p class="credit">Original procedural test image generated for this review</p>
+        </article>
+        <article class="card">
+          <div class="card-head"><span class="tag">Synthetic: tiny object</span><h3>synthetic-tiny</h3></div>
+          <div class="compare">
+            <figure><img src="comparisons/synthetic-tiny-compare.jpg" alt="Original, BEN3 mask and output on baby blue for synthetic-tiny" loading="lazy"><figcaption>Original · mask · output on baby blue</figcaption></figure>
+          </div>
+          <p class="obs">The 48-pixel dot is found. Coverage is slightly smaller than the ground truth.</p>
+          <p class="credit">Original procedural test image generated for this review</p>
+        </article>
+        <article class="card">
+          <div class="card-head"><span class="tag">Synthetic: low contrast</span><h3>synthetic-white-on-white</h3></div>
+          <div class="compare">
+            <figure><img src="comparisons/synthetic-white-on-white-compare.jpg" alt="Original, BEN3 mask and output on baby blue for synthetic-white-on-white" loading="lazy"><figcaption>Original · mask · output on baby blue</figcaption></figure>
+          </div>
+          <p class="obs">Clean mask. The white object on an off-white background is found without trouble.</p>
+          <p class="credit">Original procedural test image generated for this review</p>
+        </article>
+        <article class="card">
+          <div class="card-head"><span class="tag">Transparent object</span><h3>transparent-wineglass</h3></div>
+          <div class="compare">
+            <figure><img src="comparisons/transparent-wineglass-compare.jpg" alt="Original, BEN3 mask and output on baby blue for transparent-wineglass" loading="lazy"><figcaption>Original · mask · output on baby blue</figcaption></figure>
+          </div>
+          <p class="obs">The glasses are kept as an opaque silhouette. The magenta cloth seen through the glass is baked into the cutout.</p>
+          <p class="credit">tall wine glass by Vladimir Morozov · CC BY 2.0 · <a href="https://www.flickr.com/photos/27429206@N02/2874023771" target="_blank" rel="noopener">source</a></p>
+        </article></div>
+
+  <h2>2 · Close-ups on difficult edges</h2>
+  <p class="dek">Crops at 2× scale: hair, fur, glass, reflections and a white cat on a pale floor.</p>
+  <div class="closeups">
+    <img src="closeups/hair-red-closeup.jpg" alt="Close-up comparison for hair-red" loading="lazy"><img src="closeups/fur-cat-closeup.jpg" alt="Close-up comparison for fur-cat" loading="lazy"><img src="closeups/ordinary-viaduct-closeup.jpg" alt="Close-up comparison for ordinary-viaduct" loading="lazy"><img src="closeups/transparent-wineglass-closeup.jpg" alt="Close-up comparison for transparent-wineglass" loading="lazy"><img src="closeups/reflective-kettle-closeup.jpg" alt="Close-up comparison for reflective-kettle" loading="lazy"><img src="closeups/failure-white-cat-closeup.jpg" alt="Close-up comparison for failure-white-cat" loading="lazy"><img src="closeups/product-perfume-closeup.jpg" alt="Close-up comparison for product-perfume" loading="lazy"><img src="closeups/synthetic-fur-closeup.jpg" alt="Close-up comparison for synthetic-fur" loading="lazy">
+  </div>
+
+  <h2>3 · Synthetic ground truth</h2>
+  <p class="dek">Original procedural images with known alpha masks. Silhouette IoU compares the model mask at alpha 0.5 with the ground-truth shape. The opacity column shows mean model alpha / mean ground-truth alpha inside that shape: BEN3 gets the glass outline right and then fills it solid.</p>
+  <table><thead><tr><th>Test</th><th>PyTorch silhouette IoU</th><th>Opacity pred / GT</th><th>ONNX silhouette IoU</th></tr></thead><tbody><tr><td>synthetic-fur</td><td>0.795</td><td>0.85 / 1.00</td><td>0.795</td></tr><tr><td>synthetic-glass</td><td>0.993</td><td>0.99 / 0.40</td><td>0.993</td></tr><tr><td>synthetic-white-on-white</td><td>0.994</td><td>0.99 / 1.00</td><td>0.994</td></tr><tr><td>synthetic-multi</td><td>0.991</td><td>0.99 / 1.00</td><td>0.991</td></tr><tr><td>synthetic-tiny</td><td>0.988</td><td>0.99 / 1.00</td><td>0.988</td></tr><tr><td>synthetic-low-contrast</td><td>0.998</td><td>1.00 / 1.00</td><td>0.998</td></tr></tbody></table>
+  <img class="chart" src="charts/ben3-synthetic-quality-2026.png" alt="Bar chart of BEN3 synthetic IoU results">
+
+  <h2>4 · Benchmarks</h2>
+  <img class="chart" src="charts/ben3-cpu-benchmarks-2026.png" alt="Bar chart of BEN3 CPU speed, load time, memory and video speed">
+  <div class="two">
+    <div>
+      <h3>Per-image inference time, PyTorch CPU</h3>
+      <table><thead><tr><th>Image</th><th>Pixels</th><th>Seconds</th></tr></thead><tbody><tr><td>complex-desk</td><td>1024×579</td><td>14.23</td></tr><tr><td>complex-market</td><td>1024×768</td><td>12.12</td></tr><tr><td>failure-white-cat</td><td>1024×768</td><td>12.22</td></tr><tr><td>fur-cat-closeup</td><td>1023×683</td><td>14.12</td></tr><tr><td>fur-cat</td><td>1023×811</td><td>14.68</td></tr><tr><td>hair-red</td><td>683×1024</td><td>15.69</td></tr><tr><td>ordinary-viaduct</td><td>1024×768</td><td>14.21</td></tr><tr><td>product-deodorant</td><td>1023×608</td><td>15.36</td></tr><tr><td>product-headphones</td><td>1024×1024</td><td>14.97</td></tr><tr><td>product-perfume</td><td>1024×838</td><td>15.02</td></tr><tr><td>reflective-kettle</td><td>826×1024</td><td>14.95</td></tr><tr><td>reflective-teapot</td><td>1024×558</td><td>15.80</td></tr><tr><td>transparent-wineglass</td><td>681×1024</td><td>15.97</td></tr><tr><td>synthetic-fur</td><td>1024×768</td><td>16.63</td></tr><tr><td>synthetic-glass</td><td>1024×768</td><td>16.55</td></tr><tr><td>synthetic-low-contrast</td><td>1024×768</td><td>14.83</td></tr><tr><td>synthetic-multi</td><td>1024×768</td><td>15.11</td></tr><tr><td>synthetic-tiny</td><td>1024×768</td><td>14.36</td></tr><tr><td>synthetic-white-on-white</td><td>1024×768</td><td>14.19</td></tr></tbody></table>
+    </div>
+    <div>
+      <h3>Video runs, PyTorch CPU, batch 4</h3>
+      <table><thead><tr><th>Run</th><th>Wall time</th><th>Output</th></tr></thead><tbody><tr><td>synthetic-mp4</td><td>376.65 s</td><td>52,955 bytes</td></tr><tr><td>synthetic-webm</td><td>372.57 s</td><td>31,664 bytes</td></tr><tr><td>photo-mp4</td><td>178.24 s</td><td>237,680 bytes</td></tr></tbody></table>
+      <h3>Backend agreement</h3>
+      <p class="dek" style="font-size:14px">PyTorch and ONNX Runtime masks agree closely. Mean absolute difference across the 19 test images: 0.0000.</p>
+    </div>
+  </div>
+
+  <h2>5 · Demonstration video</h2>
+  <p class="dek">A short cut built from the real outputs above, with measured numbers. No stock footage.</p>
+  <video controls poster="video/ben3-demo-poster.jpg"><source src="video/ben3-demo.mp4" type="video/mp4"></video>
+  <p class="credit">Silent except a quiet original two-tone bed. The longer review video package (narration script and editing instructions) is linked below.</p>
+
+  <h2>6 · BEN3 video outputs</h2>
+  <p class="dek">Raw outputs from BEN3's <code>segment_video</code> at batch 4 on the same CPU. A 36-frame 640×360 synthetic clip and a 16-frame 640×360 photo pan, single run each.</p>
+  <div class="two">
+    <figure><video controls preload="metadata" poster="video/ben3-demo-poster.jpg"><source src="video/synthetic-solid.mp4" type="video/mp4"></video><figcaption>synthetic-solid.mp4 · 36 frames on baby blue</figcaption></figure>
+    <figure><video controls preload="metadata"><source src="video/photo-solid.mp4" type="video/mp4"></video><figcaption>photo-solid.mp4 · 16-frame pan on baby blue</figcaption></figure>
+  </div>
+  <p class="credit">Transparent WebM (alpha channel): <a href="video/synthetic-transparent.webm">synthetic-transparent.webm</a>. Narration script: <a href="video/review-video-narration-script.md">review-video-narration-script.md</a>. Editing instructions: <a href="video/review-video-editing-instructions.md">review-video-editing-instructions.md</a>.</p>
+
+  <h2>7 · Captured in the browser</h2>
+  <p class="dek">Screenshots and a screen recording of this page captured in the Freebuff preview browser on the test machine (640×900 viewport). The browser's own Freebuff badge is visible in the corner of the captures.</p>
+  <video controls preload="metadata"><source src="video/interface-tour.mp4" type="video/mp4"></video>
+  <p class="credit">Screen recording: interface-tour.mp4 (scroll tour of this page).</p>
+  <div class="grid">
+    <figure><img src="screenshots/interface-hero.png" alt="Browser capture: interface-hero" loading="lazy" style="width:100%;border:1px solid var(--line)"><figcaption>interface-hero.png</figcaption></figure><figure><img src="screenshots/interface-tests.png" alt="Browser capture: interface-tests" loading="lazy" style="width:100%;border:1px solid var(--line)"><figcaption>interface-tests.png</figcaption></figure><figure><img src="screenshots/interface-closeups.png" alt="Browser capture: interface-closeups" loading="lazy" style="width:100%;border:1px solid var(--line)"><figcaption>interface-closeups.png</figcaption></figure><figure><img src="screenshots/interface-benchmarks.png" alt="Browser capture: interface-benchmarks" loading="lazy" style="width:100%;border:1px solid var(--line)"><figcaption>interface-benchmarks.png</figcaption></figure><figure><img src="screenshots/interface-video.png" alt="Browser capture: interface-video" loading="lazy" style="width:100%;border:1px solid var(--line)"><figcaption>interface-video.png</figcaption></figure><figure><img src="screenshots/interface-competitors.png" alt="Browser capture: interface-competitors" loading="lazy" style="width:100%;border:1px solid var(--line)"><figcaption>interface-competitors.png</figcaption></figure>
+  </div>
+
+  <h2>8 · Competitor comparison</h2>
+  <p class="dek">The same 19 images through rembg 2.0.93 with three permissively licensed models (u2net, isnet-general-use, birefnet-general-lite), each at default settings in a fresh process. rembg's default bria-rmbg model (CC BY-NC 4.0 weights) was left out. Input sizes differ between models, so this is a user-experience comparison, not an architecture benchmark.</p>
+  <img class="chart" src="charts/ben3-vs-rembg-2026.png" alt="Chart comparing BEN3 with three rembg models on median time and peak memory">
+  <table><thead><tr><th>Tool</th><th>Median s/image</th><th>Range s</th><th>Peak working set GB</th><th>First load s</th></tr></thead><tbody><tr><td>rembg 2.0.93 + u2net</td><td>0.47</td><td>0.45–0.53</td><td>0.98</td><td>21.64</td></tr><tr><td>rembg 2.0.93 + isnet-general-use</td><td>1.25</td><td>1.15–1.40</td><td>1.56</td><td>18.10</td></tr><tr><td>rembg 2.0.93 + birefnet-general-lite</td><td>9.84</td><td>8.88–10.68</td><td>11.73</td><td>26.69</td></tr><tr><td>BEN3 0.1.0, PyTorch 2.15.0+cpu</td><td>14.95</td><td>12.12–16.63</td><td>2.46</td><td>1.61</td></tr><tr><td>BEN3 0.1.0, ONNX Runtime 1.32.0</td><td>12.34</td><td>11.27–14.38</td><td>2.84</td><td>12.35</td></tr></tbody></table>
+  <p class="credit">First rembg loads include the one-time model download: u2net 21.6 s, isnet-general-use 18.1 s, birefnet-general-lite 26.7 s. BEN3 loads from local files.</p>
+  <h3>Side-by-side sheets</h3>
+  <p class="dek" style="font-size:14px">Original, BEN3, and the three rembg models, each composited on baby blue from its saved alpha mask.</p>
+  <div class="grid"><figure><img src="comparisons/rembg-product-deodorant.jpg" alt="Tool comparison for product-deodorant" loading="lazy" style="width:100%;border:1px solid var(--line)"><figcaption>product-deodorant</figcaption></figure><figure><img src="comparisons/rembg-hair-red.jpg" alt="Tool comparison for hair-red" loading="lazy" style="width:100%;border:1px solid var(--line)"><figcaption>hair-red</figcaption></figure><figure><img src="comparisons/rembg-fur-cat.jpg" alt="Tool comparison for fur-cat" loading="lazy" style="width:100%;border:1px solid var(--line)"><figcaption>fur-cat</figcaption></figure><figure><img src="comparisons/rembg-transparent-wineglass.jpg" alt="Tool comparison for transparent-wineglass" loading="lazy" style="width:100%;border:1px solid var(--line)"><figcaption>transparent-wineglass</figcaption></figure><figure><img src="comparisons/rembg-reflective-kettle.jpg" alt="Tool comparison for reflective-kettle" loading="lazy" style="width:100%;border:1px solid var(--line)"><figcaption>reflective-kettle</figcaption></figure><figure><img src="comparisons/rembg-complex-market.jpg" alt="Tool comparison for complex-market" loading="lazy" style="width:100%;border:1px solid var(--line)"><figcaption>complex-market</figcaption></figure><figure><img src="comparisons/rembg-failure-white-cat.jpg" alt="Tool comparison for failure-white-cat" loading="lazy" style="width:100%;border:1px solid var(--line)"><figcaption>failure-white-cat</figcaption></figure><figure><img src="comparisons/rembg-synthetic-fur.jpg" alt="Tool comparison for synthetic-fur" loading="lazy" style="width:100%;border:1px solid var(--line)"><figcaption>synthetic-fur</figcaption></figure><figure><img src="comparisons/rembg-synthetic-glass.jpg" alt="Tool comparison for synthetic-glass" loading="lazy" style="width:100%;border:1px solid var(--line)"><figcaption>synthetic-glass</figcaption></figure><figure><img src="comparisons/rembg-synthetic-white-on-white.jpg" alt="Tool comparison for synthetic-white-on-white" loading="lazy" style="width:100%;border:1px solid var(--line)"><figcaption>synthetic-white-on-white</figcaption></figure><figure><img src="comparisons/rembg-synthetic-tiny.jpg" alt="Tool comparison for synthetic-tiny" loading="lazy" style="width:100%;border:1px solid var(--line)"><figcaption>synthetic-tiny</figcaption></figure></div>
+
+  <h2>9 · Method and limits</h2>
+  <ul>
+    <li><strong>Machine:</strong> CyberGeek Nano L1, AMD Ryzen 7 5700U (8 cores, 16 threads), 32 GB DDR4-3200, AMD Radeon integrated graphics (no dedicated VRAM), Windows 11 Pro build 26300, ADATA LEGEND 700 GOLD 1 TB NVMe.</li>
+    <li><strong>Software:</strong> Python 3.12.10, PyTorch 2.15.0+cpu, transformers 4.57.6 (pinned; 5.27.1 crashes BEN3 0.1.0), ONNX Runtime 1.32.0, OpenCV 5.1.0, Pillow 13.0.0, BEN3 0.1.0 from git commit on 16 December 2026.</li>
+    <li><strong>Weights:</strong> ben3.safetensors (464,466,072 bytes, SHA-256 07f3d208…dc9e) and ben3.onnx (431,727,379 bytes, SHA-256 a8aee342…d4f3) from PramaLLC/BEN3 on Hugging Face.</li>
+    <li><strong>Method:</strong> one untimed warm-up, then timed single-image runs; median of three runs on the benchmark image; batch of four; three hypotheses on one image; 512 and 768 input sizes; video at batch 4. Peak memory is the Windows process peak working set from GetProcessMemoryInfo.</li>
+    <li><strong>Video:</strong> segment_video at batch 4 on 36-frame and 16-frame 640×360 clips, single run each; peak working set 5.75 GB during video. Full numbers in <a href="raw/video.json">video.json</a>.</li>
+    <li><strong>Competitors:</strong> rembg 2.0.93 in a second venv, u2net / isnet-general-use / birefnet-general-lite at defaults, fresh process per model; see <a href="raw/competitors.json">competitors.json</a>.</li>
+    <li><strong>Limits:</strong> one machine, one session, preliminary. Synthetic tests measure masks, not taste. Photographs are licensed from their creators; credits are on each card. This is not a SpudScore.</li>
+  </ul>
+
+  <div class="foot">
+    <p>Raw data: <a href="raw/pytorch.json">pytorch.json</a> · <a href="raw/onnx.json">onnx.json</a> · <a href="raw/metrics.json">metrics.json</a> · <a href="raw/video.json">video.json</a> · <a href="raw/offline.json">offline.json</a> · <a href="raw/bench-pytorch.log">bench-pytorch.log</a> · <a href="raw/pip-freeze.txt">pip-freeze.txt</a> · <a href="manifest.json">media manifest</a></p>
+    <p>Sources: <a href="https://github.com/PramaLLC/BEN3">github.com/PramaLLC/BEN3</a> · <a href="https://huggingface.co/PramaLLC/BEN3">huggingface.co/PramaLLC/BEN3</a> · <a href="https://arxiv.org/abs/2611.38399">arXiv:2611.38399</a></p>
+    <p>Built by The Rotten Potato · Potato Labs — powered by Larity Labs for Operation First Review. Testing interface only. Not affiliated with Prama LLC or BackgroundErase.</p>
+  </div>
+</main>
+</body>
+</html>

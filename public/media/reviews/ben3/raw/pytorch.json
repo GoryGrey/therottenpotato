@@ -1,0 +1,238 @@
+{
+  "mode": "pytorch",
+  "started_at": "2026-12-16T13:49:41Z",
+  "python": "3.12.10",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "cpu_count": 16,
+  "torch": "2.15.0+cpu",
+  "torch_cuda_available": false,
+  "torch_num_threads": 8,
+  "torch_num_interop_threads": 8,
+  "transformers": "4.57.6",
+  "onnxruntime": "1.32.0",
+  "ort_providers": [
+    "AzureExecutionProvider",
+    "CPUExecutionProvider"
+  ],
+  "mem_before_load": {
+    "peak_working_set_gb": 0.0,
+    "working_set_gb": 0.0,
+    "peak_pagefile_gb": 0.0
+  },
+  "load_s": 1.607,
+  "weights_sha256": "07f3d2081eed076edc66ee9fd70531f507f6b9ee6d56e9ebc0627889b6d5dc9e",
+  "weights_bytes": 464466072,
+  "mem_after_load": {
+    "peak_working_set_gb": 0.0,
+    "working_set_gb": 0.0,
+    "peak_pagefile_gb": 0.0
+  },
+  "warmup_s": 13.397,
+  "mem_after_warmup": {
+    "peak_working_set_gb": 0.0,
+    "working_set_gb": 0.0,
+    "peak_pagefile_gb": 0.0
+  },
+  "benchmark_image_runs_s": [
+    14.403,
+    14.801,
+    14.871
+  ],
+  "benchmark_image_median_s": 14.801,
+  "batch4_s": 47.209,
+  "batch4_per_image_s": 11.802,
+  "batch4_individual_sum_s": 60.742,
+  "hypotheses": {
+    "runs": [
+      {
+        "hypothesis": 0,
+        "inference_s": 12.81
+      },
+      {
+        "hypothesis": 1,
+        "inference_s": 12.173
+      },
+      {
+        "hypothesis": 2,
+        "inference_s": 12.013
+      }
+    ],
+    "scores": {
+      "error": "ValueError('Expected image_batch [B,3,H,W], got (3, 1024, 1024)')"
+    }
+  },
+  "image_sizes": [
+    {
+      "image_size": 512,
+      "image": "product-deodorant",
+      "load_s": 1.724,
+      "inference_s": 2.733
+    },
+    {
+      "image_size": 512,
+      "image": "synthetic-fur",
+      "load_s": 1.724,
+      "inference_s": 2.847
+    },
+    {
+      "image_size": 768,
+      "image": "product-deodorant",
+      "load_s": 1.731,
+      "inference_s": 6.308
+    },
+    {
+      "image_size": 768,
+      "image": "synthetic-fur",
+      "load_s": 1.731,
+      "inference_s": 6.061
+    }
+  ],
+  "mem_final": {
+    "peak_working_set_gb": 0.0,
+    "working_set_gb": 0.0,
+    "peak_pagefile_gb": 0.0
+  },
+  "finished_at": "2026-12-16T13:57:31Z",
+  "images": [
+    {
+      "label": "real:complex-desk",
+      "name": "complex-desk",
+      "width": 1024,
+      "height": 579,
+      "inference_s": 14.23
+    },
+    {
+      "label": "real:complex-market",
+      "name": "complex-market",
+      "width": 1024,
+      "height": 768,
+      "inference_s": 12.12
+    },
+    {
+      "label": "real:contact-sheet",
+      "name": "contact-sheet",
+      "width": 1280,
+      "height": 1080,
+      "inference_s": 12.8
+    },
+    {
+      "label": "real:failure-white-cat",
+      "name": "failure-white-cat",
+      "width": 1024,
+      "height": 768,
+      "inference_s": 12.22
+    },
+    {
+      "label": "real:fur-cat-closeup",
+      "name": "fur-cat-closeup",
+      "width": 1023,
+      "height": 683,
+      "inference_s": 14.12
+    },
+    {
+      "label": "real:fur-cat",
+      "name": "fur-cat",
+      "width": 1023,
+      "height": 811,
+      "inference_s": 14.68
+    },
+    {
+      "label": "real:hair-red",
+      "name": "hair-red",
+      "width": 683,
+      "height": 1024,
+      "inference_s": 15.69
+    },
+    {
+      "label": "real:ordinary-viaduct",
+      "name": "ordinary-viaduct",
+      "width": 1024,
+      "height": 768,
+      "inference_s": 14.21
+    },
+    {
+      "label": "real:product-deodorant",
+      "name": "product-deodorant",
+      "width": 1023,
+      "height": 608,
+      "inference_s": 15.36
+    },
+    {
+      "label": "real:product-headphones",
+      "name": "product-headphones",
+      "width": 1024,
+      "height": 1024,
+      "inference_s": 14.97
+    },
+    {
+      "label": "real:product-perfume",
+      "name": "product-perfume",
+      "width": 1024,
+      "height": 838,
+      "inference_s": 15.02
+    },
+    {
+      "label": "real:reflective-kettle",
+      "name": "reflective-kettle",
+      "width": 826,
+      "height": 1024,
+      "inference_s": 14.95
+    },
+    {
+      "label": "real:reflective-teapot",
+      "name": "reflective-teapot",
+      "width": 1024,
+      "height": 558,
+      "inference_s": 15.8
+    },
+    {
+      "label": "real:transparent-wineglass",
+      "name": "transparent-wineglass",
+      "width": 681,
+      "height": 1024,
+      "inference_s": 15.97
+    },
+    {
+      "label": "synthetic:synthetic-fur",
+      "name": "synthetic-fur",
+      "width": 1024,
+      "height": 768,
+      "inference_s": 16.63
+    },
+    {
+      "label": "synthetic:synthetic-glass",
+      "name": "synthetic-glass",
+      "width": 1024,
+      "height": 768,
+      "inference_s": 16.55
+    },
+    {
+      "label": "synthetic:synthetic-low-contrast",
+      "name": "synthetic-low-contrast",
+      "width": 1024,
+      "height": 768,
+      "inference_s": 14.83
+    },
+    {
+      "label": "synthetic:synthetic-multi",
+      "name": "synthetic-multi",
+      "width": 1024,
+      "height": 768,
+      "inference_s": 15.11
+    },
+    {
+      "label": "synthetic:synthetic-tiny",
+      "name": "synthetic-tiny",
+      "width": 1024,
+      "height": 768,
+      "inference_s": 14.36
+    },
+    {
+      "label": "synthetic:synthetic-white-on-white",
+      "name": "synthetic-white-on-white",
+      "width": 1024,
+      "height": 768,
+      "inference_s": 14.19
+    }
+  ]
+}

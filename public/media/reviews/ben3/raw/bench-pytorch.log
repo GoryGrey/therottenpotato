@@ -1,0 +1,128 @@
+done real:complex-desk 14.23
+done real:complex-market 12.12
+done real:contact-sheet 12.8
+done real:failure-white-cat 12.22
+done real:fur-cat-closeup 14.12
+done real:fur-cat 14.68
+done real:hair-red 15.69
+done real:ordinary-viaduct 14.21
+done real:product-deodorant 15.36
+done real:product-headphones 14.97
+done real:product-perfume 15.02
+done real:reflective-kettle 14.95
+done real:reflective-teapot 15.8
+done real:transparent-wineglass 15.97
+done synthetic:synthetic-fur 16.63
+done synthetic:synthetic-glass 16.55
+done synthetic:synthetic-low-contrast 14.83
+done synthetic:synthetic-multi 15.11
+done synthetic:synthetic-tiny 14.36
+done synthetic:synthetic-white-on-white 14.19
+{
+  "mode": "pytorch",
+  "started_at": "2026-12-16T13:49:41Z",
+  "python": "3.12.10",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "cpu_count": 16,
+  "torch": "2.15.0+cpu",
+  "torch_cuda_available": false,
+  "torch_num_threads": 8,
+  "torch_num_interop_threads": 8,
+  "transformers": "4.57.6",
+  "onnxruntime": "1.32.0",
+  "ort_providers": [
+    "AzureExecutionProvider",
+    "CPUExecutionProvider"
+  ],
+  "mem_before_load": {
+    "peak_working_set_gb": 0.0,
+    "working_set_gb": 0.0,
+    "peak_pagefile_gb": 0.0
+  },
+  "load_s": 1.607,
+  "weights_sha256": "07f3d2081eed076edc66ee9fd70531f507f6b9ee6d56e9ebc0627889b6d5dc9e",
+  "weights_bytes": 464466072,
+  "mem_after_load": {
+    "peak_working_set_gb": 0.0,
+    "working_set_gb": 0.0,
+    "peak_pagefile_gb": 0.0
+  },
+  "warmup_s": 13.397,
+  "mem_after_warmup": {
+    "peak_working_set_gb": 0.0,
+    "working_set_gb": 0.0,
+    "peak_pagefile_gb": 0.0
+  },
+  "benchmark_image_runs_s": [
+    14.403,
+    14.801,
+    14.871
+  ],
+  "benchmark_image_median_s": 14.801,
+  "batch4_s": 47.209,
+  "batch4_per_image_s": 11.802,
+  "batch4_individual_sum_s": 60.742,
+  "hypotheses": {
+    "runs": [
+      {
+        "hypothesis": 0,
+        "inference_s": 12.81
+      },
+      {
+        "hypothesis": 1,
+        "inference_s": 12.173
+      },
+      {
+        "hypothesis": 2,
+        "inference_s": 12.013
+      }
+    ],
+    "scores": {
+      "error": "ValueError('Expected image_batch [B,3,H,W], got (3, 1024, 1024)')"
+    }
+  },
+  "image_sizes": [
+    {
+      "image_size": 512,
+      "image": "product-deodorant",
+      "load_s": 1.724,
+      "inference_s": 2.733
+    },
+    {
+      "image_size": 512,
+      "image": "synthetic-fur",
+      "load_s": 1.724,
+      "inference_s": 2.847
+    },
+    {
+      "image_size": 768,
+      "image": "product-deodorant",
+      "load_s": 1.731,
+      "inference_s": 6.308
+    },
+    {
+      "image_size": 768,
+      "image": "synthetic-fur",
+      "load_s": 1.731,
+      "inference_s": 6.061
+    }
+  ],
+  "mem_final": {
+    "peak_working_set_gb": 0.0,
+    "working_set_gb": 0.0,
+    "peak_pagefile_gb": 0.0
+  },
+  "finished_at": "2026-12-16T13:57:31Z"
+}
+Traceback (most recent call last):
+  File "<project>\.data\review\run_bench.py", line 275, in <module>
+    main()
+  File "<project>\.data\review\run_bench.py", line 271, in main
+    Path(args.out).write_text(json.dumps(result, indent=2))
+  File "<home>\AppData\Local\Programs\Python\Python312\Lib\pathlib.py", line 1047, in write_text
+    with self.open(mode='w', encoding=encoding, errors=errors, newline=newline) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<home>\AppData\Local\Programs\Python\Python312\Lib\pathlib.py", line 1013, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'results\\pytorch.json'

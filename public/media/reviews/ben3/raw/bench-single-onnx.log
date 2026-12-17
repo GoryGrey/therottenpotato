@@ -1,0 +1,37 @@
+{
+  "mode": "single-onnx",
+  "started_at": "2026-12-16T14:21:19Z",
+  "python": "3.12.10",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "cpu_count": 16,
+  "torch": "2.15.0+cpu",
+  "torch_cuda_available": false,
+  "torch_num_threads": 8,
+  "torch_num_interop_threads": 8,
+  "transformers": "4.57.6",
+  "onnxruntime": "1.32.0",
+  "ort_providers": [
+    "AzureExecutionProvider",
+    "CPUExecutionProvider"
+  ],
+  "mem_before_load": {
+    "peak_working_set_gb": 0.265,
+    "working_set_gb": 0.265,
+    "peak_pagefile_gb": 0.715
+  },
+  "load_s": 0.876,
+  "weights_sha256": "a8aee342cb7742e95cf1a3251201608e0978701c6ddc39598ca1b6fce7ccd4f3",
+  "weights_bytes": 431727379,
+  "mem_after_load": {
+    "peak_working_set_gb": 0.916,
+    "working_set_gb": 0.738,
+    "peak_pagefile_gb": 1.359
+  },
+  "image": "product-deodorant.jpg",
+  "inference_s": 11.267,
+  "mem_final": {
+    "peak_working_set_gb": 2.84,
+    "working_set_gb": 2.838,
+    "peak_pagefile_gb": 3.439
+  }
+}

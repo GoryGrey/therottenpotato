@@ -1,5 +1,5 @@
 import type { D1Database } from './d1';
-import { all, one } from './db';
+import { all, one, tableColumns } from './db';
 
 /**
  * Editorial hero imagery.
@@ -18,13 +18,15 @@ export interface ArticleHero {
   license: string | null;
 }
 
-const ALTERS = [
-  'ALTER TABLE articles ADD COLUMN hero_url TEXT',
-  'ALTER TABLE articles ADD COLUMN hero_kind TEXT',
-  'ALTER TABLE articles ADD COLUMN hero_credit TEXT',
-  'ALTER TABLE articles ADD COLUMN hero_source_url TEXT',
-  'ALTER TABLE articles ADD COLUMN hero_license TEXT',
+const ADDED_COLUMNS: [string, string][] = [
+  ['hero_url', 'TEXT'],
+  ['hero_kind', 'TEXT'],
+  ['hero_credit', 'TEXT'],
+  ['hero_source_url', 'TEXT'],
+  ['hero_license', 'TEXT'],
 ];
+
+const ALTERS = ADDED_COLUMNS.map(([name, type]) => `ALTER TABLE articles ADD COLUMN ${name} ${type}`);
 
 const ready = new WeakMap<object, Promise<void>>();
 
@@ -34,6 +36,15 @@ export function ensureArticleMediaSchema(db: D1Database): Promise<void> {
   const existing = ready.get(key);
   if (existing) return existing;
   const promise = (async () => {
+    // Cheap path: read the columns once and only add missing ones.
+    const columns = await tableColumns(db, 'articles');
+    if (columns.size > 0) {
+      for (const [name, type] of ADDED_COLUMNS) {
+        if (columns.has(name)) continue;
+        await db.prepare(`ALTER TABLE articles ADD COLUMN ${name} ${type}`).run();
+      }
+      return;
+    }
     for (const statement of ALTERS) {
       try {
         await db.prepare(statement).run();
@@ -55,15 +66,15 @@ export function ensureArticleMediaSchema(db: D1Database): Promise<void> {
  * Hero for one article. Fails closed: a hero with no credit is treated as an
  * illustration only when the editor said so; anything else is dropped.
  */
-export async function getArticleHero(db: D1Database, articleId: string): Promise<ArticleHero | null> {
-  await ensureArticleMediaSchema(db);
-  const row = await one<{
-    hero_url: string | null;
-    hero_kind: string | null;
-    hero_credit: string | null;
-    hero_source_url: string | null;
-    hero_license: string | null;
-  }>(db, 'SELECT hero_url, hero_kind, hero_credit, hero_source_url, hero_license FROM articles WHERE id = ?', [articleId]);
+interface HeroRow {
+  hero_url: string | null;
+  hero_kind: string | null;
+  hero_credit: string | null;
+  hero_source_url: string | null;
+  hero_license: string | null;
+}
+
+function normaliseHero(row: HeroRow | null | undefined): ArticleHero | null {
   if (!row?.hero_url) return null;
   const kind = row.hero_kind as ArticleHero['kind'] | null;
   const allowed: ArticleHero['kind'][] = ['product_photo', 'press_image', 'screenshot', 'diagram', 'chart', 'illustration'];
@@ -79,6 +90,37 @@ export async function getArticleHero(db: D1Database, articleId: string): Promise
     source_url: row.hero_source_url,
     license: row.hero_license,
   };
+}
+
+/** Hero for one article. Fails closed: a hero with no credit is treated as an
+ * illustration only when the editor said so; anything else is dropped. */
+export async function getArticleHero(db: D1Database, articleId: string): Promise<ArticleHero | null> {
+  await ensureArticleMediaSchema(db);
+  const row = await one<HeroRow>(
+    db,
+    'SELECT hero_url, hero_kind, hero_credit, hero_source_url, hero_license FROM articles WHERE id = ?',
+    [articleId],
+  );
+  return normaliseHero(row);
+}
+
+/** Heroes for many articles in one query, keyed by article id. */
+export async function getArticleHeroes(db: D1Database, articleIds: string[]): Promise<Map<string, ArticleHero>> {
+  const map = new Map<string, ArticleHero>();
+  const ids = [...new Set(articleIds.filter((id) => typeof id === 'string' && id.length > 0))];
+  if (ids.length === 0) return map;
+  await ensureArticleMediaSchema(db);
+  const placeholders = ids.map(() => '?').join(', ');
+  const rows = await all<HeroRow & { id: string }>(
+    db,
+    `SELECT id, hero_url, hero_kind, hero_credit, hero_source_url, hero_license FROM articles WHERE id IN (${placeholders})`,
+    ids,
+  );
+  for (const row of rows) {
+    const hero = normaliseHero(row);
+    if (hero) map.set(row.id, hero);
+  }
+  return map;
 }
 
 export const HERO_KIND_LABELS: Record<ArticleHero['kind'], string> = {

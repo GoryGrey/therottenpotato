@@ -75,8 +75,9 @@ Rules:
 
 AI tools may draft, restructure, summarise, extract data from documentation and prepare comparison tables. They do not decide verdicts.
 
-- A human editor checks every factual claim against its source before publication.
-- Articles with substantial AI assistance carry the `ai_assisted` flag, which renders a visible disclosure on the article page.
+- Every factual claim is checked against its cited source before publication. The article record names who or what performed the check; the publication never claims a human edit or human fact-check that did not happen.
+- Articles with substantial AI assistance carry the `ai_assisted` flag. The public page uses a short, accurate disclosure. An article-level override states the actual process in plain language; an unnecessary explanation of internal workflow is not published.
+- Freebuff is an internal research, testing, editorial-assistance and production tool. It is not the public-facing author or an autonomous character of the publication.
 - AI is never used to invent a quote, an interview, a person, a reviewer, a benchmark or an expert opinion.
 - Generated text is never published as a first-person account of testing.
 - Automated ingestion may propose product records, review links or claim checks. Anything that affects a score, an allegation or a published article requires a human decision. The default is human approval.
@@ -102,7 +103,9 @@ Investigations (`Deep Fried`) carry a higher bar than news.
 
 ## 9. Bylines and authorship
 
-- Every article has a named byline. The platform byline **"The Rotten Potato Editorial Desk"** is used only for institutional announcements and demo fixtures; it is never used to make a fabricated person look real.
+- Every article has a named byline. Reviews and reported features carry the editorial byline **By The Rotten Potato**. The platform byline **"The Rotten Potato Editorial Desk"** is used only for institutional announcements and demo fixtures; it is never used to make a fabricated person look real.
+- The potato mascot is the brand mark, not a fictional journalist. Freebuff is an internal tool, not the public-facing identity of the publication.
+- Reviews that involve experimental work under the Larity Labs partnership carry the research credit **Research & testing by Larity Labs**, with Larity Labs linked to https://whatslari.com. The shared division credit is **Potato Labs — powered by Larity Labs**. Never imply that Larity Labs ran experiments it did not run. Never expose private Larity Labs repositories, proprietary implementations, unpublished research, internal credentials or confidential information.
 - No author, reviewer, interviewee or expert is invented. No stock photograph is presented as a staff member.
 - Author identity, role and any relevant commercial relationship are published on the article.
 - Anonymous sourcing is allowed in investigations when the source's safety requires it, with the editor knowing the identity and the article explaining why anonymity was granted.

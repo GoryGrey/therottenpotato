@@ -112,10 +112,10 @@ on the page where they appear. The score engine never reads commercial data. See
 
 - Automated research may propose a story and an angle. It may not publish.
 - Automated drafts carry their sources and a `voice-1.0.0` review status.
-- A person reads the source, edits the prose and approves publication.
-- Articles that used automated help say so in the record.
-- If the runtime cannot write natural prose, we do not pretend it can. The
-  owner rewrites the draft. See `docs/EDITORIAL_AUTOMATION.md`.
+- Publication requires the editorial gate (`editorial-gate-1.0.0`) and explicit owner approval. The record names the reviewer and fact-checker; never describe a human edit or human fact-check that did not happen.
+- Reviews carry the byline **By The Rotten Potato**. Reviews involving experimental work under the Larity Labs partnership add **Research & testing by Larity Labs** linked to https://whatslari.com. Benchmark graphics, methodology pages and video credits use **Potato Labs — powered by Larity Labs**.
+- Freebuff is an internal tool for research, testing, editorial assistance and multimedia production. It is not the public-facing identity of the publication. Remove unnecessary article-level explanations of internal workflow; keep only an accurate, understated AI-assistance disclosure where policy requires one.
+- If the runtime cannot write natural prose, we do not pretend it can. The owner rewrites the draft. See `docs/EDITORIAL_AUTOMATION.md`.
 
 ## 10. Accessibility and clarity
 
@@ -124,3 +124,7 @@ on the page where they appear. The score engine never reads commercial data. See
 - Colour is never the only signal for a score or a status.
 - Headings run in order. Controls keep their standard names.
 - Screen-reader text is neutral, even when the visible copy is expressive.
+
+## 11. Video and multimedia standards
+
+The permanent workflow, narration package format, brand rules, storage layout and approval gate for review videos are in `docs/EDITORIAL_AND_PRODUCTION_STANDARD.md`. A full review video ships as 1920×1080 H.264 MP4 without generated voice narration, with `narration.md`, `narration.txt`, `narration.srt` and `timeline.json` synchronized to the rendered file. Promotional versions carry their own packages. Never deploy an unreviewed video or article to public preview or production.

@@ -1,0 +1,201 @@
+{
+  "mode": "rembg",
+  "model": "u2net",
+  "rembg_version": "2.0.93",
+  "onnxruntime": "1.32.0",
+  "python": "3.13.2",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "cpu_count": 16,
+  "started_at": "2026-12-16T14:26:55Z",
+  "load_s": 21.645,
+  "warmup_s": 0.442,
+  "mem_after_load": {
+    "peak_working_set_gb": 0.983,
+    "working_set_gb": 0.977,
+    "peak_pagefile_gb": 2.292
+  },
+  "images": [
+    {
+      "name": "complex-desk",
+      "label": "real:complex-desk",
+      "width": 1024,
+      "height": 579,
+      "inference_s": 0.503
+    },
+    {
+      "name": "complex-market",
+      "label": "real:complex-market",
+      "width": 1024,
+      "height": 768,
+      "inference_s": 0.509
+    },
+    {
+      "name": "failure-white-cat",
+      "label": "real:failure-white-cat",
+      "width": 1024,
+      "height": 768,
+      "inference_s": 0.445
+    },
+    {
+      "name": "fur-cat",
+      "label": "real:fur-cat",
+      "width": 1023,
+      "height": 811,
+      "inference_s": 0.46
+    },
+    {
+      "name": "fur-cat-closeup",
+      "label": "real:fur-cat-closeup",
+      "width": 1023,
+      "height": 683,
+      "inference_s": 0.473
+    },
+    {
+      "name": "hair-red",
+      "label": "real:hair-red",
+      "width": 683,
+      "height": 1024,
+      "inference_s": 0.481
+    },
+    {
+      "name": "ordinary-viaduct",
+      "label": "real:ordinary-viaduct",
+      "width": 1024,
+      "height": 768,
+      "inference_s": 0.461
+    },
+    {
+      "name": "product-deodorant",
+      "label": "real:product-deodorant",
+      "width": 1023,
+      "height": 608,
+      "inference_s": 0.468
+    },
+    {
+      "name": "product-headphones",
+      "label": "real:product-headphones",
+      "width": 1024,
+      "height": 1024,
+      "inference_s": 0.451
+    },
+    {
+      "name": "product-perfume",
+      "label": "real:product-perfume",
+      "width": 1024,
+      "height": 838,
+      "inference_s": 0.503
+    },
+    {
+      "name": "reflective-kettle",
+      "label": "real:reflective-kettle",
+      "width": 826,
+      "height": 1024,
+      "inference_s": 0.51
+    },
+    {
+      "name": "reflective-teapot",
+      "label": "real:reflective-teapot",
+      "width": 1024,
+      "height": 558,
+      "inference_s": 0.468
+    },
+    {
+      "name": "transparent-wineglass",
+      "label": "real:transparent-wineglass",
+      "width": 681,
+      "height": 1024,
+      "inference_s": 0.487
+    },
+    {
+      "name": "synthetic-fur",
+      "label": "synthetic:synthetic-fur",
+      "width": 1024,
+      "height": 768,
+      "inference_s": 0.473
+    },
+    {
+      "name": "synthetic-glass",
+      "label": "synthetic:synthetic-glass",
+      "width": 1024,
+      "height": 768,
+      "inference_s": 0.53
+    },
+    {
+      "name": "synthetic-low-contrast",
+      "label": "synthetic:synthetic-low-contrast",
+      "width": 1024,
+      "height": 768,
+      "inference_s": 0.494
+    },
+    {
+      "name": "synthetic-multi",
+      "label": "synthetic:synthetic-multi",
+      "width": 1024,
+      "height": 768,
+      "inference_s": 0.454
+    },
+    {
+      "name": "synthetic-tiny",
+      "label": "synthetic:synthetic-tiny",
+      "width": 1024,
+      "height": 768,
+      "inference_s": 0.467
+    },
+    {
+      "name": "synthetic-white-on-white",
+      "label": "synthetic:synthetic-white-on-white",
+      "width": 1024,
+      "height": 768,
+      "inference_s": 0.47
+    }
+  ],
+  "synthetic": {
+    "synthetic-fur": {
+      "silhouette_iou": 0.7057,
+      "iou_at_0.5": 0.7057,
+      "mae": 0.0717,
+      "mean_alpha_pred_in_silhouette": 0.9522,
+      "mean_alpha_gt_in_silhouette": 1.0
+    },
+    "synthetic-glass": {
+      "silhouette_iou": 0.1815,
+      "iou_at_0.5": 0.0085,
+      "mae": 0.2917,
+      "mean_alpha_pred_in_silhouette": 0.5122,
+      "mean_alpha_gt_in_silhouette": 0.3987
+    },
+    "synthetic-low-contrast": {
+      "silhouette_iou": 0.9885,
+      "iou_at_0.5": 0.9885,
+      "mae": 0.0033,
+      "mean_alpha_pred_in_silhouette": 0.9966,
+      "mean_alpha_gt_in_silhouette": 1.0
+    },
+    "synthetic-multi": {
+      "silhouette_iou": 0.9885,
+      "iou_at_0.5": 0.9885,
+      "mae": 0.0049,
+      "mean_alpha_pred_in_silhouette": 0.9897,
+      "mean_alpha_gt_in_silhouette": 1.0
+    },
+    "synthetic-tiny": {
+      "silhouette_iou": 0.9311,
+      "iou_at_0.5": 0.9311,
+      "mae": 0.0003,
+      "mean_alpha_pred_in_silhouette": 0.9785,
+      "mean_alpha_gt_in_silhouette": 1.0
+    },
+    "synthetic-white-on-white": {
+      "silhouette_iou": 0.9964,
+      "iou_at_0.5": 0.9964,
+      "mae": 0.002,
+      "mean_alpha_pred_in_silhouette": 0.9916,
+      "mean_alpha_gt_in_silhouette": 1.0
+    }
+  },
+  "mem_final": {
+    "peak_working_set_gb": 0.983,
+    "working_set_gb": 0.977,
+    "peak_pagefile_gb": 2.292
+  }
+}

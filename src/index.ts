@@ -206,14 +206,22 @@ async function brandingSettings(db: Bindings['DB']): Promise<{ name: string; tag
 }
 
 let bundledSeedPromise: Promise<void> | null = null;
+let bundledSeedRetryAt = 0;
+const BUNDLED_SEED_RETRY_MS = 30_000;
 
 /**
  * Apply the bundled public snapshot when AUTO_APPLY_PUBLIC_SEED=1. This is how
  * a Freebuff Sites preview gets its public content when the local network
  * blocks direct HTTPS to the preview host. It is idempotent and only touches
- * public tables. Errors reset the promise so the next request can retry.
+ * public tables.
+ *
+ * The check inside applyBundledSeedIfNeeded() is one cheap query once the
+ * snapshot is applied. If applying a new snapshot fails, the failure is logged,
+ * existing content keeps serving, and the next attempt waits 30 seconds so a
+ * bad snapshot can never turn every page into a 500.
  */
 async function ensureBundledPublicSeed(env: Bindings, requestOrigin: string): Promise<void> {
+  if (Date.now() < bundledSeedRetryAt) return;
   if (!bundledSeedPromise) {
     const runtime: ContentSyncRuntime = {
       ASSETS: env.ASSETS,
@@ -224,8 +232,8 @@ async function ensureBundledPublicSeed(env: Bindings, requestOrigin: string): Pr
       .then(() => undefined)
       .catch((error) => {
         bundledSeedPromise = null;
+        bundledSeedRetryAt = Date.now() + BUNDLED_SEED_RETRY_MS;
         console.error('Bundled public seed apply failed', error);
-        throw error;
       });
   }
   await bundledSeedPromise;

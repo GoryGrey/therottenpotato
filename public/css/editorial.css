@@ -288,6 +288,8 @@
   margin-top: var(--sp-4);
 }
 
+.article-research { font-size: 0.9rem; color: var(--muted); margin: -0.5rem 0 1.2rem; }
+.article-research a { color: var(--accent); }
 .article-disclosure--ai {
   border-color: var(--line-strong);
   border-left-color: var(--accent-deep);

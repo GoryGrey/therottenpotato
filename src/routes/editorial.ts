@@ -25,6 +25,7 @@ import {
   type CorrectionRecord,
 } from '../views/editorial';
 import type { DivisionKey } from '../lib/format';
+import { ensureArticleDisclosureSchema } from '../lib/article-disclosure';
 
 export const routes = new Hono<AppEnv>();
 
@@ -66,6 +67,7 @@ routes.get('/fresh-spuds', divisionRoute('fresh_spuds'));
 routes.get('/article/:slug', async (c) => {
   const slug = c.req.param('slug');
   const db = c.env.DB;
+  await ensureArticleDisclosureSchema(db);
   const article = await getArticleBySlug(db, slug);
   if (!article) return notFound(c, 'That article does not exist, or it was never published.');
 

@@ -24,6 +24,7 @@ import { ensureLabsSchema } from '../src/lib/labs';
 import { ensureSeriesSchema } from '../src/lib/series';
 import { ensureEditorialVoiceSchema } from '../src/lib/editorial-voice';
 import { ensureArticleMediaSchema } from '../src/lib/article-media';
+import { ensureArticleDisclosureSchema } from '../src/lib/article-disclosure';
 import { ensureReviewHarvestSchema } from '../src/lib/review-harvest';
 import { ensureNewsletterSchema } from '../src/lib/newsletter';
 import { ensureNewsroomSchema } from '../src/lib/newsroom';
@@ -93,6 +94,7 @@ export async function prepareSchema(db: D1Database): Promise<void> {
   await ensureSeriesSchema(db);
   await ensureEditorialVoiceSchema(db);
   await ensureArticleMediaSchema(db);
+  await ensureArticleDisclosureSchema(db);
   await ensureReviewHarvestSchema(db);
   await ensureNewsletterSchema(db);
   await ensureNewsroomSchema(db);

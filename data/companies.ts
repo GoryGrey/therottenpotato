@@ -329,4 +329,10 @@ export const COMPANIES: CompanySeed[] = [
     website: 'https://www.continue.dev',
     description: 'Develops the open-source Continue AI assistant extensions for VS Code and JetBrains editors.',
   },
+  {
+    slug: 'prama',
+    name: 'Prama LLC',
+    website: 'https://backgrounderase.com/',
+    description: 'Develops the BEN3 (Background Erase Network) background removal model and related BackgroundErase tools and API.',
+  },
 ];

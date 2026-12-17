@@ -1,5 +1,5 @@
 import type { D1Database } from './d1';
-import { all, exec } from './db';
+import { all, exec, tableColumns } from './db';
 
 /**
  * Editorial series.
@@ -111,12 +111,14 @@ export function seriesBySlug(slug: string): SeriesDef | null {
   return SERIES_BY_SLUG[slug] ?? null;
 }
 
-const ALTERS = [
-  'ALTER TABLE articles ADD COLUMN series TEXT',
-  'ALTER TABLE articles ADD COLUMN series_order INTEGER',
-  'ALTER TABLE articles ADD COLUMN angle TEXT',
-  'ALTER TABLE articles ADD COLUMN angle_note TEXT',
+const ADDED_COLUMNS: [string, string][] = [
+  ['series', 'TEXT'],
+  ['series_order', 'INTEGER'],
+  ['angle', 'TEXT'],
+  ['angle_note', 'TEXT'],
 ];
+
+const ALTERS = ADDED_COLUMNS.map(([name, type]) => `ALTER TABLE articles ADD COLUMN ${name} ${type}`);
 
 const ready = new WeakMap<object, Promise<void>>();
 
@@ -125,6 +127,15 @@ export function ensureSeriesSchema(db: D1Database): Promise<void> {
   let promise = ready.get(key);
   if (!promise) {
     promise = (async () => {
+      // Cheap path: read the columns once and only add missing ones.
+      const columns = await tableColumns(db, 'articles');
+      if (columns.size > 0) {
+        for (const [name, type] of ADDED_COLUMNS) {
+          if (columns.has(name)) continue;
+          await exec(db, `ALTER TABLE articles ADD COLUMN ${name} ${type}`);
+        }
+        return;
+      }
       for (const statement of ALTERS) {
         try {
           await exec(db, statement);

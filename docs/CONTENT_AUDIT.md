@@ -1,5 +1,7 @@
 # Content integrity audit
 
+> **Update 17 December 2026:** this file records the 14 December baseline. The current visual, authenticity and production-readiness audit is `docs/CONTENT_AUTHENTICITY_AUDIT_2026-12-17.md` (`bun run audit:content`: exit 0, 0 failures, 4 warnings; 0 demo rows; 12 approved product media).
+
 **Date:** 14 December 2026 · **Database:** `.data/rottenpotato.db` (local SQLite, opened `readonly: true`) · **Command:** `bun run scripts/audit-content.ts` · **Exit code:** `1` (hard failures present)
 
 This audit answers one question: would anything shown to a reader be misleading? It does not fix anything. It reads the local database and the source tree, and it prints a table plus a JSON summary. Hard failures exit `1`; warnings exit `0`.

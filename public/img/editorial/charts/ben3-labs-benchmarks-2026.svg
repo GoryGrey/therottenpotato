@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" width="1200" height="675" role="img" aria-label="Original Potato Labs chart of the five BEN3 benchmark rows: single-image inference 14.801 s in PyTorch and 11.51 s in ONNX Runtime, peak working set 2.464 GB and 2.84 GB, and video 0.0956 fps. Preliminary, one machine.">
+<title>BEN3 on CPU: five original Potato Labs rows</title>
+<rect width="1200" height="675" fill="#111214"/>
+<rect x="0" y="0" width="1200" height="8" fill="#91C9E8"/>
+<text x="56" y="50" font-family="'JetBrains Mono', Consolas, monospace" font-size="15" letter-spacing="4" fill="#91C9E8">ORIGINAL CHART · THE ROTTEN POTATO · POTATO LABS — POWERED BY LARITY LABS</text>
+<text x="56" y="102" font-family="'Archivo', Arial, Helvetica, sans-serif" font-style="italic" font-weight="900" font-size="40" fill="#F2F2EF">BEN3 ON CPU: FIVE ORIGINAL LAB ROWS</text>
+<text x="56" y="134" font-family="'Inter', Arial, Helvetica, sans-serif" font-size="15" fill="#A7ADB5">AMD Ryzen 7 5700U · 32 GB DDR4-3200 · Windows 11 Pro build 26300 · Python 3.12.10 · PyTorch 2.15.0+cpu · ONNX Runtime 1.32.0 · one machine, preliminary</text>
+<rect x="56" y="160" width="350" height="300" rx="10" fill="#1C2024" stroke="#2B3137" stroke-width="2"/>
+<text x="72" y="188" font-family="'JetBrains Mono', Consolas, monospace" font-size="12" letter-spacing="1.5" fill="#91C9E8">TIME PER 1024PX IMAGE · s</text>
+<text x="72" y="218" font-family="'Inter', Arial, sans-serif" font-size="14" fill="#D7D9D6">PyTorch, median of 3</text>
+<text x="390" y="218" text-anchor="end" font-family="'JetBrains Mono', Consolas, monospace" font-size="15" font-weight="700" fill="#F2F2EF">14.801 s</text>
+<rect x="72" y="228" width="318" height="10" rx="5" fill="#24282D"/>
+<rect x="72" y="228" width="300" height="10" rx="5" fill="#91C9E8"/>
+<text x="72" y="276" font-family="'Inter', Arial, sans-serif" font-size="14" fill="#D7D9D6">ONNX Runtime, median of 3</text>
+<text x="390" y="276" text-anchor="end" font-family="'JetBrains Mono', Consolas, monospace" font-size="15" font-weight="700" fill="#F2F2EF">11.51 s</text>
+<rect x="72" y="286" width="318" height="10" rx="5" fill="#24282D"/>
+<rect x="72" y="286" width="233" height="10" rx="5" fill="#B99A66"/>
+<text x="72" y="344" font-family="'Inter', Arial, sans-serif" font-size="13" fill="#A7ADB5">Three timed runs after one warm-up on the</text>
+<text x="72" y="364" font-family="'Inter', Arial, sans-serif" font-size="13" fill="#A7ADB5">same product photo; median shown.</text>
+<text x="72" y="396" font-family="Inter, Arial, sans-serif" font-size="13" fill="#7F8791">Masks matched across backends on all 19 review images.</text>
+<text x="72" y="420" font-family="Inter, Arial, sans-serif" font-size="13" fill="#7F8791">Bars scaled to the slower median (14.801 s).</text>
+
+<rect x="426" y="160" width="350" height="300" rx="10" fill="#1C2024" stroke="#2B3137" stroke-width="2"/>
+<text x="442" y="188" font-family="'JetBrains Mono', Consolas, monospace" font-size="12" letter-spacing="1.5" fill="#91C9E8">PEAK WORKING SET · GB</text>
+<text x="442" y="218" font-family="'Inter', Arial, sans-serif" font-size="14" fill="#D7D9D6">PyTorch, one fresh process</text>
+<text x="760" y="218" text-anchor="end" font-family="'JetBrains Mono', Consolas, monospace" font-size="15" font-weight="700" fill="#F2F2EF">2.464 GB</text>
+<rect x="442" y="228" width="318" height="10" rx="5" fill="#24282D"/>
+<rect x="442" y="228" width="260" height="10" rx="5" fill="#91C9E8"/>
+<text x="442" y="276" font-family="'Inter', Arial, sans-serif" font-size="14" fill="#D7D9D6">ONNX Runtime, one fresh process</text>
+<text x="760" y="276" text-anchor="end" font-family="'JetBrains Mono', Consolas, monospace" font-size="15" font-weight="700" fill="#F2F2EF">2.84 GB</text>
+<rect x="442" y="286" width="318" height="10" rx="5" fill="#24282D"/>
+<rect x="442" y="286" width="300" height="10" rx="5" fill="#B99A66"/>
+<text x="442" y="344" font-family="'Inter', Arial, sans-serif" font-size="13" fill="#A7ADB5">One load, one warm-up, one timed image.</text>
+<text x="442" y="364" font-family="'Inter', Arial, sans-serif" font-size="13" fill="#A7ADB5">Single run per backend; peak working set</text>
+<text x="442" y="384" font-family="'Inter', Arial, sans-serif" font-size="13" fill="#A7ADB5">from Windows GetProcessMemoryInfo.</text>
+<text x="442" y="420" font-family="Inter, Arial, sans-serif" font-size="13" fill="#7F8791">Pagefile peaks: 3.912 GB PyTorch, 3.439 GB ONNX.</text>
+
+<rect x="796" y="160" width="348" height="300" rx="10" fill="#1C2024" stroke="#2B3137" stroke-width="2"/>
+<text x="812" y="188" font-family="'JetBrains Mono', Consolas, monospace" font-size="12" letter-spacing="1.5" fill="#91C9E8">VIDEO · PYTORCH · BATCH 4</text>
+<text x="812" y="244" font-family="'JetBrains Mono', Consolas, monospace" font-size="44" font-weight="700" fill="#F2F2EF">0.0956 fps</text>
+<text x="812" y="280" font-family="'Inter', Arial, sans-serif" font-size="14" fill="#D7D9D6">36-frame 640x360 synthetic clip</text>
+<text x="812" y="304" font-family="'Inter', Arial, sans-serif" font-size="14" fill="#D7D9D6">Single run: 0.0956 fps (fps)</text>
+<text x="812" y="340" font-family="'Inter', Arial, sans-serif" font-size="13" fill="#A7ADB5">Wall time covers decode, inference,</text>
+<text x="812" y="360" font-family="'Inter', Arial, sans-serif" font-size="13" fill="#A7ADB5">encode and disk writes.</text>
+<text x="812" y="396" font-family="'Inter', Arial, sans-serif" font-size="13" fill="#A7ADB5">Peak working set during video: 5.747 GB.</text>
+<text x="812" y="420" font-family="Inter, Arial, sans-serif" font-size="13" fill="#7F8791">Single run, not a median of three.</text>
+
+<rect x="56" y="482" width="1088" height="138" rx="10" fill="#171A1E" stroke="#2B3137" stroke-width="2"/>
+<text x="72" y="512" font-family="'JetBrains Mono', Consolas, monospace" font-size="12" letter-spacing="1.5" fill="#91C9E8">READ THIS WITH THE TABLE</text>
+<text x="72" y="548" font-family="'Inter', Arial, sans-serif" font-size="15" fill="#D7D9D6">All five rows are preliminary (one machine, one session) and excluded from the SpudScore. Two rows summarise three runs; three are single runs.</text>
+<text x="72" y="574" font-family="'Inter', Arial, sans-serif" font-size="15" fill="#D7D9D6">Raw logs carry the SHA-256 recorded with each row: data/labs/results/raw/ben3-cybergeek-l1-2026-12-16/</text>
+<text x="72" y="600" font-family="'Inter', Arial, sans-serif" font-size="15" fill="#D7D9D6">Results file: data/labs/results/ben3-cybergeek-l1-2026-12-16.json · Full review: /article/ben3-background-erase-network-cpu-review</text>
+<text x="56" y="652" font-family="'Inter', Arial, sans-serif" font-size="12" fill="#7F8791">Drawn from the five benchmark rows in the Rotten Potato database on 17 December 2026. Measured 16 December 2026; generated, not illustrated. Not a SpudScore.</text>
+</svg>

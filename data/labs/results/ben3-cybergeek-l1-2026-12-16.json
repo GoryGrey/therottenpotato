@@ -1,0 +1,230 @@
+{
+  "schema": "potato-labs-results-1",
+  "submitted_by": "Potato Labs (potato-labs-unit-1)",
+  "runs": [
+    {
+      "product_slug": "ben3",
+      "experiment_slug": "ben3-background-erase-network",
+      "environment": {
+        "machine_id": "potato-labs-unit-1",
+        "cpu": "AMD Ryzen 7 5700U with Radeon Graphics",
+        "cpu_cores": 8,
+        "cpu_threads": 16,
+        "ram_gb": 28.89,
+        "ram_type": "DDR4",
+        "ram_speed_mt": 3200,
+        "gpu": "AMD Radeon Graphics (integrated, shared memory)",
+        "gpu_vram_gb": 0,
+        "gpu_driver": "31.0.21923.11000",
+        "os": "Microsoft Windows 11 Pro 64-bit (10.0.26300)",
+        "kernel": "10.0.26300",
+        "firmware": "L1 1.03 (BIOS release 2023-11-26)",
+        "storage_device": "ADATA LEGEND 700 GOLD 1 TB NVMe (system drive); weights and checkout on external USB drive",
+        "software_versions": "Python 3.12.10; PyTorch 2.15.0+cpu; transformers 4.57.6; ONNX Runtime 1.32.0; OpenCV 5.1.0; Pillow 13.0.0; ben3 0.1.0; pip 26.3.1",
+        "thermal_note": "ambient not measured; cooling as shipped; runs sequential on otherwise idle machine"
+      },
+      "test_key": "ai.image_inference_seconds",
+      "value": 14.801,
+      "unit": "s",
+      "recorded_at": "2026-12-16T13:57:31Z",
+      "run_count": 3,
+      "config": {
+        "tool": "Potato Labs BEN3 image benchmark harness",
+        "tool_version": "1.0.0",
+        "runtime": "PyTorch 2.15.0+cpu",
+        "model": "BEN3 0.1.0 open generator, ben3.safetensors",
+        "model_sha256": "07f3d2081eed076edc66ee9fd70531f507f6b9ee6d56e9ebc0627889b6d5dc9e",
+        "backend": "pytorch",
+        "device": "cpu",
+        "input_size": "1024x1024",
+        "image": "product-deodorant.jpg (1023x608), five-product photo, resized to 1024x1024",
+        "warmup_runs": 1,
+        "runs": 3
+      },
+      "raw_attachment": {
+        "path": "raw/ben3-cybergeek-l1-2026-12-16/bench-pytorch.log",
+        "media_type": "text/plain",
+        "sha256": "a0f24431121cb5f9a2b90b82f323579c2b67f82a907a5a2c01f1f07500d832db"
+      },
+      "notes": "Median of three timed single-image runs (14.403, 14.801, 14.871 s) after one untimed warm-up of 13.397 s. 8 CPU threads, Windows 11 Pro, CyberGeek Nano L1. Full 19-image run median 14.95 s (range 12.12-16.63 s). The full-run JSON was reconstructed from the saved benchmark log after the results directory was missing when the script tried to write; timings are unchanged from the log."
+    },
+    {
+      "product_slug": "ben3",
+      "experiment_slug": "ben3-background-erase-network",
+      "environment": {
+        "machine_id": "potato-labs-unit-1",
+        "cpu": "AMD Ryzen 7 5700U with Radeon Graphics",
+        "cpu_cores": 8,
+        "cpu_threads": 16,
+        "ram_gb": 28.89,
+        "ram_type": "DDR4",
+        "ram_speed_mt": 3200,
+        "gpu": "AMD Radeon Graphics (integrated, shared memory)",
+        "gpu_vram_gb": 0,
+        "gpu_driver": "31.0.21923.11000",
+        "os": "Microsoft Windows 11 Pro 64-bit (10.0.26300)",
+        "kernel": "10.0.26300",
+        "firmware": "L1 1.03 (BIOS release 2023-11-26)",
+        "storage_device": "ADATA LEGEND 700 GOLD 1 TB NVMe (system drive); weights and checkout on external USB drive",
+        "software_versions": "Python 3.12.10; PyTorch 2.15.0+cpu; transformers 4.57.6; ONNX Runtime 1.32.0; OpenCV 5.1.0; Pillow 13.0.0; ben3 0.1.0; pip 26.3.1",
+        "thermal_note": "ambient not measured; cooling as shipped; runs sequential on otherwise idle machine"
+      },
+      "test_key": "ai.image_inference_seconds",
+      "value": 11.51,
+      "unit": "s",
+      "recorded_at": "2026-12-16T14:04:31Z",
+      "run_count": 3,
+      "config": {
+        "tool": "Potato Labs BEN3 image benchmark harness",
+        "tool_version": "1.0.0",
+        "runtime": "ONNX Runtime 1.32.0",
+        "model": "BEN3 0.1.0 open generator, ben3.onnx",
+        "model_sha256": "a8aee342cb7742e95cf1a3251201608e0978701c6ddc39598ca1b6fce7ccd4f3",
+        "backend": "onnx",
+        "device": "cpu",
+        "input_size": "1024x1024",
+        "image": "product-deodorant.jpg (1023x608), five-product photo, resized to 1024x1024",
+        "warmup_runs": 1,
+        "runs": 3
+      },
+      "raw_attachment": {
+        "path": "raw/ben3-cybergeek-l1-2026-12-16/bench-onnx.log",
+        "media_type": "text/plain",
+        "sha256": "9865125dc6bbfce595d3c6f425a7a7ce2c07c832126969d185a34371bb24d82b"
+      },
+      "notes": "Median of three timed single-image runs (11.918, 11.253, 11.510 s) after one untimed warm-up of 11.152 s. Full 19-image run median 12.34 s (range 11.27-14.38 s). Masks matched the PyTorch backend on all 19 test images (mean absolute difference 0.0000, minimum IoU 1.0000). Load was 12.348 s in this run and 0.876 s in a later fresh process (disk cache on external USB drive)."
+    },
+    {
+      "product_slug": "ben3",
+      "experiment_slug": "ben3-background-erase-network",
+      "environment": {
+        "machine_id": "potato-labs-unit-1",
+        "cpu": "AMD Ryzen 7 5700U with Radeon Graphics",
+        "cpu_cores": 8,
+        "cpu_threads": 16,
+        "ram_gb": 28.89,
+        "ram_type": "DDR4",
+        "ram_speed_mt": 3200,
+        "gpu": "AMD Radeon Graphics (integrated, shared memory)",
+        "gpu_vram_gb": 0,
+        "gpu_driver": "31.0.21923.11000",
+        "os": "Microsoft Windows 11 Pro 64-bit (10.0.26300)",
+        "kernel": "10.0.26300",
+        "firmware": "L1 1.03 (BIOS release 2023-11-26)",
+        "storage_device": "ADATA LEGEND 700 GOLD 1 TB NVMe (system drive); weights and checkout on external USB drive",
+        "software_versions": "Python 3.12.10; PyTorch 2.15.0+cpu; transformers 4.57.6; ONNX Runtime 1.32.0; OpenCV 5.1.0; Pillow 13.0.0; ben3 0.1.0; pip 26.3.1",
+        "thermal_note": "ambient not measured; cooling as shipped; runs sequential on otherwise idle machine"
+      },
+      "test_key": "ai.peak_rss_gb",
+      "value": 2.464,
+      "unit": "GB",
+      "recorded_at": "2026-12-16T14:21:10Z",
+      "run_count": 1,
+      "config": {
+        "tool": "Potato Labs BEN3 image benchmark harness",
+        "tool_version": "1.0.0",
+        "runtime": "PyTorch 2.15.0+cpu",
+        "model": "BEN3 0.1.0 open generator, ben3.safetensors",
+        "backend": "pytorch",
+        "device": "cpu",
+        "input_size": "1024x1024",
+        "measurement_tool": "Windows GetProcessMemoryInfo PeakWorkingSetSize"
+      },
+      "raw_attachment": {
+        "path": "raw/ben3-cybergeek-l1-2026-12-16/bench-single-pytorch.log",
+        "media_type": "text/plain",
+        "sha256": "2b143af00232b847e370680eaf815db4218ee9419b17b43042ff6cd3098b896f"
+      },
+      "notes": "Fresh process: one model load, one warm-up and one timed image. Peak working set 2.464 GB, peak pagefile 3.912 GB. An offline run in another fresh process peaked at 2.454 GB working set (3.903 GB pagefile)."
+    },
+    {
+      "product_slug": "ben3",
+      "experiment_slug": "ben3-background-erase-network",
+      "environment": {
+        "machine_id": "potato-labs-unit-1",
+        "cpu": "AMD Ryzen 7 5700U with Radeon Graphics",
+        "cpu_cores": 8,
+        "cpu_threads": 16,
+        "ram_gb": 28.89,
+        "ram_type": "DDR4",
+        "ram_speed_mt": 3200,
+        "gpu": "AMD Radeon Graphics (integrated, shared memory)",
+        "gpu_vram_gb": 0,
+        "gpu_driver": "31.0.21923.11000",
+        "os": "Microsoft Windows 11 Pro 64-bit (10.0.26300)",
+        "kernel": "10.0.26300",
+        "firmware": "L1 1.03 (BIOS release 2023-11-26)",
+        "storage_device": "ADATA LEGEND 700 GOLD 1 TB NVMe (system drive); weights and checkout on external USB drive",
+        "software_versions": "Python 3.12.10; PyTorch 2.15.0+cpu; transformers 4.57.6; ONNX Runtime 1.32.0; OpenCV 5.1.0; Pillow 13.0.0; ben3 0.1.0; pip 26.3.1",
+        "thermal_note": "ambient not measured; cooling as shipped; runs sequential on otherwise idle machine"
+      },
+      "test_key": "ai.peak_rss_gb",
+      "value": 2.84,
+      "unit": "GB",
+      "recorded_at": "2026-12-16T14:21:45Z",
+      "run_count": 1,
+      "config": {
+        "tool": "Potato Labs BEN3 image benchmark harness",
+        "tool_version": "1.0.0",
+        "runtime": "ONNX Runtime 1.32.0",
+        "model": "BEN3 0.1.0 open generator, ben3.onnx",
+        "backend": "onnx",
+        "device": "cpu",
+        "input_size": "1024x1024",
+        "measurement_tool": "Windows GetProcessMemoryInfo PeakWorkingSetSize"
+      },
+      "raw_attachment": {
+        "path": "raw/ben3-cybergeek-l1-2026-12-16/bench-single-onnx.log",
+        "media_type": "text/plain",
+        "sha256": "7bff9f29769cd6af8bf2dfefa5f3f38d72b6e304aa0b4b2371fe3605136f1c4b"
+      },
+      "notes": "Fresh process: one model load, one warm-up and one timed image. Peak working set 2.840 GB, peak pagefile 3.439 GB. Inference 11.267 s, load 0.876 s."
+    },
+    {
+      "product_slug": "ben3",
+      "experiment_slug": "ben3-background-erase-network",
+      "environment": {
+        "machine_id": "potato-labs-unit-1",
+        "cpu": "AMD Ryzen 7 5700U with Radeon Graphics",
+        "cpu_cores": 8,
+        "cpu_threads": 16,
+        "ram_gb": 28.89,
+        "ram_type": "DDR4",
+        "ram_speed_mt": 3200,
+        "gpu": "AMD Radeon Graphics (integrated, shared memory)",
+        "gpu_vram_gb": 0,
+        "gpu_driver": "31.0.21923.11000",
+        "os": "Microsoft Windows 11 Pro 64-bit (10.0.26300)",
+        "kernel": "10.0.26300",
+        "firmware": "L1 1.03 (BIOS release 2023-11-26)",
+        "storage_device": "ADATA LEGEND 700 GOLD 1 TB NVMe (system drive); weights and checkout on external USB drive",
+        "software_versions": "Python 3.12.10; PyTorch 2.15.0+cpu; transformers 4.57.6; ONNX Runtime 1.32.0; OpenCV 5.1.0; Pillow 13.0.0; ben3 0.1.0; pip 26.3.1",
+        "thermal_note": "ambient not measured; cooling as shipped; runs sequential on otherwise idle machine"
+      },
+      "test_key": "ai.video_frames_per_s",
+      "value": 0.0956,
+      "unit": "fps",
+      "recorded_at": "2026-12-16T14:20:45Z",
+      "run_count": 1,
+      "config": {
+        "tool": "Potato Labs BEN3 video harness",
+        "tool_version": "1.0.0",
+        "runtime": "PyTorch 2.15.0+cpu",
+        "model": "BEN3 0.1.0 open generator, ben3.safetensors",
+        "backend": "pytorch",
+        "device": "cpu",
+        "input_size": "1024x1024",
+        "resolution": "640x360",
+        "batch": 4,
+        "frames": 36,
+        "runs": 1
+      },
+      "raw_attachment": {
+        "path": "raw/ben3-cybergeek-l1-2026-12-16/bench-video.log",
+        "media_type": "text/plain",
+        "sha256": "4dd402176137a7427519e0e5e38cd4ff4e40432b423694d4ab505a24830c7c57"
+      },
+      "notes": "Single run, not a median of three. segment_video on a 36-frame 640x360 synthetic clip at batch 4: 376.647 s = 0.0956 fps. A transparent WebM run of the same clip took 372.568 s = 0.0966 fps; a 16-frame 640x360 photo pan took 178.243 s = 0.0898 fps. Peak working set during the video runs was 5.747 GB (6.985 GB pagefile). Wall time includes decoding, inference, encoding and disk writes. Single-run speed value; treat as preliminary."
+    }
+  ]
+}

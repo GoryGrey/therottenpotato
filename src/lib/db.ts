@@ -30,12 +30,64 @@ export async function scalar(db: D1Database, sql: string, params: unknown[] = []
 
 const ready = new WeakMap<object, Promise<void>>();
 
+/**
+ * One cheap read of the schema marker. Returns null when schema_meta does not
+ * exist yet (a fresh database) or holds no usable version.
+ */
+async function storedSchemaVersion(db: D1Database): Promise<number | null> {
+  try {
+    const row = await db
+      .prepare('SELECT value FROM schema_meta WHERE key = ?')
+      .bind('version')
+      .first<{ value?: string | number }>();
+    if (row?.value == null) return null;
+    const version = Number(row.value);
+    return Number.isFinite(version) ? version : null;
+  } catch {
+    return null;
+  }
+}
+
+/** Column names of one table in a single query; empty when the table is missing. */
+export async function tableColumns(db: D1Database, table: string): Promise<Set<string>> {
+  if (!/^[A-Za-z_][A-Za-z0-9_]*$/.test(table)) return new Set();
+  try {
+    const rows = await all<{ name?: string }>(db, `PRAGMA table_info("${table}")`);
+    return new Set(rows.map((row) => String(row.name ?? '')).filter(Boolean));
+  } catch {
+    return new Set();
+  }
+}
+
+/** True when every named table exists, checked with one query. */
+export async function tablesExist(db: D1Database, tables: string[]): Promise<boolean> {
+  if (tables.length === 0) return true;
+  if (!tables.every((name) => /^[A-Za-z_][A-Za-z0-9_]*$/.test(name))) return false;
+  try {
+    const placeholders = tables.map(() => '?').join(', ');
+    const row = await one<{ c: number }>(
+      db,
+      `SELECT COUNT(*) AS c FROM sqlite_master WHERE type = 'table' AND name IN (${placeholders})`,
+      tables,
+    );
+    return Number(row?.c ?? 0) === tables.length;
+  } catch {
+    return false;
+  }
+}
+
 /** Create tables on first use. D1 has no migration daemon, so this is idempotent. */
 export function ensureSchema(db: D1Database): Promise<void> {
   const key = db as unknown as object;
   const existing = ready.get(key);
   if (existing) return existing;
   const promise = (async () => {
+    // Fast path: an initialised database answers one cheap marker query and
+    // skips every CREATE statement below. Free hosts cap how many queries one
+    // request may make, so cold starts must not re-run the whole schema.
+    const stored = await storedSchemaVersion(db);
+    if (stored !== null && stored >= SCHEMA_VERSION) return;
+
     // D1's exec() is not reliable for this multi-statement script (it rejects
     // PRAGMA and reports "incomplete input" on a leading comment), so each
     // statement is prepared and run separately. The schema has no semicolons

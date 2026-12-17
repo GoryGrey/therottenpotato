@@ -1,6 +1,6 @@
 # Deployment
 
-**Status: preview deployed; production not deployed.** A published Freebuff Sites preview runs at `https://therottenpotato-dg702w-preview.freebuff.site` with its own D1 database. Production (`https://therottenpotato-dg702w.freebuff.site`) is not deployed or published, no domain has been bought and no paid service is active. Production publishing and domain purchase require the owner's explicit authorisation.
+**Status: preview deployed and audited; production not deployed.** A published Freebuff Sites preview runs at `https://therottenpotato-dg702w-preview.freebuff.site` with its own D1 database. Latest preview deploy: `audit-visuals-preview-20261217b` (deployment `0a95012f-c896-4aad-9dab-1094c507453a`, 17 December 2026). Production (`https://therottenpotato-dg702w.freebuff.site`) is not deployed or published, no domain has been bought and no paid service is active. Production publishing and domain purchase require the owner's explicit authorisation.
 
 This document describes the path and what has actually been verified. Verified allowances and the current deployment IDs are in `docs/FREEBUFF_SITES.md`; content sync is in `docs/CONTENT_SYNC.md`.
 
@@ -12,7 +12,7 @@ bun run build
 
 Outputs:
 
-- `dist/worker.js` — single ES-module Worker bundle (about 2.2 MB with the bundled public seed, unminified, no source maps, no secrets).
+- `dist/worker.js` — single ES-module Worker bundle (about 2.3 MB with the bundled public seed, unminified, no source maps, no secrets).
 - `site.manifest.json` (repository root):
 
 ```json
@@ -88,7 +88,7 @@ For production, either create the owner against a copy of the production D1 data
 6. Confirm `DEMO_MODE` is absent and that a demo slug returns 404.
 7. Only then publish to production, after explicit owner approval.
 
-The preview has been deployed and checked. Production steps have not been executed; there is no hosted admin account yet, so step 5 remains an owner action.
+The preview has been deployed and checked. The 17 December 2026 audit crawled 220/220 pages and 51/51 assets and rendered 44 desktop/mobile browser views with 0 broken images (`docs/CONTENT_AUTHENTICITY_AUDIT_2026-12-17.md`). Production steps have not been executed; there is no hosted admin account yet, so step 5 remains an owner action.
 
 ## 7. Custom domain
 
@@ -109,7 +109,7 @@ curl -s  https://therottenpotato-dg702w-preview.freebuff.site/sitemap.xml | head
 curl -s -o /dev/null -w '%{http_code}\n' https://therottenpotato-dg702w-preview.freebuff.site/admin   # 303
 ```
 
-Then in a browser: keyboard navigation, focus order, the compare tray, a mobile width, and a slow connection. None of these have been performed as part of this build.
+Then in a browser: keyboard navigation, focus order, the compare tray, a mobile width, and a slow connection. Desktop and mobile rendering were checked by headless browser on 17 December 2026; keyboard order, the compare tray and throttled connections have not been checked.
 
 ## 9. Rollback
 

@@ -181,3 +181,12 @@ Text is always escaped by the feed route. Cards contain no logo lockups from thi
 - Use the mascot's face as a rating icon for a product.
 - Write "the internet's most trusted" or anything similar.
 - Reuse another publication's layout, badge or terminology.
+
+## 13. Editorial byline and Larity Labs research credit
+
+- Reviews and reported features carry the editorial byline **By The Rotten Potato**. The mascot is the brand mark, not a fictional AI journalist. Freebuff is an internal production tool and is never the public identity of the publication.
+- **Larity Labs** (https://whatslari.com) is the research, experimentation, engineering and technical validation partner. Where a review involves experimental work under that partnership, the article shows **Research & testing by Larity Labs** beneath the byline, with Larity Labs linked to https://whatslari.com.
+- Benchmark graphics, methodology pages, experimental reports, original research publications and review video closing credits use the understated credit **Potato Labs — powered by Larity Labs**.
+- Put the credit in the kicker, footer or closing card, not in a banner or advertisement. Never imply Larity Labs ran experiments it did not run. Never expose private Larity Labs repositories, proprietary implementations, unpublished research, credentials or confidential information.
+- Review videos keep the baby-blue and black palette, approved mascot, self-hosted or system display/mono typography and a clean underground technology look. The top rule, footer attribution and testing-footage label stay consistent with the existing brand.
+
